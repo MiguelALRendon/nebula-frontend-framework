@@ -2,7 +2,10 @@
   "name": "nebula-workspace",
   "private": true,
   "version": "0.1.0",
-  "workspaces": ["packages/*", "apps/*"],
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
     "dev": "npm run dev -w @nebula/demo",
     "build:lib": "npm run build -w @nebula/ui",
@@ -10,6 +13,9 @@
     "typecheck": "npm run typecheck -w @nebula/ui && npm run typecheck -w @nebula/demo"
   },
   "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.1.1",
     "@types/node": "^24.0.0",
     "@vitejs/plugin-vue": "^6.0.11",
     "typescript": "^6.0.3",

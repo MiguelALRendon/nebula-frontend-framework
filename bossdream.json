@@ -1,0 +1,78 @@
+{
+  "codeExtensions": [
+    ".css",
+    ".scss",
+    ".sql",
+    ".ps1",
+    ".js",
+    ".ts",
+    ".jsx",
+    ".tsx",
+    ".vue"
+  ],
+  "planLock": {
+    "enabled": true,
+    "requirePaths": [
+      "packages/**",
+      "apps/**"
+    ],
+    "exemptPaths": [
+      "tests/**",
+      "docs/**",
+      "scripts/**",
+      "scratch/**",
+      "plans/**",
+      "**/*.md",
+      "**/*.feature"
+    ],
+    "exemptModes": [
+      "spike",
+      "explore",
+      "bugfix",
+      "chore",
+      "implement"
+    ],
+    "nonEditingModes": [
+      "plan",
+      "document",
+      "review"
+    ]
+  },
+  "testing": {
+    "enabled": true,
+    "bdd": true,
+    "project": "packages/ui",
+    "coverage": "changed",
+    "exemptions": [
+      "accesores-simples",
+      "contenedores-de-datos",
+      "constructores-triviales",
+      "catalogos-repetidos",
+      "mapeos-1a1",
+      "autogenerado",
+      "cableado-configuracion",
+      "presentacion-ui"
+    ]
+  },
+  "style": {
+    "enabled": true,
+    "themeSource": "packages/tokens/css",
+    "vendorExempt": [],
+    "exemptions": [
+      "0",
+      "porcentajes",
+      "viewport",
+      "grid-fr",
+      "keywords"
+    ]
+  },
+  "qa": {
+    "mode": "costoso"
+  },
+  "models": {
+    "plan": "opus",
+    "code": "sonnet",
+    "audit": "haiku",
+    "quick": "haiku"
+  }
+}

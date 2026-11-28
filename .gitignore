@@ -2,3 +2,21 @@ node_modules
 dist
 .playwright-mcp
 *.log
+
+# BossDream
+plans/
+expedientes/
+bossdream_projects/
+.claude/*
+!.claude/bossdream-hooks/
+!.claude/rules/
+!.claude/settings.json
+bin/
+obj/
+StrykerOutput/
+*.bak
+*.diff
+.lscache
+coverage/
+.stryker-tmp/
+reports/
