@@ -46,7 +46,11 @@ Registro basado en Lucide (trazo 2.5). Se amplía con `registerIcons({ nombre: C
 npm run build -w @nebula/ui   # dist/nebula-ui.js, dist/style.css, dist/**/*.d.ts
 ```
 
+## Documentación
+
+Referencia completa de componentes, servicios y tokens en `docs/catalog/` (`ui-components.md`, `ui-services-directives.md`, `design-tokens.md`) y guías en `docs/to-skills/` del repositorio.
+
 ## Limitaciones conocidas (v0.1)
 - Textos internos en español (etiquetas de `NDatePicker`, `NObjectPicker`, `ToastHost`); falta i18n.
-- Sin pruebas automatizadas ni auditoría formal de accesibilidad.
+- Cobertura de pruebas parcial (12 pruebas, línea base en `docs/catalog/quality-pipeline.md`) y sin auditoría formal de accesibilidad.
 - No incluye aún tabla/lista genérica, constructor de consultas, formulario declarativo ni la carcasa (sidebar/pestañas); viven en `apps/demo` como referencia.

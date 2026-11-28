@@ -1,11 +1,24 @@
 flowchart TB
-  user([Usuario])
-  subgraph sistema[Sistema]
-    app[Aplicacion]
-  end
-  db[(Base de datos)]
-  ext[Servicios externos]
+  dev([Desarrollador del framework generador])
+  designer([Responsable de diseño])
 
-  user --> app
-  app --> db
-  app --> ext
+  subgraph repo[Repositorio Nébula - monorepo npm workspaces]
+    tokens[["@nebula/tokens<br/>tokens CSS, tema claro y oscuro"]]
+    ui[["@nebula/ui<br/>componentes, gráficas, servicios, directivas"]]
+    demo["apps/demo<br/>aplicación ficticia de validación"]
+    spec[/"DESIGN.md<br/>especificación visual"/]
+  end
+
+  npm[(Registro npm público)]
+  gen["Framework generador<br/>repositorio aparte"]
+  ci["CI: pipeline, capturas visuales, Changesets"]
+
+  designer --> spec
+  spec -. gobierna .-> tokens
+  tokens --> ui
+  ui --> demo
+  tokens --> demo
+  ui --> ci
+  ci -->|publica| npm
+  npm -->|consume| gen
+  dev --> gen

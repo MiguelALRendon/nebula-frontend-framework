@@ -18,3 +18,11 @@ npm run build        # librería + demo
 npm run typecheck
 NEBULA_DIST=1 npm run build -w @nebula/demo   # demo contra el paquete construido (valida el empaquetado)
 ```
+
+## Documentación
+
+- `DESIGN.md`: especificación visual (fuente de verdad).
+- `docs/constitution.md`: constitución del proyecto.
+- `docs/adr/README.md`: decisiones de arquitectura.
+- `docs/ARCHITECTURE.md`: arquitectura y puntos de entrada.
+- `docs/README.md`: guía de la documentación (catálogo, conceptos, guías y explicaciones).

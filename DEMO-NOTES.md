@@ -1,5 +1,7 @@
 # DEMO-NOTES — Nébula (demo del sistema de diseño)
 
+> Bitácora de supuestos y ambigüedades recientes (referenciada por `CLAUDE.md` y la constitución). Contenido duradero reorganizado en `docs/concepts/calibration-assumptions.md`, `docs/concepts/library-demo-boundary.md`, `docs/catalog/design-tokens.md` y `docs/adr/0016-calibracion-de-valores-pendientes.md`. Si hay discrepancia, mandan esos documentos.
+
 Aplicación ficticia en Vue 3 + Vite + TypeScript que usa `DESIGN.md` como sistema de diseño.
 `DESIGN.md` no se modificó. No hay backend: los datos son locales (`src/data/mock.ts`).
 
