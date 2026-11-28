@@ -1,0 +1,71 @@
+@import '@fontsource-variable/sora';
+@import '@fontsource-variable/onest';
+@import '@fontsource-variable/jetbrains-mono';
+@import './tokens.css';
+@import './motion.css';
+@import './layout.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--fs-md);
+  line-height: var(--lh-ui);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: var(--lh-tight); margin: 0; letter-spacing: -0.015em; font-weight: 600; }
+p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+a { color: var(--link); }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+.mono { font-family: var(--font-mono); font-size: 0.92em; letter-spacing: -0.01em; }
+.muted { color: var(--text-2); }
+.faint { color: var(--text-3); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+:focus { outline: none; }
+:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 3px; }
+
+/* Scrollbars discretas */
+* { scrollbar-width: thin; scrollbar-color: var(--sh) transparent; }
+
+/* ---------- Superficies (niveles 0–4) ---------- */
+.surface-0 { background: var(--bg); }
+.surface-1 { background: var(--surface); box-shadow: var(--elev-1); }
+.surface-2 { background: var(--surface); box-shadow: var(--elev-2); }
+.surface-card { background: var(--card); box-shadow: var(--card-shadow); border-radius: var(--r-card); }
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  box-shadow: var(--float-shadow), var(--glass-edge);
+}
+
+/* Fondo ambiental */
+.ambient { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.ambient i { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(80px); opacity: 0; transition: opacity 0.8s var(--ease-soft); will-change: transform; }
+.ambient i:nth-child(1) { background: var(--aurora-1); top: -25vmax; left: -15vmax; animation: aurora-a var(--dur-ambient) ease-in-out infinite alternate; }
+.ambient i:nth-child(2) { background: var(--aurora-2); bottom: -30vmax; right: -10vmax; animation: aurora-b calc(var(--dur-ambient) * 1.3) ease-in-out infinite alternate; }
+.ambient i:nth-child(3) { background: var(--aurora-3); top: 20vmax; left: 35vw; width: 44vmax; height: 44vmax; animation: aurora-c calc(var(--dur-ambient) * 1.6) ease-in-out infinite alternate; }
+.ambient i { opacity: 1; }
+[data-theme='light'] .ambient i { animation-play-state: paused; }
+
+/* Transición de tema */
+html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
+  transition: background-color 0.5s var(--ease-soft), color 0.5s var(--ease-soft), box-shadow 0.5s var(--ease-soft), border-color 0.5s var(--ease-soft), fill 0.5s, stroke 0.5s !important;
+}
+
+/* Movimiento reducido: preferencia del sistema o forzado desde Preferencias */
+html[data-motion='reduce'] *, html[data-motion='reduce'] *::before, html[data-motion='reduce'] *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+html[data-motion='reduce'] .ambient i { animation: none !important; }
+html[data-motion='reduce'] .m-loading * { animation: pulse-rm 1.6s ease-in-out infinite !important; animation-duration: 1.6s !important; animation-iteration-count: infinite !important; }
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) *, html:not([data-motion='full']) *::before, html:not([data-motion='full']) *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  html:not([data-motion='full']) .ambient i { animation: none !important; }
+}
+@keyframes pulse-rm { 50% { opacity: 0.45; } }

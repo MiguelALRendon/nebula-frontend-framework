@@ -1,0 +1,21 @@
+{
+  "name": "@nebula/tokens",
+  "version": "0.1.0",
+  "description": "Tokens CSS y estilos base del sistema de diseño Nébula (claro y oscuro).",
+  "type": "module",
+  "files": ["css", "README.md"],
+  "exports": {
+    ".": "./css/index.css",
+    "./index.css": "./css/index.css",
+    "./tokens.css": "./css/tokens.css",
+    "./base.css": "./css/base.css",
+    "./motion.css": "./css/motion.css",
+    "./layout.css": "./css/layout.css"
+  },
+  "sideEffects": ["**/*.css"],
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/onest": "^5.3.1",
+    "@fontsource-variable/sora": "^5.3.0"
+  }
+}

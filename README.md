@@ -1,0 +1,20 @@
+# Nébula · sistema de diseño
+
+Monorepo (npm workspaces):
+
+| Paquete | Descripción |
+|---|---|
+| `packages/tokens` → `@nebula/tokens` | Tokens CSS y estilos base (claro/oscuro). |
+| `packages/ui` → `@nebula/ui` | Componentes Vue 3, servicios y directivas. |
+| `apps/demo` → `@nebula/demo` | Nébula: aplicación ficticia que consume la librería. |
+
+`DESIGN.md` es la especificación visual (fuente de verdad). `DEMO-NOTES.md` documenta supuestos y calibraciones.
+
+```bash
+npm install
+npm run dev          # demo en http://localhost:5173 (consume @nebula/ui desde el código fuente)
+npm run build:lib    # construye @nebula/ui (dist/)
+npm run build        # librería + demo
+npm run typecheck
+NEBULA_DIST=1 npm run build -w @nebula/demo   # demo contra el paquete construido (valida el empaquetado)
+```

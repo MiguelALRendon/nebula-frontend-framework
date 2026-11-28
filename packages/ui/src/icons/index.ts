@@ -1,0 +1,33 @@
+import {
+  House, Activity, CalendarDays, FolderKanban, ListChecks, Building2, Users, ChartNoAxesColumn, ChartPie, Settings,
+  Search, Bell, ChevronDown, ChevronRight, ChevronLeft, ChevronsUpDown, PanelLeftClose, PanelLeftOpen, Plus, X, Check,
+  CircleCheck, Info, TriangleAlert, CircleX, Sun, Moon, ListFilter, ArrowUpDown, ArrowUp, ArrowDown, Ellipsis, Pencil,
+  Trash2, Copy, Archive, Star, Eye, Download, Share2, MessageSquare, GitCommitHorizontal, UserPlus, RefreshCw, Menu,
+  Clock, Flag, Paperclip, SlidersHorizontal, Sparkles, LogOut, User, Layers, Minus, ExternalLink, FolderOpen, Columns2,
+  Columns3, Square, Rows3, FileChartColumn, Palette, Inbox, Mail, Phone, Globe, MapPin, Wallet, Target, TrendingUp,
+  TrendingDown, Zap, CirclePlus, Save, Send, Calendar, Briefcase, Pin, Lock, Keyboard, Languages,
+} from 'lucide-vue-next'
+import type { Component } from 'vue'
+
+/** Registro único de iconografía. Fuente: Lucide (alternativa permitida por DESIGN.md §7.1). */
+const baseIcons = {
+  home: House, activity: Activity, calendar: CalendarDays, projects: FolderKanban, tasks: ListChecks, clients: Building2,
+  teams: Users, stats: ChartNoAxesColumn, pie: ChartPie, settings: Settings, search: Search, bell: Bell,
+  down: ChevronDown, right: ChevronRight, left: ChevronLeft, updown: ChevronsUpDown, collapse: PanelLeftClose,
+  expand: PanelLeftOpen, plus: Plus, close: X, check: Check, success: CircleCheck, info: Info, warning: TriangleAlert,
+  error: CircleX, sun: Sun, moon: Moon, filter: ListFilter, sort: ArrowUpDown, up: ArrowUp, arrowdown: ArrowDown,
+  more: Ellipsis, edit: Pencil, trash: Trash2, copy: Copy, archive: Archive, star: Star, eye: Eye, download: Download,
+  share: Share2, comment: MessageSquare, commit: GitCommitHorizontal, userplus: UserPlus, refresh: RefreshCw, menu: Menu,
+  clock: Clock, flag: Flag, clip: Paperclip, sliders: SlidersHorizontal, sparkles: Sparkles, logout: LogOut, user: User,
+  layers: Layers, minus: Minus, external: ExternalLink, folder: FolderOpen, col2: Columns2, col3: Columns3, col1: Square,
+  rows: Rows3, reports: FileChartColumn, palette: Palette, inbox: Inbox, mail: Mail, phone: Phone, globe: Globe,
+  pin: MapPin, wallet: Wallet, target: Target, trendup: TrendingUp, trenddown: TrendingDown, zap: Zap,
+  addcircle: CirclePlus, save: Save, send: Send, date: Calendar, briefcase: Briefcase, pinned: Pin, lock: Lock,
+  keyboard: Keyboard, lang: Languages,
+} as const
+
+export type IconName = keyof typeof baseIcons
+
+/** Registro de iconos. Se puede ampliar con `registerIcons` (p. ej. AnimateIcons o iconos propios). */
+export const icons: Record<string, Component> = { ...baseIcons }
+export function registerIcons(extra: Record<string, Component>) { Object.assign(icons, extra) }

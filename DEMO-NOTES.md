@@ -1,0 +1,83 @@
+# DEMO-NOTES — Nébula (demo del sistema de diseño)
+
+Aplicación ficticia en Vue 3 + Vite + TypeScript que usa `DESIGN.md` como sistema de diseño.
+`DESIGN.md` no se modificó. No hay backend: los datos son locales (`src/data/mock.ts`).
+
+## Ejecutar
+
+```bash
+npm install
+npm run dev          # http://localhost:5173
+npm run build        # librería + demo
+```
+
+Atajos: `Ctrl K` enfoca la búsqueda, `T` cambia de tema, clic derecho en una fila abre sus acciones.
+
+## Estructura (monorepo)
+
+| Ruta | Contenido |
+|---|---|
+| `packages/tokens/css` | Fuente de verdad visual: `tokens.css`, `base.css`, `motion.css`, `layout.css`. |
+| `packages/ui/src` | Librería `@nebula/ui`: `components/`, `charts/`, `stores/` (toasts, menu, theme), `utils/`, `icons/`. |
+| `apps/demo/src` | Demo Nébula: carcasa (`components/layout`), `views/`, `data/`, `stores/`, adaptadores `UserAvatar*`. |
+
+Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
+
+## Valores pendientes de calibración que se resolvieron (DESIGN.md §17)
+
+| Pendiente | Decisión en la demo |
+|---|---|
+| HEX del jade | Se deriva de un único matiz `--hue: 158` con HSL; `--p-400` ≈ `#80C9B1` solo como referencia. El secundario (`--s-600…800`) es la misma tonalidad más oscura, sin entrada independiente (§3.3). |
+| Semánticos | Éxito 150°, información 214°, advertencia 36°, error 6°; fondo, texto, icono y énfasis por tema. Texto de estado diseñado para contraste ≥ 4.5:1 sobre su fondo tintado (comprobado a ojo y por construcción; no se ejecutó una auditoría formal). |
+| Monoespaciada | JetBrains Mono (`@fontsource-variable`). |
+| Escala tipográfica | 12 / 13 / 15 / 17 / 22 / 28 / 36 px. Sora solo en encabezados y cifras destacadas; Onest en todo el resto. |
+| Sombras | Neumorfismo con par claro/oscuro + sombra definida (`--elev-1/2`, `--inset`); tarjetas con sombra perimetral combinada (`--card-shadow`); vidrio con `--float-shadow` y `--modal-shadow`. |
+| Blur | 26 px (claro) / 30 px (oscuro) en vidrio; 10 px en el fondo del modal. |
+| Curvas | `--ease-spring` (rebote suave), `--ease-out`, `--ease-soft`. Interfaz 100–150 ms; orgánicas 260–560 ms. |
+| Breakpoints | Móvil ≤ 720 px, tableta ≤ 1100 px (sidebar se colapsa automáticamente). |
+| Paginación, selección múltiple, acciones por fila, consulta visual | Paginación simple (5/8/12 por página), selección con barra flotante, menú de acciones por fila y constructor de consultas con condiciones Y/O. Son interpretaciones conservadoras, no decisiones aprobadas. |
+
+## Supuestos y desviaciones
+
+- **Iconos:** AnimateIcons no está disponible como MCP en este entorno; se usa **Lucide** (alternativa prevista en §7.1) con trazo 2.5 px. Los iconos «rellenos» se logran con un relleno translúcido del color actual.
+- **Botones bordered:** son el único componente con borde de 1.5 px (permitido por §10.1); no se extendió a otros componentes.
+- **Divisores de tabla:** 1 px muy tenue (`--divider`), único uso de líneas estructurales (§4).
+- **Aurora:** los tonos cian y violeta aparecen únicamente en el fondo ambiental del tema oscuro (§3.5); no se usan como acento de componentes.
+- **Gráficas:** usan jade, secundario y semánticos desde código (§3.4 permite paletas propias para gráficos).
+- **Pestañas:** el indicador líquido estira primero el borde delantero y luego el trasero (efecto de gota). Los detalles se agrupan junto a su lista madre con conector, control de colapso y contador compacto (§9.3).
+- **Ventanas flotantes:** el selector de objetos es arrastrable por la cabecera y redimensionable (`resize: both`). Otros modales no son arrastrables.
+- **Modal:** escala desde el último punto de interacción (ratón o foco de teclado).
+- **Sidebar colapsado:** los agrupadores abren un menú de vidrio con sus subelementos, así que sigue siendo navegable.
+- **Movimiento reducido:** `prefers-reduced-motion` elimina rebotes, aurora y morfología; el isotipo de carga pasa a un pulso de opacidad.
+- **Datos:** fecha «actual» fija en 20-nov-2026 para que los vencimientos sean coherentes. Cambios (estado, tareas, altas, bajas) viven en memoria y se pierden al recargar. Tema y color principal sí se guardan en `localStorage`.
+- **Vidrio sobre fondo claro:** al ser incoloro, su separación depende sobre todo de borde luminoso y sombra; se subió la opacidad para priorizar legibilidad.
+
+## Verificación realizada
+
+- `vue-tsc` y `vite build` sin errores.
+- Recorrido en navegador: todas las vistas, cambio de tema, menú contextual (clic derecho), menús de acciones, modales (confirmación y selector flotante), notificaciones, formulario con validaciones y flujo de creación exitosa, pestañas agrupadas, tablero de tareas.
+- Resoluciones revisadas: 1440×900 y 1280×800 (escritorio), 900×800 (tableta), 390×844 (teléfono).
+- Errores corregidos durante la revisión: orden de declaración en la lista de proyectos, regla `:global` que invertía colores en oscuro, modal que no abría (origen de escala), botones circulares del catálogo, fechas desfasadas por zona horaria, menú contextual cortado en el borde inferior.
+
+## Ronda de revisión 1
+
+- Indicador líquido de pestañas: se mide con `getBoundingClientRect` relativo a la tira (antes usaba `offsetLeft` del grupo).
+- Navegación entre pestañas: botones anterior/siguiente, menú «todas las pestañas» y rueda del ratón para desplazar.
+- `NDatePicker`: calendario propio (vidrio, teclado, mínimo, «Hoy»/«Borrar»). `NField` ya no admite `type="date"`.
+- Preferencias → Movimiento: control real de tres estados (Sistema / Completo / Reducido).
+- Clic derecho: directiva `v-ctx` por zona (pestañas, sidebar, filas, tarjetas, detalle, formulario, calendario, tablero) y menú general de respaldo (`utils/appMenu.ts`). Los campos de texto conservan el menú nativo.
+- Corregidos: «seleccionar todos» (alternaba mal), avatares de Equipos.
+
+## Pendientes conocidos
+
+- No se hizo una auditoría de contraste automatizada ni pruebas con lector de pantalla.
+- No se probó en navegadores distintos de Chromium ni en dispositivos táctiles reales.
+- Arrastrar tarjetas del tablero usa HTML5 Drag & Drop (no funciona en táctil; el menú de cada tarjeta es la alternativa).
+- Para dispositivos que no sostengan `backdrop-filter`, el vidrio degrada a un fondo semitransparente.
+
+## Empaquetado como librería
+
+- `@nebula/ui` se construye con Vite en modo librería (ESM, `vue` y `lucide-vue-next` externos) y emite `dist/style.css` y tipos `.d.ts` con `vue-tsc`.
+- Se desacopló de la demo: `NAvatar`/`NAvatarStack`/`NObjectPicker` reciben `name` y `hue` (no ids de usuarios ficticios); el tema vive en `theme` (con `storageKey`); `NDatePicker` acepta `today`; los servicios flotantes se montan con `NebulaProvider`.
+- Validado: `vue-tsc` en ambos paquetes y la demo compila contra el paquete construido (`NEBULA_DIST=1`).
+- Fuera de la librería (siguen en la demo): carcasa de aplicación (sidebar, pestañas, barra superior), tabla de proyectos, constructor de consultas, formularios.

@@ -1,0 +1,19 @@
+{
+  "name": "nebula-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "dev": "npm run dev -w @nebula/demo",
+    "build:lib": "npm run build -w @nebula/ui",
+    "build": "npm run build:lib && npm run build -w @nebula/demo",
+    "typecheck": "npm run typecheck -w @nebula/ui && npm run typecheck -w @nebula/demo"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.8",
+    "vue-tsc": "^3.3.14"
+  }
+}
