@@ -34,7 +34,7 @@ Sustituir en §2.1 la línea «No se establece por ahora un tratamiento especial
 
 > Las cifras en tablas, totales e indicadores usan números tabulares y se alinean a la derecha; los negativos llevan signo explícito y el color nunca es el único canal.
 
-Estado de la enmienda: **pendiente de aprobación del responsable**.
+Estado de la enmienda: **aplicada a `DESIGN.md` el 2026-11-28, aprobada por el responsable**.
 
 ## More Information
 

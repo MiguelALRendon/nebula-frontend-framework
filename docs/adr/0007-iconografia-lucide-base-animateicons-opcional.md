@@ -34,7 +34,7 @@ Matizar §7.1:
 
 > La librería base usa Lucide (trazo 2.5 px). AnimateIcons se integra de forma opcional mediante el registro de iconos cuando aporte animación significativa.
 
-Estado de la enmienda: **pendiente de aprobación del responsable**.
+Estado de la enmienda: **aplicada a `DESIGN.md` el 2026-11-28, aprobada por el responsable**.
 
 ## More Information
 

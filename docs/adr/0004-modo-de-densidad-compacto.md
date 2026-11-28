@@ -35,7 +35,7 @@ Añadir en §2.1 (Reglas tipográficas) o en una nueva §2.2:
 
 > **Densidad.** La densidad predeterminada es cómoda. Existe un modo compacto, activado por el token `--density`, que reduce alturas de control, espaciados y filas de tabla. Los objetivos táctiles en móvil conservan un mínimo de 44 px.
 
-Estado de la enmienda: **pendiente de aprobación del responsable**.
+Estado de la enmienda: **aplicada a `DESIGN.md` el 2026-11-28, aprobada por el responsable**.
 
 ## More Information
 

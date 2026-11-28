@@ -34,7 +34,7 @@ Añadir en §3.4 (Colores semánticos):
 
 > Los estados de negocio de una aplicación se asignan a uno de los cinco tonos (éxito, información, advertencia, error, neutro) y se distinguen por icono y texto. El sistema no añade colores de estado.
 
-Estado de la enmienda: **pendiente de aprobación del responsable**.
+Estado de la enmienda: **aplicada a `DESIGN.md` el 2026-11-28, aprobada por el responsable**.
 
 ## More Information
 

@@ -49,7 +49,8 @@ Se utilizarán familias distintas para encabezados, interfaz y datos técnicos.
 - La densidad general será **cómoda**, con espacios generosos y lectura descansada.
 - Los encabezados tendrán presencia y jerarquía clara.
 - El texto de interfaz debe permanecer totalmente legible; no aplicar tratamientos futuristas que reduzcan claridad.
-- No se establece por ahora un tratamiento especial para números.
+- Las cifras en tablas, totales e indicadores usan números tabulares y se alinean a la derecha; los negativos llevan signo explícito y el color nunca es el único canal (ADR 0005).
+- **Densidad.** La densidad predeterminada es cómoda. Existe un modo compacto, activado por el token `--density`, que reduce alturas de control, espaciados y filas de tabla. Los objetivos táctiles en móvil conservan un mínimo de 44 px (ADR 0004).
 - No usar Sora indiscriminadamente en controles densos: Onest es la familia funcional de la aplicación.
 - La familia monoespaciada queda pendiente de selección; no asumir una fuente concreta.
 
@@ -97,6 +98,7 @@ Reglas:
 - Las alertas pueden utilizar fondos suavemente tintados y gradientes leves que les den personalidad sin reducir legibilidad.
 - El glassmorphism puede reforzar visualmente el tono del estado en contenedores flotantes.
 - Los gráficos administran sus propias paletas desde código y no quedan restringidos a la paleta semántica global.
+- Los estados de negocio de una aplicación se asignan a uno de los cinco tonos (éxito, información, advertencia, error, neutro) y se distinguen por icono y texto. El sistema no añade colores de estado (ADR 0006).
 - Los colores exactos de cada estado quedan pendientes de calibración y pruebas de contraste.
 
 ### 3.5 Tema oscuro
@@ -194,6 +196,7 @@ La fuente principal de iconografía será el MCP de AnimateIcons:
 - Documentación: https://animateicons.in/icons/docs/mcp
 - Si el recurso no ofrece el icono requerido o su uso no resulta adecuado, utilizar Lucide como alternativa.
 - No sustituir automáticamente la fuente principal por otra biblioteca sin justificación.
+- La librería base usa Lucide (trazo 2.5 px). AnimateIcons se integra de forma opcional mediante el registro de iconos cuando aporte animación significativa (ADR 0007).
 
 ### 7.2 Estilo
 
@@ -278,7 +281,7 @@ Admite:
 - Búsqueda propia para localizar módulos dentro del sidebar.
 - Icono, texto y tratamiento visual para los elementos de navegación.
 
-No se requiere una búsqueda global de toda la aplicación.
+No se requiere una búsqueda global de toda la aplicación. Puede existir una paleta de comandos de navegación y acciones, accesible por teclado, que no sustituye a la búsqueda contextual de cada lista ni busca registros de negocio (ADR 0018).
 
 ### 9.3 Pestañas y grupos de detalles
 
@@ -312,6 +315,8 @@ No crear más tipos visuales de agrupador solo para representar las variantes de
 ### 9.5 Ventanas flotantes
 
 Las ventanas flotantes podrán arrastrarse y cambiar de tamaño. Fuera de estas superficies, la disposición general de la aplicación será estática y estructurada; no se permitirá mover libremente los paneles principales.
+
+Excepción: dentro de un panel de control, los widgets pueden reorganizarse y redimensionarse únicamente en un modo de edición explícito, con ajuste a rejilla y alternativa por teclado. La carcasa y las demás vistas permanecen estáticas (ADR 0017).
 
 ## 10. Componentes
 
@@ -507,3 +512,18 @@ Una pantalla cumple este sistema cuando:
 ---
 
 **Principio final:** el sistema debe sentirse vivo, suave y físico, pero nunca caprichoso. Cada efecto existe por una razón; cada componente comparte una identidad; cada pantalla generada parece parte de la misma aplicación.
+
+---
+
+## Historial de enmiendas
+
+Todas aprobadas por el responsable del proyecto el 2026-11-28 mediante ADR (gobierno: ADR 0001).
+
+| Fecha | ADR | Sección | Cambio |
+|---|---|---|---|
+| 2026-11-28 | 0004 | §2.1 | Modo de densidad compacto |
+| 2026-11-28 | 0005 | §2.1 | Cifras tabulares alineadas a la derecha |
+| 2026-11-28 | 0006 | §3.4 | Estados de negocio sobre cinco tonos |
+| 2026-11-28 | 0007 | §7.1 | Lucide base, AnimateIcons opcional |
+| 2026-11-28 | 0017 | §9.5 | Widgets reorganizables en modo de edición |
+| 2026-11-28 | 0018 | §9.2 | Paleta de comandos de navegación y acciones |

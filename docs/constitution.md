@@ -29,13 +29,13 @@ Paquetes publicados en npm público bajo licencia **MIT**:
 
 ## Decisiones de diseño que amplían `DESIGN.md`
 
-Estas decisiones se aprobaron en esta constitución y **deben formalizarse en ADR y enmendar `DESIGN.md`** antes de implementarse:
+Estas decisiones se formalizaron en ADR y ya están enmendadas en `DESIGN.md` (2026-11-28):
 
 - **Densidad:** además de la densidad cómoda (predeterminada), existe un modo **compacto** controlado por un token (`--density`) que reduce alturas y espaciados en tablas y formularios.
 - **Cifras:** importes, cantidades y porcentajes usan números **tabulares** (`font-variant-numeric: tabular-nums`) y se alinean a la derecha en tablas. Enmienda a §2.1.
 - **Estados de negocio:** cualquier estado se asigna a uno de los cinco tonos existentes (éxito, información, advertencia, error, neutro) y se distingue por icono y texto. La librería no añade colores; cada aplicación define su mapeo.
 - **Iconografía:** Lucide es el registro base (trazo 2.5 px). AnimateIcons se integra de forma opcional mediante `registerIcons()` donde aporte animación significativa. La librería no depende de ninguno de forma dura. Matiza §7.1.
-- **Componentes que contradicen `DESIGN.md` y exigen ADR previo:** el tablero de widgets arrastrables (§9.5 prohíbe mover libremente los paneles principales) y la paleta de comandos / búsqueda global (§9.2 indica que no se requiere).
+- **Excepciones aprobadas a `DESIGN.md`:** widgets reorganizables solo en un modo de edición explícito dentro de un panel de control (ADR 0017, §9.5) y paleta de comandos limitada a navegación y acciones, sin buscar registros (ADR 0018, §9.2).
 
 ## Restricciones
 
@@ -75,7 +75,7 @@ Un cambio está terminado cuando:
 
 **Dentro:** tokens y estilos; primitivos (botones, campos, selectores, fecha, interruptores, etiquetas, avatares, indicadores, esqueletos, isotipo); flotantes (menús de vidrio, tooltips, notificaciones, modales, cajones, barras flotantes); patrones de alto nivel (tabla genérica, tabla dinámica y virtualizada, árbol, formulario declarativo por props, rejilla de renglones editable, constructor de consultas, carcasa con sidebar y pestañas); gráficas; planeación (Gantt, agenda de recursos, organigramas); editor de texto enriquecido y editor de flujos; modo compacto; i18n inyectable; catálogo y regresión visual.
 
-**Condicionado a ADR previo:** tablero de widgets arrastrables y paleta de comandos / búsqueda global (contradicen `DESIGN.md`).
+**Con excepción aprobada por ADR:** tablero de widgets (modo de edición acotado, ADR 0017) y paleta de comandos (navegación y acciones, ADR 0018).
 
 ## Fuera de alcance
 
