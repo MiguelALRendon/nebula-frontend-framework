@@ -1,0 +1,1096 @@
+{
+  "documento": "entendimiento",
+  "revision": "2026-12-02",
+  "puntos": [
+    {
+      "id": "CH-EN-01",
+      "estado": "PENDIENTE",
+      "comprobaciones": [
+        {
+          "id": "CH-EN-01.1",
+          "estado": "CUMPLE",
+          "justificacion": "El título «Sistema de diseño Nébula: librería de componentes para un generador de interfaces ERP» nombra la iniciativa, su producto y su destino; no es una expresión vaga y la distingue de otras."
+        },
+        {
+          "id": "CH-EN-01.2",
+          "estado": "PENDIENTE",
+          "justificacion": ""
+        },
+        {
+          "id": "CH-EN-01.3",
+          "estado": "CUMPLE",
+          "justificacion": "Título, ID y título de requerimientos coinciden con expediente.json",
+          "script": "validate_expediente.py auto",
+          "salida": "Título, ID y título de requerimientos coinciden con expediente.json",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "Título, ID y título de requerimientos coinciden con expediente.json"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CH-EN-02",
+      "estado": "NO_CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-EN-02.1",
+          "estado": "PENDIENTE",
+          "justificacion": ""
+        },
+        {
+          "id": "CH-EN-02.2",
+          "estado": "NO_CUMPLE",
+          "justificacion": "NO se cumple del todo: aunque el documento explica entre paréntesis Vue, ERP, ADR, tokens, pipeline, pull request, Changeset, WCAG y gzip, las secciones 8 y 9 usan sin explicar términos de programación como CI, commit convencional, servicios y directivas; un lector sin conocimientos técnicos no los entendería."
+        },
+        {
+          "id": "CH-EN-02.3",
+          "estado": "CUMPLE",
+          "justificacion": "Sin términos técnicos de la lista de reglas_limpieza.json",
+          "script": "validate_expediente.py auto",
+          "salida": "Sin términos técnicos de la lista de reglas_limpieza.json",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "Sin términos técnicos de la lista de reglas_limpieza.json"
+          }
+        },
+        {
+          "id": "CH-EN-02.4",
+          "estado": "CUMPLE",
+          "justificacion": "La redacción no promete aprobaciones inexistentes: la sección 8 dice que el proceso «no existe todavía», la sección 14 queda sin firma y solo se afirman como aprobadas las decisiones confirmadas (inventario de 138, DEC-050, y lista de 100, DEC-047).",
+          "confirmacion_ref": [
+            "DEC-047",
+            "DEC-050",
+            "DEC-028"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH-EN-03",
+      "estado": "CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-EN-03.1",
+          "script": "validate_expediente.py auto",
+          "salida": "ID EPIC-2026-001 con formato válido, igual al de expediente.json y sin repetir en otro expediente",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "ID EPIC-2026-001 con formato válido, igual al de expediente.json y sin repetir en otro expediente"
+          },
+          "estado": "CUMPLE",
+          "justificacion": "El ID EPIC-2026-001 no conserva EPIC-XXX, coincide con expediente.json y está confirmado como DEC-001.",
+          "evidencia_ref": [
+            "DEC-001"
+          ]
+        },
+        {
+          "id": "CH-EN-03.2",
+          "estado": "CUMPLE",
+          "justificacion": "La fecha 2026-12-02 es la de elaboración y coincide con la fecha de la entrevista y de las fuentes FU-001 a FU-008; no se presenta como fecha de aprobación (sección 14 sin fecha).",
+          "confirmacion_ref": [
+            "FU-001",
+            "FU-006"
+          ]
+        },
+        {
+          "id": "CH-EN-03.3",
+          "estado": "CUMPLE",
+          "justificacion": "«Solicitado por: Gestión de proyecto (usuario de la sesión)» está confirmado como solicitante y a la vez aprobador (DEC-028); la sección 4 distingue solicitante, asistente, «El desarrollador» y demás roles.",
+          "confirmacion_ref": [
+            "DEC-028"
+          ]
+        },
+        {
+          "id": "CH-EN-03.4",
+          "estado": "CUMPLE",
+          "justificacion": "«Preparado por» dice bossdream-hyper-contextualizer (asistente de documentación), con base en la entrevista; es quien consolidó el documento y no se atribuye autoría a ninguna persona."
+        },
+        {
+          "id": "CH-EN-03.5",
+          "estado": "CUMPLE",
+          "justificacion": "La clasificación «Complejo» está confirmada por el solicitante (DEC-002); al ser Complejo corresponde generar también el documento de requerimientos, que existe.",
+          "confirmacion_ref": [
+            "DEC-002"
+          ]
+        },
+        {
+          "id": "CH-EN-03.6",
+          "script": "validate_expediente.py auto",
+          "salida": "ID, fecha y clasificación coinciden con expediente.json y la fecha tiene formato válido",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "ID, fecha y clasificación coinciden con expediente.json y la fecha tiene formato válido"
+          },
+          "estado": "CUMPLE",
+          "justificacion": "Identidad, fecha, ID y clasificación provienen de DEC-001, DEC-002 y DEC-028; ningún campo se inventa.",
+          "confirmacion_ref": [
+            "DEC-001",
+            "DEC-002",
+            "DEC-028"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH-EN-04",
+      "estado": "CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-EN-04.1",
+          "estado": "CUMPLE",
+          "justificacion": "La sección 1 describe la situación concreta: sistemas armados a mano en Vue en su tope operativo, componentes sin reutilización y librería de 26 piezas sin carcasa, tabla ni formulario reutilizables."
+        },
+        {
+          "id": "CH-EN-04.2",
+          "estado": "CUMPLE",
+          "justificacion": "Identifica quién y qué se afecta: los sistemas armados a mano, el programador encargado de turno y el generador de interfaces que necesita los componentes."
+        },
+        {
+          "id": "CH-EN-04.3",
+          "estado": "CUMPLE",
+          "justificacion": "Describe consecuencias (agregar un módulo grande tomaría muchísimo tiempo, componentes no reutilizados, trabajo caótico) y la sección 7 aporta el ejemplo de hasta 4 campos de texto que hacen lo mismo."
+        },
+        {
+          "id": "CH-EN-04.4",
+          "estado": "CUMPLE",
+          "justificacion": "La sección distingue síntomas (26 piezas incompletas, sin pruebas) y causa: la causa de fondo se atribuye al solicitante y se dice expresamente que la revisión del código no la comprobó; la consecuencia sin los componentes se marca como inferencia.",
+          "confirmacion_ref": [
+            "FU-001",
+            "FU-006",
+            "DEC-025"
+          ]
+        },
+        {
+          "id": "CH-EN-04.5",
+          "estado": "CUMPLE",
+          "justificacion": "Las cifras (26 piezas, 3 de 22 con pruebas) se apoyan en la revisión del código y en el solicitante, y la línea base ≈13 % y ≈17 % se declara como dicha por el solicitante y no comprobada; el volumen de trabajo se marca como inferencia.",
+          "confirmacion_ref": [
+            "FU-001",
+            "FU-006"
+          ]
+        },
+        {
+          "id": "CH-EN-04.6",
+          "estado": "CUMPLE",
+          "justificacion": "La sección 1 se lee sin explicación oral: define Vue, generador, ERP y metadatos al primer uso y no usa siglas internas sin definir."
+        },
+        {
+          "id": "CH-EN-04.7",
+          "estado": "CUMPLE",
+          "justificacion": "Los comportamientos del sistema actual (26 piezas, textos fijos en español, 3 de 22 con pruebas, sin modo compacto ni cifras uniformes, carcasa en la demo) corresponden a EV-001 a EV-005, EV-007 y EV-010, corroboradas o parciales, y el texto los atribuye a «la revisión del código».",
+          "evidencia_ref": [
+            "EV-001",
+            "EV-002",
+            "EV-003",
+            "EV-004",
+            "EV-005",
+            "EV-007",
+            "EV-010"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH-EN-05",
+      "estado": "CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-EN-05.1",
+          "estado": "CUMPLE",
+          "justificacion": "El contexto identifica el origen: los sistemas armados a mano llegaron a su tope operativo (AF-012) y se optó por un generador; los pedidos de la lista de 100, de actualizar los 26 y del inventario de 138 están confirmados.",
+          "confirmacion_ref": [
+            "DEC-025",
+            "DEC-026",
+            "DEC-050",
+            "DEC-027"
+          ]
+        },
+        {
+          "id": "CH-EN-05.2",
+          "estado": "CUMPLE",
+          "justificacion": "La sección da el motivo de la iniciativa y la consecuencia de no hacerla, marcada como inferencia. Por qué se plantea ahora no consta en ninguna fuente y el documento no lo inventa; consta como omitido en el anexo, sección 6. La comprobación es condicional («cuando esa información esté disponible»)."
+        },
+        {
+          "id": "CH-EN-05.3",
+          "estado": "CUMPLE",
+          "justificacion": "Incluye antecedentes documentados: el generador en otro repositorio, la demo, el monorepo con sus paquetes, la constitución, los 18 ADR, DESIGN.md y la línea base declarada."
+        },
+        {
+          "id": "CH-EN-05.4",
+          "estado": "CUMPLE",
+          "justificacion": "El texto separa hechos confirmados (decisiones del solicitante), declaraciones («declarado por el solicitante», «según el solicitante»), resultados de la revisión del código y supuestos («se suponen activas»).",
+          "confirmacion_ref": [
+            "FU-001",
+            "FU-006"
+          ]
+        },
+        {
+          "id": "CH-EN-05.5",
+          "estado": "CUMPLE",
+          "justificacion": "La sección 2 aporta contexto distinto del problema (qué es Nébula y la demo, los pedidos, el estado actual) y los términos técnicos que usa (monorepo, ADR, cobertura, mutación) están explicados."
+        },
+        {
+          "id": "CH-EN-05.6",
+          "estado": "CUMPLE",
+          "justificacion": "Nombres, fechas y datos se rastrean a las fuentes: pedidos y estado actual a FU-001, FU-006 y FU-008; lista de 100 a FU-002; DESIGN.md, constitución y ADR a FU-003, FU-004 y FU-005; inventario a FU-007; cifras de pruebas a EV-007.",
+          "evidencia_ref": [
+            "FU-001",
+            "FU-002",
+            "FU-003",
+            "FU-004",
+            "FU-005",
+            "FU-007",
+            "AF-004",
+            "EV-007"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH-EN-06",
+      "estado": "NO_CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-EN-06.1",
+          "estado": "CUMPLE",
+          "justificacion": "El objetivo declara un resultado (el generador compone pantallas empresariales completas con componentes reutilizables) y no una lista de tareas."
+        },
+        {
+          "id": "CH-EN-06.2",
+          "estado": "CUMPLE",
+          "justificacion": "Se enlaza directamente con el problema de la sección 1: agregar un módulo grande deja de costar muchísimo tiempo gracias a componentes reutilizables."
+        },
+        {
+          "id": "CH-EN-06.3",
+          "estado": "PENDIENTE",
+          "justificacion": ""
+        },
+        {
+          "id": "CH-EN-06.4",
+          "estado": "CUMPLE",
+          "justificacion": "No hay indicadores medibles en el objetivo y el texto no inventa ninguno; el umbral de 80 % y 60 % y el resto de las metas medibles están en la sección 13."
+        },
+        {
+          "id": "CH-EN-06.5",
+          "estado": "CUMPLE",
+          "justificacion": "Es coherente con la sección 13: ambas hablan de los 138 componentes del inventario aprobado y de los requisitos comunes (pruebas hasta el umbral, rendimiento, accesibilidad)."
+        },
+        {
+          "id": "CH-EN-06.6",
+          "estado": "NO_CUMPLE",
+          "justificacion": "NO se cumple: el objetivo ocupa tres oraciones y la tercera enumera seis requisitos comunes; el documento no justifica por qué la complejidad exige ese desarrollo (se pide una o dos frases)."
+        }
+      ]
+    },
+    {
+      "id": "CH-EN-07",
+      "estado": "CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-EN-07.1",
+          "estado": "CUMPLE",
+          "justificacion": "Cada rol tiene denominación reconocible: solicitante, asistente de la sesión, «El desarrollador», programador encargado de turno, desarrolladores del generador, pipeline y CI."
+        },
+        {
+          "id": "CH-EN-07.2",
+          "estado": "CUMPLE",
+          "justificacion": "Para cada actor se indica qué hace: solicita y decide el alcance; elabora el checklist y el catálogo; ejecuta la auditoría de accesibilidad; decide cambios en el código legado; compone pantallas; publica tras aprobación."
+        },
+        {
+          "id": "CH-EN-07.3",
+          "estado": "CUMPLE",
+          "justificacion": "La sección distingue solicitante y aprobador único (DEC-028), el asistente que no aprueba, un rol para la auditoría (DEC-055), usuarios directos (desarrolladores del generador), usuarios indirectos (por inferencia) y sistemas de apoyo.",
+          "confirmacion_ref": [
+            "DEC-028",
+            "DEC-055"
+          ]
+        },
+        {
+          "id": "CH-EN-07.4",
+          "estado": "CUMPLE",
+          "justificacion": "Indica los perfiles relevantes (rol del desarrollador, encargado de turno, usuarios directos e indirectos) y que no hay segundo aprobador; no consta que existan sucursales, empresas o turnos distintos y no se inventan."
+        },
+        {
+          "id": "CH-EN-07.5",
+          "estado": "CUMPLE",
+          "justificacion": "La segregación se describe en lenguaje de negocio (solo el solicitante autoriza enmiendas, aprueba checklist, catálogo y cada publicación; el asistente no aprueba) y está confirmada.",
+          "confirmacion_ref": [
+            "DEC-028",
+            "DEC-010",
+            "DEC-035"
+          ]
+        },
+        {
+          "id": "CH-EN-07.6",
+          "estado": "CUMPLE",
+          "justificacion": "No se da número de usuarios ni se asume que todos los perfiles tengan las mismas capacidades: cada rol tiene sus funciones y los actores indirectos se declaran inferencia.",
+          "confirmacion_ref": [
+            "DEC-028"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH-EN-08",
+      "estado": "CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-EN-08.1",
+          "estado": "CUMPLE",
+          "justificacion": "Cada punto de alcance expresa una capacidad concreta y separable (inventario de 138, actualización de los 26, 100 en nueve familias, diez piezas de la demo, la carcasa, los 10 complejos, impresión y visor)."
+        },
+        {
+          "id": "CH-EN-08.2",
+          "estado": "CUMPLE",
+          "justificacion": "El alcance cubre los objetivos (138 componentes y requisitos comunes) y se relaciona con actores (generador) y reglas (checklist, definición de terminado)."
+        },
+        {
+          "id": "CH-EN-08.3",
+          "estado": "CUMPLE",
+          "justificacion": "Cuando aplica, se detalla qué incluye cada pieza (NebulaAppContainer con sus espacios, NebulaPrintView con hoja de estilo propia, NebulaDocumentViewer con navegación de páginas); el flujo de trabajo completo está en la sección 8."
+        },
+        {
+          "id": "CH-EN-08.4",
+          "estado": "CUMPLE",
+          "justificacion": "Lo confirmado (inventario, componentes, límites del repositorio) se separa de lo pendiente: el checklist y el catálogo se describen como por elaborar y aprobar, y lo no confirmado queda fuera del texto y se lista en el anexo.",
+          "confirmacion_ref": [
+            "DEC-047",
+            "DEC-050",
+            "DEC-035",
+            "DEC-054"
+          ]
+        },
+        {
+          "id": "CH-EN-08.5",
+          "estado": "CUMPLE",
+          "justificacion": "El alcance no contradice la sección 6: NebulaLightbox queda solo para imágenes y la impresión y el documento tienen componentes propios, mientras RTL, el generador y los cinco tonos quedan fuera."
+        },
+        {
+          "id": "CH-EN-08.6",
+          "estado": "CUMPLE",
+          "justificacion": "Los puntos son necesidades o entregables de negocio (componentes, guías, inventario) y no instrucciones de implementación; no hay puntos vacíos ni genéricos."
+        },
+        {
+          "id": "CH-EN-08.7",
+          "estado": "CUMPLE",
+          "justificacion": "Cada punto se verifica a nivel de negocio por los criterios de la sección 13 (138 componentes terminados, 26 actualizados, auditoría, presupuesto) y se traza a DEC-046, DEC-050 y DEC-043.",
+          "evidencia_ref": [
+            "DEC-046",
+            "DEC-050",
+            "DEC-043"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH-EN-09",
+      "estado": "CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-EN-09.1",
+          "estado": "CUMPLE",
+          "justificacion": "Enumera lo que alguien podría creer incluido: RTL, generador, servidor, autenticación, lógica de negocio, cristal líquido, identidad de otro producto, quinto tono, 44 px y lo que queda en la demo."
+        },
+        {
+          "id": "CH-EN-09.2",
+          "estado": "CUMPLE",
+          "justificacion": "Aclara límites de sistemas (generador en otro repositorio), proceso (adaptadores y vistas de la demo), versión (RTL en la versión 1) y diseño (tonos, tamaño táctil)."
+        },
+        {
+          "id": "CH-EN-09.3",
+          "estado": "CUMPLE",
+          "justificacion": "Cada exclusión es específica y nombra qué queda fuera; no hay frases ambiguas."
+        },
+        {
+          "id": "CH-EN-09.4",
+          "estado": "CUMPLE",
+          "justificacion": "Las exclusiones son consistentes con el objetivo y el alcance: agnóstico del dominio, cuatro tonos, 24×24 px, impresión y documento incluidos como componentes propios."
+        },
+        {
+          "id": "CH-EN-09.5",
+          "estado": "CUMPLE",
+          "justificacion": "Hay exclusiones identificadas y confirmadas: RTL (DEC-021), repositorio del generador (DEC-003), quinto tono (DEC-012, DEC-054), 44 px (DEC-057) y el contenido de la demo; no se presume por vacío.",
+          "confirmacion_ref": [
+            "DEC-021",
+            "DEC-003",
+            "DEC-054",
+            "DEC-057"
+          ]
+        },
+        {
+          "id": "CH-EN-09.6",
+          "estado": "CUMPLE",
+          "justificacion": "La regla de la plantilla se conserva literalmente al final de la sección: si algo no está en el alcance ni aquí, se considera no incluido."
+        }
+      ]
+    },
+    {
+      "id": "CH-EN-10",
+      "estado": "CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-EN-10.1",
+          "estado": "CUMPLE",
+          "justificacion": "El proceso actual da el desencadenante (necesidad de un componente), el actor (programador encargado de turno), los pasos, la decisión formal frente a la práctica real y entradas y salidas (componentes en la librería o en la demo); el responsable no tiene nombre y el texto no lo inventa.",
+          "confirmacion_ref": [
+            "FU-001",
+            "FU-006"
+          ]
+        },
+        {
+          "id": "CH-EN-10.2",
+          "estado": "CUMPLE",
+          "justificacion": "Documenta variantes y trabajo manual que afectan el resultado: el programador crea desde cero un componente nuevo y hay hasta 4 campos de texto duplicados; la ruta formal por ADR y la práctica habitual se separan."
+        },
+        {
+          "id": "CH-EN-10.3",
+          "estado": "CUMPLE",
+          "justificacion": "Las herramientas (Histoire, pipeline, npm, la demo) aparecen como contexto y las afirmaciones sobre su conducta se apoyan en EV-005, EV-008 y EV-009, corroboradas o parciales.",
+          "evidencia_ref": [
+            "EV-005",
+            "EV-008",
+            "EV-009"
+          ]
+        },
+        {
+          "id": "CH-EN-10.4",
+          "estado": "CUMPLE",
+          "justificacion": "La sección dice «según lo cuenta el solicitante», con fuentes FU-001, FU-006 y las afirmaciones AF-005 y AF-011 fechadas 2026-12-02; hay un único informante, por lo que no hay discrepancias que conservar.",
+          "evidencia_ref": [
+            "FU-001",
+            "FU-006",
+            "AF-005",
+            "AF-011"
+          ]
+        },
+        {
+          "id": "CH-EN-10.5",
+          "estado": "CUMPLE",
+          "justificacion": "El texto presenta el proceso como lo cuenta el solicitante y no como conclusión del sistema; lo que viene de la revisión del código (carcasa en la demo, pipeline en la nube) se describe como hecho comprobado parcialmente."
+        },
+        {
+          "id": "CH-EN-10.6",
+          "estado": "CUMPLE",
+          "justificacion": "Distingue proceso formal (ADR aprobado por el solicitante antes de enmendar DESIGN.md) y práctica habitual (duplicar componentes), como dice el paso 4."
+        },
+        {
+          "id": "CH-EN-10.7",
+          "estado": "NO_APLICA_JUSTIFICADO",
+          "justificacion": "Existe proceso actual y la sección lo describe, por lo que no hay vacío que justificar."
+        },
+        {
+          "id": "CH-EN-10.8",
+          "estado": "CUMPLE",
+          "justificacion": "Los pasos son concretos (quién, qué ocurre, ejemplo de 4 campos de texto, qué se verifica y dónde) y permiten comparar con la sección 8, como hace el párrafo final de esa sección."
+        }
+      ]
+    },
+    {
+      "id": "CH-EN-11",
+      "estado": "CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-EN-11.1",
+          "estado": "CUMPLE",
+          "justificacion": "Describe el flujo completo de diez pasos desde detectar la necesidad hasta que el generador consume los componentes, con el actor de cada paso y las transferencias (asistente, equipo, solicitante, CI)."
+        },
+        {
+          "id": "CH-EN-11.2",
+          "estado": "CUMPLE",
+          "justificacion": "Indica la decisión del ADR cuando DESIGN.md no cubre el cambio, la condición del pipeline en verde y la aprobación del solicitante; no describe rutas ante fallos del pipeline más allá de que sin él no hay publicación (sección 9)."
+        },
+        {
+          "id": "CH-EN-11.3",
+          "estado": "CUMPLE",
+          "justificacion": "El párrafo «Cambia respecto de hoy» enumera qué cambia y qué permanece igual (DESIGN.md solo se enmienda tras un ADR)."
+        },
+        {
+          "id": "CH-EN-11.4",
+          "estado": "CUMPLE",
+          "justificacion": "Incluye resultados esperados para los actores (cualquiera arma componentes con guías, el generador compone pantallas) y el tratamiento de excepciones relevantes (persistencia en la aplicación, ADR)."
+        },
+        {
+          "id": "CH-EN-11.5",
+          "estado": "CUMPLE",
+          "justificacion": "La sección dice que es una propuesta con decisiones confirmadas; las decisiones confirmadas (nombres, persistencia, publicación) se separan de lo que depende de aprobar (checklist, catálogo); lo no aprobado no se afirma.",
+          "confirmacion_ref": [
+            "DEC-035",
+            "DEC-054",
+            "DEC-045",
+            "DEC-020"
+          ]
+        },
+        {
+          "id": "CH-EN-11.6",
+          "estado": "CUMPLE",
+          "justificacion": "El texto afirma que el proceso «no existe todavía» y no declara aceptada ninguna propuesta: checklist y catálogo figuran como por aprobar y solo se citan como aprobados el inventario y los 100 componentes (DEC-047, DEC-050).",
+          "confirmacion_ref": [
+            "DEC-047",
+            "DEC-050",
+            "DEC-035"
+          ]
+        },
+        {
+          "id": "CH-EN-11.7",
+          "estado": "CUMPLE",
+          "justificacion": "El flujo está en lenguaje de negocio y define al usarlos pull request, Changeset, pipeline e Histoire; deja el detalle técnico fuera."
+        },
+        {
+          "id": "CH-EN-11.8",
+          "estado": "CUMPLE",
+          "justificacion": "El flujo es coherente con el alcance, las exclusiones (RTL, persistencia en la aplicación), las reglas (checklist, cobertura, publicación) y los objetivos."
+        }
+      ]
+    },
+    {
+      "id": "CH-EN-12",
+      "estado": "NO_CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-EN-12.1",
+          "estado": "NO_CUMPLE",
+          "justificacion": "NO se cumple: varias viñetas agrupan políticas independientes; por ejemplo «Accesibilidad» mezcla WCAG, auditoría, legibilidad, movimiento reducido y etiqueta de iconos, y «Definición de terminado» y «Entrega y publicación» reúnen varias condiciones."
+        },
+        {
+          "id": "CH-EN-12.2",
+          "estado": "CUMPLE",
+          "justificacion": "Las reglas expresan condición y consecuencia («Cuando…», «no se acepta», «no hay publicación») con excepciones como la de la línea base baja; Gráficas e Iconografía son reglas de definición sin consecuencia propia, lo que es admisible."
+        },
+        {
+          "id": "CH-EN-12.3",
+          "estado": "CUMPLE",
+          "justificacion": "Se incluyen ejemplos y límites necesarios: 80 % y 60 %, 24×24 px, 60 kB y 10 kB ampliables a 100 kB y 15 kB, 60 cuadros por segundo, ejemplo de estado «Pagada» y de NebulaSlider.",
+          "confirmacion_ref": [
+            "DEC-015",
+            "DEC-019",
+            "DEC-030",
+            "DEC-057"
+          ]
+        },
+        {
+          "id": "CH-EN-12.4",
+          "estado": "CUMPLE",
+          "justificacion": "La autoridad de las reglas está clara: el solicitante aprueba los ADR, el checklist, el catálogo y las publicaciones, y es el único que autoriza enmiendas a DESIGN.md.",
+          "confirmacion_ref": [
+            "DEC-010",
+            "DEC-028"
+          ]
+        },
+        {
+          "id": "CH-EN-12.5",
+          "estado": "CUMPLE",
+          "justificacion": "Todas las reglas del documento son decisiones confirmadas del solicitante (RN-001 a RN-016 y DEC); lo inferido se marca como tal (actores indirectos, volumen) y lo hallado en el código se atribuye a la revisión técnica.",
+          "confirmacion_ref": [
+            "DEC-010",
+            "DEC-015",
+            "DEC-018",
+            "DEC-020"
+          ]
+        },
+        {
+          "id": "CH-EN-12.6",
+          "estado": "CUMPLE",
+          "justificacion": "Cada regla se rastrea a una decisión confirmada con fuente (por ejemplo DEC-010, DEC-015, DEC-018, DEC-019, DEC-020, DEC-041, DEC-043) y ninguna se apoya solo en que el código la implemente.",
+          "confirmacion_ref": [
+            "DEC-010",
+            "DEC-015",
+            "DEC-018",
+            "DEC-019",
+            "DEC-020",
+            "DEC-041",
+            "DEC-043"
+          ]
+        },
+        {
+          "id": "CH-EN-12.7",
+          "estado": "CUMPLE",
+          "justificacion": "No hay contradicciones entre reglas, alcance y criterios; la tensión entre el umbral que no bloquea el código antiguo y la meta de que los 26 lleguen a 80 % y 60 % está declarada como riesgo, y las contradicciones con ADR y constitución también."
+        },
+        {
+          "id": "CH-EN-12.8",
+          "estado": "CUMPLE",
+          "justificacion": "Las reglas se enuncian de forma autocontenida y con nombre propio, de modo que pueden citarse en historias sin reformularlas; el documento de requerimientos las cita por su enunciado."
+        }
+      ]
+    },
+    {
+      "id": "CH-EN-13",
+      "estado": "BLOQUEADO_POR_INFORMACION",
+      "comprobaciones": [
+        {
+          "id": "CH-EN-13.1",
+          "estado": "CUMPLE",
+          "justificacion": "Las dependencias dicen qué se necesita, de quién (el solicitante, el generador, cada aplicación) y el impacto de la ausencia en el scope, el checklist y la publicación; la del generador y la de la aplicación tienen su impacto en la sección 12 y en el párrafo sobre consumo en otro plan."
+        },
+        {
+          "id": "CH-EN-13.2",
+          "estado": "CUMPLE",
+          "justificacion": "Se indica el responsable (el solicitante) de cada dependencia propia; no hay fechas confirmadas y no se inventan (DEC-006 deja la fecha sin definir).",
+          "confirmacion_ref": [
+            "DEC-006",
+            "DEC-028"
+          ]
+        },
+        {
+          "id": "CH-EN-13.3",
+          "estado": "CUMPLE",
+          "justificacion": "Los supuestos están rotulados como supuestos o declaraciones: actores indirectos como inferencia, línea base como declaración no comprobada y pipeline activo como suposición.",
+          "confirmacion_ref": [
+            "FU-001",
+            "FU-006"
+          ]
+        },
+        {
+          "id": "CH-EN-13.4",
+          "estado": "BLOQUEADO_POR_INFORMACION",
+          "justificacion": "Los supuestos materiales no dicen cómo ni con quién se validarán ni qué decisión cambia si resultan falsos; esa información no fue proporcionada.",
+          "falta": "Cómo y con quién se valida cada supuesto (actores indirectos, línea base de ≈13 % y ≈17 %, pipeline activo) y qué decisión cambia si es falso.",
+          "responsable": "Gestión de proyecto (usuario de la sesión)",
+          "decision_dependiente": "Si se mantienen o ajustan los umbrales de 80 % y 60 % y la planificación de los 26 componentes existentes."
+        },
+        {
+          "id": "CH-EN-13.5",
+          "estado": "CUMPLE",
+          "justificacion": "Las dependencias (aprobar, reservar el scope, actualizar el generador, persistir) se distinguen de riesgos (sección 12), reglas (sección 9) y restricciones (sección 11)."
+        },
+        {
+          "id": "CH-EN-13.6",
+          "estado": "CUMPLE",
+          "justificacion": "Incluye dependencias organizativas (aprobaciones del solicitante), de proveedor (registro npm y scope), de sistemas (el generador) y de cada aplicación; la disponibilidad del equipo no se menciona porque la capacidad no fue respondida (anexo, sección 6).",
+          "confirmacion_ref": [
+            "DEC-006",
+            "DEC-004",
+            "DEC-003",
+            "DEC-052"
+          ]
+        },
+        {
+          "id": "CH-EN-13.7",
+          "estado": "CUMPLE",
+          "justificacion": "No se inventan responsables ni fechas: el scope se atribuye al solicitante y las fechas y verificación del scope quedan fuera del texto y listadas como pendientes en el anexo.",
+          "confirmacion_ref": [
+            "DEC-006",
+            "DEC-028"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH-EN-14",
+      "estado": "BLOQUEADO_POR_INFORMACION",
+      "comprobaciones": [
+        {
+          "id": "CH-EN-14.1",
+          "estado": "CUMPLE",
+          "justificacion": "Cada restricción dice qué limita y su origen está en la trazabilidad: navegadores (DEC-007), licencia MIT (DEC-005), registro npm público (DEC-004) y ausencia de plazo (DEC-032).",
+          "confirmacion_ref": [
+            "DEC-007",
+            "DEC-005",
+            "DEC-004",
+            "DEC-032"
+          ]
+        },
+        {
+          "id": "CH-EN-14.2",
+          "estado": "CUMPLE",
+          "justificacion": "Las tres restricciones del documento son obligatorias y están confirmadas como decisiones; no se presenta ninguna preferencia como restricción.",
+          "confirmacion_ref": [
+            "DEC-007",
+            "DEC-005",
+            "DEC-004"
+          ]
+        },
+        {
+          "id": "CH-EN-14.3",
+          "estado": "CUMPLE",
+          "justificacion": "Incluye las limitaciones confirmadas (ausencia de plazo, navegadores, licencia, publicación); presupuesto y capacidad no se dieron y se listan en el anexo en lugar de inventarse.",
+          "confirmacion_ref": [
+            "DEC-032",
+            "DEC-007",
+            "DEC-005"
+          ]
+        },
+        {
+          "id": "CH-EN-14.4",
+          "estado": "CUMPLE",
+          "justificacion": "Las condiciones son comprobables: últimas dos versiones de Chrome, Edge, Firefox y Safari; licencia MIT; registro npm público."
+        },
+        {
+          "id": "CH-EN-14.5",
+          "estado": "BLOQUEADO_POR_INFORMACION",
+          "justificacion": "El texto no describe el impacto de incumplir cada restricción, y la fuente no lo trae.",
+          "falta": "Consecuencia de incumplir cada restricción (navegadores soportados, licencia, publicación pública).",
+          "responsable": "Gestión de proyecto (usuario de la sesión)",
+          "decision_dependiente": "Prioridad de pruebas por navegador y condiciones de publicación."
+        },
+        {
+          "id": "CH-EN-14.6",
+          "estado": "CUMPLE",
+          "justificacion": "Ninguna estimación se presenta como compromiso: «el tiempo es infinito» se atribuye al solicitante y no hay plazos ni esfuerzos inventados.",
+          "confirmacion_ref": [
+            "DEC-032",
+            "FU-001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH-EN-15",
+      "estado": "CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-EN-15.1",
+          "estado": "CUMPLE",
+          "justificacion": "Cada riesgo trae condición, posible evento y consecuencia (por ejemplo, el scope ocupado obligaría a cambiar los nombres de paquetes e importaciones del generador)."
+        },
+        {
+          "id": "CH-EN-15.2",
+          "estado": "CUMPLE",
+          "justificacion": "Los riesgos describen consecuencias futuras («podría», «heredarían», «se podría creer»); los hechos ya existentes (por ejemplo, solo 3 de 22 con pruebas) se atribuyen a la revisión técnica y se usan como condición del riesgo."
+        },
+        {
+          "id": "CH-EN-15.3",
+          "estado": "CUMPLE",
+          "justificacion": "No se asignan probabilidad ni impacto numéricos, y no se inventan; la fuente no trae un método de puntuación."
+        },
+        {
+          "id": "CH-EN-15.4",
+          "estado": "CUMPLE",
+          "justificacion": "Las mitigaciones definidas figuran (verificar y reservar el scope, elegir otro nombre por ADR, diez complejos al final de la lista) y los riesgos sin mitigación quedan sin ella y no se inventa una.",
+          "confirmacion_ref": [
+            "DEC-006",
+            "DEC-031",
+            "DEC-051"
+          ]
+        },
+        {
+          "id": "CH-EN-15.5",
+          "estado": "CUMPLE",
+          "justificacion": "Los riesgos cubren adopción, datos, operación, dependencias y continuidad (scope, verificación en la nube, base poco probada, idioma fijo, acople a la demo, criterios por aprobar, funciones sin efecto real, volumen de trabajo)."
+        },
+        {
+          "id": "CH-EN-15.6",
+          "estado": "CUMPLE",
+          "justificacion": "Cada riesgo se explica con la situación de este repositorio y componentes con nombre; no hay riesgos genéricos."
+        },
+        {
+          "id": "CH-EN-15.7",
+          "estado": "CUMPLE",
+          "justificacion": "Los riesgos se relacionan con dependencias y supuestos (scope, aprobaciones, persistencia en la aplicación, línea base) de la sección 10."
+        }
+      ]
+    },
+    {
+      "id": "CH-EN-16",
+      "estado": "CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-EN-16.1",
+          "estado": "CUMPLE",
+          "justificacion": "Los cuatro criterios describen resultados observables: 138 componentes terminados, 26 con 80 % y 60 %, auditoría pasada y presupuesto cumplido."
+        },
+        {
+          "id": "CH-EN-16.2",
+          "estado": "CUMPLE",
+          "justificacion": "Define indicador y meta (80 %, 60 %, 60 kB y 10 kB), situación inicial (≈13 % y ≈17 % declarada) y fuente de medición (resultado registrado de la auditoría); no hay periodo porque no hay plazo (DEC-032).",
+          "evidencia_ref": [
+            "DEC-046",
+            "DEC-019",
+            "DEC-030",
+            "DEC-032"
+          ]
+        },
+        {
+          "id": "CH-EN-16.3",
+          "estado": "CUMPLE",
+          "justificacion": "Las métricas desconocidas (equipo de referencia de 60 fps y fecha objetivo) no se inventan: quedan fuera del texto y en el anexo, sección 5, como decisiones pendientes del solicitante.",
+          "confirmacion_ref": [
+            "DEC-046",
+            "DEC-030"
+          ]
+        },
+        {
+          "id": "CH-EN-16.4",
+          "estado": "CUMPLE",
+          "justificacion": "Los criterios miden el valor entregado (componentes terminados, calidad, accesibilidad, rendimiento) y no solo actividades de desarrollo."
+        },
+        {
+          "id": "CH-EN-16.5",
+          "estado": "CUMPLE",
+          "justificacion": "Son alcanzables y evaluables con fuente identificada: el pipeline para cobertura y mutación, la auditoría de «El desarrollador» (DEC-055) y el presupuesto por punto de entrada (DEC-030).",
+          "evidencia_ref": [
+            "DEC-055",
+            "DEC-030",
+            "DEC-046"
+          ]
+        },
+        {
+          "id": "CH-EN-16.6",
+          "estado": "CUMPLE",
+          "justificacion": "Los criterios no contradicen el objetivo, el alcance ni las exclusiones."
+        },
+        {
+          "id": "CH-EN-16.7",
+          "estado": "CUMPLE",
+          "justificacion": "Separa el éxito (cuatro condiciones) de la operación y la adopción: la publicación se hace tras aprobar, y el consumo real por el generador queda fuera del cierre y se verifica en otro plan."
+        }
+      ]
+    },
+    {
+      "id": "CH-EN-17",
+      "estado": "PENDIENTE",
+      "comprobaciones": [
+        {
+          "id": "CH-EN-17.1",
+          "estado": "PENDIENTE",
+          "justificacion": ""
+        },
+        {
+          "id": "CH-EN-17.2",
+          "estado": "PENDIENTE",
+          "justificacion": ""
+        },
+        {
+          "id": "CH-EN-17.3",
+          "estado": "PENDIENTE",
+          "justificacion": ""
+        },
+        {
+          "id": "CH-EN-17.4",
+          "estado": "PENDIENTE",
+          "justificacion": ""
+        },
+        {
+          "id": "CH-EN-17.5",
+          "estado": "PENDIENTE",
+          "justificacion": ""
+        }
+      ]
+    },
+    {
+      "id": "CH-EN-18",
+      "estado": "PENDIENTE",
+      "comprobaciones": [
+        {
+          "id": "CH-EN-18.1",
+          "estado": "PENDIENTE",
+          "justificacion": ""
+        },
+        {
+          "id": "CH-EN-18.2",
+          "estado": "PENDIENTE",
+          "justificacion": ""
+        },
+        {
+          "id": "CH-EN-18.3",
+          "estado": "PENDIENTE",
+          "justificacion": ""
+        },
+        {
+          "id": "CH-EN-18.4",
+          "estado": "PENDIENTE",
+          "justificacion": ""
+        }
+      ]
+    },
+    {
+      "id": "CH-EN-19",
+      "estado": "PENDIENTE",
+      "comprobaciones": [
+        {
+          "id": "CH-EN-19.1",
+          "estado": "PENDIENTE",
+          "justificacion": ""
+        },
+        {
+          "id": "CH-EN-19.2",
+          "estado": "PENDIENTE",
+          "justificacion": ""
+        },
+        {
+          "id": "CH-EN-19.3",
+          "estado": "PENDIENTE",
+          "justificacion": ""
+        },
+        {
+          "id": "CH-EN-19.4",
+          "estado": "PENDIENTE",
+          "justificacion": ""
+        },
+        {
+          "id": "CH-EN-19.5",
+          "estado": "PENDIENTE",
+          "justificacion": ""
+        }
+      ]
+    },
+    {
+      "id": "CH-EN-20",
+      "estado": "PENDIENTE",
+      "comprobaciones": [
+        {
+          "id": "CH-EN-20.1",
+          "estado": "PENDIENTE",
+          "justificacion": ""
+        },
+        {
+          "id": "CH-EN-20.2",
+          "estado": "NO_APLICA_JUSTIFICADO",
+          "justificacion": "El historial está vacío: no hay cambios posteriores a la aprobación inicial",
+          "script": "validate_expediente.py auto",
+          "salida": "El historial está vacío: no hay cambios posteriores a la aprobación inicial",
+          "auto": {
+            "estado": "NO_APLICA",
+            "salida": "El historial está vacío: no hay cambios posteriores a la aprobación inicial"
+          }
+        },
+        {
+          "id": "CH-EN-20.3",
+          "estado": "PENDIENTE",
+          "justificacion": ""
+        },
+        {
+          "id": "CH-EN-20.4",
+          "estado": "PENDIENTE",
+          "justificacion": ""
+        },
+        {
+          "id": "CH-EN-20.5",
+          "estado": "PENDIENTE",
+          "justificacion": ""
+        },
+        {
+          "id": "CH-EN-20.6",
+          "estado": "NO_APLICA_JUSTIFICADO",
+          "justificacion": "El historial está vacío",
+          "script": "validate_expediente.py auto",
+          "salida": "El historial está vacío",
+          "auto": {
+            "estado": "NO_APLICA",
+            "salida": "El historial está vacío"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CH-EN-21",
+      "estado": "CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-EN-21.1",
+          "estado": "CUMPLE",
+          "justificacion": "entendimiento.md, entendimiento.borrador.md: sin fallos en estructura",
+          "script": "validate_expediente.py auto",
+          "salida": "entendimiento.md, entendimiento.borrador.md: sin fallos en estructura",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "entendimiento.md, entendimiento.borrador.md: sin fallos en estructura"
+          }
+        },
+        {
+          "id": "CH-EN-21.2",
+          "estado": "CUMPLE",
+          "justificacion": "entendimiento.md, entendimiento.borrador.md: sin fallos en comentarios",
+          "script": "validate_expediente.py auto",
+          "salida": "entendimiento.md, entendimiento.borrador.md: sin fallos en comentarios",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "entendimiento.md, entendimiento.borrador.md: sin fallos en comentarios"
+          }
+        },
+        {
+          "id": "CH-EN-21.3",
+          "estado": "CUMPLE",
+          "justificacion": "entendimiento.md: sin fallos en referencias",
+          "script": "validate_expediente.py auto",
+          "salida": "entendimiento.md: sin fallos en referencias",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "entendimiento.md: sin fallos en referencias"
+          }
+        },
+        {
+          "id": "CH-EN-21.4",
+          "estado": "CUMPLE",
+          "justificacion": "entendimiento.md: sin fallos en pendientes",
+          "script": "validate_expediente.py auto",
+          "salida": "entendimiento.md: sin fallos en pendientes",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "entendimiento.md: sin fallos en pendientes"
+          }
+        },
+        {
+          "id": "CH-EN-21.5",
+          "estado": "CUMPLE",
+          "justificacion": "entendimiento.md: sin fallos en secciones",
+          "script": "validate_expediente.py auto",
+          "salida": "entendimiento.md: sin fallos en secciones",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "entendimiento.md: sin fallos en secciones"
+          }
+        },
+        {
+          "id": "CH-EN-21.6",
+          "estado": "CUMPLE",
+          "justificacion": "El borrador termina en .borrador.md, el limpio no, y los documentos existen con la puerta aprobada",
+          "script": "validate_expediente.py auto",
+          "salida": "El borrador termina en .borrador.md, el limpio no, y los documentos existen con la puerta aprobada",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "El borrador termina en .borrador.md, el limpio no, y los documentos existen con la puerta aprobada"
+          }
+        },
+        {
+          "id": "CH-EN-21.7",
+          "estado": "CUMPLE",
+          "justificacion": "El anexo existe e incluye estado de las secciones 1 a 15, afirmaciones por categoría, revisión examinada (main@e28eeeb) y contradicciones.",
+          "evidencia_ref": [
+            "EV-007",
+            "EV-008",
+            "AF-004"
+          ]
+        },
+        {
+          "id": "CH-EN-21.8",
+          "estado": "CUMPLE",
+          "justificacion": "El documento separa afirmaciones del negocio («según el solicitante»), hechos del sistema («la revisión técnica»), propuestas (sección 8) y supuestos (sección 10)."
+        },
+        {
+          "id": "CH-EN-21.9",
+          "estado": "CUMPLE",
+          "justificacion": "Toda afirmación sobre el sistema actual se apoya en EV-001 a EV-010, todas CORROBORADA o PARCIAL; lo no verificado (línea base, pipeline activo) está marcado en el texto y en el anexo.",
+          "evidencia_ref": [
+            "EV-001",
+            "EV-002",
+            "EV-003",
+            "EV-004",
+            "EV-005",
+            "EV-006",
+            "EV-007",
+            "EV-008",
+            "EV-009",
+            "EV-010"
+          ]
+        },
+        {
+          "id": "CH-EN-21.10",
+          "estado": "CUMPLE",
+          "justificacion": "Revisión de coherencia entre Entendimiento y Requerimientos hecha el 2026-12-02 sobre los dos documentos limpios terminados. Se compararon: ID de iniciativa (EPIC-2026-001 en ambos; el Epic de la jerarquía de requerimientos se llama EPIC-001 y remite a esa iniciativa), título (unificado como «…librería de componentes para un generador de interfaces ERP» en ambos y en expediente.json), alcance (138 componentes: 26 existentes, 100 de la lista aprobada, 10 de mayor complejidad y 2 de impresión y documento), exclusiones (RTL fuera de la versión 1; impresión y documento dentro como componentes propios), reglas (prefijo Nebula, cuatro tonos con sub-estados, mínimo táctil de 24×24 px CSS, 80 % de cobertura y 60 % de mutación, presupuesto de rendimiento 60/10 kB ampliable a 100/15 kB), roles («El desarrollador» como rol, Gestión de proyecto como solicitante y decisor), terminología y decisiones (DEC-033 a DEC-057). Las menciones a «cinco tonos» y «44 px» aparecen solo como decisiones descartadas. Diferencias abiertas, ya declaradas en los anexos: «22 componentes» de la familia de entrada equivale a 22 entradas del inventario con 23 nombres."
+        },
+        {
+          "id": "CH-EN-21.11",
+          "estado": "CUMPLE",
+          "justificacion": "Las aprobaciones y decisiones pendientes siguen pendientes: el checklist, el catálogo, la reserva del scope y la sección 14 no se afirman como hechos, y el anexo los lista como pendientes.",
+          "confirmacion_ref": [
+            "DEC-028",
+            "DEC-035",
+            "DEC-054"
+          ]
+        }
+      ]
+    }
+  ]
+}

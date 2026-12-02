@@ -1,0 +1,3 @@
+{"comprobaciones":[
+{"id":"CH-RF-10.6","estado":"CUMPLE","justificacion":"Las historias no presuponen permisos ni pantallas actuales: describen componentes por construir; lo que existe hoy (los 26 componentes y las piezas de la demo que US-050 y US-069 convierten en componentes) lo respalda la lectura del repositorio (main@e28eeeb) y las decisiones de Gestión de proyecto (DEC-017, DEC-049); las reglas citadas son las confirmadas del Entendimiento."}
+]}

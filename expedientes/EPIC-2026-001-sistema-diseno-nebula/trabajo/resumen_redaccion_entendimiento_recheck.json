@@ -1,0 +1,53 @@
+{
+  "documento": "/home/mrendon/Documentos/Winter SaaS Framework/expedientes/EPIC-2026-001-sistema-diseno-nebula/documentos/entendimiento.md",
+  "tipo": "entendimiento",
+  "version_guia": "2",
+  "no_evaluable": [
+    "La verdad de los hechos (notificación a Compras, política de conservación de cinco años, fallas de entrega, auditoría WCAG).",
+    "Si el párrafo P-109 describe el estado actual o el propuesto."
+  ],
+  "rechazados": [],
+  "errores_esquema": [],
+  "decision": "BIEN_REDACTADO",
+  "bien_redactado": true,
+  "motivos": [],
+  "parrafos_evaluados": 1,
+  "palabras": 18,
+  "parrafos_con_reglas_aplicables": 1,
+  "menores": [],
+  "hallazgos_validos": [],
+  "muestra_para_persona": [
+    {
+      "parrafo_id": "P-105",
+      "texto": "El resultado registrado de la auditoría WCAG 2.2 AA, automática y manual, ejecutada por «El desarrollador», está pasado."
+    }
+  ],
+  "conteo": {
+    "critica": 0,
+    "mayor": 0,
+    "menor": 0,
+    "menor_bloqueante": 0,
+    "critica_o_mayor_confianza_baja": 0,
+    "descartados_confianza_baja": 0
+  },
+  "menores_por_100_palabras": 0.0,
+  "regla_aprobacion": {
+    "estado": "PROPUESTA: umbrales sin respaldo de fuente; calibrar con parrafos etiquetados por dos personas (precision y recuperacion por regla). Un hallazgo con confianza menor a confianza_minima_reporte no cuenta. Un mayor dudoso (menor a confianza_minima_bloqueante) va a una persona y no cambia la decisión; solo un crítico dudoso da REVISION_HUMANA. Los menores se reportan y no bloquean (recomendacion de la investigacion C); si menores_bloquean pasa a true, aplican menores_por_100_palabras_maximo y menores_por_parrafo_maximo. reglas_menor_bloquea: un menor de estas reglas (circularidad, pleonasmo, repetición y relleno) con confianza suficiente se corrige en una ronda aunque sea menor",
+    "criticos_maximo": 0,
+    "mayores_maximo": 0,
+    "confianza_minima_bloqueante": 0.7,
+    "confianza_minima_reporte": 0.5,
+    "menores_por_100_palabras_maximo": 2.0,
+    "menores_por_parrafo_maximo": 3,
+    "menores_bloquean": false,
+    "reglas_menor_bloquea": [
+      "RD-01",
+      "RD-02",
+      "RD-03",
+      "RD-05"
+    ]
+  },
+  "bloqueantes": [],
+  "a_persona": [],
+  "parrafos_a_corregir": []
+}

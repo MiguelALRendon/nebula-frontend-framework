@@ -1,0 +1,63 @@
+{
+  "tipo": "entendimiento",
+  "parrafos": [
+    {
+      "id": "P-105",
+      "linea": 154,
+      "bloque": "EN-13",
+      "seccion": "13. Criterios de éxito",
+      "elemento": "item_lista",
+      "texto": "El resultado registrado de la auditoría WCAG 2.2 AA, automática y manual, ejecutada por «El desarrollador», está pasado.",
+      "palabras": 18,
+      "oraciones": 1,
+      "oracion_mas_larga": 18,
+      "huella": "00fd4317"
+    }
+  ],
+  "omitidos": [
+    {
+      "linea": 3,
+      "motivo": "plantilla",
+      "texto": "¿Qué es este documento? Es donde dejamos por escrito qué entendimos que necesita"
+    },
+    {
+      "linea": 5,
+      "motivo": "campo de datos",
+      "texto": "**ID de iniciativa:** EPIC-2026-001"
+    },
+    {
+      "linea": 6,
+      "motivo": "campo de datos",
+      "texto": "**Fecha:** 2026-12-02"
+    },
+    {
+      "linea": 7,
+      "motivo": "campo de datos",
+      "texto": "**Solicitado por:** Gestión de proyecto (usuario de la sesión)"
+    },
+    {
+      "linea": 8,
+      "motivo": "campo de datos",
+      "texto": "**Preparado por:** bossdream-hyper-contextualizer (asistente de documentación), "
+    },
+    {
+      "linea": 9,
+      "motivo": "campo de datos",
+      "texto": "**Clasificación (uso interno del equipo):** Complejo"
+    },
+    {
+      "linea": 60,
+      "motivo": "plantilla",
+      "texto": "Esta sección es tan importante como la anterior. Si algo no está aquí ni en el a"
+    }
+  ],
+  "exclusiones": {
+    "encabezados": 18,
+    "tablas": 0,
+    "separadores": 2,
+    "seccion_excluida": 11,
+    "codigo": 0
+  },
+  "nota": "palabras, oraciones y oracion_mas_larga son pistas de lectura, no criterio; seccion es solo contexto (no se evalúa)",
+  "documento": "/home/mrendon/Documentos/Winter SaaS Framework/expedientes/EPIC-2026-001-sistema-diseno-nebula/documentos/entendimiento.md"
+}

@@ -1,0 +1,254 @@
+{
+  "fecha": "2026-12-02",
+  "responde": "Gestión de proyecto (usuario de la sesión)",
+  "fuente": "FU-008",
+  "preguntas": [
+    {
+      "id": "Q-020",
+      "estado": "RESUELTA",
+      "cierre": "Quien ejecuta la auditoría de accesibilidad, tanto la automática como la revisión manual con lector de pantalla, es «El desarrollador», definido como un rol y no como una persona en concreto (respuesta a Q-030, opción a). No se indicaron herramientas."
+    },
+    {
+      "id": "Q-023",
+      "estado": "RESUELTA",
+      "cierre": "Todos los componentes llevan el prefijo Nebula en lugar de la N inicial («sustituir la N por Nebula al inicio de todo») y el resto del nombre va en inglés. El solicitante pidió determinar si NWorkspace (fila 50) y su idea del contenedor de aplicación son lo mismo: se determinó que son el mismo componente (la carcasa que une barra lateral, barra superior y pestañas), al que se añaden espacios propios para el título y el contenedor de módulos; su nombre es NebulaAppContainer y no suma un componente adicional."
+    },
+    {
+      "id": "Q-024",
+      "estado": "RESUELTA",
+      "cierre": "La demostración pasa a usar los nuevos componentes y se eliminan sus copias locales; aplica a todo (barra lateral, pestañas, barra superior, tabla y formulario). No hay alias: se usan los nombres reales de los componentes."
+    },
+    {
+      "id": "Q-025",
+      "estado": "RESUELTA",
+      "cierre": "Inventario aprobado («apruebo el inventario»), con los ajustes que derivan de sus respuestas posteriores: prefijo Nebula, NebulaAppContainer como fila 50 y dos componentes añadidos por Q-028 (versión 2, 138 componentes)."
+    },
+    {
+      "id": "Q-026",
+      "estado": "RESUELTA",
+      "cierre": "Los diez elementos de mayor complejidad van en paralelo con los 100; dentro de la lista de pendientes pueden ir hasta el final (así el agente los manda al último), pero se respeta que estén en la misma lista. La descripción funcional de cada uno es la del inventario aprobado (sección C)."
+    },
+    {
+      "id": "Q-027",
+      "estado": "RESUELTA",
+      "cierre": "La aplicación que usa los componentes es quien envía, guarda y persiste los datos; los componentes solo hacen más cómodo el camino (muestran estados y avisan con eventos). Aplica a NFileUpload, NCombobox, NColumnChooser, NAutosaveIndicator y NCommentThread."
+    },
+    {
+      "id": "Q-028",
+      "estado": "RESUELTA",
+      "cierre": "Impresión y documento no se resuelven con una hoja de estilo ni una vista de documento globales: habrá un componente para cada uno. NLightbox queda para imágenes; se añaden un componente de impresión y un componente de documento."
+    },
+    {
+      "id": "Q-029",
+      "estado": "RESUELTA",
+      "cierre": "Se definen sub-estados que se aplican a los cuatro tonos; por ejemplo, borrador es información y cancelado es error. El catálogo completo de sub-estados no se dio."
+    },
+    {
+      "id": "Q-030",
+      "estado": "RESUELTA",
+      "cierre": "«El desarrollador», como rol y no como persona en concreto, hace tanto la auditoría automática como la revisión manual (opción a)."
+    },
+    {
+      "id": "Q-031",
+      "estado": "RESUELTA",
+      "cierre": "Los tres formatos base son tres formatos regionales aplicables a todos los componentes que tienen una diferencia por país (no tres componentes): por ejemplo México, Estados Unidos y Canadá, con México por defecto. No se dieron monedas ni variante del español."
+    },
+    {
+      "id": "Q-032",
+      "estado": "RESUELTA",
+      "cierre": "Los 44 px fueron un exceso: se investiga el mínimo móvil y se aplica como mínimo. Investigado: WCAG 2.2, criterio 2.5.8 (Tamaño del objetivo, mínimo, nivel AA) exige 24×24 píxeles CSS, con excepción por espaciado; 44×44 es el criterio reforzado de nivel AAA (2.5.5). No se respondió si móvil incluye Safari en iPhone y Chrome en Android."
+    }
+  ],
+  "decisiones": [
+    {
+      "id": "DEC-021",
+      "estado": "CONFIRMADA",
+      "contenido": "Fuera de la versión 1: escritura de derecha a izquierda (RTL). La impresión y el documento ya no quedan fuera: entran como componentes propios (DEC-053).",
+      "fuente": "FU-008"
+    },
+    {
+      "id": "DEC-026",
+      "estado": "CONFIRMADA",
+      "contenido": "Hay que actualizar los 26 componentes existentes para que cumplan los mismos requisitos comunes (densidad compacta, textos traducibles, cifras tabulares, estados sobre cuatro tonos, pruebas hasta el umbral y documentación).",
+      "fuente": "FU-008"
+    },
+    {
+      "id": "DEC-033",
+      "estado": "CONFIRMADA",
+      "contenido": "Toda la nomenclatura de componentes es en inglés y lleva el prefijo Nebula en lugar de la N inicial.",
+      "fuente": "FU-008"
+    },
+    {
+      "id": "DEC-034",
+      "estado": "CONFIRMADA",
+      "contenido": "Se necesita un componente contenedor de aplicación (NebulaAppContainer) con espacios exclusivos para la barra lateral, las pestañas, el título y el contenedor de módulos donde se renderizan listas, dashboards y el resto de la aplicación; preconfigurado para que todo quede conectado con solo juntar componentes de Vue.",
+      "fuente": "FU-008"
+    },
+    {
+      "id": "DEC-038",
+      "estado": "CONFIRMADA",
+      "contenido": "Formatos regionales: tres formatos base (México, Estados Unidos y Canadá), extensibles desde un JSON configurado por una propiedad del componente, con México como valor por defecto, o mediante un comando que precargue el JSON.",
+      "fuente": "FU-008"
+    },
+    {
+      "id": "DEC-040",
+      "estado": "CONFIRMADA",
+      "contenido": "La impresión y el documento tienen cada uno su propio componente; NebulaLightbox queda para imágenes (resuelve la tensión con DEC-021).",
+      "fuente": "FU-008"
+    }
+  ],
+  "nuevos": [
+    {
+      "id": "FU-007",
+      "tipo": "fuente",
+      "contenido": "Inventario completo de componentes aprobado por el solicitante, versión 2 (138 componentes).",
+      "fecha": "2026-12-02",
+      "archivo": "fuentes/inventario_aprobado_v2.md"
+    },
+    {
+      "id": "FU-008",
+      "tipo": "fuente",
+      "contenido": "Respuestas del solicitante a las sub-preguntas de la segunda ronda (Q-023 a Q-032).",
+      "fecha": "2026-12-02",
+      "archivo": "fuentes/respuestas_ronda2_2026-12-02.md"
+    },
+    {
+      "id": "DEC-048",
+      "tipo": "decision",
+      "estado": "CONFIRMADA",
+      "contenido": "Determinación del asistente, pedida por el solicitante: NWorkspace (fila 50) y el contenedor de aplicación del solicitante son el mismo componente; se llama NebulaAppContainer, une barra lateral, barra superior y pestañas, y añade espacios propios para el título y el contenedor de módulos.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "fecha": "2026-12-02",
+      "fuente": "FU-008",
+      "apartados": [
+        "EN-05",
+        "EN-06",
+        "EN-09"
+      ]
+    },
+    {
+      "id": "DEC-049",
+      "tipo": "decision",
+      "estado": "CONFIRMADA",
+      "contenido": "La demostración elimina sus copias locales y usa los nuevos componentes en todo (barra lateral, pestañas, barra superior, tabla, formulario); no hay alias, se usan los nombres reales.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "fecha": "2026-12-02",
+      "fuente": "FU-008",
+      "apartados": [
+        "EN-05",
+        "EN-13",
+        "RF Criterios de aceptación"
+      ]
+    },
+    {
+      "id": "DEC-050",
+      "tipo": "decision",
+      "estado": "CONFIRMADA",
+      "contenido": "El inventario completo (versión 2, 138 componentes: 26 existentes, 100 de la lista, 10 de mayor complejidad y 2 de impresión y documento) está aprobado.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "fecha": "2026-12-02",
+      "fuente": "FU-008",
+      "apartados": [
+        "EN-05",
+        "EN-06",
+        "RF Épica",
+        "RF Features"
+      ]
+    },
+    {
+      "id": "DEC-051",
+      "tipo": "decision",
+      "estado": "CONFIRMADA",
+      "contenido": "Los diez elementos de mayor complejidad se construyen en paralelo con los 100 y pueden ir al final de la lista de pendientes, pero dentro de la misma lista.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "fecha": "2026-12-02",
+      "fuente": "FU-008",
+      "apartados": [
+        "EN-05",
+        "EN-11"
+      ]
+    },
+    {
+      "id": "DEC-052",
+      "tipo": "decision",
+      "estado": "CONFIRMADA",
+      "contenido": "La aplicación que usa los componentes envía, guarda y persiste los datos; NFileUpload, NCombobox, NColumnChooser, NAutosaveIndicator y NCommentThread solo muestran estados y avisan con eventos.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "fecha": "2026-12-02",
+      "fuente": "FU-008",
+      "apartados": [
+        "EN-06",
+        "EN-09",
+        "RF Criterios de aceptación"
+      ]
+    },
+    {
+      "id": "DEC-053",
+      "tipo": "decision",
+      "estado": "CONFIRMADA",
+      "contenido": "NebulaPrintView y NebulaDocumentViewer son componentes propios, uno para impresión y uno para documento; NebulaLightbox queda para imágenes.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "fecha": "2026-12-02",
+      "fuente": "FU-008",
+      "apartados": [
+        "EN-06",
+        "EN-09"
+      ]
+    },
+    {
+      "id": "DEC-054",
+      "tipo": "decision",
+      "estado": "CONFIRMADA",
+      "contenido": "Los estados de negocio se mapean a sub-estados que se aplican a los cuatro tonos (por ejemplo borrador es información y cancelado es error). El catálogo completo lo elabora el asistente y lo aprueba el solicitante.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "fecha": "2026-12-02",
+      "fuente": "FU-008",
+      "apartados": [
+        "EN-09",
+        "RF Criterios de aceptación"
+      ]
+    },
+    {
+      "id": "DEC-055",
+      "tipo": "decision",
+      "estado": "CONFIRMADA",
+      "contenido": "La auditoría de accesibilidad, automática y manual, la ejecuta «El desarrollador», rol y no persona.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "fecha": "2026-12-02",
+      "fuente": "FU-008",
+      "apartados": [
+        "EN-11",
+        "EN-12",
+        "EN-13"
+      ]
+    },
+    {
+      "id": "DEC-056",
+      "tipo": "decision",
+      "estado": "CONFIRMADA",
+      "contenido": "Los tres formatos regionales base son México, Estados Unidos y Canadá, aplicables a todos los componentes con diferencia por país; México es el valor por defecto.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "fecha": "2026-12-02",
+      "fuente": "FU-008",
+      "apartados": [
+        "EN-06",
+        "EN-09",
+        "RF Criterios de aceptación"
+      ]
+    },
+    {
+      "id": "DEC-057",
+      "tipo": "decision",
+      "estado": "CONFIRMADA",
+      "contenido": "El tamaño mínimo del objetivo táctil es el mínimo de WCAG 2.2 (criterio 2.5.8, nivel AA): 24×24 píxeles CSS, con la excepción por espaciado; los 44 px dejan de ser un requisito de aceptación.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "fecha": "2026-12-02",
+      "fuente": "FU-008",
+      "apartados": [
+        "EN-09",
+        "EN-11",
+        "RF Criterios de aceptación"
+      ]
+    }
+  ]
+}

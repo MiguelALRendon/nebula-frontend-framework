@@ -1,0 +1,111 @@
+{
+  "semilla": 1,
+  "canarios": [
+    {
+      "canario": "CP-01",
+      "parrafo_id": "P-108",
+      "tipo": "positivo",
+      "reglas_esperadas": [
+        "RD-01",
+        "RD-29"
+      ]
+    },
+    {
+      "canario": "CP-03",
+      "parrafo_id": "P-109",
+      "tipo": "positivo",
+      "reglas_esperadas": [
+        "RD-45"
+      ]
+    },
+    {
+      "canario": "CP-04",
+      "parrafo_id": "P-110",
+      "tipo": "positivo",
+      "reglas_esperadas": [
+        "RD-48",
+        "RD-16"
+      ]
+    },
+    {
+      "canario": "CP-07",
+      "parrafo_id": "P-111",
+      "tipo": "positivo",
+      "reglas_esperadas": [
+        "RD-46",
+        "RD-30"
+      ]
+    },
+    {
+      "canario": "CP-09",
+      "parrafo_id": "P-112",
+      "tipo": "positivo",
+      "reglas_esperadas": [
+        "RD-21",
+        "RD-37"
+      ]
+    },
+    {
+      "canario": "CP-11",
+      "parrafo_id": "P-113",
+      "tipo": "positivo",
+      "reglas_esperadas": [
+        "RD-28"
+      ]
+    },
+    {
+      "canario": "CN-01",
+      "parrafo_id": "P-114",
+      "tipo": "negativo",
+      "reglas_no_esperadas": [
+        "RD-07"
+      ]
+    },
+    {
+      "canario": "CN-02",
+      "parrafo_id": "P-115",
+      "tipo": "negativo",
+      "reglas_no_esperadas": [
+        "RD-02",
+        "RD-03",
+        "RD-13"
+      ]
+    },
+    {
+      "canario": "CN-03",
+      "parrafo_id": "P-116",
+      "tipo": "negativo",
+      "reglas_no_esperadas": [
+        "RD-28"
+      ]
+    },
+    {
+      "canario": "CN-04",
+      "parrafo_id": "P-117",
+      "tipo": "negativo",
+      "reglas_no_esperadas": [
+        "RD-40"
+      ]
+    },
+    {
+      "canario": "CN-05",
+      "parrafo_id": "P-118",
+      "tipo": "negativo",
+      "reglas_no_esperadas": [
+        "RD-14",
+        "RD-25",
+        "RD-44"
+      ]
+    },
+    {
+      "canario": "CN-06",
+      "parrafo_id": "P-119",
+      "tipo": "negativo",
+      "reglas_no_esperadas": [
+        "RD-32",
+        "RD-33",
+        "RD-21"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2315 @@
+{
+  "tipo": "requerimientos",
+  "aviso": "Candidatos: pistas deterministas, no hallazgos. Léelos en contexto y aplica la excepción de cada regla.",
+  "total": 287,
+  "candidatos": {
+    "P-001": [
+      {
+        "tipo": "oración larga",
+        "fragmento": "Según Gestión de proyecto (usuario de la sesión), en adelante Gestión de proyecto, los sistemas armados a mano en Vue alcanzaron su tope operativo: agregar un m",
+        "regla_sugerida": "RD-16",
+        "nota": "37 palabras; solo es pista, juzga si junta varias ideas"
+      }
+    ],
+    "P-002": [
+      {
+        "tipo": "absoluto",
+        "fragmento": "todos",
+        "regla_sugerida": "RD-24"
+      },
+      {
+        "tipo": "oración larga",
+        "fragmento": "La épica entrega en @nebula/ui el inventario aprobado de 138 componentes, todos con prefijo Nebula y nombres en inglés: los 26 existentes actualizados, los 100 ",
+        "regla_sugerida": "RD-16",
+        "nota": "39 palabras; solo es pista, juzga si junta varias ideas"
+      }
+    ],
+    "P-003": [
+      {
+        "tipo": "oración larga",
+        "fragmento": "La épica se da por terminada cuando se cumplen por igual cuatro condiciones: número de componentes entregados, 80 % de cobertura y 60 % de mutación en los 26 ex",
+        "regla_sugerida": "RD-16",
+        "nota": "42 palabras; solo es pista, juzga si junta varias ideas"
+      }
+    ],
+    "P-004": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "NebulaCombobox y NebulaFileUpload solo muestran estados y avisan con eventos; la aplicación envía, guarda y persiste los datos.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-007": [
+      {
+        "tipo": "tiempo relativo",
+        "fragmento": "hoy",
+        "regla_sugerida": "RD-45"
+      },
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Agrupa los 13 componentes de la familia, de NebulaTabs a NebulaLink; cuatro de ellos nacen de piezas que hoy viven en la demo: NebulaSidebar, NebulaTopbar, Nebu",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-013": [
+      {
+        "tipo": "tiempo relativo",
+        "fragmento": "hoy",
+        "regla_sugerida": "RD-45"
+      },
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Agrupa de NebulaProvider a NebulaSparkline según el inventario aprobado; mientras un componente no cumpla los requisitos comunes, está por actualizar.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-014": [
+      {
+        "tipo": "tiempo relativo",
+        "fragmento": "hoy",
+        "regla_sugerida": "RD-45"
+      },
+      {
+        "tipo": "punto y coma",
+        "fragmento": "La demo se queda con sus datos de ejemplo, sus vistas y su estado propio; esas piezas no se convierten en componentes.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-020": [
+      {
+        "tipo": "posible actor oculto",
+        "fragmento": "Se construyen en paralelo con los 100 y pueden ir al final de la lista de trabajo",
+        "regla_sugerida": "RD-07",
+        "nota": "¿quién actúa?"
+      }
+    ],
+    "P-026": [
+      {
+        "tipo": "absoluto",
+        "fragmento": "todos",
+        "regla_sugerida": "RD-24"
+      }
+    ],
+    "P-029": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-030": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-033": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-035": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      },
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-036": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-040": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-042": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-043": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057; US-070 (los formatos regionales que usa la máscara).",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-044": [
+      {
+        "tipo": "sigla sin definir",
+        "fragmento": "CLABE",
+        "regla_sugerida": "RD-14"
+      }
+    ],
+    "P-047": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-049": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-050": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-053": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-055": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-056": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-061": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-063": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-064": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-067": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "NebulaCombobox solo muestra estados y avisa con eventos; la aplicación obtiene los datos.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-068": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-069": [
+      {
+        "tipo": "término vago o cuantificador sin cifra",
+        "fragmento": "varios",
+        "regla_sugerida": "RD-21"
+      }
+    ],
+    "P-070": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-071": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-072": [
+      {
+        "tipo": "término vago o cuantificador sin cifra",
+        "fragmento": "varios",
+        "regla_sugerida": "RD-21"
+      }
+    ],
+    "P-073": [
+      {
+        "tipo": "término vago o cuantificador sin cifra",
+        "fragmento": "varias",
+        "regla_sugerida": "RD-21"
+      }
+    ],
+    "P-074": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-076": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-077": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-078": [
+      {
+        "tipo": "gerundio",
+        "fragmento": "recorriendo",
+        "regla_sugerida": "RD-40",
+        "nota": "léelo: solo falla el de posterioridad, enlace o especificativo"
+      }
+    ],
+    "P-079": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-081": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-082": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-085": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-087": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      },
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-063",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-088": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-091": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "NebulaFileUpload solo muestra estados y avisa con eventos; la aplicación envía, guarda y persiste los archivos.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-092": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-094": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-095": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-098": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-100": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-101": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-105": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-107": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-108": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-110": [
+      {
+        "tipo": "gerundio",
+        "fragmento": "guardando",
+        "regla_sugerida": "RD-40",
+        "nota": "léelo: solo falla el de posterioridad, enlace o especificativo"
+      }
+    ],
+    "P-111": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "NebulaAutosaveIndicator solo muestra el estado y avisa con eventos; la aplicación guarda y persiste.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-112": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-114": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      },
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-115": [
+      {
+        "tipo": "tiempo relativo",
+        "fragmento": "hoy",
+        "regla_sugerida": "RD-45"
+      },
+      {
+        "tipo": "punto y coma",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057; la tabla que hoy vive en la demo y que esta historia convierte en componente.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-119": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-121": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-122": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-126": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-128": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      },
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-063",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-129": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-133": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-135": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-136": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-137": [
+      {
+        "tipo": "lista abierta o «y/o»",
+        "fragmento": "Y/O",
+        "regla_sugerida": "RD-23"
+      }
+    ],
+    "P-139": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-141": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-142": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-146": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-148": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-149": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-151": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-153": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-154": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057; US-020 (el árbol que abre NebulaTreeSelect).",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-157": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-159": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-160": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-163": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "En móvil, lo que no cabe en NebulaSortableList se muestra a pantalla completa o, en contenedores pequeños, en una ventana emergente.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-138",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-164": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-166": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-167": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-172": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-174": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-175": [
+      {
+        "tipo": "tiempo relativo",
+        "fragmento": "hoy",
+        "regla_sugerida": "RD-45"
+      },
+      {
+        "tipo": "punto y coma",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057; AppSidebar y NavNode, piezas que hoy viven en la demo y que esta historia convierte en componente.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-177": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-179": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-180": [
+      {
+        "tipo": "tiempo relativo",
+        "fragmento": "hoy",
+        "regla_sugerida": "RD-45"
+      },
+      {
+        "tipo": "punto y coma",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057; AppTopbar, pieza que hoy vive en la demo y que esta historia convierte en componente.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      },
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057; AppTopbar, pieza que hoy vive en la demo y que esta historia convierte en componente.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-115",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-182": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-183": [
+      {
+        "tipo": "término vago o cuantificador sin cifra",
+        "fragmento": "varias",
+        "regla_sugerida": "RD-21"
+      }
+    ],
+    "P-184": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-185": [
+      {
+        "tipo": "tiempo relativo",
+        "fragmento": "hoy",
+        "regla_sugerida": "RD-45"
+      },
+      {
+        "tipo": "punto y coma",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057; TabStrip, pieza que hoy vive en la demo y que esta historia convierte en componente.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      },
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057; TabStrip, pieza que hoy vive en la demo y que esta historia convierte en componente.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-115",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-187": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-189": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-190": [
+      {
+        "tipo": "tiempo relativo",
+        "fragmento": "hoy",
+        "regla_sugerida": "RD-45"
+      },
+      {
+        "tipo": "punto y coma que encadena ideas",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057; US-024 (la barra lateral que une el contenedor); US-025 (la barra superior que une el contenedor); US-026 (l",
+        "regla_sugerida": "RD-48"
+      },
+      {
+        "tipo": "oración larga",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057; US-024 (la barra lateral que une el contenedor); US-025 (la barra superior que une el contenedor); US-026 (l",
+        "regla_sugerida": "RD-16",
+        "nota": "47 palabras; solo es pista, juzga si junta varias ideas"
+      },
+      {
+        "tipo": "paréntesis",
+        "fragmento": "(la barra lateral que une el contenedor); (la barra superior que une el contenedor); (las pestañas que une el contenedor)",
+        "regla_sugerida": "RD-06"
+      }
+    ],
+    "P-195": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-197": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-198": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-202": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-204": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-205": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-208": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-210": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      },
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-211": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-212": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "NebulaAlert muestra un mensaje en línea con tono, icono, texto y acción; el tono es uno de los cuatro: éxito, información, advertencia o error.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-215": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-217": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-218": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-221": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-223": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      },
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-224": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-226": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "NebulaCounterBadge muestra un contador sobre un icono; con un valor mayor que 99 muestra «99+».",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-227": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "La fija con el criterio de buenas prácticas de código y accesibilidad, y Gestión de proyecto la revisa dentro del checklist obligatorio.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-124",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-230": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-231": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Dado que el valor de NebulaCounterBadge es mayor que 99, cuando el contador se muestra sobre el icono, entonces el contador muestra «99+».",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-226",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-233": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-234": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-237": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-239": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      },
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-240": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-242": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-243": [
+      {
+        "tipo": "término vago o cuantificador sin cifra",
+        "fragmento": "rápido",
+        "regla_sugerida": "RD-21"
+      }
+    ],
+    "P-244": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-245": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-246": [
+      {
+        "tipo": "término vago o cuantificador sin cifra",
+        "fragmento": "rápido",
+        "regla_sugerida": "RD-21"
+      }
+    ],
+    "P-249": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-251": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-252": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-255": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "NebulaLightbox admite solo imágenes; la impresión y el documento los cubren NebulaPrintView y NebulaDocumentViewer.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-257": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-258": [
+      {
+        "tipo": "término vago o cuantificador sin cifra",
+        "fragmento": "varias",
+        "regla_sugerida": "RD-21"
+      }
+    ],
+    "P-259": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-260": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-261": [
+      {
+        "tipo": "término vago o cuantificador sin cifra",
+        "fragmento": "varias",
+        "regla_sugerida": "RD-21"
+      }
+    ],
+    "P-262": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "En móvil, lo que no cabe en NebulaWindowManager se muestra a pantalla completa o, en contenedores pequeños, en una ventana emergente.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-138",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-263": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-264": [
+      {
+        "tipo": "gerundio",
+        "fragmento": "resaltando",
+        "regla_sugerida": "RD-40",
+        "nota": "léelo: solo falla el de posterioridad, enlace o especificativo"
+      }
+    ],
+    "P-265": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-266": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-268": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "En móvil, lo que no cabe en NebulaTour se muestra a pantalla completa o, en contenedores pequeños, en una ventana emergente.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-138",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-269": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-271": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      },
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-272": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-273": [
+      {
+        "tipo": "término vago o cuantificador sin cifra",
+        "fragmento": "varios",
+        "regla_sugerida": "RD-21"
+      },
+      {
+        "tipo": "término vago o cuantificador sin cifra",
+        "fragmento": "varias",
+        "regla_sugerida": "RD-21"
+      }
+    ],
+    "P-278": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-280": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      },
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-281": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-286": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada gráfica de esta historia acepta más de cinco colores y más puntos, cada uno con su propio color.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-277",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-287": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-289": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      },
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-290": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-296": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada gráfica de esta historia acepta más de cinco colores y más puntos, cada uno con su propio color.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-277",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-297": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-299": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-300": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-302": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-304": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      },
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-305": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-308": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-310": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      },
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-311": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-314": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Las etapas, los estados y su mapeo a sub-estados y tonos los define el consumidor; la librería no conoce estados como «borrador», «aprobado» o «pagado».",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-315": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-317": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-318": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-321": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-323": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      },
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-063",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-324": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-327": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "NebulaCommentThread solo muestra estados y avisa con eventos; la aplicación guarda y persiste los adjuntos.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-328": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-330": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-331": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-336": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-337": [
+      {
+        "tipo": "oración larga",
+        "fragmento": "Como desarrollador del generador de interfaces del ERP, quiero que los 26 componentes existentes funcionen en densidad cómoda y compacta, usen cifras tabulares ",
+        "regla_sugerida": "RD-16",
+        "nota": "42 palabras; solo es pista, juzga si junta varias ideas"
+      }
+    ],
+    "P-338": [
+      {
+        "tipo": "punto y coma que encadena ideas",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-48"
+      },
+      {
+        "tipo": "oración larga",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-16",
+        "nota": "43 palabras; solo es pista, juzga si junta varias ideas"
+      }
+    ],
+    "P-339": [
+      {
+        "tipo": "punto y coma que encadena ideas",
+        "fragmento": "US-051 (la densidad y el objetivo táctil); US-053 (las cifras y los estados); US-066 (el checklist obligatorio).",
+        "regla_sugerida": "RD-48"
+      },
+      {
+        "tipo": "paréntesis",
+        "fragmento": "(la densidad y el objetivo táctil); (las cifras y los estados); (el checklist obligatorio)",
+        "regla_sugerida": "RD-06"
+      }
+    ],
+    "P-343": [
+      {
+        "tipo": "oración larga",
+        "fragmento": "Como desarrollador del generador de interfaces del ERP, quiero que los 26 componentes existentes pasen sus textos fijos al diccionario, alcancen el umbral de pr",
+        "regla_sugerida": "RD-16",
+        "nota": "42 palabras; solo es pista, juzga si junta varias ideas"
+      }
+    ],
+    "P-344": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-345": [
+      {
+        "tipo": "punto y coma que encadena ideas",
+        "fragmento": "US-052 (el diccionario inyectable); US-054 (el catálogo y las capturas); US-056 (los umbrales de pruebas).",
+        "regla_sugerida": "RD-48"
+      },
+      {
+        "tipo": "paréntesis",
+        "fragmento": "(el diccionario inyectable); (el catálogo y las capturas); (los umbrales de pruebas)",
+        "regla_sugerida": "RD-06"
+      }
+    ],
+    "P-349": [
+      {
+        "tipo": "oración larga",
+        "fragmento": "Como desarrollador del generador de interfaces del ERP, quiero que NebulaSidebar, NebulaTopbar, NebulaTabStrip, NebulaAppContainer y NebulaTable vivan en la lib",
+        "regla_sugerida": "RD-16",
+        "nota": "50 palabras; solo es pista, juzga si junta varias ideas"
+      }
+    ],
+    "P-351": [
+      {
+        "tipo": "punto y coma que encadena ideas",
+        "fragmento": "US-015 (NebulaTable); US-024 (NebulaSidebar); US-025 (NebulaTopbar); US-026 (NebulaTabStrip); US-027 (NebulaAppContainer).",
+        "regla_sugerida": "RD-48"
+      },
+      {
+        "tipo": "paréntesis",
+        "fragmento": "(NebulaTable); (NebulaSidebar); (NebulaTopbar); (NebulaTabStrip); (NebulaAppContainer)",
+        "regla_sugerida": "RD-06"
+      }
+    ],
+    "P-352": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "NebulaSidebar, NebulaTopbar, NebulaTabStrip, NebulaAppContainer y NebulaTable están en @nebula/ui.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-351",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-354": [
+      {
+        "tipo": "oración larga",
+        "fragmento": "Como desarrollador del generador de interfaces del ERP, quiero que cada componente tenga modo cómodo y modo compacto y un objetivo táctil de al menos 24×24 px C",
+        "regla_sugerida": "RD-16",
+        "nota": "43 palabras; solo es pista, juzga si junta varias ideas"
+      }
+    ],
+    "P-356": [
+      {
+        "tipo": "absoluto",
+        "fragmento": "Ninguna",
+        "regla_sugerida": "RD-24"
+      },
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Ninguna de otras historias; la usan las historias de componentes.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-364": [
+      {
+        "tipo": "absoluto",
+        "fragmento": "Ninguna",
+        "regla_sugerida": "RD-24"
+      },
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Ninguna de otras historias; la usan las historias de componentes.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      },
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Ninguna de otras historias; la usan las historias de componentes.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-356",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-368": [
+      {
+        "tipo": "oración larga",
+        "fragmento": "Como desarrollador del generador de interfaces del ERP, quiero que las cifras se muestren con números tabulares y que todo estado de negocio se asigne a uno de ",
+        "regla_sugerida": "RD-16",
+        "nota": "48 palabras; solo es pista, juzga si junta varias ideas"
+      }
+    ],
+    "P-372": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Todo estado de negocio se asigna a uno de los cuatro tonos, éxito, información, advertencia o error, mediante un sub-estado; por ejemplo, borrador es informació",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-379": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Cada componente tiene pruebas de capturas con Playwright; un cambio visual sin aprobación hace fallar el pipeline.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-381": [
+      {
+        "tipo": "oración larga",
+        "fragmento": "Como «El desarrollador», rol que audita y no una persona, quiero ejecutar la auditoría automática y la revisión manual con lector de pantalla antes de cada vers",
+        "regla_sugerida": "RD-16",
+        "nota": "36 palabras; solo es pista, juzga si junta varias ideas"
+      }
+    ],
+    "P-383": [
+      {
+        "tipo": "absoluto",
+        "fragmento": "Ninguna",
+        "regla_sugerida": "RD-24"
+      },
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Ninguna de otras historias; la usan las historias de componentes.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      },
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Ninguna de otras historias; la usan las historias de componentes.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-356",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-385": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "El texto tiene un contraste de al menos 4.5:1 y los controles y los iconos de al menos 3:1; por debajo de esos valores el componente no se acepta.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-391": [
+      {
+        "tipo": "absoluto",
+        "fragmento": "Ninguna",
+        "regla_sugerida": "RD-24"
+      },
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Ninguna de otras historias; la usan las historias de componentes.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      },
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Ninguna de otras historias; la usan las historias de componentes.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-356",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-392": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "El código nuevo o modificado con 80 % de cobertura y 60 % de mutación cumple el umbral; con menos, no cumple.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-393": [
+      {
+        "tipo": "término vago o cuantificador sin cifra",
+        "fragmento": "aproximadamente",
+        "regla_sugerida": "RD-21"
+      },
+      {
+        "tipo": "oración larga",
+        "fragmento": "El código antiguo con línea base baja, aproximadamente 13 % de cobertura y 17 % de mutación según lo declarado por Gestión de proyecto, no queda bloqueado por e",
+        "regla_sugerida": "RD-16",
+        "nota": "37 palabras; solo es pista, juzga si junta varias ideas"
+      }
+    ],
+    "P-396": [
+      {
+        "tipo": "oración larga",
+        "fragmento": "Como desarrollador del generador de interfaces del ERP, quiero un presupuesto de peso y fluidez por punto de entrada, con 60 fps como referencia, para que impor",
+        "regla_sugerida": "RD-16",
+        "nota": "36 palabras; solo es pista, juzga si junta varias ideas"
+      }
+    ],
+    "P-398": [
+      {
+        "tipo": "absoluto",
+        "fragmento": "Ninguna",
+        "regla_sugerida": "RD-24"
+      },
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Ninguna de otras historias; la usan las historias de componentes.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      },
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Ninguna de otras historias; la usan las historias de componentes.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-356",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-403": [
+      {
+        "tipo": "sigla sin definir",
+        "fragmento": "MIT",
+        "regla_sugerida": "RD-14"
+      }
+    ],
+    "P-405": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "US-056 (el pipeline en verde con los umbrales de pruebas); US-066 (el checklist obligatorio).",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-406": [
+      {
+        "tipo": "sigla sin definir",
+        "fragmento": "MIT",
+        "regla_sugerida": "RD-14"
+      }
+    ],
+    "P-408": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Un cambio de props, eventos, slots, servicios, directivas o nombres de tokens se publica como cambio mayor; un ajuste solo de valores de tokens se publica como ",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-411": [
+      {
+        "tipo": "oración larga",
+        "fragmento": "Como Gestión de proyecto (usuario de la sesión), quiero que todo cambio de diseño que DESIGN.md no cubre se registre en un ADR y lo apruebe yo antes de enmendar",
+        "regla_sugerida": "RD-16",
+        "nota": "39 palabras; solo es pista, juzga si junta varias ideas"
+      }
+    ],
+    "P-415": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Solo Gestión de proyecto autoriza la enmienda a DESIGN.md; sin su aprobación no se enmienda.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-416": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "La implementación no modifica DESIGN.md para justificarse; las ambigüedades se anotan en DEMO-NOTES.md.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      },
+      {
+        "tipo": "sigla sin definir",
+        "fragmento": "DEMO",
+        "regla_sugerida": "RD-14"
+      },
+      {
+        "tipo": "sigla sin definir",
+        "fragmento": "NOTES",
+        "regla_sugerida": "RD-14"
+      }
+    ],
+    "P-420": [
+      {
+        "tipo": "absoluto",
+        "fragmento": "Ninguna",
+        "regla_sugerida": "RD-24"
+      },
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Ninguna de otras historias; la usan las historias de componentes.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      },
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Ninguna de otras historias; la usan las historias de componentes.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-356",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-423": [
+      {
+        "tipo": "gerundio",
+        "fragmento": "funcionando",
+        "regla_sugerida": "RD-40",
+        "nota": "léelo: solo falla el de posterioridad, enlace o especificativo"
+      }
+    ],
+    "P-425": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      },
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-426": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-431": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-433": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      },
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-434": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-438": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-440": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      },
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-441": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-445": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-447": [
+      {
+        "tipo": "punto y coma que encadena ideas",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-48"
+      },
+      {
+        "tipo": "oración larga",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad; además, ",
+        "regla_sugerida": "RD-16",
+        "nota": "38 palabras; solo es pista, juzga si junta varias ideas"
+      }
+    ],
+    "P-448": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-451": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-453": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componente agnóstico del dominio, definición de terminado, densidad cómoda y compacta, textos traducibles y accesibilidad.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-023",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-454": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "US-066 y los requisitos comunes de US-051 a US-057.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-024",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-457": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-027",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-458": [
+      {
+        "tipo": "oración larga",
+        "fragmento": "Como Gestión de proyecto (usuario de la sesión), quiero un checklist obligatorio y no negociable, derivado de DESIGN.md con métricas generales, que todo compone",
+        "regla_sugerida": "RD-16",
+        "nota": "40 palabras; solo es pista, juzga si junta varias ideas"
+      }
+    ],
+    "P-459": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: gobierno del diseño por ADR.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-412",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-464": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Un componente que no está en DESIGN.md puede incluirse si cumple el checklist.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-417",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-466": [
+      {
+        "tipo": "oración larga",
+        "fragmento": "Como Gestión de proyecto (usuario de la sesión), quiero que el asistente de la sesión elabore el catálogo de sub-estados que se aplican a los cuatro tonos y que",
+        "regla_sugerida": "RD-16",
+        "nota": "47 palabras; solo es pista, juzga si junta varias ideas"
+      }
+    ],
+    "P-468": [
+      {
+        "tipo": "absoluto",
+        "fragmento": "Ninguna",
+        "regla_sugerida": "RD-24"
+      }
+    ],
+    "P-471": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Cada sub-estado del catálogo se asigna a uno de los cuatro tonos; por ejemplo, borrador es información y cancelado es error.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-472": [
+      {
+        "tipo": "gerundio",
+        "fragmento": "siguiendo",
+        "regla_sugerida": "RD-40",
+        "nota": "léelo: solo falla el de posterioridad, enlace o especificativo"
+      }
+    ],
+    "P-473": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Sección 9 del Entendimiento: componentes agnósticos del dominio.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-350",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-479": [
+      {
+        "tipo": "punto y coma que encadena ideas",
+        "fragmento": "US-012 (NebulaForm); US-015 (NebulaTable); US-024 (NebulaSidebar); US-025 (NebulaTopbar); US-026 (NebulaTabStrip); US-050 (la extracción de la carcasa y la tabl",
+        "regla_sugerida": "RD-48"
+      },
+      {
+        "tipo": "paréntesis",
+        "fragmento": "(NebulaForm); (NebulaTable); (NebulaSidebar); (NebulaTopbar); (NebulaTabStrip); (la extracción de la carcasa y la tabla)",
+        "regla_sugerida": "RD-06"
+      }
+    ],
+    "P-482": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Los adaptadores de datos ficticios, las vistas, los datos de ejemplo y el estado propio de la demo se quedan en la demo y no se convierten en componentes.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-014",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-485": [
+      {
+        "tipo": "absoluto",
+        "fragmento": "Ninguna",
+        "regla_sugerida": "RD-24"
+      },
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Ninguna de otras historias; la usan las historias de componentes.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      },
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Ninguna de otras historias; la usan las historias de componentes.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-356",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-488": [
+      {
+        "tipo": "gerundio",
+        "fragmento": "comando",
+        "regla_sugerida": "RD-40",
+        "nota": "léelo: solo falla el de posterioridad, enlace o especificativo"
+      }
+    ]
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "hitos": [
+    {
+      "id": "HITO-001",
+      "nombre": "Gobierno de diseño",
+      "cubre": [
+        "US-059",
+        "US-066",
+        "US-067"
+      ],
+      "propuesta": "propuesta del planner"
+    },
+    {
+      "id": "HITO-002",
+      "nombre": "Requisitos visuales y regionales comunes",
+      "cubre": [
+        "US-051",
+        "US-052",
+        "US-053",
+        "US-060",
+        "US-070"
+      ],
+      "propuesta": "propuesta del planner"
+    },
+    {
+      "id": "HITO-003",
+      "nombre": "Calidad verificable",
+      "cubre": [
+        "US-054",
+        "US-055",
+        "US-056",
+        "US-057"
+      ],
+      "propuesta": "propuesta del planner"
+    },
+    {
+      "id": "HITO-004",
+      "nombre": "Entrada y selección I",
+      "cubre": [
+        "US-001",
+        "US-002",
+        "US-003",
+        "US-004",
+        "US-005",
+        "US-006"
+      ],
+      "propuesta": "propuesta del planner"
+    },
+    {
+      "id": "HITO-005",
+      "nombre": "Entrada y selección II",
+      "cubre": [
+        "US-007",
+        "US-008",
+        "US-009",
+        "US-010",
+        "US-011"
+      ],
+      "propuesta": "propuesta del planner"
+    },
+    {
+      "id": "HITO-006",
+      "nombre": "Formularios y validación",
+      "cubre": [
+        "US-012",
+        "US-013",
+        "US-014"
+      ],
+      "propuesta": "propuesta del planner"
+    },
+    {
+      "id": "HITO-007",
+      "nombre": "Tablas y filtros",
+      "cubre": [
+        "US-015",
+        "US-016",
+        "US-017",
+        "US-018"
+      ],
+      "propuesta": "propuesta del planner"
+    },
+    {
+      "id": "HITO-008",
+      "nombre": "Listas, árboles y reordenamiento",
+      "cubre": [
+        "US-019",
+        "US-020",
+        "US-021",
+        "US-022"
+      ],
+      "propuesta": "propuesta del planner"
+    },
+    {
+      "id": "HITO-009",
+      "nombre": "Carcasa de aplicación",
+      "cubre": [
+        "US-024",
+        "US-025",
+        "US-026",
+        "US-027"
+      ],
+      "propuesta": "propuesta del planner"
+    },
+    {
+      "id": "HITO-010",
+      "nombre": "Navegación y menús",
+      "cubre": [
+        "US-023",
+        "US-028",
+        "US-029"
+      ],
+      "propuesta": "propuesta del planner"
+    },
+    {
+      "id": "HITO-011",
+      "nombre": "Extracción y adopción por la demo",
+      "cubre": [
+        "US-050",
+        "US-069"
+      ],
+      "propuesta": "propuesta del planner"
+    },
+    {
+      "id": "HITO-012",
+      "nombre": "Retroalimentación y estado",
+      "cubre": [
+        "US-030",
+        "US-031",
+        "US-032",
+        "US-033",
+        "US-034"
+      ],
+      "propuesta": "propuesta del planner"
+    },
+    {
+      "id": "HITO-013",
+      "nombre": "Superposiciones y flotantes",
+      "cubre": [
+        "US-035",
+        "US-036",
+        "US-037",
+        "US-038"
+      ],
+      "propuesta": "propuesta del planner"
+    },
+    {
+      "id": "HITO-014",
+      "nombre": "Gráficas",
+      "cubre": [
+        "US-039",
+        "US-040",
+        "US-041",
+        "US-042"
+      ],
+      "propuesta": "propuesta del planner"
+    },
+    {
+      "id": "HITO-015",
+      "nombre": "Indicadores y proceso",
+      "cubre": [
+        "US-043",
+        "US-044",
+        "US-045",
+        "US-046"
+      ],
+      "propuesta": "propuesta del planner"
+    },
+    {
+      "id": "HITO-016",
+      "nombre": "Layout, impresión y documento",
+      "cubre": [
+        "US-047",
+        "US-065"
+      ],
+      "propuesta": "propuesta del planner"
+    },
+    {
+      "id": "HITO-017",
+      "nombre": "Componentes complejos I",
+      "cubre": [
+        "US-061",
+        "US-062"
+      ],
+      "propuesta": "propuesta del planner"
+    },
+    {
+      "id": "HITO-018",
+      "nombre": "Componentes complejos II",
+      "cubre": [
+        "US-063",
+        "US-064"
+      ],
+      "propuesta": "propuesta del planner"
+    },
+    {
+      "id": "HITO-019",
+      "nombre": "Actualización de los 26 existentes",
+      "cubre": [
+        "US-048",
+        "US-049"
+      ],
+      "propuesta": "propuesta del planner"
+    },
+    {
+      "id": "HITO-020",
+      "nombre": "Publicación y guías",
+      "cubre": [
+        "US-058",
+        "US-068"
+      ],
+      "propuesta": "propuesta del planner"
+    }
+  ]
+}

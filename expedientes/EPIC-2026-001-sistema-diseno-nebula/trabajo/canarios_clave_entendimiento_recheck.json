@@ -1,0 +1,40 @@
+{
+  "semilla": 0,
+  "canarios": [
+    {
+      "canario": "CP-01",
+      "parrafo_id": "P-106",
+      "tipo": "positivo",
+      "reglas_esperadas": [
+        "RD-01",
+        "RD-29"
+      ]
+    },
+    {
+      "canario": "CP-03",
+      "parrafo_id": "P-107",
+      "tipo": "positivo",
+      "reglas_esperadas": [
+        "RD-45"
+      ]
+    },
+    {
+      "canario": "CN-01",
+      "parrafo_id": "P-108",
+      "tipo": "negativo",
+      "reglas_no_esperadas": [
+        "RD-07"
+      ]
+    },
+    {
+      "canario": "CN-02",
+      "parrafo_id": "P-109",
+      "tipo": "negativo",
+      "reglas_no_esperadas": [
+        "RD-02",
+        "RD-03",
+        "RD-13"
+      ]
+    }
+  ]
+}

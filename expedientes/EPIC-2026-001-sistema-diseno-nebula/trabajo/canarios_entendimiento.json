@@ -1,0 +1,132 @@
+{
+  "confiable": true,
+  "captura": 1.0,
+  "negativos_limpios": 1.0,
+  "minimos": {
+    "captura": 0.8,
+    "negativos_limpios": 0.65
+  },
+  "canarios_positivos": 6,
+  "capturados": 6,
+  "canarios_negativos": 6,
+  "negativos_limpios_n": 6,
+  "errores_del_informe_en_canarios": [],
+  "detalle": [
+    {
+      "canario": "CP-01",
+      "tipo": "positivo",
+      "detectado": true,
+      "reglas_esperadas": [
+        "RD-01",
+        "RD-29"
+      ],
+      "reglas_marcadas": [
+        "RD-01",
+        "RD-07"
+      ]
+    },
+    {
+      "canario": "CP-03",
+      "tipo": "positivo",
+      "detectado": true,
+      "reglas_esperadas": [
+        "RD-45"
+      ],
+      "reglas_marcadas": [
+        "RD-07",
+        "RD-08",
+        "RD-21",
+        "RD-45"
+      ]
+    },
+    {
+      "canario": "CP-04",
+      "tipo": "positivo",
+      "detectado": true,
+      "reglas_esperadas": [
+        "RD-48",
+        "RD-16"
+      ],
+      "reglas_marcadas": [
+        "RD-07",
+        "RD-48"
+      ]
+    },
+    {
+      "canario": "CP-07",
+      "tipo": "positivo",
+      "detectado": true,
+      "reglas_esperadas": [
+        "RD-46",
+        "RD-30"
+      ],
+      "reglas_marcadas": [
+        "RD-46"
+      ]
+    },
+    {
+      "canario": "CP-09",
+      "tipo": "positivo",
+      "detectado": true,
+      "reglas_esperadas": [
+        "RD-21",
+        "RD-37"
+      ],
+      "reglas_marcadas": [
+        "RD-05",
+        "RD-08",
+        "RD-21",
+        "RD-30"
+      ]
+    },
+    {
+      "canario": "CP-11",
+      "tipo": "positivo",
+      "detectado": true,
+      "reglas_esperadas": [
+        "RD-28"
+      ],
+      "reglas_marcadas": [
+        "RD-07",
+        "RD-26",
+        "RD-28"
+      ]
+    },
+    {
+      "canario": "CN-01",
+      "tipo": "negativo",
+      "limpio": true,
+      "marcado_sin_razon": []
+    },
+    {
+      "canario": "CN-02",
+      "tipo": "negativo",
+      "limpio": true,
+      "marcado_sin_razon": []
+    },
+    {
+      "canario": "CN-03",
+      "tipo": "negativo",
+      "limpio": true,
+      "marcado_sin_razon": []
+    },
+    {
+      "canario": "CN-04",
+      "tipo": "negativo",
+      "limpio": true,
+      "marcado_sin_razon": []
+    },
+    {
+      "canario": "CN-05",
+      "tipo": "negativo",
+      "limpio": true,
+      "marcado_sin_razon": []
+    },
+    {
+      "canario": "CN-06",
+      "tipo": "negativo",
+      "limpio": true,
+      "marcado_sin_razon": []
+    }
+  ]
+}

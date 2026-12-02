@@ -1,0 +1,3685 @@
+{
+  "documento": "/home/mrendon/Documentos/Winter SaaS Framework/expedientes/EPIC-2026-001-sistema-diseno-nebula/documentos/entendimiento.md",
+  "tipo": "entendimiento",
+  "ronda": 1,
+  "parrafos": [
+    {
+      "parrafo_id": "P-001",
+      "reglas_aplicables": [
+        "RD-21",
+        "RD-07",
+        "RD-45",
+        "RD-06"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-21",
+          "cita": "muchísimo tiempo"
+        },
+        {
+          "regla": "RD-07",
+          "cita": "se optó por un generador de interfaces"
+        },
+        {
+          "regla": "RD-45",
+          "cita": "que hoy se arman a mano"
+        },
+        {
+          "regla": "RD-06",
+          "cita": "(la tecnología con la que se construyen las pantallas)"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-07",
+        "RD-45",
+        "RD-06"
+      ],
+      "hallazgos": [
+        {
+          "cita": "tomaría muchísimo tiempo",
+          "regla": "RD-21",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "«Muchísimo tiempo» no dice cuánto; el lector no puede dimensionar el problema. Lectura alternativa: es la meta cualitativa del problema y no exige cifra.",
+          "sugerencia_minima": "Dar la medida si existe o atribuir la valoración al solicitante."
+        }
+      ],
+      "observaciones": [
+        "«hoy» describe el estado actual sin fecha; se deja pasar por ser el estado de la sección."
+      ],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-002",
+      "reglas_aplicables": [
+        "RD-21",
+        "RD-16",
+        "RD-24",
+        "RD-33",
+        "RD-45"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-21",
+          "cita": "un trabajo caótico"
+        },
+        {
+          "regla": "RD-16",
+          "cita": "Esas 26 piezas tampoco cumplen los requisitos acordados"
+        },
+        {
+          "regla": "RD-24",
+          "cita": "ninguna carcasa, tabla ni formulario reutilizables"
+        },
+        {
+          "regla": "RD-33",
+          "cita": "según el solicitante"
+        },
+        {
+          "regla": "RD-45",
+          "cita": "es hoy un trabajo caótico"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-24",
+        "RD-33",
+        "RD-45"
+      ],
+      "hallazgos": [
+        {
+          "cita": "un trabajo caótico",
+          "regla": "RD-21",
+          "severidad": "menor",
+          "confianza": 0.6,
+          "explicacion": "«Caótico» es una valoración sin medida. Está atribuida al solicitante, lo que la acerca a la excepción de opinión atribuida, pero no trae dato que la sostenga.",
+          "sugerencia_minima": "Precisar qué ocurre (por ejemplo duplicación de componentes) o dejar solo la atribución."
+        },
+        {
+          "cita": "tienen los textos fijos en español, solo 3 de los 22 componentes tienen pruebas, y la revisión del código no encontró modo compacto ni cifras de ancho uniforme",
+          "regla": "RD-16",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "Tres afirmaciones independientes encadenadas en una oración de 36 palabras; el lector tiene que separarlas para entender cada incumplimiento.",
+          "sugerencia_minima": "Separar en oraciones, una por incumplimiento."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-003",
+      "reglas_aplicables": [
+        "RD-36",
+        "RD-31",
+        "RD-48",
+        "RD-10"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-36",
+          "cita": "la causa de fondo es un código legado"
+        },
+        {
+          "regla": "RD-31",
+          "cita": "Como inferencia, sin estos componentes"
+        },
+        {
+          "regla": "RD-48",
+          "cita": "criterio común de validación; la revisión del código no lo comprobó"
+        },
+        {
+          "regla": "RD-10",
+          "cita": "no lo comprobó"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-36",
+        "RD-31",
+        "RD-48",
+        "RD-10"
+      ],
+      "hallazgos": [],
+      "observaciones": [
+        "«no lo comprobó»: «lo» puede ser la causa o el código legado; el contexto lo resuelve (sospecha menor a 0.5)."
+      ],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-004",
+      "reglas_aplicables": [
+        "RD-13",
+        "RD-48",
+        "RD-10"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-13",
+          "cita": "Nébula es el nombre del sistema de diseño y de la librería"
+        },
+        {
+          "regla": "RD-48",
+          "cita": "probar visualmente el sistema de diseño; esa aplicación no es el producto"
+        },
+        {
+          "regla": "RD-10",
+          "cita": "esa aplicación no es el producto"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-13",
+        "RD-48",
+        "RD-10"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-005",
+      "reglas_aplicables": [
+        "RD-10",
+        "RD-37"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-10",
+          "cita": "para que cumplan los mismos requisitos"
+        },
+        {
+          "regla": "RD-37",
+          "cita": "para ingerirlos después con el comando"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-37"
+      ],
+      "hallazgos": [
+        {
+          "cita": "para que cumplan los mismos requisitos",
+          "regla": "RD-10",
+          "severidad": "menor",
+          "confianza": 0.5,
+          "explicacion": "«Los mismos requisitos» no tiene antecedente dentro del párrafo; el lector debe buscarlos en otro lugar. Lectura alternativa: remite a los requisitos acordados de la sección 1.",
+          "sugerencia_minima": "Remitir a la sección donde están los requisitos comunes."
+        }
+      ],
+      "observaciones": [
+        "«ingerirlos» podría ser jerga para un lector de negocio (sospecha menor a 0.5)."
+      ],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-006",
+      "reglas_aplicables": [
+        "RD-06",
+        "RD-14",
+        "RD-16",
+        "RD-48"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-06",
+          "cita": "(un solo repositorio con varios paquetes)"
+        },
+        {
+          "regla": "RD-14",
+          "cita": "Un ADR es el registro de una decisión"
+        },
+        {
+          "regla": "RD-16",
+          "cita": "La línea base declarada es de ≈13 % de cobertura"
+        },
+        {
+          "regla": "RD-48",
+          "cita": "de componentes y la demo; una constitución del proyecto"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-14",
+        "RD-16",
+        "RD-48"
+      ],
+      "hallazgos": [
+        {
+          "cita": "(un solo repositorio con varios paquetes)",
+          "regla": "RD-06",
+          "severidad": "menor",
+          "confianza": 0.75,
+          "explicacion": "El párrafo acumula cuatro paréntesis de aclaración; interrumpen la lectura y la oración larga se vuelve difícil de seguir.",
+          "sugerencia_minima": "Dejar solo los paréntesis necesarios; pasar el resto a oraciones propias o al glosario."
+        }
+      ],
+      "observaciones": [
+        "La oración final tiene 46 palabras y dos paréntesis; no se marca RD-16 por ser una sola idea con su salvedad."
+      ],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-007",
+      "reglas_aplicables": [
+        "RD-21",
+        "RD-24",
+        "RD-27"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-21",
+          "cita": "deje de costar muchísimo tiempo"
+        },
+        {
+          "regla": "RD-24",
+          "cita": "Todos cumplen los mismos requisitos comunes"
+        },
+        {
+          "regla": "RD-27",
+          "cita": "la librería entrega el inventario aprobado de 138 componentes"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-24"
+      ],
+      "hallazgos": [
+        {
+          "cita": "deje de costar muchísimo tiempo",
+          "regla": "RD-21",
+          "severidad": "menor",
+          "confianza": 0.5,
+          "explicacion": "Vaguedad sin medida. Lectura alternativa: objetivo cualitativo del problema, que la guía no obliga a medir.",
+          "sugerencia_minima": "Medir si el dato existe; si no, dejar como meta cualitativa."
+        },
+        {
+          "cita": "la librería entrega el inventario aprobado de 138 componentes",
+          "regla": "RD-27",
+          "severidad": "mayor",
+          "confianza": 0.5,
+          "explicacion": "El presente puede leerse como que la librería ya entrega los 138 componentes, cuando la sección 1 dice que hoy tiene 26. Lectura alternativa: todo el párrafo es el objetivo futuro.",
+          "sugerencia_minima": "Marcar con «debe» o «se espera» lo que aún no existe."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-008",
+      "reglas_aplicables": [
+        "RD-16",
+        "RD-38",
+        "RD-10"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-16",
+          "cita": "solicita la iniciativa y decide el alcance"
+        },
+        {
+          "regla": "RD-38",
+          "cita": "«el solicitante»"
+        },
+        {
+          "regla": "RD-10",
+          "cita": "Es la única persona que autoriza enmiendas a DESIGN.md"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-16",
+        "RD-38",
+        "RD-10"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-009",
+      "reglas_aplicables": [
+        "RD-43",
+        "RD-28",
+        "RD-19"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-43",
+          "cita": "NebulaPagination y NebulaCounterBadge, y las guías"
+        },
+        {
+          "regla": "RD-28",
+          "cita": "No aprueba nada"
+        },
+        {
+          "regla": "RD-19",
+          "cita": "el checklist obligatorio, el catálogo de sub-estados, las reglas de visibilidad"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-28",
+        "RD-19"
+      ],
+      "hallazgos": [
+        {
+          "cita": "NebulaPagination y NebulaCounterBadge, y las guías",
+          "regla": "RD-43",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "Coma ante la «y» final de una enumeración de cuatro elementos; ya hay una «y» interna que confunde dónde termina cada elemento.",
+          "sugerencia_minima": "Quitar la coma ante la «y» final."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-010",
+      "reglas_aplicables": [
+        "RD-38",
+        "RD-13"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-38",
+          "cita": "«El desarrollador» (un rol, no una persona)"
+        },
+        {
+          "regla": "RD-13",
+          "cita": "«El desarrollador»"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-38",
+        "RD-13"
+      ],
+      "hallazgos": [],
+      "observaciones": [
+        "El mismo rol aparece como «El desarrollador», «el equipo» y «el equipo de desarrollo» en otros párrafos; no se afirma que sean lo mismo (sospecha menor a 0.5)."
+      ],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-011",
+      "reglas_aplicables": [
+        "RD-34",
+        "RD-45",
+        "RD-48"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-34",
+          "cita": "no tiene un nombre definido"
+        },
+        {
+          "regla": "RD-45",
+          "cita": "hoy decide y hace todo cambio"
+        },
+        {
+          "regla": "RD-48",
+          "cita": "código legado; no tiene un nombre definido"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-45",
+        "RD-48"
+      ],
+      "hallazgos": [
+        {
+          "cita": "no tiene un nombre definido",
+          "regla": "RD-34",
+          "severidad": "menor",
+          "confianza": 0.6,
+          "explicacion": "Nota de laguna escrita en la prosa, y la misma ignorancia se repite en otro párrafo del documento. Lectura alternativa: aclara que el rol no es una persona concreta.",
+          "sugerencia_minima": "Omitir la laguna y dejarla en el anexo."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-012",
+      "reglas_aplicables": [
+        "RD-45",
+        "RD-13"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-45",
+          "cita": "son hoy los usuarios directos de la librería"
+        },
+        {
+          "regla": "RD-13",
+          "cita": "componen pantallas de ERP con componentes Nebula"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-45",
+        "RD-13"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-013",
+      "reglas_aplicables": [
+        "RD-24",
+        "RD-25",
+        "RD-40"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-24",
+          "cita": "Cualquier persona que use la librería"
+        },
+        {
+          "regla": "RD-25",
+          "cita": "una vez publicada"
+        },
+        {
+          "regla": "RD-40",
+          "cita": "siguiendo las guías y manuales"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-24",
+        "RD-25",
+        "RD-40"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-014",
+      "reglas_aplicables": [
+        "RD-14",
+        "RD-24",
+        "RD-31"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-14",
+          "cita": "aplicaciones ERP"
+        },
+        {
+          "regla": "RD-24",
+          "cita": "ninguna fuente los nombra"
+        },
+        {
+          "regla": "RD-31",
+          "cita": "Es una inferencia del asistente"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-14",
+        "RD-24",
+        "RD-31"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-015",
+      "reglas_aplicables": [
+        "RD-14",
+        "RD-37",
+        "RD-19"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-14",
+          "cita": "El pipeline y CI"
+        },
+        {
+          "regla": "RD-37",
+          "cita": "verifican tipos, estilos, pruebas y mutación"
+        },
+        {
+          "regla": "RD-19",
+          "cita": "tipos, estilos, pruebas y mutación"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-14",
+        "RD-37",
+        "RD-19"
+      ],
+      "hallazgos": [],
+      "observaciones": [
+        "No se consultó el glosario; «CI» y «npm» quedan para confirmar contra él."
+      ],
+      "no_evaluable": [
+        "Si «CI», «pipeline» y «npm» están definidos en el glosario del expediente."
+      ]
+    },
+    {
+      "parrafo_id": "P-016",
+      "reglas_aplicables": [
+        "RD-24",
+        "RD-16",
+        "RD-19"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-24",
+          "cita": "todos con prefijo Nebula y nombres en inglés"
+        },
+        {
+          "regla": "RD-16",
+          "cita": "El inventario aprobado de 138 componentes en el paquete de componentes (@nebula/ui)"
+        },
+        {
+          "regla": "RD-19",
+          "cita": "26 existentes, 100 de la lista aprobada, 10 de mayor complejidad y 2 de impresión y documento"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-24",
+        "RD-16",
+        "RD-19"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-017",
+      "reglas_aplicables": [
+        "RD-13",
+        "RD-06",
+        "RD-09"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-13",
+          "cita": "los 26 componentes existentes (22 componentes y 4 gráficas"
+        },
+        {
+          "regla": "RD-06",
+          "cita": "(22 componentes y 4 gráficas: NebulaAreaChart, NebulaBarChart, NebulaDonutChart y NebulaSparkline)"
+        },
+        {
+          "regla": "RD-09",
+          "cita": "La actualización de los 26 componentes existentes"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-06",
+        "RD-09"
+      ],
+      "hallazgos": [
+        {
+          "cita": "los 26 componentes existentes (22 componentes y 4 gráficas",
+          "regla": "RD-13",
+          "severidad": "mayor",
+          "confianza": 0.6,
+          "explicacion": "«Componentes» designa los 26 y también los 22 sin las gráficas; el lector no sabe si las gráficas cuentan. Lectura alternativa: las gráficas son un tipo de componente.",
+          "sugerencia_minima": "Usar un nombre para los 26 y otro para los 22 no gráficos, o declarar la equivalencia."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-018",
+      "reglas_aplicables": [
+        "RD-44",
+        "RD-19",
+        "RD-43"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-44",
+          "cita": "en nueve familias"
+        },
+        {
+          "regla": "RD-19",
+          "cita": "entrada y selección 22, formularios 6, datos y listas 14"
+        },
+        {
+          "regla": "RD-43",
+          "cita": "indicadores y proceso 7, y layout 4"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-19"
+      ],
+      "hallazgos": [
+        {
+          "cita": "Los 100 componentes de la lista aprobada, en nueve familias",
+          "regla": "RD-44",
+          "severidad": "menor",
+          "confianza": 0.75,
+          "explicacion": "En la misma oración una cantidad va en cifra (100) y otra en palabras (nueve).",
+          "sugerencia_minima": "Escribir ambas cantidades en cifra."
+        },
+        {
+          "cita": "indicadores y proceso 7, y layout 4",
+          "regla": "RD-43",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "Coma ante la «y» final de una enumeración de nueve elementos con comas internas, lo que dificulta ver dónde termina cada familia.",
+          "sugerencia_minima": "Quitar la coma ante la «y» final."
+        }
+      ],
+      "observaciones": [
+        "Enumeración de nueve elementos comprimida en una oración; la lectura es posible porque cada elemento es corto."
+      ],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-019",
+      "reglas_aplicables": [
+        "RD-44",
+        "RD-45",
+        "RD-19"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-44",
+          "cita": "Diez piezas de esa lista"
+        },
+        {
+          "regla": "RD-45",
+          "cita": "que hoy existen solo en la demo"
+        },
+        {
+          "regla": "RD-19",
+          "cita": "NebulaForm, NebulaTable, NebulaPagination"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-45",
+        "RD-19"
+      ],
+      "hallazgos": [
+        {
+          "cita": "Diez piezas de esa lista",
+          "regla": "RD-44",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "Un conteo de cosas del negocio va en letra; el mismo conjunto aparece como «Los 10 componentes» en otro párrafo, con otro estilo.",
+          "sugerencia_minima": "Escribir el conteo en cifra, igual que en el resto del documento."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-020",
+      "reglas_aplicables": [
+        "RD-16",
+        "RD-27"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-16",
+          "cita": "la carcasa que une la barra lateral, la barra superior y las pestañas"
+        },
+        {
+          "regla": "RD-27",
+          "cita": "Viene preconfigurado para que todo quede conectado"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-27"
+      ],
+      "hallazgos": [
+        {
+          "cita": "la carcasa que une la barra lateral, la barra superior y las pestañas, con espacios propios para el título y para el contenedor de módulos",
+          "regla": "RD-16",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "Una oración de 47 palabras junta qué une, qué espacios tiene y dónde se muestran las listas; cuesta seguirla.",
+          "sugerencia_minima": "Dividir en oraciones: qué une y qué espacios ofrece."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-021",
+      "reglas_aplicables": [
+        "RD-19",
+        "RD-06"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-19",
+          "cita": "NebulaGanttChart (diagrama de Gantt con dependencias y arrastre)"
+        },
+        {
+          "regla": "RD-06",
+          "cita": "(agenda de recursos por día o semana)"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [],
+      "hallazgos": [
+        {
+          "cita": "NebulaGanttChart (diagrama de Gantt con dependencias y arrastre), NebulaResourceScheduler (agenda de recursos por día o semana)",
+          "regla": "RD-19",
+          "severidad": "menor",
+          "confianza": 0.75,
+          "explicacion": "Diez elementos largos, cada uno con su explicación, comprimidos en una sola oración de 80 palabras.",
+          "sugerencia_minima": "Pasar la enumeración a lista de diez elementos."
+        },
+        {
+          "cita": "(agenda de recursos por día o semana)",
+          "regla": "RD-06",
+          "severidad": "menor",
+          "confianza": 0.8,
+          "explicacion": "El párrafo acumula diez paréntesis de aclaración, uno por componente.",
+          "sugerencia_minima": "Pasar las aclaraciones a una lista con una línea por componente."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-022",
+      "reglas_aplicables": [
+        "RD-16",
+        "RD-37"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-16",
+          "cita": "NebulaPrintView, vista de impresión con hoja de estilo propia"
+        },
+        {
+          "regla": "RD-37",
+          "cita": "que llama a imprimir del navegador"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-16",
+        "RD-37"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-023",
+      "reglas_aplicables": [
+        "RD-19",
+        "RD-09"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-19",
+          "cita": "el checklist obligatorio, el catálogo de sub-estados, las guías y manuales públicos"
+        },
+        {
+          "regla": "RD-09",
+          "cita": "la adopción de los nuevos componentes por la demo"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-09"
+      ],
+      "hallazgos": [
+        {
+          "cita": "el checklist obligatorio, el catálogo de sub-estados, las guías y manuales públicos, los formatos regionales",
+          "regla": "RD-19",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "Once elementos de naturaleza distinta (documentos, capacidades y capturas) en una sola oración de 50 palabras; el lector no puede ubicar cada uno.",
+          "sugerencia_minima": "Pasar la enumeración a lista, agrupada por tipo de trabajo."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-024",
+      "reglas_aplicables": [
+        "RD-48",
+        "RD-13"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-48",
+          "cita": "la librería es solo el sistema de diseño; el generador vive en otro repositorio"
+        },
+        {
+          "regla": "RD-13",
+          "cita": "Los dos paquetes son @nebula/tokens y @nebula/ui"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-48",
+        "RD-13"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-025",
+      "reglas_aplicables": [
+        "RD-07",
+        "RD-14"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-07",
+          "cita": "Es una decisión del solicitante para esa versión"
+        },
+        {
+          "regla": "RD-14",
+          "cita": "(RTL)"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-07",
+        "RD-14"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-026",
+      "reglas_aplicables": [
+        "RD-03",
+        "RD-37"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-03",
+          "cita": "el generador vive en otro repositorio"
+        },
+        {
+          "regla": "RD-37",
+          "cita": "La librería es agnóstica del dominio"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [],
+      "hallazgos": [
+        {
+          "cita": "La librería es agnóstica del dominio y el generador vive en otro repositorio",
+          "regla": "RD-03",
+          "severidad": "menor",
+          "confianza": 0.6,
+          "explicacion": "La misma afirmación sobre el generador en otro repositorio ya está en el alcance y en la sección 1. Lectura alternativa: aquí funciona como justificación de la exclusión.",
+          "sugerencia_minima": "Remitir a la sección 5 en lugar de repetir la afirmación.",
+          "refiere_a": [
+            "P-024"
+          ]
+        },
+        {
+          "cita": "La librería es agnóstica del dominio",
+          "regla": "RD-37",
+          "severidad": "menor",
+          "confianza": 0.5,
+          "explicacion": "«Agnóstica del dominio» es jerga que solo se explica más adelante, en la sección 9.",
+          "sugerencia_minima": "Explicar el término en su primer uso o remitir a la sección 9."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-027",
+      "reglas_aplicables": [
+        "RD-21",
+        "RD-17"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-21",
+          "cita": "distorsiones costosas"
+        },
+        {
+          "regla": "RD-17",
+          "cita": "que la constitución del proyecto excluye por rendimiento y legibilidad"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-21",
+        "RD-17"
+      ],
+      "hallazgos": [],
+      "observaciones": [
+        "«costosas» no tiene medida, pero el motivo declarado (rendimiento y legibilidad) lo acota (sospecha menor a 0.5)."
+      ],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-028",
+      "reglas_aplicables": [
+        "RD-36"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-36",
+          "cita": "porque Nébula tiene identidad propia"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-36"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-029",
+      "reglas_aplicables": [
+        "RD-48",
+        "RD-38"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-48",
+          "cita": "(«lo regresamos a 4»); los estados que no caben"
+        },
+        {
+          "regla": "RD-38",
+          "cita": "«lo regresamos a 4»"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-38"
+      ],
+      "hallazgos": [
+        {
+          "cita": "El solicitante lo revirtió («lo regresamos a 4»); los estados que no caben en los cuatro tonos se resuelven con sub-estados",
+          "regla": "RD-48",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "El punto y coma une dos cláusulas con sujeto y tema distintos (la reversión y la solución alterna). Lectura alternativa: la segunda explica la consecuencia de la primera.",
+          "sugerencia_minima": "Separar con punto."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-030",
+      "reglas_aplicables": [
+        "RD-14"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-14",
+          "cita": "el mínimo de WCAG 2.2"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [],
+      "hallazgos": [
+        {
+          "cita": "el mínimo de WCAG 2.2",
+          "regla": "RD-14",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "«WCAG» se usa sin desarrollo en este párrafo; el desarrollo aparece más adelante. Puede estar definida en el glosario, que no se consultó.",
+          "sugerencia_minima": "Desarrollar la sigla en su primera mención o confirmar que está en el glosario."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-031",
+      "reglas_aplicables": [
+        "RD-10",
+        "RD-36"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-10",
+          "cita": "porque son específicos de ella"
+        },
+        {
+          "regla": "RD-36",
+          "cita": "porque son específicos de ella"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-10",
+        "RD-36"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-032",
+      "reglas_aplicables": [
+        "RD-45",
+        "RD-33",
+        "RD-11"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-45",
+          "cita": "Así se trabaja hoy"
+        },
+        {
+          "regla": "RD-33",
+          "cita": "según lo cuenta el solicitante"
+        },
+        {
+          "regla": "RD-11",
+          "cita": "Así se trabaja hoy"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-45",
+        "RD-33",
+        "RD-11"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-033",
+      "reglas_aplicables": [
+        "RD-20"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-20",
+          "cita": "un componente nuevo o un cambio en uno existente"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-20"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-034",
+      "reglas_aplicables": [
+        "RD-34",
+        "RD-02"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-34",
+          "cita": "sin nombre definido"
+        },
+        {
+          "regla": "RD-02",
+          "cita": "un programador, el encargado de turno"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-02"
+      ],
+      "hallazgos": [
+        {
+          "cita": "sin nombre definido",
+          "regla": "RD-34",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "La misma laguna ya se dice en la sección 4; repetirla en otro párrafo la convierte en ruido.",
+          "sugerencia_minima": "Omitirla y dejarla en el anexo."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-035",
+      "reglas_aplicables": [
+        "RD-24",
+        "RD-21",
+        "RD-31"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-24",
+          "cita": "nadie sabe qué hace cada componente al 100 %"
+        },
+        {
+          "regla": "RD-21",
+          "cita": "a veces el programador crea uno nuevo"
+        },
+        {
+          "regla": "RD-31",
+          "cita": "que seguramente hacen lo mismo"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-31"
+      ],
+      "hallazgos": [
+        {
+          "cita": "nadie sabe qué hace cada componente al 100 %",
+          "regla": "RD-24",
+          "severidad": "menor",
+          "confianza": 0.6,
+          "explicacion": "Afirma una totalidad («nadie», «al 100 %») que el texto no puede acreditar.",
+          "sugerencia_minima": "Atribuir la afirmación al solicitante o quitar el absoluto."
+        },
+        {
+          "cita": "En casos exagerados hay hasta 4 campos de texto",
+          "regla": "RD-21",
+          "severidad": "menor",
+          "confianza": 0.6,
+          "explicacion": "«A veces» y «casos exagerados» son valoraciones sin frecuencia; el lector no sabe qué tan común es.",
+          "sugerencia_minima": "Dar la frecuencia si consta o atribuirla al solicitante."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-036",
+      "reglas_aplicables": [
+        "RD-48",
+        "RD-07",
+        "RD-14"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-48",
+          "cita": "El ADR es el proceso formal; la práctica habitual descrita es duplicar componentes"
+        },
+        {
+          "regla": "RD-07",
+          "cita": "se resuelve con un ADR que el solicitante aprueba"
+        },
+        {
+          "regla": "RD-14",
+          "cita": "se resuelve con un ADR"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-48",
+        "RD-07",
+        "RD-14"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-037",
+      "reglas_aplicables": [
+        "RD-03"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-03",
+          "cita": "La barra lateral, las pestañas, la barra superior y la tabla viven en la demo y no en la librería"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [],
+      "hallazgos": [
+        {
+          "cita": "La barra lateral, las pestañas, la barra superior y la tabla viven en la demo y no en la librería",
+          "regla": "RD-03",
+          "severidad": "menor",
+          "confianza": 0.8,
+          "explicacion": "Misma afirmación, mismo sujeto y misma acción que la sección 1; repite la información sin añadir dato.",
+          "sugerencia_minima": "Remitir a la sección 1 en vez de repetirla.",
+          "refiere_a": [
+            "P-002"
+          ]
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-038",
+      "reglas_aplicables": [
+        "RD-07"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-07",
+          "cita": "Se verifica con revisiones automáticas en el equipo local"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [],
+      "hallazgos": [
+        {
+          "cita": "Se verifica con revisiones automáticas en el equipo local",
+          "regla": "RD-07",
+          "severidad": "menor",
+          "confianza": 0.5,
+          "explicacion": "No se dice quién verifica ni quién ejecuta las revisiones. Lectura alternativa: el actor es irrelevante porque las ejecuta una herramienta.",
+          "sugerencia_minima": "Nombrar quién ejecuta las revisiones o dejar la forma impersonal."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-039",
+      "reglas_aplicables": [
+        "RD-07",
+        "RD-28"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-07",
+          "cita": "Se valida visualmente en la vista de catálogo de la demo"
+        },
+        {
+          "regla": "RD-28",
+          "cita": "No hay catálogo documental, capturas automáticas ni declaración del impacto"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-28"
+      ],
+      "hallazgos": [
+        {
+          "cita": "Se valida visualmente en la vista de catálogo de la demo",
+          "regla": "RD-07",
+          "severidad": "menor",
+          "confianza": 0.5,
+          "explicacion": "No se dice quién valida. Lectura alternativa: el actor es obvio (el programador de turno) o irrelevante.",
+          "sugerencia_minima": "Nombrar quién valida o decir que no consta."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-040",
+      "reglas_aplicables": [
+        "RD-29",
+        "RD-07"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-29",
+          "cita": "todavía no se publican en npm"
+        },
+        {
+          "regla": "RD-07",
+          "cita": "todavía no se publican en npm"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-29",
+        "RD-07"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-041",
+      "reglas_aplicables": [
+        "RD-27",
+        "RD-48",
+        "RD-10"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-27",
+          "cita": "Este proceso es una propuesta"
+        },
+        {
+          "regla": "RD-48",
+          "cita": "confirmadas por el solicitante; no existe todavía"
+        },
+        {
+          "regla": "RD-10",
+          "cita": "Las reglas que lo gobiernan"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-27",
+        "RD-48",
+        "RD-10"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-042",
+      "reglas_aplicables": [
+        "RD-21",
+        "RD-05"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-21",
+          "cita": "varios componentes avanzan en paralelo"
+        },
+        {
+          "regla": "RD-05",
+          "cita": "Para ordenar el trabajo"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-05"
+      ],
+      "hallazgos": [
+        {
+          "cita": "varios componentes avanzan en paralelo",
+          "regla": "RD-21",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "«Varios» no dice cuántos componentes avanzan a la vez; el lector no puede dimensionar el paralelismo.",
+          "sugerencia_minima": "Dar la cifra si consta o quitar el cuantificador."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-043",
+      "reglas_aplicables": [
+        "RD-48",
+        "RD-21",
+        "RD-10"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-48",
+          "cita": "sigue el camino del ADR aprobado; por ejemplo, el ADR 0018"
+        },
+        {
+          "regla": "RD-21",
+          "cita": "con métricas generales"
+        },
+        {
+          "regla": "RD-10",
+          "cita": "Así no hace falta un ADR por componente"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-48",
+        "RD-21",
+        "RD-10"
+      ],
+      "hallazgos": [],
+      "observaciones": [
+        "«métricas generales» es vago, pero el checklist es el producto que define cada métrica (sospecha menor a 0.5)."
+      ],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-044",
+      "reglas_aplicables": [
+        "RD-13",
+        "RD-28"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-13",
+          "cita": "El equipo de desarrollo lo nombra"
+        },
+        {
+          "regla": "RD-28",
+          "cita": "sin conocer ningún dominio de negocio"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-13",
+        "RD-28"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-045",
+      "reglas_aplicables": [
+        "RD-10",
+        "RD-27",
+        "RD-20"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-10",
+          "cita": "La aplicación que lo usa envía"
+        },
+        {
+          "regla": "RD-27",
+          "cita": "solo muestra estados y avisa con eventos"
+        },
+        {
+          "regla": "RD-20",
+          "cita": "Si el componente maneja envío o guardado"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-10",
+        "RD-27",
+        "RD-20"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-046",
+      "reglas_aplicables": [
+        "RD-14",
+        "RD-16",
+        "RD-10"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-14",
+          "cita": "con Playwright"
+        },
+        {
+          "regla": "RD-16",
+          "cita": "Luego lo documenta en Histoire"
+        },
+        {
+          "regla": "RD-10",
+          "cita": "Luego lo documenta"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-14",
+        "RD-16",
+        "RD-10"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-047",
+      "reglas_aplicables": [
+        "RD-03",
+        "RD-38"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-03",
+          "cita": "«El desarrollador» ejecuta la auditoría automática y manual antes de cada versión"
+        },
+        {
+          "regla": "RD-38",
+          "cita": "«El desarrollador»"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-38"
+      ],
+      "hallazgos": [
+        {
+          "cita": "«El desarrollador» ejecuta la auditoría automática y manual antes de cada versión",
+          "regla": "RD-03",
+          "severidad": "menor",
+          "confianza": 0.5,
+          "explicacion": "Misma afirmación que en la sección 4 y que en la regla de accesibilidad; aparece completa en tres párrafos. Lectura alternativa: la plantilla pide el paso del proceso aunque el rol ya esté descrito.",
+          "sugerencia_minima": "Remitir a la sección 4 o a la sección 9.",
+          "refiere_a": [
+            "P-010"
+          ]
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-048",
+      "reglas_aplicables": [
+        "RD-48",
+        "RD-37"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-48",
+          "cita": "declaración del impacto del cambio; con los Changesets se genera el registro de cambios"
+        },
+        {
+          "regla": "RD-37",
+          "cita": "con commit convencional y un Changeset"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [],
+      "hallazgos": [
+        {
+          "cita": "declaración del impacto del cambio; con los Changesets se genera el registro de cambios",
+          "regla": "RD-48",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "El punto y coma une la definición del Changeset con otra idea (cómo se genera el registro de cambios), de tema distinto.",
+          "sugerencia_minima": "Separar con punto."
+        },
+        {
+          "cita": "con commit convencional y un Changeset",
+          "regla": "RD-37",
+          "severidad": "menor",
+          "confianza": 0.5,
+          "explicacion": "«Commit convencional» es término técnico sin explicar, a diferencia de «Changeset» y «pull request». Puede estar en el glosario.",
+          "sugerencia_minima": "Explicar el término o confirmar que está en el glosario."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-049",
+      "reglas_aplicables": [
+        "RD-14",
+        "RD-37",
+        "RD-07"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-14",
+          "cita": "con licencia MIT"
+        },
+        {
+          "regla": "RD-37",
+          "cita": "con versionado semántico"
+        },
+        {
+          "regla": "RD-07",
+          "cita": "CI publica @nebula/tokens y @nebula/ui"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-14",
+        "RD-37",
+        "RD-07"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": [
+        "Si «MIT», «CI» y «npm» están definidos en el glosario del expediente."
+      ]
+    },
+    {
+      "parrafo_id": "P-050",
+      "reglas_aplicables": [
+        "RD-24",
+        "RD-37",
+        "RD-10"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-24",
+          "cita": "permiten a cualquier persona armar componentes"
+        },
+        {
+          "regla": "RD-37",
+          "cita": "usa los nuevos componentes sin alias"
+        },
+        {
+          "regla": "RD-10",
+          "cita": "elimina sus copias locales"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-24",
+        "RD-37",
+        "RD-10"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-051",
+      "reglas_aplicables": [
+        "RD-11",
+        "RD-10"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-11",
+          "cita": "se verifica en otro plan"
+        },
+        {
+          "regla": "RD-10",
+          "cita": "Su consumo real"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-10"
+      ],
+      "hallazgos": [
+        {
+          "cita": "se verifica en otro plan",
+          "regla": "RD-11",
+          "severidad": "mayor",
+          "confianza": 0.6,
+          "explicacion": "«Otro plan» no se identifica y el párrafo no se entiende solo: no se sabe qué plan ni quién verifica. Lectura alternativa: el plan es conocido por el lector del expediente.",
+          "sugerencia_minima": "Identificar el plan con un nombre o ID estable."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": [
+        "Cuál es el otro plan donde se verifica el consumo real."
+      ]
+    },
+    {
+      "parrafo_id": "P-052",
+      "reglas_aplicables": [
+        "RD-07",
+        "RD-27",
+        "RD-16"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-07",
+          "cita": "se aprueban sus capturas"
+        },
+        {
+          "regla": "RD-27",
+          "cita": "Pasa el checklist, cumple 80 % de cobertura"
+        },
+        {
+          "regla": "RD-16",
+          "cita": "Pasa el checklist, cumple 80 % de cobertura y 60 % de mutación y se aprueban sus capturas"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-27",
+        "RD-16"
+      ],
+      "hallazgos": [
+        {
+          "cita": "se aprueban sus capturas",
+          "regla": "RD-07",
+          "severidad": "menor",
+          "confianza": 0.5,
+          "explicacion": "No se dice quién aprueba las capturas. Lectura alternativa: el actor se deduce del proceso de la sección 8.",
+          "sugerencia_minima": "Nombrar quién aprueba las capturas."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-053",
+      "reglas_aplicables": [
+        "RD-48",
+        "RD-03",
+        "RD-45"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-48",
+          "cita": "sustituye al criterio informal de cada programador; la carcasa y la tabla pasan de la demo a la librería"
+        },
+        {
+          "regla": "RD-03",
+          "cita": "DESIGN.md solo se enmienda tras un ADR aprobado por el solicitante"
+        },
+        {
+          "regla": "RD-45",
+          "cita": "Cambia respecto de hoy"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-45"
+      ],
+      "hallazgos": [
+        {
+          "cita": "sustituye al criterio informal de cada programador; la carcasa y la tabla pasan de la demo a la librería; los nombres llevan prefijo Nebula",
+          "regla": "RD-48",
+          "severidad": "menor",
+          "confianza": 0.65,
+          "explicacion": "Tres puntos y coma encadenan cambios de sujetos distintos en una oración de 39 palabras; es una lista comprimida.",
+          "sugerencia_minima": "Pasar los cambios a lista o separarlos con punto."
+        },
+        {
+          "cita": "DESIGN.md solo se enmienda tras un ADR aprobado por el solicitante",
+          "regla": "RD-03",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "Misma regla que en el proceso actual y en las reglas de negocio.",
+          "sugerencia_minima": "Remitir a la sección 9 en vez de repetir la regla.",
+          "refiere_a": [
+            "P-036"
+          ]
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-054",
+      "reglas_aplicables": [
+        "RD-07",
+        "RD-06",
+        "RD-16",
+        "RD-03",
+        "RD-24"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-07",
+          "cita": "se escribe un ADR y el solicitante lo aprueba"
+        },
+        {
+          "regla": "RD-06",
+          "cita": "(densidad, cifras, estados, iconografía, widgets en modo de edición y paleta de comandos)"
+        },
+        {
+          "regla": "RD-16",
+          "cita": "Sin aprobación no se enmienda, y la implementación nunca modifica DESIGN.md para justificarse"
+        },
+        {
+          "regla": "RD-03",
+          "cita": "se escribe un ADR y el solicitante lo aprueba; solo entonces se enmienda DESIGN.md"
+        },
+        {
+          "regla": "RD-24",
+          "cita": "la implementación nunca modifica DESIGN.md"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-24"
+      ],
+      "hallazgos": [
+        {
+          "cita": "se escribe un ADR y el solicitante lo aprueba",
+          "regla": "RD-07",
+          "severidad": "mayor",
+          "confianza": 0.65,
+          "explicacion": "Se nombra quién aprueba pero no quién escribe el ADR ni quién enmienda DESIGN.md; la obligación no se puede asignar.",
+          "sugerencia_minima": "Nombrar quién escribe el ADR y quién enmienda DESIGN.md."
+        },
+        {
+          "cita": "(densidad, cifras, estados, iconografía, widgets en modo de edición y paleta de comandos)",
+          "regla": "RD-06",
+          "severidad": "menor",
+          "confianza": 0.75,
+          "explicacion": "Paréntesis de 13 palabras que esconde la lista de enmiendas del ejemplo.",
+          "sugerencia_minima": "Pasar la lista a oración propia o quitarla."
+        },
+        {
+          "cita": "Sin aprobación no se enmienda, y la implementación nunca modifica DESIGN.md para justificarse",
+          "regla": "RD-16",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "Junta tres ideas (sin aprobación no se enmienda, la implementación no modifica, las ambigüedades se anotan) en una oración.",
+          "sugerencia_minima": "Separar en oraciones."
+        },
+        {
+          "cita": "se escribe un ADR y el solicitante lo aprueba; solo entonces se enmienda DESIGN.md",
+          "regla": "RD-03",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "Misma regla que en el proceso actual y en el propuesto; aparece completa en varios párrafos.",
+          "sugerencia_minima": "Dejar la regla aquí y remitir a ella desde las secciones 7 y 8.",
+          "refiere_a": [
+            "P-036"
+          ]
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-055",
+      "reglas_aplicables": [
+        "RD-26",
+        "RD-10",
+        "RD-07"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-26",
+          "cita": "Todo componente debe pasar el checklist obligatorio"
+        },
+        {
+          "regla": "RD-10",
+          "cita": "Un componente que no lo pase no se acepta"
+        },
+        {
+          "regla": "RD-07",
+          "cita": "la decisión no se discute caso por caso"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-26",
+        "RD-10",
+        "RD-07"
+      ],
+      "hallazgos": [],
+      "observaciones": [
+        "«debe» y «puede» se usan con sentido distinto (obligación frente a permiso); no hay mezcla."
+      ],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-056",
+      "reglas_aplicables": [
+        "RD-43",
+        "RD-16",
+        "RD-21",
+        "RD-20"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-43",
+          "cita": "del constructor de consultas, están aprobados"
+        },
+        {
+          "regla": "RD-16",
+          "cita": "están aprobados como decisión visual y quedan sujetos al checklist obligatorio"
+        },
+        {
+          "regla": "RD-21",
+          "cita": "según buenas prácticas de código y accesibilidad"
+        },
+        {
+          "regla": "RD-20",
+          "cita": "los grupos Y/O anidados"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [],
+      "hallazgos": [
+        {
+          "cita": "del constructor de consultas, están aprobados",
+          "regla": "RD-43",
+          "severidad": "menor",
+          "confianza": 0.7,
+          "explicacion": "Coma entre un sujeto largo y su verbo.",
+          "sugerencia_minima": "Quitar la coma entre sujeto y verbo."
+        },
+        {
+          "cita": "están aprobados como decisión visual y quedan sujetos al checklist obligatorio",
+          "regla": "RD-16",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "Dos afirmaciones independientes tras un sujeto largo con comas internas; cuesta ver el sujeto.",
+          "sugerencia_minima": "Separar en dos oraciones."
+        },
+        {
+          "cita": "según buenas prácticas de código y accesibilidad",
+          "regla": "RD-21",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "«Buenas prácticas» sin referencia verificable; el lector no sabe con qué criterio se proponen las reglas.",
+          "sugerencia_minima": "Citar el criterio o norma que se usa."
+        },
+        {
+          "cita": "los grupos Y/O anidados",
+          "regla": "RD-20",
+          "severidad": "mayor",
+          "confianza": 0.5,
+          "explicacion": "La barra «Y/O» puede leerse como inclusivo o exclusivo. Lectura alternativa: nombra los grupos lógicos Y y O del constructor, término fijo.",
+          "sugerencia_minima": "Escribir «grupos Y y grupos O» o definir el término."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-057",
+      "reglas_aplicables": [
+        "RD-03",
+        "RD-14"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-03",
+          "cita": "Todo componente lleva el prefijo Nebula en lugar de la N inicial y el resto del nombre en inglés"
+        },
+        {
+          "regla": "RD-14",
+          "cita": "(NavNode, TabStrip y AppTopbar)"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-14"
+      ],
+      "hallazgos": [
+        {
+          "cita": "Todo componente lleva el prefijo Nebula en lugar de la N inicial y el resto del nombre en inglés",
+          "regla": "RD-03",
+          "severidad": "mayor",
+          "confianza": 0.5,
+          "explicacion": "La misma regla de nombres está en el objetivo, el alcance y el proceso. Lectura alternativa: aquí es la sección de reglas, donde debe residir, y la plantilla repite por trazabilidad.",
+          "sugerencia_minima": "Dejar la regla aquí y remitir a ella desde las otras secciones.",
+          "refiere_a": [
+            "P-016"
+          ]
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-058",
+      "reglas_aplicables": [
+        "RD-10",
+        "RD-24",
+        "RD-38",
+        "RD-07"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-10",
+          "cita": "y este a uno de los cuatro tonos"
+        },
+        {
+          "regla": "RD-24",
+          "cita": "nunca trae un color nuevo"
+        },
+        {
+          "regla": "RD-38",
+          "cita": "«borrador» es información y «cancelado» es error"
+        },
+        {
+          "regla": "RD-07",
+          "cita": "ese estado se asigna a un sub-estado"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-24",
+        "RD-38",
+        "RD-07"
+      ],
+      "hallazgos": [
+        {
+          "cita": "y este a uno de los cuatro tonos",
+          "regla": "RD-10",
+          "severidad": "menor",
+          "confianza": 0.5,
+          "explicacion": "«Este» puede ser el sub-estado o el estado de negocio; el contexto sugiere el sub-estado.",
+          "sugerencia_minima": "Repetir «el sub-estado» en lugar del pronombre."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-059",
+      "reglas_aplicables": [
+        "RD-21",
+        "RD-07",
+        "RD-26"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-21",
+          "cita": "Una columna de importes mal alineada"
+        },
+        {
+          "regla": "RD-07",
+          "cita": "se usan números de ancho uniforme"
+        },
+        {
+          "regla": "RD-26",
+          "cita": "es un defecto"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-07",
+        "RD-26"
+      ],
+      "hallazgos": [
+        {
+          "cita": "Una columna de importes mal alineada",
+          "regla": "RD-21",
+          "severidad": "menor",
+          "confianza": 0.5,
+          "explicacion": "«Mal alineada» no define cuándo una columna está bien o mal alineada. Lectura alternativa: la regla anterior (alinear a la derecha) lo define.",
+          "sugerencia_minima": "Decir qué es mal alineada: no alineada a la derecha."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-060",
+      "reglas_aplicables": [
+        "RD-26",
+        "RD-10"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-26",
+          "cita": "debe funcionar en densidad cómoda"
+        },
+        {
+          "regla": "RD-10",
+          "cita": "Un componente que no soporte ambos"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-26",
+        "RD-10"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-061",
+      "reglas_aplicables": [
+        "RD-25",
+        "RD-06",
+        "RD-10"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-25",
+          "cita": "al menos 24×24 px CSS"
+        },
+        {
+          "regla": "RD-06",
+          "cita": "(WCAG 2.2, criterio 2.5.8, nivel AA)"
+        },
+        {
+          "regla": "RD-10",
+          "cita": "la excepción por espaciado que la misma pauta prevé"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-25",
+        "RD-06",
+        "RD-10"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-062",
+      "reglas_aplicables": [
+        "RD-20",
+        "RD-21"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-20",
+          "cita": "en ventanas o contenedores pequeños se muestra a pantalla completa o, en contenedores pequeños"
+        },
+        {
+          "regla": "RD-21",
+          "cita": "contenedores pequeños"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [],
+      "hallazgos": [
+        {
+          "cita": "lo que no quepa en ventanas o contenedores pequeños se muestra a pantalla completa o, en contenedores pequeños, en una ventana emergente",
+          "regla": "RD-20",
+          "severidad": "mayor",
+          "confianza": 0.65,
+          "explicacion": "«O» aparece dos veces y «contenedores pequeños» está en la condición y en la excepción; no queda claro cuándo se usa pantalla completa y cuándo ventana emergente.",
+          "sugerencia_minima": "Separar los dos casos con condiciones que no se solapen."
+        },
+        {
+          "cita": "contenedores pequeños",
+          "regla": "RD-21",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "«Pequeños» no tiene umbral; el lector no puede decidir cuándo aplica.",
+          "sugerencia_minima": "Dar el tamaño o definir «pequeño»."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-063",
+      "reglas_aplicables": [
+        "RD-37",
+        "RD-48",
+        "RD-24"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-37",
+          "cita": "un diccionario inyectable"
+        },
+        {
+          "regla": "RD-48",
+          "cita": "queda fijo en un idioma; los textos del dominio los aporta el generador"
+        },
+        {
+          "regla": "RD-24",
+          "cita": "Ningún texto interno queda fijo en un idioma"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-48",
+        "RD-24"
+      ],
+      "hallazgos": [
+        {
+          "cita": "un diccionario inyectable",
+          "regla": "RD-37",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "«Inyectable» es jerga técnica sin explicar para un lector de negocio.",
+          "sugerencia_minima": "Explicar el término o usar uno común."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-064",
+      "reglas_aplicables": [
+        "RD-24",
+        "RD-10",
+        "RD-26"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-24",
+          "cita": "aplicables a todos los componentes que tienen una diferencia por país"
+        },
+        {
+          "regla": "RD-10",
+          "cita": "o mediante un comando que lo precargue"
+        },
+        {
+          "regla": "RD-26",
+          "cita": "Quien use la librería puede añadir su propio formato"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-24",
+        "RD-10",
+        "RD-26"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-065",
+      "reglas_aplicables": [
+        "RD-02",
+        "RD-03",
+        "RD-14"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-02",
+          "cita": "esa exigencia es obligatoria y no una preferencia"
+        },
+        {
+          "regla": "RD-03",
+          "cita": "«El desarrollador» la comprueba con auditoría automática y revisión manual antes de cada versión"
+        },
+        {
+          "regla": "RD-14",
+          "cita": "WCAG 2.2 nivel AA"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-03",
+        "RD-14"
+      ],
+      "hallazgos": [
+        {
+          "cita": "esa exigencia es obligatoria y no una preferencia",
+          "regla": "RD-02",
+          "severidad": "menor",
+          "confianza": 0.6,
+          "explicacion": "Repite con otras palabras lo que ya dice «se acepta solo si cumple»; la oración no aporta dato nuevo.",
+          "sugerencia_minima": "Quitar la oración."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-066",
+      "reglas_aplicables": [
+        "RD-19",
+        "RD-23",
+        "RD-24"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-19",
+          "cita": "solo con pruebas, todos sus estados (reposo, hover, presionado, foco, deshabilitado y, si aplica, carga), versión clara y oscura"
+        },
+        {
+          "regla": "RD-23",
+          "cita": "y, si aplica, carga"
+        },
+        {
+          "regla": "RD-24",
+          "cita": "se exige en todos los componentes"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-24"
+      ],
+      "hallazgos": [
+        {
+          "cita": "solo con pruebas, todos sus estados (reposo, hover, presionado, foco, deshabilitado y, si aplica, carga), versión clara y oscura",
+          "regla": "RD-19",
+          "severidad": "menor",
+          "confianza": 0.7,
+          "explicacion": "Diez condiciones de naturaleza distinta en una sola oración de 47 palabras; quien verifica no puede ubicar cada una.",
+          "sugerencia_minima": "Pasar las condiciones a lista."
+        },
+        {
+          "cita": "y, si aplica, carga",
+          "regla": "RD-23",
+          "severidad": "mayor",
+          "confianza": 0.65,
+          "explicacion": "«Si aplica» vuelve opcional el estado de carga sin decir quién decide ni cuándo.",
+          "sugerencia_minima": "Decir cuándo aplica el estado de carga y quién lo decide."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-067",
+      "reglas_aplicables": [
+        "RD-21",
+        "RD-25",
+        "RD-48",
+        "RD-10"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-21",
+          "cita": "la línea base sube gradualmente"
+        },
+        {
+          "regla": "RD-25",
+          "cita": "Mientras la línea base sea baja"
+        },
+        {
+          "regla": "RD-48",
+          "cita": "código antiguo; la línea base sube gradualmente"
+        },
+        {
+          "regla": "RD-10",
+          "cita": "cuando lo permita"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-48"
+      ],
+      "hallazgos": [
+        {
+          "cita": "la línea base sube gradualmente y el bloqueo se activa cuando lo permita",
+          "regla": "RD-21",
+          "severidad": "mayor",
+          "confianza": 0.7,
+          "explicacion": "«Gradualmente» y «cuando lo permita» no dicen cuánto ni cuándo; el lector no sabe cuándo empieza a bloquear.",
+          "sugerencia_minima": "Dar el umbral o la condición de activación, o decir que no consta."
+        },
+        {
+          "cita": "Mientras la línea base sea baja",
+          "regla": "RD-25",
+          "severidad": "menor",
+          "confianza": 0.6,
+          "explicacion": "«Baja» no tiene valor ni evento de fin; el plazo del régimen transitorio queda sin frontera.",
+          "sugerencia_minima": "Dar el valor que se considera bajo, o decir que no consta."
+        },
+        {
+          "cita": "cuando lo permita",
+          "regla": "RD-10",
+          "severidad": "menor",
+          "confianza": 0.5,
+          "explicacion": "«Lo» no tiene antecedente claro: ¿la línea base, el equipo o el solicitante permite el bloqueo?",
+          "sugerencia_minima": "Nombrar quién o qué permite el bloqueo."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-068",
+      "reglas_aplicables": [
+        "RD-16",
+        "RD-25",
+        "RD-37"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-16",
+          "cita": "debe mantenerse en 60 kB de JavaScript y 10 kB de CSS comprimidos (gzip) como base, ampliables hasta 100 kB y 15 kB"
+        },
+        {
+          "regla": "RD-25",
+          "cita": "ampliables hasta 100 kB y 15 kB"
+        },
+        {
+          "regla": "RD-37",
+          "cita": "(gzip)"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-37"
+      ],
+      "hallazgos": [
+        {
+          "cita": "debe mantenerse en 60 kB de JavaScript y 10 kB de CSS comprimidos (gzip) como base, ampliables hasta 100 kB y 15 kB",
+          "regla": "RD-16",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "Una oración de 44 palabras junta el límite base, el límite ampliable y la referencia de fluidez.",
+          "sugerencia_minima": "Separar la base, la ampliación y la referencia de fluidez."
+        },
+        {
+          "cita": "ampliables hasta 100 kB y 15 kB",
+          "regla": "RD-25",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "No dice quién autoriza ampliar ni si el extremo cuenta.",
+          "sugerencia_minima": "Decir quién autoriza la ampliación y si 100 kB y 15 kB están dentro."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-069",
+      "reglas_aplicables": [
+        "RD-19",
+        "RD-49",
+        "RD-24"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-19",
+          "cita": "se envuelve, se viste con los tokens, vive dentro de @nebula/ui y se carga de forma diferida"
+        },
+        {
+          "regla": "RD-49",
+          "cita": "se viste con los tokens"
+        },
+        {
+          "regla": "RD-24",
+          "cita": "nunca arrastra el editor enriquecido"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-24"
+      ],
+      "hallazgos": [
+        {
+          "cita": "se envuelve, se viste con los tokens, vive dentro de @nebula/ui y se carga de forma diferida",
+          "regla": "RD-19",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "Cuatro acciones de forma distinta (tres pasivas y un verbo activo); el paralelismo se rompe.",
+          "sugerencia_minima": "Igualar la forma verbal o pasar a lista."
+        },
+        {
+          "cita": "se viste con los tokens",
+          "regla": "RD-49",
+          "severidad": "menor",
+          "confianza": 0.6,
+          "explicacion": "Metáfora que sustituye el hecho (aplicar los estilos de los tokens); un lector de negocio no la entiende al pie de la letra.",
+          "sugerencia_minima": "Decir en sentido literal qué se hace con los tokens."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-070",
+      "reglas_aplicables": [
+        "RD-16",
+        "RD-17",
+        "RD-37"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-16",
+          "cita": "pertenece a este repositorio, no conoce modelos de negocio ni metadatos, y se controla solo con props"
+        },
+        {
+          "regla": "RD-17",
+          "cita": "incluidos tabla, formulario y carcasa"
+        },
+        {
+          "regla": "RD-37",
+          "cita": "props (datos de entrada), slots (espacios de contenido) y servicios"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-17",
+        "RD-37"
+      ],
+      "hallazgos": [
+        {
+          "cita": "pertenece a este repositorio, no conoce modelos de negocio ni metadatos, y se controla solo con props",
+          "regla": "RD-16",
+          "severidad": "menor",
+          "confianza": 0.6,
+          "explicacion": "Tres afirmaciones independientes (pertenencia, ignorancia del negocio, control por props) en una oración con incisos.",
+          "sugerencia_minima": "Separar en tres oraciones."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-071",
+      "reglas_aplicables": [
+        "RD-03",
+        "RD-48",
+        "RD-02",
+        "RD-24"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-03",
+          "cita": "La aplicación que usa los componentes envía, guarda y persiste los datos"
+        },
+        {
+          "regla": "RD-48",
+          "cita": "avisan con eventos; sus funciones vienen activadas por defecto"
+        },
+        {
+          "regla": "RD-02",
+          "cita": "envía, guarda y persiste los datos"
+        },
+        {
+          "regla": "RD-24",
+          "cita": "Un componente nunca envía ni guarda por sí mismo"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-24"
+      ],
+      "hallazgos": [
+        {
+          "cita": "La aplicación que usa los componentes envía, guarda y persiste los datos",
+          "regla": "RD-03",
+          "severidad": "menor",
+          "confianza": 0.6,
+          "explicacion": "La misma afirmación está en el proceso propuesto y vuelve en las dependencias. Lectura alternativa: la plantilla repite la regla en cada sección.",
+          "sugerencia_minima": "Dejarla una vez y remitir desde las otras.",
+          "refiere_a": [
+            "P-045"
+          ]
+        },
+        {
+          "cita": "avisan con eventos; sus funciones vienen activadas por defecto y se pueden desactivar",
+          "regla": "RD-48",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "El punto y coma une dos ideas de tema distinto (qué hacen los componentes y cómo se configuran).",
+          "sugerencia_minima": "Separar con punto."
+        },
+        {
+          "cita": "envía, guarda y persiste los datos",
+          "regla": "RD-02",
+          "severidad": "menor",
+          "confianza": 0.5,
+          "explicacion": "«Guarda» y «persiste» dicen casi lo mismo. Lectura alternativa: «persistir» se usa como término técnico distinto de guardar.",
+          "sugerencia_minima": "Quitar uno de los dos verbos."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-072",
+      "reglas_aplicables": [
+        "RD-22",
+        "RD-21"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-22",
+          "cita": "aceptan más de cinco colores y más puntos"
+        },
+        {
+          "regla": "RD-21",
+          "cita": "totalmente personalizables"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [],
+      "hallazgos": [
+        {
+          "cita": "aceptan más de cinco colores y más puntos",
+          "regla": "RD-22",
+          "severidad": "menor",
+          "confianza": 0.7,
+          "explicacion": "«Más puntos» no da término de comparación ni valor.",
+          "sugerencia_minima": "Dar el número de puntos o quitar el comparativo."
+        },
+        {
+          "cita": "totalmente personalizables",
+          "regla": "RD-21",
+          "severidad": "mayor",
+          "confianza": 0.6,
+          "explicacion": "«Totalmente» es una valoración que no se puede comprobar. Lectura alternativa: la frase siguiente lo concreta.",
+          "sugerencia_minima": "Quitar «totalmente» y dejar lo que se acepta."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-073",
+      "reglas_aplicables": [
+        "RD-23",
+        "RD-40"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-23",
+          "cita": "donde aporte animación"
+        },
+        {
+          "regla": "RD-40",
+          "cita": "siguen funcionando"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-40"
+      ],
+      "hallazgos": [
+        {
+          "cita": "donde aporte animación",
+          "regla": "RD-23",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "«Donde aporte» deja sin decir quién decide dónde se integra la animación.",
+          "sugerencia_minima": "Decir quién decide dónde se integra."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-074",
+      "reglas_aplicables": [
+        "RD-13",
+        "RD-02",
+        "RD-20"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-13",
+          "cita": "Cada una de las 26 exportaciones existentes"
+        },
+        {
+          "regla": "RD-02",
+          "cita": "Mientras no los cumpla, tiene trabajo por hacer"
+        },
+        {
+          "regla": "RD-20",
+          "cita": "aunque ya exista y no maneje cifras o estados"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-20"
+      ],
+      "hallazgos": [
+        {
+          "cita": "Cada una de las 26 exportaciones existentes",
+          "regla": "RD-13",
+          "severidad": "mayor",
+          "confianza": 0.6,
+          "explicacion": "Los mismos 26 objetos se llaman «componentes existentes» en otros párrafos y aquí «exportaciones existentes» sin decir que son equivalentes.",
+          "sugerencia_minima": "Usar el mismo nombre en todo el documento."
+        },
+        {
+          "cita": "Mientras no los cumpla, tiene trabajo por hacer",
+          "regla": "RD-02",
+          "severidad": "menor",
+          "confianza": 0.6,
+          "explicacion": "Tautología: lo que no cumple los requisitos tiene trabajo pendiente; la oración no aporta dato.",
+          "sugerencia_minima": "Quitar la oración."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-075",
+      "reglas_aplicables": [
+        "RD-14",
+        "RD-48",
+        "RD-26"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-14",
+          "cita": "nombres de la API pública"
+        },
+        {
+          "regla": "RD-48",
+          "cita": "avisar al generador; la migración al prefijo Nebula es un cambio de nombres"
+        },
+        {
+          "regla": "RD-26",
+          "cita": "puede ir en un cambio menor (minor)"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-14",
+        "RD-48",
+        "RD-26"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-076",
+      "reglas_aplicables": [
+        "RD-36",
+        "RD-16",
+        "RD-10"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-36",
+          "cita": "porque main está protegida"
+        },
+        {
+          "regla": "RD-16",
+          "cita": "usa commits convencionales y un Changeset que declara su impacto, y entra a main por pull request"
+        },
+        {
+          "regla": "RD-10",
+          "cita": "que declara su impacto"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-36",
+        "RD-10"
+      ],
+      "hallazgos": [
+        {
+          "cita": "usa commits convencionales y un Changeset que declara su impacto, y entra a main por pull request con el pipeline en verde",
+          "regla": "RD-16",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "Dos afirmaciones independientes (cómo se registra el cambio y cómo entra a main) más una causa, en una sola oración.",
+          "sugerencia_minima": "Separar en oraciones."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-077",
+      "reglas_aplicables": [
+        "RD-07",
+        "RD-37"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-07",
+          "cita": "se elige otro nombre mediante un ADR antes de la primera publicación"
+        },
+        {
+          "regla": "RD-37",
+          "cita": "Si el scope @nebula está ocupado en npm"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-37"
+      ],
+      "hallazgos": [
+        {
+          "cita": "se elige otro nombre mediante un ADR antes de la primera publicación",
+          "regla": "RD-07",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "No se dice quién elige el nombre y escribe el ADR; sí se dice quién reserva el scope libre.",
+          "sugerencia_minima": "Nombrar quién elige el nombre y escribe el ADR."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-078",
+      "reglas_aplicables": [
+        "RD-07",
+        "RD-10"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-07",
+          "cita": "se rechaza en la versión 1 y no se construye"
+        },
+        {
+          "regla": "RD-10",
+          "cita": "no entran en esa exclusión"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-07",
+        "RD-10"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-079",
+      "reglas_aplicables": [
+        "RD-07",
+        "RD-10",
+        "RD-12"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-07",
+          "cita": "El solicitante debe verificar y reservar el scope"
+        },
+        {
+          "regla": "RD-10",
+          "cita": "Sin ese scope no se puede publicar con ese nombre"
+        },
+        {
+          "regla": "RD-12",
+          "cita": "Sin ese scope no se puede publicar"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-07",
+        "RD-10",
+        "RD-12"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-080",
+      "reglas_aplicables": [
+        "RD-26",
+        "RD-10",
+        "RD-25"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-26",
+          "cita": "El solicitante debe aprobar el checklist obligatorio"
+        },
+        {
+          "regla": "RD-10",
+          "cita": "Mientras no los apruebe"
+        },
+        {
+          "regla": "RD-25",
+          "cita": "Mientras no los apruebe"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-26",
+        "RD-10",
+        "RD-25"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-081",
+      "reglas_aplicables": [
+        "RD-03",
+        "RD-48"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-03",
+          "cita": "El solicitante debe aprobar cada publicación"
+        },
+        {
+          "regla": "RD-48",
+          "cita": "cada publicación; sin su aprobación, CI no publica"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-48"
+      ],
+      "hallazgos": [
+        {
+          "cita": "El solicitante debe aprobar cada publicación; sin su aprobación, CI no publica",
+          "regla": "RD-03",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "Misma regla que en las reglas de negocio (la publicación solo tras la aprobación del solicitante). Lectura alternativa: la plantilla pide listar la dependencia.",
+          "sugerencia_minima": "Remitir a la sección 9 en vez de repetir.",
+          "refiere_a": [
+            "P-076"
+          ]
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-082",
+      "reglas_aplicables": [
+        "RD-03",
+        "RD-07"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-03",
+          "cita": "Su consumo real se verifica en otro plan"
+        },
+        {
+          "regla": "RD-07",
+          "cita": "se verifica en otro plan"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-07"
+      ],
+      "hallazgos": [
+        {
+          "cita": "Su consumo real se verifica en otro plan",
+          "regla": "RD-03",
+          "severidad": "mayor",
+          "confianza": 0.65,
+          "explicacion": "La misma oración aparece en el proceso propuesto, en las dependencias y, con variación, en los criterios de éxito.",
+          "sugerencia_minima": "Decirlo una vez y remitir desde las demás.",
+          "refiere_a": [
+            "P-051"
+          ]
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-083",
+      "reglas_aplicables": [
+        "RD-03",
+        "RD-24"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-03",
+          "cita": "Cada aplicación que use los componentes debe encargarse de enviar, guardar y persistir sus datos"
+        },
+        {
+          "regla": "RD-24",
+          "cita": "Cada aplicación que use los componentes"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-24"
+      ],
+      "hallazgos": [
+        {
+          "cita": "Cada aplicación que use los componentes debe encargarse de enviar, guardar y persistir sus datos",
+          "regla": "RD-03",
+          "severidad": "mayor",
+          "confianza": 0.6,
+          "explicacion": "La misma regla aparece completa en tres párrafos (proceso, reglas y dependencias). Lectura alternativa: cada sección usa la regla con un propósito distinto.",
+          "sugerencia_minima": "Dejar la regla en un lugar y remitir.",
+          "refiere_a": [
+            "P-071"
+          ]
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-084",
+      "reglas_aplicables": [
+        "RD-03",
+        "RD-24",
+        "RD-31"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-03",
+          "cita": "Ninguna fuente los nombra; es una inferencia del asistente"
+        },
+        {
+          "regla": "RD-24",
+          "cita": "Ninguna fuente los nombra"
+        },
+        {
+          "regla": "RD-31",
+          "cita": "es una inferencia del asistente"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-24",
+        "RD-31"
+      ],
+      "hallazgos": [
+        {
+          "cita": "Ninguna fuente los nombra; es una inferencia del asistente",
+          "regla": "RD-03",
+          "severidad": "menor",
+          "confianza": 0.8,
+          "explicacion": "Repite casi palabra por palabra la sección 4 sobre los mismos usuarios.",
+          "sugerencia_minima": "Quitar la repetición o remitir a la sección 4.",
+          "refiere_a": [
+            "P-014"
+          ]
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-085",
+      "reglas_aplicables": [
+        "RD-03",
+        "RD-31"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-03",
+          "cita": "La revisión del código no ejecutó las pruebas y no pudo comprobarla"
+        },
+        {
+          "regla": "RD-31",
+          "cita": "es una declaración del solicitante"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-31"
+      ],
+      "hallazgos": [
+        {
+          "cita": "La revisión del código no ejecutó las pruebas y no pudo comprobarla",
+          "regla": "RD-03",
+          "severidad": "menor",
+          "confianza": 0.75,
+          "explicacion": "Repite lo ya dicho en la sección 2 sobre la línea base declarada.",
+          "sugerencia_minima": "Remitir a la sección 2."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-086",
+      "reglas_aplicables": [
+        "RD-28",
+        "RD-07",
+        "RD-10"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-28",
+          "cita": "que no figuran como desactivadas se suponen activas"
+        },
+        {
+          "regla": "RD-07",
+          "cita": "se suponen activas"
+        },
+        {
+          "regla": "RD-10",
+          "cita": "partió de esa suposición"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-07",
+        "RD-10"
+      ],
+      "hallazgos": [
+        {
+          "cita": "que no figuran como desactivadas se suponen activas",
+          "regla": "RD-28",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "«No figuran como desactivadas» es una negación sobre una negación implícita; obliga a releer. Lectura alternativa: es la forma natural de decir el supuesto.",
+          "sugerencia_minima": "Decir en afirmativo cuáles se suponen activas."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-087",
+      "reglas_aplicables": [
+        "RD-49",
+        "RD-31"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-49",
+          "cita": "el tiempo es infinito"
+        },
+        {
+          "regla": "RD-31",
+          "cita": "el solicitante indicó que el tiempo es infinito"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-31"
+      ],
+      "hallazgos": [
+        {
+          "cita": "el tiempo es infinito",
+          "regla": "RD-49",
+          "severidad": "menor",
+          "confianza": 0.6,
+          "explicacion": "Hipérbole que sustituye el hecho: el texto ya dice que no hay plazo.",
+          "sugerencia_minima": "Quitar la hipérbole y dejar «no hay plazo»."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-088",
+      "reglas_aplicables": [
+        "RD-25"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-25",
+          "cita": "las últimas dos versiones de Chrome, Edge, Firefox y Safari"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-25"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-089",
+      "reglas_aplicables": [
+        "RD-14"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-14",
+          "cita": "licencia MIT"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-14"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": [
+        "Si «MIT» está definida en el glosario del expediente."
+      ]
+    },
+    {
+      "parrafo_id": "P-090",
+      "reglas_aplicables": [
+        "RD-03",
+        "RD-26"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-03",
+          "cita": "El solicitante debe verificar y reservar el scope"
+        },
+        {
+          "regla": "RD-26",
+          "cita": "habría que elegir otro nombre por ADR antes de publicar"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [],
+      "hallazgos": [
+        {
+          "cita": "Cambiarían los nombres de los paquetes y las importaciones del generador. El solicitante debe verificar y reservar el scope",
+          "regla": "RD-03",
+          "severidad": "menor",
+          "confianza": 0.75,
+          "explicacion": "Repite la consecuencia y la obligación que ya están en las dependencias.",
+          "sugerencia_minima": "Remitir a la sección 10.",
+          "refiere_a": [
+            "P-079"
+          ]
+        },
+        {
+          "cita": "habría que elegir otro nombre por ADR antes de publicar",
+          "regla": "RD-26",
+          "severidad": "menor",
+          "confianza": 0.5,
+          "explicacion": "«Habría que» mezcla otro modal con el «debe» de la oración final. Lectura alternativa: es condicional por ser un riesgo.",
+          "sugerencia_minima": "Usar «debe» o describir como riesgo con «se elegiría»."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-091",
+      "reglas_aplicables": [
+        "RD-03",
+        "RD-07"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-03",
+          "cita": "la nube solo verifica tipos y pruebas unitarias"
+        },
+        {
+          "regla": "RD-07",
+          "cita": "Se podría creer validado lo que no lo está"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-07"
+      ],
+      "hallazgos": [
+        {
+          "cita": "la nube solo verifica tipos y pruebas unitarias",
+          "regla": "RD-03",
+          "severidad": "menor",
+          "confianza": 0.6,
+          "explicacion": "La misma afirmación está en el proceso actual. Lectura alternativa: aquí es el sustento del riesgo.",
+          "sugerencia_minima": "Remitir a la sección 7.",
+          "refiere_a": [
+            "P-038"
+          ]
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-092",
+      "reglas_aplicables": [
+        "RD-16",
+        "RD-25"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-16",
+          "cita": "deben llegar a 80 % y 60 % para cerrar la iniciativa, y los componentes nuevos se apoyan en una base poco protegida"
+        },
+        {
+          "regla": "RD-25",
+          "cita": "80 % y 60 %"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-25"
+      ],
+      "hallazgos": [
+        {
+          "cita": "deben llegar a 80 % y 60 % para cerrar la iniciativa, y los componentes nuevos se apoyan en una base poco protegida",
+          "regla": "RD-16",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "Una exigencia y un riesgo distintos en una oración, unidos por «y».",
+          "sugerencia_minima": "Separar la exigencia del riesgo."
+        }
+      ],
+      "observaciones": [
+        "«80 % y 60 %» no dice qué mide cada cifra (sospecha menor a 0.5)."
+      ],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-093",
+      "reglas_aplicables": [
+        "RD-10"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-10",
+          "cita": "exigiría tocar cada uno"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [],
+      "hallazgos": [
+        {
+          "cita": "exigiría tocar cada uno",
+          "regla": "RD-10",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "«Cada uno» puede ser cada componente, cada idioma o cada formato; el lector debe adivinar el referente.",
+          "sugerencia_minima": "Escribir «cada componente»."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-094",
+      "reglas_aplicables": [
+        "RD-16"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-16",
+          "cita": "exige rediseñar cómo reciben sus datos, no solo moverlas de carpeta, y la demo debe pasar a usarlas sin alias"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [],
+      "hallazgos": [
+        {
+          "cita": "exige rediseñar cómo reciben sus datos, no solo moverlas de carpeta, y la demo debe pasar a usarlas sin alias",
+          "regla": "RD-16",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "Dos afirmaciones de sujetos distintos (el rediseño y el cambio en la demo) unidas por «y» tras una enumeración larga.",
+          "sugerencia_minima": "Separar en dos oraciones."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-095",
+      "reglas_aplicables": [
+        "RD-03",
+        "RD-24",
+        "RD-36"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-03",
+          "cita": "la matriz completa de capturas se exige en todos los componentes"
+        },
+        {
+          "regla": "RD-24",
+          "cita": "se exige en todos los componentes"
+        },
+        {
+          "regla": "RD-36",
+          "cita": "y por eso no existe forma automática de detectar cambios visuales"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-24",
+        "RD-36"
+      ],
+      "hallazgos": [
+        {
+          "cita": "la matriz completa de capturas se exige en todos los componentes",
+          "regla": "RD-03",
+          "severidad": "menor",
+          "confianza": 0.8,
+          "explicacion": "Repite la regla ya dicha en la definición de terminado.",
+          "sugerencia_minima": "Remitir a la sección 9.",
+          "refiere_a": [
+            "P-066"
+          ]
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-096",
+      "reglas_aplicables": [
+        "RD-29"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-29",
+          "cita": "aún no existen y afectan"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-29"
+      ],
+      "hallazgos": [],
+      "observaciones": [
+        "«cifras alineadas», «cifras de ancho uniforme» y «cifras tabulares» nombran lo mismo en distintos párrafos; revisar RD-13 a nivel documento (sospecha menor a 0.5 en este párrafo)."
+      ],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-097",
+      "reglas_aplicables": [
+        "RD-44",
+        "RD-13",
+        "RD-31"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-44",
+          "cita": "Son 138 componentes, diez de ellos de alta complejidad"
+        },
+        {
+          "regla": "RD-13",
+          "cita": "los diez componentes de mayor complejidad"
+        },
+        {
+          "regla": "RD-31",
+          "cita": "Como inferencia, existe el riesgo"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-31"
+      ],
+      "hallazgos": [
+        {
+          "cita": "Son 138 componentes, diez de ellos de alta complejidad",
+          "regla": "RD-44",
+          "severidad": "menor",
+          "confianza": 0.75,
+          "explicacion": "Una cantidad va en cifra (138) y otra en palabras (diez) en la misma oración.",
+          "sugerencia_minima": "Escribir ambas en cifra."
+        },
+        {
+          "cita": "diez de ellos de alta complejidad",
+          "regla": "RD-13",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "El mismo conjunto de diez componentes se llama «de alta complejidad» y «de mayor complejidad» en el mismo párrafo.",
+          "sugerencia_minima": "Usar un solo nombre para el conjunto."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-098",
+      "reglas_aplicables": [
+        "RD-03",
+        "RD-38"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-03",
+          "cita": "Mientras el solicitante no los apruebe, «cumplir el checklist» y «asignar sub-estados» no se pueden comprobar"
+        },
+        {
+          "regla": "RD-38",
+          "cita": "«cumplir el checklist» y «asignar sub-estados»"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-38"
+      ],
+      "hallazgos": [
+        {
+          "cita": "Mientras el solicitante no los apruebe, «cumplir el checklist» y «asignar sub-estados» no se pueden comprobar",
+          "regla": "RD-03",
+          "severidad": "menor",
+          "confianza": 0.7,
+          "explicacion": "Misma dependencia y misma consecuencia que en la sección 10.",
+          "sugerencia_minima": "Remitir a la sección 10.",
+          "refiere_a": [
+            "P-080"
+          ]
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-099",
+      "reglas_aplicables": [
+        "RD-07",
+        "RD-10"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-07",
+          "cita": "Mientras esos documentos no se corrijan"
+        },
+        {
+          "regla": "RD-10",
+          "cita": "contradicen a esta iniciativa"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-07",
+        "RD-10"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-100",
+      "reglas_aplicables": [
+        "RD-03",
+        "RD-27"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-03",
+          "cita": "las funciones por defecto de NebulaFileUpload, NebulaCombobox, NebulaColumnChooser, NebulaAutosaveIndicator y NebulaCommentThread solo mostrarán estados sin efecto real"
+        },
+        {
+          "regla": "RD-27",
+          "cita": "solo mostrarán estados sin efecto real"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-27"
+      ],
+      "hallazgos": [
+        {
+          "cita": "NebulaFileUpload, NebulaCombobox, NebulaColumnChooser, NebulaAutosaveIndicator y NebulaCommentThread solo mostrarán estados",
+          "regla": "RD-03",
+          "severidad": "menor",
+          "confianza": 0.6,
+          "explicacion": "Repite la misma afirmación sobre los cinco componentes que ya está en las reglas de negocio, aquí como riesgo.",
+          "sugerencia_minima": "Remitir a la sección 9 para la regla.",
+          "refiere_a": [
+            "P-071"
+          ]
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-101",
+      "reglas_aplicables": [
+        "RD-03",
+        "RD-12"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-03",
+          "cita": "Mientras la línea base sea baja, el umbral no bloquea el código antiguo"
+        },
+        {
+          "regla": "RD-12",
+          "cita": "aunque la iniciativa exige que los 26 existentes lleguen a 80 % y 60 %"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-12"
+      ],
+      "hallazgos": [
+        {
+          "cita": "Mientras la línea base sea baja, el umbral no bloquea el código antiguo",
+          "regla": "RD-03",
+          "severidad": "menor",
+          "confianza": 0.8,
+          "explicacion": "Misma regla, casi con las mismas palabras, que en las reglas de negocio.",
+          "sugerencia_minima": "Remitir a la sección 9.",
+          "refiere_a": [
+            "P-067"
+          ]
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-102",
+      "reglas_aplicables": [
+        "RD-11",
+        "RD-21"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-11",
+          "cita": "las cuatro condiciones siguientes"
+        },
+        {
+          "regla": "RD-21",
+          "cita": "con el mismo peso"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-11",
+        "RD-21"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-103",
+      "reglas_aplicables": [
+        "RD-07",
+        "RD-30"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-07",
+          "cita": "Se entregan los 138 componentes del inventario aprobado"
+        },
+        {
+          "regla": "RD-30",
+          "cita": "cada uno terminado según la definición de terminado de la sección 9"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-30"
+      ],
+      "hallazgos": [
+        {
+          "cita": "Se entregan los 138 componentes del inventario aprobado",
+          "regla": "RD-07",
+          "severidad": "menor",
+          "confianza": 0.6,
+          "explicacion": "No se dice quién entrega; un criterio de éxito necesita un actor para poder comprobarse.",
+          "sugerencia_minima": "Nombrar quién entrega los componentes."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-104",
+      "reglas_aplicables": [
+        "RD-30"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-30",
+          "cita": "cumplen los requisitos comunes y alcanzan 80 % de cobertura y 60 % de mutación"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [],
+      "hallazgos": [
+        {
+          "cita": "cumplen los requisitos comunes y alcanzan 80 % de cobertura y 60 % de mutación",
+          "regla": "RD-30",
+          "severidad": "mayor",
+          "confianza": 0.55,
+          "explicacion": "Combina tres resultados (requisitos comunes, cobertura y mutación) que no se pueden comprobar por separado. Lectura alternativa: son comprobables con un solo informe.",
+          "sugerencia_minima": "Separar en un criterio por resultado."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-105",
+      "reglas_aplicables": [
+        "RD-46",
+        "RD-30"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-46",
+          "cita": "la ejecuta «El desarrollador» y queda pasada"
+        },
+        {
+          "regla": "RD-30",
+          "cita": "queda pasada"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-30"
+      ],
+      "hallazgos": [
+        {
+          "cita": "la ejecuta «El desarrollador» y queda pasada",
+          "regla": "RD-46",
+          "severidad": "mayor",
+          "confianza": 0.75,
+          "explicacion": "El sujeto es la persona que ejecuta la auditoría y se exige su actividad; no se dice el resultado observable.",
+          "sugerencia_minima": "Expresar el resultado observable de la auditoría."
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-106",
+      "reglas_aplicables": [
+        "RD-30",
+        "RD-11",
+        "RD-07"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-30",
+          "cita": "se cumple en cada punto de entrada"
+        },
+        {
+          "regla": "RD-11",
+          "cita": "El presupuesto de rendimiento de la sección 9"
+        },
+        {
+          "regla": "RD-07",
+          "cita": "se cumple en cada punto de entrada"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-30",
+        "RD-11",
+        "RD-07"
+      ],
+      "hallazgos": [],
+      "observaciones": [],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-107",
+      "reglas_aplicables": [
+        "RD-03",
+        "RD-12"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-03",
+          "cita": "El primer consumo real por el generador no forma parte de este cierre y se verifica en otro plan"
+        },
+        {
+          "regla": "RD-12",
+          "cita": "Además, CI publica en npm"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-12"
+      ],
+      "hallazgos": [
+        {
+          "cita": "El primer consumo real por el generador no forma parte de este cierre y se verifica en otro plan",
+          "regla": "RD-03",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "Misma afirmación que en el proceso propuesto y en las dependencias. Lectura alternativa: aquí delimita el cierre.",
+          "sugerencia_minima": "Remitir a la sección 10.",
+          "refiere_a": [
+            "P-082"
+          ]
+        }
+      ],
+      "observaciones": [],
+      "no_evaluable": []
+    }
+  ],
+  "no_evaluable": [
+    "La verdad de los hechos y los datos de negocio (por ejemplo si de verdad no se había notificado nada, qué área verifica los pedidos, cuándo se evaluará el cambio).",
+    "Si las siglas y términos internos (CI, npm, MIT, pipeline, WCAG, commit convencional) están definidos en el glosario del expediente: no se consultó.",
+    "Si las repeticiones entre secciones (regla de nombres, auditoría por «El desarrollador», regla de persistencia, consumo real en otro plan) son deliberadas por la plantilla: decisión de una persona.",
+    "Fidelidad de las atribuciones («según el solicitante», estimaciones de la Jefa de Compras) a las fuentes.",
+    "Uniformidad de términos a nivel de documento (cifras alineadas, de ancho uniforme y tabulares; componentes, exportaciones y piezas): el juicio fino de coherencia en un texto largo lo decide una persona."
+  ]
+}

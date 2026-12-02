@@ -1,0 +1,601 @@
+{
+  "fecha": "2026-12-02",
+  "responde": "Gestión de proyecto (usuario de la sesión)",
+  "fuente": "FU-006",
+  "preguntas": [
+    {
+      "id": "Q-001",
+      "estado": "RESUELTA",
+      "cierre": "Aprobada completa: la lista de 100 componentes ya había sido revisada por el solicitante antes (respuesta: «aprobada, ya la había revisado antes»)."
+    },
+    {
+      "id": "Q-002",
+      "estado": "RESUELTA",
+      "cierre": "Las piezas de carcasa (barra lateral, barra superior y pestañas) son componentes de la librería, no una mera migración: respuesta «Obviamente son componentes». El conteo es 100 componentes nuevos más los que ya hay o habría (el solicitante pide un inventario completo que distinga qué viene de la librería actual y qué viene de la demo). Además se necesita un componente contenedor de aplicación (AppContainer, con toda la nomenclatura en inglés) con espacios exclusivos para la barra, las pestañas, el título y el contenedor de módulos donde se renderizan listas, dashboards y el resto de la aplicación, de modo que por preconfiguración todo quede conectado con solo juntar componentes de Vue. El solicitante anticipó que esta respuesta abre una segunda ronda; quedan abiertas la adopción por la demo, los alias o renombres, y el nombre del contenedor frente a NWorkspace."
+    },
+    {
+      "id": "Q-003",
+      "estado": "RESUELTA",
+      "cierre": "Opción (b): todo dentro de esta épica (respuesta: «TODO»): Gantt, agenda de recursos, organigrama, editor de texto enriquecido, editor de flujos, tabla virtualizada, tabla dinámica, tablero de widgets, paleta de comandos y rejilla de renglones editable. No se indicó el orden ni se describió qué debe hacer cada uno."
+    },
+    {
+      "id": "Q-004",
+      "estado": "RESUELTA",
+      "cierre": "El orden puede variar: se pueden desarrollar varios componentes al mismo tiempo y probarlos en una sola ronda. No hay plazo: «el tiempo es infinito». No se dio prioridad por categoría."
+    },
+    {
+      "id": "Q-005",
+      "estado": "RESUELTA",
+      "cierre": "No hay plazo fijo ni estimación de esfuerzo acotada: se puede dar una estimación de esfuerzo ilimitado y las historias pueden abarcar el 100 % de los casos aplicables. No se indicó la capacidad del equipo."
+    },
+    {
+      "id": "Q-006",
+      "estado": "RESUELTA",
+      "cierre": "El usuario final hoy es el futuro generador de formularios y del ERP. Tras publicarse, cualquier usuario podrá armar componentes siguiendo las guías y manuales que se generen en este repositorio, para que no quede en un único uso sino para el público en general. No se respondió la compatibilidad para terceros ni otros perfiles de aprobación."
+    },
+    {
+      "id": "Q-007",
+      "estado": "RESUELTA",
+      "cierre": "Hoy hay sistemas armados a mano en Vue que han alcanzado su tope operativo; hace falta agregar un módulo grande que, de implementarse así, tomaría muchísimo tiempo y con reusabilidad nula de componentes. Por eso se optó por un generador de ERP que resuelva el problema e incremente la escalabilidad de cualquier proyecto. Esta es la fase 1: determinar y definir los elementos visuales y los componentes reutilizables de Vue, lo que ya resuelve en parte el problema. No se dio un ejemplo de pantalla concreta."
+    },
+    {
+      "id": "Q-008",
+      "estado": "RESUELTA",
+      "cierre": "La épica se da por terminada con (a) número de componentes entregados, (b) los 26 existentes con 80 % de cobertura y 60 % de mutación sobre el código nuevo o modificado, (c) auditoría de accesibilidad WCAG 2.2 AA pasada y (e) presupuesto de rendimiento cumplido, las cuatro por igual. Se omite (d): el consumo real por el generador se consulta en otro plan de ajuste de este apartado visual al ejecutarlo en el generador. No se dio fecha objetivo."
+    },
+    {
+      "id": "Q-009",
+      "estado": "RESUELTA",
+      "cierre": "No se autoriza con un ADR por componente. Se analiza DESIGN.md para sacar métricas generales y un checklist obligatorio, no negociable, que cada componente debe cumplir para validar que está bien planeado; si un componente no está incluido en DESIGN.md pero cumple los requerimientos, puede estar. Esa tarea queda a cargo del asistente (con subagentes, retomando la segunda ronda de preguntas) y el solicitante aprobará los criterios y checklists."
+    },
+    {
+      "id": "Q-010",
+      "estado": "RESUELTA",
+      "cierre": "Los detalles de paginación, selección múltiple, acciones por fila, encabezados de tabla, y los grupos Y/O anidados del constructor de consultas quedan aprobados como decisión visual, pero igualmente deben pasar por la revisión del checklist obligatorio de la pregunta anterior."
+    },
+    {
+      "id": "Q-011",
+      "estado": "RESUELTA",
+      "cierre": "Decisión delegada al asistente: aplicar la regla que más se ajuste a buenas prácticas de código y de accesibilidad (respuesta: «lo dejo a tu criterio»). El solicitante no fijó la regla concreta."
+    },
+    {
+      "id": "Q-012",
+      "estado": "RESUELTA",
+      "cierre": "Las funciones de NFileUpload, NCombobox (búsqueda asíncrona), NColumnChooser, NAutosaveIndicator y NCommentThread (adjuntos) quedan aprobadas para agregarse por defecto, todas con opción de desactivarse: sin valor definido están activadas y, si se quiere, se ajusta el valor a mano. El componente de formulario ya genera por defecto una sanitización básica de datos."
+    },
+    {
+      "id": "Q-013",
+      "estado": "RESUELTA",
+      "cierre": "Se definen al menos 3 formatos base y la librería se puede extender: quien la use puede incluir su propio formato por país mediante un archivo JSON configurado por una propiedad más del componente de Vue, con valor por defecto México, o mediante un comando que precargue instrucciones desde el JSON. No se indicaron los 3 formatos, las monedas ni la variante del español."
+    },
+    {
+      "id": "Q-014",
+      "estado": "RESUELTA",
+      "cierre": "En móvil se usa pantalla completa para lo que no quepa en ventanas o contenedores más pequeños; en contenedores más pequeños puede ser una ventana emergente. Por eso se especificó desktop first. No se respondió si «móvil» incluye iPhone y Android ni si los 44 px son mínimo obligatorio."
+    },
+    {
+      "id": "Q-015",
+      "estado": "RESUELTA",
+      "cierre": "NLightbox admite imágenes, impresión y documento (respuesta: «esto ya supera los 100, no pasa nada, entre más mejor»). Esto entra en tensión con la exclusión de impresión y PDF de la versión 1."
+    },
+    {
+      "id": "Q-016",
+      "estado": "RESUELTA",
+      "cierre": "Las gráficas muestran sus propios colores y todo es personalizable (full custom): si hay 5 colores por defecto, tiene que poder haber más para más espacio y más puntos, cada uno con su propio color. No se respondió cómo se evita que el color sea el único canal."
+    },
+    {
+      "id": "Q-017",
+      "estado": "RESUELTA",
+      "cierre": "Se regresa a cuatro tonos (éxito, información, advertencia, error): se revierte el quinto tono neutro. No se indicó cómo se muestran los estados que no son ninguno de los cuatro."
+    },
+    {
+      "id": "Q-018",
+      "estado": "RESUELTA",
+      "cierre": "Cada uno de los 26 existentes debe cumplir la definición de terminado completa, porque hay cosas que se les pueden estar escapando y no los dejan aptos para ser un framework visual completo que empate con el generador. No se respondió si hay exenciones ni el alcance de «código nuevo o modificado»."
+    },
+    {
+      "id": "Q-019",
+      "estado": "RESUELTA",
+      "cierre": "Opción (a): matriz completa de capturas en todos los componentes."
+    },
+    {
+      "id": "Q-021",
+      "estado": "RESUELTA",
+      "cierre": "Aprobado el presupuesto de rendimiento: JS ≤ 60 kB y CSS ≤ 10 kB gzip como base, pudiendo extenderse hasta 100 kB de JS y hasta 15 kB de CSS. No se respondió la consecuencia de superarlo ni el equipo de referencia para los 60 fps."
+    },
+    {
+      "id": "Q-022",
+      "estado": "RESUELTA",
+      "cierre": "El proceso actual es muy caótico: al ser código legado nadie sabe qué hace al 100 % cada componente y a veces, hasta para un input, se prefiere crear uno nuevo desde cero, de modo que en casos exagerados hay hasta 4 inputs de texto que seguramente hacen lo mismo. Todo queda en manos de un programador, el encargado de turno; no se define un nombre."
+    }
+  ],
+  "decisiones": [
+    {
+      "id": "DEC-012",
+      "estado": "CONFIRMADA",
+      "contenido": "Estados de negocio: se mapean a los cuatro tonos (éxito, información, advertencia, error) con icono y texto; la librería no añade colores. Esto revierte los cinco tonos del ADR 0006 por decisión del 2026-12-02 (respuesta a Q-017: «lo regresamos a 4»); cómo se muestran los estados que no son ninguno de los cuatro queda en la sub-pregunta Q-029.",
+      "fuente": "FU-006"
+    },
+    {
+      "id": "DEC-029",
+      "estado": "CONFIRMADA",
+      "contenido": "Barra lateral, barra superior y pestañas son componentes de la librería (no una mera migración) y el conteo es 100 componentes nuevos más los que ya hay o habría; se necesita además el contenedor de aplicación AppContainer. Alias o renombres y adopción por la demo quedan en las sub-preguntas Q-023 y Q-024.",
+      "fuente": "FU-006"
+    },
+    {
+      "id": "DEC-030",
+      "estado": "CONFIRMADA",
+      "contenido": "Presupuesto de rendimiento por punto de entrada, aprobado: JS ≤ 60 kB y CSS ≤ 10 kB gzip como base, pudiendo extenderse hasta 100 kB de JS y 15 kB de CSS; 60 fps como referencia. No se definió la consecuencia de superarlo ni el equipo de referencia.",
+      "fuente": "FU-006"
+    },
+    {
+      "id": "DEC-031",
+      "estado": "CONFIRMADA",
+      "contenido": "Esta épica incluye todo el nivel de mayor complejidad: Gantt, agenda de recursos, organigrama, editor de texto enriquecido, editor de flujos, tabla virtualizada, tabla dinámica, tablero de widgets, paleta de comandos y rejilla de renglones editable. El orden y la descripción funcional quedan en la sub-pregunta Q-026.",
+      "fuente": "FU-006"
+    },
+    {
+      "id": "DEC-032",
+      "estado": "CONFIRMADA",
+      "contenido": "El orden de entrega puede variar: varios componentes se desarrollan al mismo tiempo y se prueban en una sola ronda; no hay plazo ni límite de esfuerzo.",
+      "fuente": "FU-006"
+    }
+  ],
+  "reglas": [
+    {
+      "id": "RN-002",
+      "estado": "CONFIRMADA",
+      "contenido": "Estados de negocio sobre cuatro tonos.",
+      "fuente": "FU-006"
+    }
+  ],
+  "nuevos": [
+    {
+      "id": "FU-006",
+      "tipo": "fuente",
+      "contenido": "Respuestas del solicitante a las 22 preguntas (archivo PREGUNTAS-EPIC-2026-001.md contestado).",
+      "fecha": "2026-12-02",
+      "archivo": "fuentes/respuestas_2026-12-02.md"
+    },
+    {
+      "id": "DEC-033",
+      "tipo": "decision",
+      "estado": "CONFIRMADA",
+      "contenido": "Toda la nomenclatura de componentes será en inglés.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "fecha": "2026-12-02",
+      "fuente": "FU-006",
+      "apartados": [
+        "EN-08",
+        "EN-09"
+      ]
+    },
+    {
+      "id": "DEC-034",
+      "tipo": "decision",
+      "estado": "CONFIRMADA",
+      "contenido": "Se necesita un componente contenedor de aplicación (AppContainer) con espacios exclusivos para la barra lateral, las pestañas, el título y el contenedor de módulos donde se renderizan listas, dashboards y el resto de la aplicación; preconfigurado para que todo quede conectado con solo juntar componentes de Vue.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "fecha": "2026-12-02",
+      "fuente": "FU-006",
+      "apartados": [
+        "EN-05",
+        "EN-06",
+        "EN-09"
+      ]
+    },
+    {
+      "id": "DEC-035",
+      "tipo": "decision",
+      "estado": "CONFIRMADA",
+      "contenido": "Todo componente debe pasar un checklist obligatorio y no negociable, derivado de DESIGN.md con métricas generales; un componente que no esté en DESIGN.md puede incluirse si cumple los requerimientos. El asistente elabora los criterios y el checklist y el solicitante los aprueba.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "fecha": "2026-12-02",
+      "fuente": "FU-006",
+      "apartados": [
+        "EN-08",
+        "EN-09",
+        "EN-13"
+      ]
+    },
+    {
+      "id": "DEC-036",
+      "tipo": "decision",
+      "estado": "CONFIRMADA",
+      "contenido": "Tras publicarse, cualquier usuario podrá armar componentes siguiendo las guías y manuales generados en este repositorio; el usuario final hoy es el generador futuro de formularios y ERP.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "fecha": "2026-12-02",
+      "fuente": "FU-006",
+      "apartados": [
+        "EN-02",
+        "EN-04",
+        "EN-05"
+      ]
+    },
+    {
+      "id": "DEC-037",
+      "tipo": "decision",
+      "estado": "CONFIRMADA",
+      "contenido": "NFileUpload, NCombobox (búsqueda asíncrona), NColumnChooser, NAutosaveIndicator y NCommentThread (adjuntos) incluyen sus funciones por defecto, con opción de desactivarlas; el componente de formulario sanitiza datos básicos por defecto.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "fecha": "2026-12-02",
+      "fuente": "FU-006",
+      "apartados": [
+        "EN-06",
+        "EN-09"
+      ]
+    },
+    {
+      "id": "DEC-038",
+      "tipo": "decision",
+      "estado": "CONFIRMADA",
+      "contenido": "Formatos regionales: al menos 3 formatos base, extensibles desde un JSON configurado por una propiedad del componente, con México como valor por defecto, o mediante un comando que precargue el JSON.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "fecha": "2026-12-02",
+      "fuente": "FU-006",
+      "apartados": [
+        "EN-06",
+        "EN-09"
+      ]
+    },
+    {
+      "id": "DEC-039",
+      "tipo": "decision",
+      "estado": "CONFIRMADA",
+      "contenido": "En móvil, lo que no quepa en ventanas o contenedores más pequeños se muestra en pantalla completa (o en una ventana emergente en contenedores pequeños); el diseño es desktop first.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "fecha": "2026-12-02",
+      "fuente": "FU-006",
+      "apartados": [
+        "EN-09"
+      ]
+    },
+    {
+      "id": "DEC-040",
+      "tipo": "decision",
+      "estado": "CONFIRMADA",
+      "contenido": "NLightbox admite imágenes, impresión y documento. Entra en tensión con DEC-021 (impresión y PDF fuera de la versión 1).",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "fecha": "2026-12-02",
+      "fuente": "FU-006",
+      "apartados": [
+        "EN-06",
+        "EN-09"
+      ]
+    },
+    {
+      "id": "DEC-041",
+      "tipo": "decision",
+      "estado": "CONFIRMADA",
+      "contenido": "Las gráficas son totalmente personalizables: más de 5 colores y más puntos, cada uno con su propio color.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "fecha": "2026-12-02",
+      "fuente": "FU-006",
+      "apartados": [
+        "EN-09"
+      ]
+    },
+    {
+      "id": "DEC-042",
+      "tipo": "decision",
+      "estado": "CONFIRMADA",
+      "contenido": "Se exige la matriz completa de capturas (claro y oscuro, cómodo y compacto, movimiento reducido) en todos los componentes.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "fecha": "2026-12-02",
+      "fuente": "FU-006",
+      "apartados": [
+        "EN-12",
+        "EN-13"
+      ]
+    },
+    {
+      "id": "DEC-043",
+      "tipo": "decision",
+      "estado": "CONFIRMADA",
+      "contenido": "Los 26 componentes existentes deben cumplir la definición de terminado completa.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "fecha": "2026-12-02",
+      "fuente": "FU-006",
+      "apartados": [
+        "EN-05",
+        "EN-13"
+      ]
+    },
+    {
+      "id": "DEC-044",
+      "tipo": "decision",
+      "estado": "CONFIRMADA",
+      "contenido": "Los detalles de NTable, NPagination y NQueryBuilder (paginación, selección múltiple, acciones por fila, encabezados, grupos Y/O anidados) quedan aprobados como decisión visual, sujetos al checklist obligatorio (DEC-035).",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "fecha": "2026-12-02",
+      "fuente": "FU-006",
+      "apartados": [
+        "EN-09"
+      ]
+    },
+    {
+      "id": "DEC-045",
+      "tipo": "decision",
+      "estado": "CONFIRMADA",
+      "contenido": "Las reglas de visibilidad de NPagination y NCounterBadge se delegan al asistente: la que más se ajuste a buenas prácticas de código y accesibilidad. El solicitante revisará el resultado dentro del checklist.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "fecha": "2026-12-02",
+      "fuente": "FU-006",
+      "apartados": [
+        "EN-09"
+      ]
+    },
+    {
+      "id": "DEC-046",
+      "tipo": "decision",
+      "estado": "CONFIRMADA",
+      "contenido": "Cierre de la épica: número de componentes entregados, 80 % de cobertura y 60 % de mutación en los 26 existentes, auditoría WCAG 2.2 AA pasada y presupuesto de rendimiento cumplido, por igual. El consumo real por el generador se verifica en otro plan.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "fecha": "2026-12-02",
+      "fuente": "FU-006",
+      "apartados": [
+        "EN-13"
+      ]
+    },
+    {
+      "id": "DEC-047",
+      "tipo": "decision",
+      "estado": "CONFIRMADA",
+      "contenido": "La lista de 100 componentes está aprobada completa.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "fecha": "2026-12-02",
+      "fuente": "FU-006",
+      "apartados": [
+        "EN-05",
+        "EN-06"
+      ]
+    },
+    {
+      "id": "AF-011",
+      "tipo": "afirmacion",
+      "categoria": "negocio",
+      "contenido": "Hoy cambiar o agregar un componente es caótico: el código es legado, nadie sabe qué hace cada componente al 100 %, a veces se crea uno nuevo desde cero hasta para un input y hay casos con hasta 4 inputs de texto probablemente equivalentes. Todo queda en manos de un programador, el encargado de turno, sin nombre definido.",
+      "fuente": "FU-006",
+      "apartados": [
+        "EN-07"
+      ]
+    },
+    {
+      "id": "AF-012",
+      "tipo": "afirmacion",
+      "categoria": "negocio",
+      "contenido": "Los sistemas actuales armados a mano en Vue alcanzaron su tope operativo; agregar un módulo grande tomaría muchísimo tiempo y la reusabilidad de componentes es nula. Por eso se optó por un generador de ERP; esta es la fase 1: definir los elementos visuales y los componentes reutilizables de Vue.",
+      "fuente": "FU-006",
+      "apartados": [
+        "EN-01",
+        "EN-03"
+      ]
+    },
+    {
+      "id": "Q-023",
+      "tipo": "pregunta",
+      "estado": "ABIERTA",
+      "bloqueante": true,
+      "clase": "específica",
+      "tema": "nombres-appcontainer",
+      "origen": "subpregunta:Q-002",
+      "origenes_fusionados": [],
+      "contenido": "(1) AppContainer, ¿es el mismo componente que NWorkspace (fila 50 de la lista, la carcasa que une barra lateral, barra superior y pestañas) con otro nombre, o es un componente adicional? (2) Convención de nombres, toda en inglés: ¿llevan todos el prefijo N (NSidebar, NTopbar, NTabStrip) y AppContainer sin prefijo, o todos con prefijo (NAppContainer), o ninguno?",
+      "motivo": "Define el nombre y el conteo de la carcasa y la convención que seguirán los 100 y los 26.",
+      "apartados": [
+        "EN-05",
+        "EN-09",
+        "RF Features"
+      ],
+      "criterio_cierre": "Decisión de nombre y de prefijo dicha por el solicitante.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "relaciones": [
+        "DEC-034",
+        "DEC-033"
+      ]
+    },
+    {
+      "id": "Q-024",
+      "tipo": "pregunta",
+      "estado": "ABIERTA",
+      "bloqueante": true,
+      "clase": "específica",
+      "tema": "adopcion-demo-alias",
+      "origen": "subpregunta:Q-002",
+      "origenes_fusionados": [],
+      "contenido": "(1) ¿La demostración pasa a usar los componentes de la librería y se eliminan sus copias locales (barra lateral, pestañas, barra superior y tabla de proyectos)? (2) Los nombres actuales de la demostración (NavNode, TabStrip, AppTopbar): ¿se conservan como alias o se renombran asumiendo un cambio de versión mayor (ADR 0009)?",
+      "motivo": "Define el alcance de la historia de migración y la compatibilidad de nombres.",
+      "apartados": [
+        "EN-05",
+        "EN-13",
+        "RF Criterios de aceptación"
+      ],
+      "criterio_cierre": "Una decisión por cada punto.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "relaciones": [
+        "DEC-029"
+      ]
+    },
+    {
+      "id": "Q-025",
+      "tipo": "pregunta",
+      "estado": "ABIERTA",
+      "bloqueante": true,
+      "clase": "específica",
+      "tema": "aprobacion-inventario-completo",
+      "origen": "subpregunta:Q-002",
+      "origenes_fusionados": [],
+      "contenido": "Se preparó el inventario completo que pediste, en COMPONENTES-EPIC-2026-001.md (raíz del proyecto): los 100 nuevos, los 26 existentes de la librería actual («de aquí»), las piezas de la demo que se convierten en componentes («de allá») y AppContainer. ¿Lo apruebas tal como está, o qué agregas, quitas o mueves?",
+      "motivo": "Es el conteo real y la base para las historias; lo pidió el solicitante.",
+      "apartados": [
+        "EN-05",
+        "EN-06",
+        "RF Épica",
+        "RF Features"
+      ],
+      "criterio_cierre": "Inventario aprobado o con cambios indicados.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "relaciones": [
+        "DEC-047",
+        "DEC-029"
+      ]
+    },
+    {
+      "id": "Q-026",
+      "tipo": "pregunta",
+      "estado": "ABIERTA",
+      "bloqueante": true,
+      "clase": "específica",
+      "tema": "orden-descripcion-nivel-complejo",
+      "origen": "subpregunta:Q-003",
+      "origenes_fusionados": [],
+      "contenido": "Sobre los diez elementos de mayor complejidad que ahora entran en esta épica: (1) ¿Van antes, después o en paralelo a los 100? (2) Describe en una frase qué debe hacer cada uno, en especial la rejilla de renglones editable (qué se edita y dónde) y el tablero de widgets (qué widgets y qué se reorganiza); para Gantt, agenda de recursos, organigrama, editor de texto enriquecido, editor de flujos, tabla virtualizada, tabla dinámica y paleta de comandos basta una frase cada uno.",
+      "motivo": "Sin descripción funcional no se pueden redactar historias ni criterios de aceptación sin inventar.",
+      "apartados": [
+        "EN-05",
+        "EN-06",
+        "RF Features",
+        "RF Criterios de aceptación"
+      ],
+      "criterio_cierre": "Orden y una descripción por elemento.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "relaciones": [
+        "DEC-031"
+      ]
+    },
+    {
+      "id": "Q-027",
+      "tipo": "pregunta",
+      "estado": "ABIERTA",
+      "bloqueante": false,
+      "clase": "específica",
+      "tema": "persistencia-envio-datos",
+      "origen": "subpregunta:Q-012",
+      "origenes_fusionados": [],
+      "contenido": "Para NFileUpload, NCombobox, NColumnChooser, NAutosaveIndicator y NCommentThread, que quedan activados por defecto: ¿el componente solo muestra estados y avisa con eventos, y la aplicación que lo usa es quien envía, guarda y persiste los datos? ¿O el propio componente realiza el envío o el guardado (por ejemplo subir el archivo a una dirección o guardar columnas en la memoria local del navegador)? Indica la opción por componente.",
+      "motivo": "Define el límite entre la librería y el servidor (el servidor está fuera de alcance) y los criterios de aceptación de cinco componentes.",
+      "apartados": [
+        "EN-06",
+        "EN-09",
+        "RF Criterios de aceptación"
+      ],
+      "criterio_cierre": "Una opción por componente.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "relaciones": [
+        "DEC-037"
+      ]
+    },
+    {
+      "id": "Q-028",
+      "tipo": "pregunta",
+      "estado": "ABIERTA",
+      "bloqueante": true,
+      "clase": "específica",
+      "tema": "impresion-documentos-v1",
+      "origen": "subpregunta:Q-015",
+      "origenes_fusionados": [],
+      "contenido": "Dijiste que NLightbox admite imágenes, impresión y documento, pero la versión 1 excluía impresión y PDF. ¿Qué cambia? (a) Solo NLightbox puede mostrar documentos (por ejemplo PDF con el visor del navegador) e invocar imprimir; las hojas de estilo de impresión y las vistas de documento (facturas, reportes) siguen fuera de la versión 1; (b) la impresión y las vistas de documento entran completas en la versión 1 (se enmendaría la constitución); (c) otra.",
+      "motivo": "Sin esto la exclusión de impresión y PDF y el criterio de NLightbox se contradicen.",
+      "apartados": [
+        "EN-06",
+        "EN-09",
+        "RF Criterios de aceptación"
+      ],
+      "criterio_cierre": "Opción elegida.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "relaciones": [
+        "DEC-040",
+        "DEC-021",
+        "RN-016"
+      ]
+    },
+    {
+      "id": "Q-029",
+      "tipo": "pregunta",
+      "estado": "ABIERTA",
+      "bloqueante": true,
+      "clase": "específica",
+      "tema": "estados-neutros-cuatro-tonos",
+      "origen": "subpregunta:Q-017",
+      "origenes_fusionados": [],
+      "contenido": "Con cuatro tonos (éxito, información, advertencia, error): (1) ¿cómo se muestra un estado que no es ninguno de los cuatro (por ejemplo «borrador» o «cancelado»)? (a) texto con icono sin tono de color, usando el gris de texto secundario que ya existe; (b) con el tono de información; (c) otra. (2) Esta decisión revierte el ADR 0006 y la enmienda A3 de DESIGN.md que se aplicó con cinco tonos: ¿autorizas que se escriba un ADR que sustituya al 0006 y se corrija DESIGN.md a cuatro tonos?",
+      "motivo": "Los estados de negocio necesitan una regla para lo que no es ninguno de los cuatro y la reversión toca un ADR aceptado y DESIGN.md.",
+      "apartados": [
+        "EN-09",
+        "RF Criterios de aceptación"
+      ],
+      "criterio_cierre": "Opción elegida y autorización sí o no.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "relaciones": [
+        "DEC-012",
+        "RN-002"
+      ]
+    },
+    {
+      "id": "Q-030",
+      "tipo": "pregunta",
+      "estado": "ABIERTA",
+      "bloqueante": false,
+      "clase": "específica",
+      "tema": "responsable-accesibilidad-respuesta",
+      "origen": "subpregunta:Q-020",
+      "origenes_fusionados": [],
+      "contenido": "Tu respuesta a la pregunta de quién ejecuta la auditoría de accesibilidad fue «1» y no puedo interpretarla sin suponer. ¿Qué quisiste decir? Por ejemplo: (a) una sola persona hace tanto la auditoría automática como la revisión manual con lector de pantalla (¿quién?); (b) la opción 1 de la pregunta (la auditoría automática la ejecuta alguien definido); (c) aún no hay responsable. Indica también si la auditoría debe pasar antes de cerrar la épica (ya consta en el cierre) y con qué herramientas, o que pida una propuesta.",
+      "motivo": "La respuesta no contiene información interpretable.",
+      "apartados": [
+        "EN-11",
+        "EN-12",
+        "EN-13"
+      ],
+      "criterio_cierre": "Aclaración del solicitante.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "relaciones": [
+        "DEC-008"
+      ]
+    },
+    {
+      "id": "Q-031",
+      "tipo": "pregunta",
+      "estado": "ABIERTA",
+      "bloqueante": false,
+      "clase": "específica",
+      "tema": "formatos-base",
+      "origen": "subpregunta:Q-013",
+      "origenes_fusionados": [],
+      "contenido": "Dijiste que se definen al menos 3 formatos base con México por defecto. ¿Cuáles son? Propuesta: teléfono de México, RFC y CLABE (los tres mencionados en NMaskedInput). Indica si apruebas esos tres, cuáles cambias, y qué monedas y variante del español usa México por defecto (por ejemplo MXN y es-MX).",
+      "motivo": "Sin los formatos base no se puede redactar el criterio de aceptación de NMaskedInput, NCurrencyInput ni de los textos traducibles.",
+      "apartados": [
+        "EN-06",
+        "EN-09",
+        "RF Criterios de aceptación"
+      ],
+      "criterio_cierre": "Lista de 3 formatos, monedas y variante del español.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "relaciones": [
+        "DEC-038"
+      ]
+    },
+    {
+      "id": "Q-032",
+      "tipo": "pregunta",
+      "estado": "ABIERTA",
+      "bloqueante": false,
+      "clase": "específica",
+      "tema": "tactil-44px",
+      "origen": "subpregunta:Q-014",
+      "origenes_fusionados": [],
+      "contenido": "Los 44 px de objetivo táctil, ¿son un mínimo obligatorio de aceptación o una meta de diseño (el ADR 0010 exige 24×24 px como mínimo)? ¿Aplican también al modo compacto en escritorio? ¿«Móvil» incluye Safari en iPhone y Chrome en Android?",
+      "motivo": "El criterio de comportamiento móvil no es comprobable sin un valor táctil único y sin definir qué navegadores cuentan.",
+      "apartados": [
+        "EN-09",
+        "EN-11",
+        "RF Criterios de aceptación"
+      ],
+      "criterio_cierre": "Valor y ámbito dichos por el solicitante.",
+      "responsable": "Gestión de proyecto (usuario de la sesión)",
+      "relaciones": [
+        "DEC-039"
+      ]
+    }
+  ]
+}

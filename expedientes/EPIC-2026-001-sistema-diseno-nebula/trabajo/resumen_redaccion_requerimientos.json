@@ -1,0 +1,484 @@
+{
+  "documento": "/home/mrendon/Documentos/Winter SaaS Framework/expedientes/EPIC-2026-001-sistema-diseno-nebula/documentos/requerimientos.md",
+  "tipo": "requerimientos",
+  "version_guia": "2",
+  "no_evaluable": [
+    "RD-03: los campos «Sección 9 del Entendimiento: …», «US-066 y los requisitos comunes de US-051 a US-057.» y el criterio «Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.» se repiten en casi todas las historias; no se marcaron porque se leyeron como repetición deliberada por historia (trazabilidad). Si es deliberada o un error de copia lo decide una persona.",
+    "RD-10/RD-11: el campo «Ninguna de otras historias; la usan las historias de componentes.» (P-356, P-364, P-383, P-391, P-398, P-420, P-485) depende del título de la historia para saber a qué remite «la». No se marcó (el contexto lo resuelve); una persona decide si se explicita.",
+    "RD-21/RD-30: adjetivos visuales como «discreto», «hundida», «elevada», «líquido», «elástica» o «de vidrio» dependen del vocabulario de DESIGN.md, que este revisor no ve; no se marcaron como vaguedad.",
+    "RD-37: términos como props, slots, eventos, pipeline, tokens, Changeset o carga diferida son jerga técnica; se dejaron sin marcar porque el lector de estas historias es un desarrollador. Si el documento debe leerse por negocio, lo decide una persona.",
+    "Datos de contenido (no son redacción): el conteo «22 componentes» de la familia de P-004 frente a los 23 nombres de US-001 a US-011, y «4 entradas» de P-012 frente a los 5 nombres de US-047. Los valida quien revisa datos.",
+    "Quién dijo qué y si «Según Gestión de proyecto» (P-001) y «según lo declarado por Gestión de proyecto» (P-393) son fieles a la fuente: lo decide una persona.",
+    {
+      "parrafo_id": "P-020",
+      "motivo": "Quién construye y decide el orden de los diez componentes no consta en el párrafo."
+    },
+    {
+      "parrafo_id": "P-393",
+      "motivo": "El valor de línea base que levanta la excepción no consta en el párrafo."
+    },
+    {
+      "parrafo_id": "P-406",
+      "motivo": "Quién aprueba la publicación no consta en el párrafo."
+    }
+  ],
+  "rechazados": [],
+  "errores_esquema": [],
+  "decision": "BIEN_REDACTADO",
+  "bien_redactado": true,
+  "motivos": [],
+  "parrafos_evaluados": 488,
+  "palabras": 9272,
+  "parrafos_con_reglas_aplicables": 488,
+  "menores": [
+    {
+      "parrafo_id": "P-003",
+      "regla": "RD-44",
+      "severidad": "menor",
+      "confianza": 0.55,
+      "cita": "cuatro condiciones",
+      "explicacion": "Un conteo del negocio va en letra mientras la misma oración escribe 80 %, 60 % y 26 en cifra. Lectura alternativa: el documento usa «cuatro» de forma constante para este conteo.",
+      "sugerencia_minima": "Escribir el conteo en cifra, como las demás cantidades de la oración."
+    },
+    {
+      "parrafo_id": "P-007",
+      "regla": "RD-44",
+      "severidad": "menor",
+      "confianza": 0.5,
+      "cita": "cuatro de ellos",
+      "explicacion": "En la misma oración el total va en cifra (13) y la parte en letra (cuatro). Lectura alternativa: es un conteo de apoyo sin consecuencias.",
+      "sugerencia_minima": "Escribir la parte en cifra, igual que el total."
+    },
+    {
+      "parrafo_id": "P-010",
+      "regla": "RD-22",
+      "severidad": "menor",
+      "confianza": 0.5,
+      "cita": "más de cinco colores y más puntos",
+      "explicacion": "«Más puntos» no dice más que cuántos ni respecto de qué; no hay línea base ni valor.",
+      "sugerencia_minima": "Dar el valor de referencia o decir que no consta."
+    },
+    {
+      "parrafo_id": "P-020",
+      "regla": "RD-44",
+      "severidad": "menor",
+      "confianza": 0.6,
+      "cita": "Diez componentes que no están entre los 100",
+      "explicacion": "Una cantidad va en letra («Diez») y otra en cifra («100») en la misma oración; el documento escribe el mismo conteo como 10 en otros párrafos.",
+      "sugerencia_minima": "Escribir ambas cantidades en cifra."
+    },
+    {
+      "parrafo_id": "P-044",
+      "regla": "RD-14",
+      "severidad": "menor",
+      "confianza": 0.5,
+      "cita": "CLABE",
+      "explicacion": "Sigla bancaria que no está en el glosario del expediente. Lectura alternativa: es de uso universal para el lector mexicano, como RFC.",
+      "sugerencia_minima": "Desarrollar la sigla o confirmar que el lector la conoce."
+    },
+    {
+      "parrafo_id": "P-190",
+      "regla": "RD-06",
+      "severidad": "menor",
+      "confianza": 0.65,
+      "cita": "US-024 (la barra lateral que une el contenedor); US-025 (la barra superior que une el contenedor); US-026 (las pestañas que une el contenedor)",
+      "explicacion": "Tres paréntesis de seis y siete palabras en un mismo párrafo acumulan aclaraciones que el lector debe saltar para seguir la lista.",
+      "sugerencia_minima": "Dejar solo los identificadores o sacar las aclaraciones del paréntesis."
+    },
+    {
+      "parrafo_id": "P-357",
+      "regla": "RD-22",
+      "severidad": "menor",
+      "confianza": 0.5,
+      "cita": "reduce las alturas de los controles, los espaciados y las filas de tabla",
+      "explicacion": "«Reduce» no dice cuánto. Lectura alternativa: el referente es el modo cómodo de la misma oración y el valor lo fijan los tokens.",
+      "sugerencia_minima": "Dar el valor de reducción o remitir a donde consta."
+    },
+    {
+      "parrafo_id": "P-393",
+      "regla": "RD-25",
+      "severidad": "menor",
+      "confianza": 0.5,
+      "cita": "hasta que la línea base lo permita",
+      "explicacion": "«Hasta que» no dice qué valor de línea base levanta la excepción ni cuándo ocurre; el plazo no se puede comprobar.",
+      "sugerencia_minima": "Decir qué valor de línea base la levanta o que no consta."
+    },
+    {
+      "parrafo_id": "P-396",
+      "regla": "RD-49",
+      "severidad": "menor",
+      "confianza": 0.5,
+      "cita": "no engorde la aplicación que lo usa",
+      "explicacion": "Metáfora coloquial que reemplaza el hecho (el peso de la importación). Lectura alternativa: es jerga habitual del oficio.",
+      "sugerencia_minima": "Decir el hecho en sentido literal."
+    },
+    {
+      "parrafo_id": "P-447",
+      "regla": "RD-48",
+      "severidad": "menor",
+      "confianza": 0.55,
+      "cita": "; el tablero y la paleta se acotaron por los ADR 0017 y 0018",
+      "explicacion": "El punto y coma une la lista de temas del Entendimiento con una afirmación de otro tema (qué ADR acotaron dos componentes).",
+      "sugerencia_minima": "Separar en otra oración o quitar la segunda parte."
+    },
+    {
+      "parrafo_id": "P-477",
+      "regla": "RD-13",
+      "severidad": "menor",
+      "confianza": 0.5,
+      "cita": "la demostración use los nuevos componentes en lugar de sus copias locales",
+      "explicacion": "El mismo objeto se llama «demostración» y «demo» en la misma oración sin declarar que son equivalentes.",
+      "sugerencia_minima": "Usar un solo término."
+    }
+  ],
+  "hallazgos_validos": [
+    {
+      "parrafo_id": "P-001",
+      "regla": "RD-21",
+      "severidad": "mayor",
+      "confianza": 0.55,
+      "cita": "muchísimo tiempo",
+      "explicacion": "«Muchísimo» no dice cuánto; el lector no puede responder «¿cuánto?». Lectura alternativa: es una opinión atribuida a Gestión de proyecto y la oración ya declara su fuente.",
+      "sugerencia_minima": "Dar la medida si consta o decir que no consta."
+    },
+    {
+      "parrafo_id": "P-003",
+      "regla": "RD-44",
+      "severidad": "menor",
+      "confianza": 0.55,
+      "cita": "cuatro condiciones",
+      "explicacion": "Un conteo del negocio va en letra mientras la misma oración escribe 80 %, 60 % y 26 en cifra. Lectura alternativa: el documento usa «cuatro» de forma constante para este conteo.",
+      "sugerencia_minima": "Escribir el conteo en cifra, como las demás cantidades de la oración."
+    },
+    {
+      "parrafo_id": "P-007",
+      "regla": "RD-44",
+      "severidad": "menor",
+      "confianza": 0.5,
+      "cita": "cuatro de ellos",
+      "explicacion": "En la misma oración el total va en cifra (13) y la parte en letra (cuatro). Lectura alternativa: es un conteo de apoyo sin consecuencias.",
+      "sugerencia_minima": "Escribir la parte en cifra, igual que el total."
+    },
+    {
+      "parrafo_id": "P-010",
+      "regla": "RD-22",
+      "severidad": "menor",
+      "confianza": 0.5,
+      "cita": "más de cinco colores y más puntos",
+      "explicacion": "«Más puntos» no dice más que cuántos ni respecto de qué; no hay línea base ni valor.",
+      "sugerencia_minima": "Dar el valor de referencia o decir que no consta."
+    },
+    {
+      "parrafo_id": "P-020",
+      "regla": "RD-07",
+      "severidad": "mayor",
+      "confianza": 0.5,
+      "cita": "Se construyen en paralelo con los 100",
+      "explicacion": "No dice quién construye ni quién decide que pueden ir al final de la lista. Lectura alternativa: el equipo de la épica es obvio y no importa.",
+      "sugerencia_minima": "Nombrar quién construye y decide el orden, o decir que no consta."
+    },
+    {
+      "parrafo_id": "P-020",
+      "regla": "RD-44",
+      "severidad": "menor",
+      "confianza": 0.6,
+      "cita": "Diez componentes que no están entre los 100",
+      "explicacion": "Una cantidad va en letra («Diez») y otra en cifra («100») en la misma oración; el documento escribe el mismo conteo como 10 en otros párrafos.",
+      "sugerencia_minima": "Escribir ambas cantidades en cifra."
+    },
+    {
+      "parrafo_id": "P-044",
+      "regla": "RD-14",
+      "severidad": "menor",
+      "confianza": 0.5,
+      "cita": "CLABE",
+      "explicacion": "Sigla bancaria que no está en el glosario del expediente. Lectura alternativa: es de uso universal para el lector mexicano, como RFC.",
+      "sugerencia_minima": "Desarrollar la sigla o confirmar que el lector la conoce."
+    },
+    {
+      "parrafo_id": "P-124",
+      "regla": "RD-46",
+      "severidad": "mayor",
+      "confianza": 0.5,
+      "cita": "Gestión de proyecto la revisa dentro del checklist obligatorio",
+      "explicacion": "El sujeto es una persona y el verbo es revisar: se exige la actividad de la persona y no un resultado observable. Lectura alternativa: es el hito de revisión de una persona nombrada.",
+      "sugerencia_minima": "Decir qué resultado observable debe existir o redactarlo como hito de cierre."
+    },
+    {
+      "parrafo_id": "P-190",
+      "regla": "RD-06",
+      "severidad": "menor",
+      "confianza": 0.65,
+      "cita": "US-024 (la barra lateral que une el contenedor); US-025 (la barra superior que une el contenedor); US-026 (las pestañas que une el contenedor)",
+      "explicacion": "Tres paréntesis de seis y siete palabras en un mismo párrafo acumulan aclaraciones que el lector debe saltar para seguir la lista.",
+      "sugerencia_minima": "Dejar solo los identificadores o sacar las aclaraciones del paréntesis."
+    },
+    {
+      "parrafo_id": "P-227",
+      "regla": "RD-46",
+      "severidad": "mayor",
+      "confianza": 0.5,
+      "cita": "Gestión de proyecto la revisa dentro del checklist obligatorio",
+      "explicacion": "El sujeto es una persona y el verbo es revisar: se exige la actividad de la persona y no un resultado observable. Lectura alternativa: es el hito de revisión de una persona nombrada.",
+      "sugerencia_minima": "Decir qué resultado observable debe existir o redactarlo como hito de cierre."
+    },
+    {
+      "parrafo_id": "P-277",
+      "regla": "RD-22",
+      "severidad": "mayor",
+      "confianza": 0.55,
+      "cita": "más de cinco colores y más puntos",
+      "explicacion": "En un criterio de aceptación, «más puntos» no tiene valor ni referente; un tercero no puede comprobarlo. Lectura alternativa: el referente es la gráfica anterior.",
+      "sugerencia_minima": "Dar el valor de referencia o decir que no consta."
+    },
+    {
+      "parrafo_id": "P-286",
+      "regla": "RD-22",
+      "severidad": "mayor",
+      "confianza": 0.55,
+      "cita": "más de cinco colores y más puntos",
+      "explicacion": "En un criterio de aceptación, «más puntos» no tiene valor ni referente; un tercero no puede comprobarlo. Lectura alternativa: el referente es la gráfica anterior.",
+      "sugerencia_minima": "Dar el valor de referencia o decir que no consta."
+    },
+    {
+      "parrafo_id": "P-296",
+      "regla": "RD-22",
+      "severidad": "mayor",
+      "confianza": 0.55,
+      "cita": "más de cinco colores y más puntos",
+      "explicacion": "En un criterio de aceptación, «más puntos» no tiene valor ni referente; un tercero no puede comprobarlo. Lectura alternativa: el referente es la gráfica anterior.",
+      "sugerencia_minima": "Dar el valor de referencia o decir que no consta."
+    },
+    {
+      "parrafo_id": "P-357",
+      "regla": "RD-22",
+      "severidad": "menor",
+      "confianza": 0.5,
+      "cita": "reduce las alturas de los controles, los espaciados y las filas de tabla",
+      "explicacion": "«Reduce» no dice cuánto. Lectura alternativa: el referente es el modo cómodo de la misma oración y el valor lo fijan los tokens.",
+      "sugerencia_minima": "Dar el valor de reducción o remitir a donde consta."
+    },
+    {
+      "parrafo_id": "P-384",
+      "regla": "RD-46",
+      "severidad": "mayor",
+      "confianza": 0.55,
+      "cita": "«El desarrollador» ejecuta la auditoría automática de accesibilidad y la revisión manual con lector de pantalla",
+      "explicacion": "El sujeto es un rol y los verbos son ejecutar y revisar: se exige la actividad de la persona, no un resultado observable. Lectura alternativa: es el hito de cierre previo a cada versión.",
+      "sugerencia_minima": "Decir qué resultado observable de la auditoría se exige o redactarlo como hito."
+    },
+    {
+      "parrafo_id": "P-393",
+      "regla": "RD-25",
+      "severidad": "menor",
+      "confianza": 0.5,
+      "cita": "hasta que la línea base lo permita",
+      "explicacion": "«Hasta que» no dice qué valor de línea base levanta la excepción ni cuándo ocurre; el plazo no se puede comprobar.",
+      "sugerencia_minima": "Decir qué valor de línea base la levanta o que no consta."
+    },
+    {
+      "parrafo_id": "P-396",
+      "regla": "RD-49",
+      "severidad": "menor",
+      "confianza": 0.5,
+      "cita": "no engorde la aplicación que lo usa",
+      "explicacion": "Metáfora coloquial que reemplaza el hecho (el peso de la importación). Lectura alternativa: es jerga habitual del oficio.",
+      "sugerencia_minima": "Decir el hecho en sentido literal."
+    },
+    {
+      "parrafo_id": "P-406",
+      "regla": "RD-07",
+      "severidad": "mayor",
+      "confianza": 0.5,
+      "cita": "solo tras aprobación",
+      "explicacion": "No dice quién aprueba la publicación. Lectura alternativa: el aprobador se deduce de otras historias.",
+      "sugerencia_minima": "Nombrar quién aprueba o decir que no consta."
+    },
+    {
+      "parrafo_id": "P-430",
+      "regla": "RD-30",
+      "severidad": "mayor",
+      "confianza": 0.5,
+      "cita": "envuelve su biblioteca externa pesada, la viste con los tokens, la mantiene dentro de @nebula/ui y la carga de forma diferida",
+      "explicacion": "Describe cómo se construye y junta cuatro resultados que no se comprueban por separado. Lectura alternativa: es una restricción de diseño aceptada.",
+      "sugerencia_minima": "Separar lo observable de lo constructivo o añadir la justificación de la restricción."
+    },
+    {
+      "parrafo_id": "P-437",
+      "regla": "RD-30",
+      "severidad": "mayor",
+      "confianza": 0.5,
+      "cita": "envuelven su biblioteca externa pesada, la visten con los tokens, la mantienen dentro de @nebula/ui y la cargan de forma diferida",
+      "explicacion": "Describe cómo se construye y junta cuatro resultados que no se comprueban por separado. Lectura alternativa: es una restricción de diseño aceptada.",
+      "sugerencia_minima": "Separar lo observable de lo constructivo o añadir la justificación de la restricción."
+    },
+    {
+      "parrafo_id": "P-447",
+      "regla": "RD-48",
+      "severidad": "menor",
+      "confianza": 0.55,
+      "cita": "; el tablero y la paleta se acotaron por los ADR 0017 y 0018",
+      "explicacion": "El punto y coma une la lista de temas del Entendimiento con una afirmación de otro tema (qué ADR acotaron dos componentes).",
+      "sugerencia_minima": "Separar en otra oración o quitar la segunda parte."
+    },
+    {
+      "parrafo_id": "P-477",
+      "regla": "RD-13",
+      "severidad": "menor",
+      "confianza": 0.5,
+      "cita": "la demostración use los nuevos componentes en lugar de sus copias locales",
+      "explicacion": "El mismo objeto se llama «demostración» y «demo» en la misma oración sin declarar que son equivalentes.",
+      "sugerencia_minima": "Usar un solo término."
+    }
+  ],
+  "muestra_para_persona": [
+    {
+      "parrafo_id": "P-376",
+      "texto": "Sección 9 del Entendimiento: definición de terminado de un componente nuevo."
+    },
+    {
+      "parrafo_id": "P-346",
+      "texto": "Los textos fijos de los 26 componentes existentes salen del diccionario inyectable."
+    },
+    {
+      "parrafo_id": "P-348",
+      "texto": "Los 26 componentes existentes están documentados en el catálogo con la matriz completa de capturas."
+    },
+    {
+      "parrafo_id": "P-366",
+      "texto": "Los textos del dominio los aporta el generador de interfaces, no la librería."
+    },
+    {
+      "parrafo_id": "P-368",
+      "texto": "Como desarrollador del generador de interfaces del ERP, quiero que las cifras se muestren con números tabulares y que todo estado de negocio se asigne a uno de "
+    }
+  ],
+  "conteo": {
+    "critica": 0,
+    "mayor": 0,
+    "menor": 11,
+    "menor_bloqueante": 0,
+    "critica_o_mayor_confianza_baja": 11,
+    "descartados_confianza_baja": 0
+  },
+  "menores_por_100_palabras": 0.12,
+  "regla_aprobacion": {
+    "estado": "PROPUESTA: umbrales sin respaldo de fuente; calibrar con parrafos etiquetados por dos personas (precision y recuperacion por regla). Un hallazgo con confianza menor a confianza_minima_reporte no cuenta. Un mayor dudoso (menor a confianza_minima_bloqueante) va a una persona y no cambia la decisión; solo un crítico dudoso da REVISION_HUMANA. Los menores se reportan y no bloquean (recomendacion de la investigacion C); si menores_bloquean pasa a true, aplican menores_por_100_palabras_maximo y menores_por_parrafo_maximo. reglas_menor_bloquea: un menor de estas reglas (circularidad, pleonasmo, repetición y relleno) con confianza suficiente se corrige en una ronda aunque sea menor",
+    "criticos_maximo": 0,
+    "mayores_maximo": 0,
+    "confianza_minima_bloqueante": 0.7,
+    "confianza_minima_reporte": 0.5,
+    "menores_por_100_palabras_maximo": 2.0,
+    "menores_por_parrafo_maximo": 3,
+    "menores_bloquean": false,
+    "reglas_menor_bloquea": [
+      "RD-01",
+      "RD-02",
+      "RD-03",
+      "RD-05"
+    ]
+  },
+  "bloqueantes": [],
+  "a_persona": [
+    {
+      "parrafo_id": "P-001",
+      "regla": "RD-21",
+      "severidad": "mayor",
+      "confianza": 0.55,
+      "cita": "muchísimo tiempo",
+      "explicacion": "«Muchísimo» no dice cuánto; el lector no puede responder «¿cuánto?». Lectura alternativa: es una opinión atribuida a Gestión de proyecto y la oración ya declara su fuente.",
+      "sugerencia_minima": "Dar la medida si consta o decir que no consta."
+    },
+    {
+      "parrafo_id": "P-020",
+      "regla": "RD-07",
+      "severidad": "mayor",
+      "confianza": 0.5,
+      "cita": "Se construyen en paralelo con los 100",
+      "explicacion": "No dice quién construye ni quién decide que pueden ir al final de la lista. Lectura alternativa: el equipo de la épica es obvio y no importa.",
+      "sugerencia_minima": "Nombrar quién construye y decide el orden, o decir que no consta."
+    },
+    {
+      "parrafo_id": "P-124",
+      "regla": "RD-46",
+      "severidad": "mayor",
+      "confianza": 0.5,
+      "cita": "Gestión de proyecto la revisa dentro del checklist obligatorio",
+      "explicacion": "El sujeto es una persona y el verbo es revisar: se exige la actividad de la persona y no un resultado observable. Lectura alternativa: es el hito de revisión de una persona nombrada.",
+      "sugerencia_minima": "Decir qué resultado observable debe existir o redactarlo como hito de cierre."
+    },
+    {
+      "parrafo_id": "P-227",
+      "regla": "RD-46",
+      "severidad": "mayor",
+      "confianza": 0.5,
+      "cita": "Gestión de proyecto la revisa dentro del checklist obligatorio",
+      "explicacion": "El sujeto es una persona y el verbo es revisar: se exige la actividad de la persona y no un resultado observable. Lectura alternativa: es el hito de revisión de una persona nombrada.",
+      "sugerencia_minima": "Decir qué resultado observable debe existir o redactarlo como hito de cierre."
+    },
+    {
+      "parrafo_id": "P-277",
+      "regla": "RD-22",
+      "severidad": "mayor",
+      "confianza": 0.55,
+      "cita": "más de cinco colores y más puntos",
+      "explicacion": "En un criterio de aceptación, «más puntos» no tiene valor ni referente; un tercero no puede comprobarlo. Lectura alternativa: el referente es la gráfica anterior.",
+      "sugerencia_minima": "Dar el valor de referencia o decir que no consta."
+    },
+    {
+      "parrafo_id": "P-286",
+      "regla": "RD-22",
+      "severidad": "mayor",
+      "confianza": 0.55,
+      "cita": "más de cinco colores y más puntos",
+      "explicacion": "En un criterio de aceptación, «más puntos» no tiene valor ni referente; un tercero no puede comprobarlo. Lectura alternativa: el referente es la gráfica anterior.",
+      "sugerencia_minima": "Dar el valor de referencia o decir que no consta."
+    },
+    {
+      "parrafo_id": "P-296",
+      "regla": "RD-22",
+      "severidad": "mayor",
+      "confianza": 0.55,
+      "cita": "más de cinco colores y más puntos",
+      "explicacion": "En un criterio de aceptación, «más puntos» no tiene valor ni referente; un tercero no puede comprobarlo. Lectura alternativa: el referente es la gráfica anterior.",
+      "sugerencia_minima": "Dar el valor de referencia o decir que no consta."
+    },
+    {
+      "parrafo_id": "P-384",
+      "regla": "RD-46",
+      "severidad": "mayor",
+      "confianza": 0.55,
+      "cita": "«El desarrollador» ejecuta la auditoría automática de accesibilidad y la revisión manual con lector de pantalla",
+      "explicacion": "El sujeto es un rol y los verbos son ejecutar y revisar: se exige la actividad de la persona, no un resultado observable. Lectura alternativa: es el hito de cierre previo a cada versión.",
+      "sugerencia_minima": "Decir qué resultado observable de la auditoría se exige o redactarlo como hito."
+    },
+    {
+      "parrafo_id": "P-406",
+      "regla": "RD-07",
+      "severidad": "mayor",
+      "confianza": 0.5,
+      "cita": "solo tras aprobación",
+      "explicacion": "No dice quién aprueba la publicación. Lectura alternativa: el aprobador se deduce de otras historias.",
+      "sugerencia_minima": "Nombrar quién aprueba o decir que no consta."
+    },
+    {
+      "parrafo_id": "P-430",
+      "regla": "RD-30",
+      "severidad": "mayor",
+      "confianza": 0.5,
+      "cita": "envuelve su biblioteca externa pesada, la viste con los tokens, la mantiene dentro de @nebula/ui y la carga de forma diferida",
+      "explicacion": "Describe cómo se construye y junta cuatro resultados que no se comprueban por separado. Lectura alternativa: es una restricción de diseño aceptada.",
+      "sugerencia_minima": "Separar lo observable de lo constructivo o añadir la justificación de la restricción."
+    },
+    {
+      "parrafo_id": "P-437",
+      "regla": "RD-30",
+      "severidad": "mayor",
+      "confianza": 0.5,
+      "cita": "envuelven su biblioteca externa pesada, la visten con los tokens, la mantienen dentro de @nebula/ui y la cargan de forma diferida",
+      "explicacion": "Describe cómo se construye y junta cuatro resultados que no se comprueban por separado. Lectura alternativa: es una restricción de diseño aceptada.",
+      "sugerencia_minima": "Separar lo observable de lo constructivo o añadir la justificación de la restricción."
+    }
+  ],
+  "parrafos_a_corregir": []
+}

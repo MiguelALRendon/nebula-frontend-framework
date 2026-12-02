@@ -1,0 +1,1097 @@
+{
+  "documento": "requerimientos",
+  "revision": "2026-12-02",
+  "puntos": [
+    {
+      "id": "CH-RF-01",
+      "estado": "CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-RF-01.1",
+          "estado": "CUMPLE",
+          "justificacion": "El título coincide con el del entendimiento",
+          "script": "validate_expediente.py auto",
+          "salida": "El título coincide con el del entendimiento",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "El título coincide con el del entendimiento"
+          }
+        },
+        {
+          "id": "CH-RF-01.2",
+          "estado": "CUMPLE",
+          "justificacion": "Evalué el nombre «Sistema de diseño Nébula: librería de componentes para un generador de interfaces ERP» frente al alcance aprobado: describe la librería de componentes y su uso por el generador, que es el inventario aprobado de 138 componentes (DEC-050); no menciona el motor del generador, el backend ni lo que quedó fuera de la versión 1. El ID y la clasificación los confirmó Gestión de proyecto (DEC-001).",
+          "confirmacion_ref": [
+            "DEC-001",
+            "DEC-025",
+            "DEC-050"
+          ]
+        },
+        {
+          "id": "CH-RF-01.3",
+          "estado": "CUMPLE",
+          "justificacion": "La clasificación confirmada es Complejo (DEC-002), por lo que corresponde generar el documento; la nota de uso original sobre Simple, Medio y Complejo permanece visible en la cabecera del documento limpio."
+        }
+      ]
+    },
+    {
+      "id": "CH-RF-02",
+      "estado": "CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-RF-02.1",
+          "script": "validate_expediente.py auto",
+          "salida": "ID EPIC-2026-001 igual al de expediente.json y al del entendimiento",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "ID EPIC-2026-001 igual al de expediente.json y al del entendimiento"
+          },
+          "estado": "CUMPLE",
+          "justificacion": "El comando auto confirma que EPIC-2026-001 coincide con expediente.json y con el Entendimiento; el ID no se inventó: lo confirmó Gestión de proyecto (DEC-001, fuente FU-001, 2026-12-02).",
+          "confirmacion_ref": [
+            "DEC-001"
+          ]
+        },
+        {
+          "id": "CH-RF-02.2",
+          "estado": "CUMPLE",
+          "justificacion": "El documento declara «Complejo», igual que expediente.json, DEC-002 y el Entendimiento (campo Clasificación). Al ser Complejo corresponde generar el documento y llenar el Epic."
+        }
+      ]
+    },
+    {
+      "id": "CH-RF-03",
+      "estado": "CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-RF-03.1",
+          "estado": "CUMPLE",
+          "justificacion": "La nota de uso («en iniciativas Simple, no se llena este documento…; aplica para Medio y Complejo») está intacta en la cabecera de requerimientos.md y del borrador; el validador de estructura (CH-RF-22.1) no reporta cambios en el texto fijo."
+        },
+        {
+          "id": "CH-RF-03.2",
+          "estado": "CUMPLE",
+          "justificacion": "La clasificación Complejo la confirmó Gestión de proyecto (DEC-002) y el Entendimiento limpio declara la misma clasificación; la generación de entregables se decidió con base en ella."
+        },
+        {
+          "id": "CH-RF-03.3",
+          "estado": "CUMPLE",
+          "justificacion": "La iniciativa es Complejo y el documento tiene una única Epic (EPIC-001, que corresponde a EPIC-2026-001); no se generó ninguna Epic adicional ni en bloques de Medio."
+        },
+        {
+          "id": "CH-RF-03.4",
+          "estado": "CUMPLE",
+          "justificacion": "No se alteró el criterio de aplicación ni se declaró una excepción: la clasificación y la generación de ambos documentos se desprenden de la decisión confirmada de Gestión de proyecto.",
+          "confirmacion_ref": [
+            "DEC-002",
+            "DEC-027"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH-RF-04",
+      "estado": "CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-RF-04.1",
+          "estado": "CUMPLE",
+          "justificacion": "El bloque Epic está lleno porque la clasificación es Complejo (DEC-002); no se llena en ningún otro caso."
+        },
+        {
+          "id": "CH-RF-04.2",
+          "estado": "CUMPLE",
+          "justificacion": "Epic(s) con ID único: EPIC-001",
+          "script": "validate_expediente.py auto",
+          "salida": "Epic(s) con ID único: EPIC-001",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "Epic(s) con ID único: EPIC-001"
+          }
+        },
+        {
+          "id": "CH-RF-04.3",
+          "estado": "CUMPLE",
+          "justificacion": "El título «Sistema de diseño Nébula: librería de componentes para un generador de interfaces ERP» nombra el resultado y la capacidad global (una librería de componentes reutilizable para un generador), no una tarea técnica aislada."
+        },
+        {
+          "id": "CH-RF-04.4",
+          "estado": "CUMPLE",
+          "justificacion": "La descripción del Epic explica el problema (los sistemas armados a mano alcanzaron su tope), el resultado (138 componentes en @nebula/ui más trabajo común), los límites (fuera de la versión 1: RTL, motor del generador, backend, autenticación y lógica de negocio) y las cuatro condiciones de cierre."
+        },
+        {
+          "id": "CH-RF-04.5",
+          "estado": "CUMPLE",
+          "justificacion": "Revisé las 18 Features: las nueve primeras entregan las familias de la lista aprobada, FEAT-010, FEAT-017 y FEAT-018 los demás grupos del inventario, y FEAT-011 a FEAT-016 el trabajo común (adopción de la demo, requisitos visuales, textos, calidad, gobierno y publicación) que el Epic declara como parte de su entrega; todas contribuyen al mismo resultado."
+        },
+        {
+          "id": "CH-RF-04.6",
+          "estado": "CUMPLE",
+          "justificacion": "El Epic se traza al alcance y objetivo del Entendimiento: el detonante (DEC-025 y DEC-026), el inventario aprobado (DEC-050) y las cuatro condiciones de cierre (DEC-046) son las mismas en ambos documentos.",
+          "confirmacion_ref": [
+            "DEC-001",
+            "DEC-025",
+            "DEC-026",
+            "DEC-050"
+          ]
+        },
+        {
+          "id": "CH-RF-04.7",
+          "estado": "CUMPLE",
+          "justificacion": "El expediente tiene un solo Epic y su alcance proviene del inventario y las decisiones confirmadas por Gestión de proyecto; no se agregaron decisiones de alcance sin aprobar (lo no confirmado está en el anexo, en «Omitido por falta de confirmación»). No consulté el backlog de otras iniciativas fuera del expediente.",
+          "confirmacion_ref": [
+            "DEC-050",
+            "DEC-025",
+            "DEC-026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH-RF-05",
+      "estado": "CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-RF-05.1",
+          "script": "validate_expediente.py auto",
+          "salida": "Epic(s) con ID único: EPIC-001",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "Epic(s) con ID único: EPIC-001"
+          },
+          "estado": "CUMPLE",
+          "justificacion": "No existe herramienta operativa para esta iniciativa (el plugin no usa ninguna), así que no hay un ID externo con el que contrastar; el Epic usa EPIC-001, que corresponde a la iniciativa EPIC-2026-001 (DEC-001) y no es un marcador EPIC-XXX. El comando auto lo valida como ID único.",
+          "evidencia_ref": [
+            "DEC-001"
+          ]
+        },
+        {
+          "id": "CH-RF-05.2",
+          "estado": "CUMPLE",
+          "justificacion": "El nombre es distintivo («Nébula», librería de componentes, generador de interfaces ERP), usa términos del negocio y coincide con el objetivo del Entendimiento."
+        },
+        {
+          "id": "CH-RF-05.3",
+          "estado": "CUMPLE",
+          "justificacion": "La descripción dice el resultado buscado (138 componentes y trabajo común), el límite (qué queda fuera de la versión 1) y que el consumo real por el generador se verifica en otro plan; el resto de párrafos explican por qué las Features son parte de la misma épica."
+        },
+        {
+          "id": "CH-RF-05.4",
+          "estado": "CUMPLE",
+          "justificacion": "Las 18 Features aportan al resultado global descrito en el Epic (componentes, requisitos comunes, calidad, gobierno, publicación y adopción); ninguna es una colección inconexa."
+        },
+        {
+          "id": "CH-RF-05.5",
+          "estado": "CUMPLE",
+          "justificacion": "El Epic se traza al objetivo y alcance aprobados y no agrega decisiones sin aprobar; hay un solo Epic en el expediente.",
+          "confirmacion_ref": [
+            "DEC-001",
+            "DEC-025",
+            "DEC-050"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH-RF-06",
+      "estado": "CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-RF-06.1",
+          "estado": "CUMPLE",
+          "justificacion": "18 Feature(s)",
+          "script": "validate_expediente.py auto",
+          "salida": "18 Feature(s)",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "18 Feature(s)"
+          }
+        },
+        {
+          "id": "CH-RF-06.2",
+          "estado": "CUMPLE",
+          "justificacion": "Revisé la descripción de las 18 Features: cada una delimita una capacidad diferenciable (por ejemplo entrada y selección, gráficas, publicación y guías) con un resultado identificable y componentes o requisitos nombrados."
+        },
+        {
+          "id": "CH-RF-06.3",
+          "estado": "CUMPLE",
+          "justificacion": "Ninguna Feature repite el Epic completo ni es una tarea técnica aislada: cada una agrupa de 2 a 22 componentes o un bloque de requisitos comunes con límites explícitos (por ejemplo NebulaLightbox queda solo para imágenes)."
+        },
+        {
+          "id": "CH-RF-06.4",
+          "estado": "CUMPLE",
+          "justificacion": "Las 18 Features y sus 70 historias cubren los 138 componentes del inventario aprobado (tabla de cobertura del anexo: US-001 a US-047, US-048 y US-049, US-061 a US-065) y el trabajo común; los solapes entre FEAT-010 y FEAT-012 (existentes frente a requisitos de componentes nuevos) están justificados por la decisión DEC-026."
+        },
+        {
+          "id": "CH-RF-06.5",
+          "estado": "CUMPLE",
+          "justificacion": "Cada una de las 18 Features termina con «Pertenece a: EPIC-001»; el comando auto CH-RF-20.2 lo confirma."
+        },
+        {
+          "id": "CH-RF-06.6",
+          "estado": "NO_APLICA_JUSTIFICADO",
+          "justificacion": "La comprobación se refiere a iniciativas Medianas; esta iniciativa es Complejo (DEC-002) y el Epic existe, por lo que no hay relación con Epic que inventar o evitar."
+        },
+        {
+          "id": "CH-RF-06.7",
+          "estado": "CUMPLE",
+          "justificacion": "Cada Feature se relaciona con elementos del alcance aprobado: las familias del inventario (DEC-047, DEC-050), los 26 existentes (DEC-026, DEC-043), la demo (DEC-049), la publicación y las guías (DEC-004, DEC-036) y el gobierno del diseño (DEC-035, DEC-054).",
+          "confirmacion_ref": [
+            "DEC-047",
+            "DEC-050",
+            "DEC-026",
+            "DEC-035",
+            "DEC-036",
+            "DEC-049"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH-RF-07",
+      "estado": "CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-RF-07.1",
+          "estado": "CUMPLE",
+          "justificacion": "Features con ID único: FEAT-001, FEAT-002, FEAT-003, FEAT-004, FEAT-005, FEAT-006, FEAT-007, FEAT-008, FEAT-009, FEAT-010, FEAT-011, FEAT-012, FEAT-013, FEAT-014, FEAT-015, FEAT-016, FEAT-017, FEAT-018",
+          "script": "validate_expediente.py auto",
+          "salida": "Features con ID único: FEAT-001, FEAT-002, FEAT-003, FEAT-004, FEAT-005, FEAT-006, FEAT-007, FEAT-008, FEAT-009, FEAT-010, FEAT-011, FEAT-012, FEAT-013, FEAT-014, FEAT-015, FEAT-016, FEAT-017, FEAT-018",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "Features con ID único: FEAT-001, FEAT-002, FEAT-003, FEAT-004, FEAT-005, FEAT-006, FEAT-007, FEAT-008, FEAT-009, FEAT-010, FEAT-011, FEAT-012, FEAT-013, FEAT-014, FEAT-015, FEAT-016, FEAT-017, FEAT-018"
+          }
+        },
+        {
+          "id": "CH-RF-07.2",
+          "estado": "CUMPLE",
+          "justificacion": "Los nombres de las 18 Features describen la capacidad (por ejemplo «Entrada y selección», «Gráficas», «Publicación y guías públicas»); ninguno es genérico ni puramente técnico."
+        },
+        {
+          "id": "CH-RF-07.3",
+          "estado": "CUMPLE",
+          "justificacion": "Cada descripción indica qué capacidad obtiene el negocio y sus límites (por ejemplo las funciones que solo muestran estados y avisan con eventos, o que los formatos regionales no son tres componentes); las capacidades agrupadas comparten una familia."
+        },
+        {
+          "id": "CH-RF-07.4",
+          "estado": "CUMPLE",
+          "justificacion": "La iniciativa es Complejo (DEC-002), el Epic EPIC-001 existe y las 18 Features lo referencian; no se inventó ningún Epic para una iniciativa Mediana.",
+          "confirmacion_ref": [
+            "DEC-002",
+            "DEC-001"
+          ]
+        },
+        {
+          "id": "CH-RF-07.5",
+          "estado": "CUMPLE",
+          "justificacion": "Verifiqué en el documento que cada una de las 18 Features agrupa al menos una historia (por ejemplo FEAT-001 US-001 a US-011, FEAT-017 US-061 a US-064, FEAT-018 US-065) y que el conjunto cubre el inventario sin vacíos materiales; el solape es el declarado en CH-RF-06.4."
+        }
+      ]
+    },
+    {
+      "id": "CH-RF-08",
+      "estado": "CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-RF-08.1",
+          "estado": "CUMPLE",
+          "justificacion": "Cada una de las 70 historias se traza a una decisión o al inventario aprobado (relaciones en trazabilidad.json hacia DEC-025, DEC-026, DEC-047, DEC-050, DEC-035 y demás); el anexo muestra la cobertura de los 138 componentes y no hay historias para funcionalidades no acordadas."
+        },
+        {
+          "id": "CH-RF-08.2",
+          "estado": "CUMPLE",
+          "justificacion": "Cada historia cubre componentes o requisitos distintos (la lista de componentes por historia no se repite; US-051 a US-060 cubren requisitos comunes distintos). Lo que se repite es el último criterio de las historias de componentes («cumple los requisitos comunes y el checklist»), que es una remisión intencional y no una copia de la historia."
+        },
+        {
+          "id": "CH-RF-08.3",
+          "estado": "CUMPLE",
+          "justificacion": "En trazabilidad.json las 70 historias se vinculan con su Feature (campo apartados), con las decisiones y reglas que las respaldan (relaciones) y con sus criterios AC-; las pruebas se conservan como TC-XXX pendientes porque no existe documento de casos de prueba (se cubre en CH-RF-17.5).",
+          "evidencia_ref": [
+            "US-001",
+            "AC-001.1",
+            "US-051",
+            "AC-051.2",
+            "US-070",
+            "AC-070.1"
+          ]
+        },
+        {
+          "id": "CH-RF-08.4",
+          "estado": "CUMPLE",
+          "justificacion": "La división refleja capacidades de negocio (familias de componentes y requisitos comunes de aceptación) y no capas técnicas ni tareas de programación."
+        },
+        {
+          "id": "CH-RF-08.5",
+          "estado": "CUMPLE",
+          "justificacion": "El anexo evalúa con INVEST las 70 historias; los incumplimientos están justificados y se proponen divisiones sin cambiar el alcance (US-048 y US-049 «No cumple» en Pequeña; 23 «Parcial» por capacidad no declarada); no se ocultan. Que algunas dimensiones no cumplan se registra en CH-RF-21."
+        },
+        {
+          "id": "CH-RF-08.6",
+          "estado": "CUMPLE",
+          "justificacion": "Cada historia muestra sus dependencias en el documento limpio; los vacíos y decisiones pendientes (prioridad, estimación, catálogo de sub-estados, checklist, reglas de visibilidad y los demás) constan explícitos en el anexo en «Omitido por falta de confirmación», en «Pendientes y decisiones por confirmar» y en el estado por historia."
+        }
+      ]
+    },
+    {
+      "id": "CH-RF-09",
+      "estado": "BLOQUEADO_POR_INFORMACION",
+      "comprobaciones": [
+        {
+          "id": "CH-RF-09.1",
+          "estado": "CUMPLE",
+          "justificacion": "70 historia(s) con ID único",
+          "script": "validate_expediente.py auto",
+          "salida": "70 historia(s) con ID único",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "70 historia(s) con ID único"
+          }
+        },
+        {
+          "id": "CH-RF-09.2",
+          "estado": "CUMPLE",
+          "justificacion": "Los 70 títulos son breves, nombran el componente o la capacidad (por ejemplo «Tabla genérica», «Auditoría de accesibilidad») y coinciden con el contenido de la historia y de sus criterios."
+        },
+        {
+          "id": "CH-RF-09.3",
+          "estado": "CUMPLE",
+          "justificacion": "Comprobé en el documento y en trazabilidad.json que las 70 historias tienen «Pertenece a: FEAT-nnn» con una Feature existente, y que cada una de las 18 Features tiene al menos una historia; no hay historias huérfanas ni relaciones contradictorias."
+        },
+        {
+          "id": "CH-RF-09.4",
+          "estado": "BLOQUEADO_POR_INFORMACION",
+          "justificacion": "Las 70 historias dicen «No proporcionado» en Prioridad: Gestión de proyecto no dio prioridad por categoría (Alta, Media o Baja) al responder Q-004 y la estimación de esfuerzo tampoco se acotó (Q-005); el documento no convierte ninguna estimación en decisión, pero la prioridad que pide la comprobación no existe.",
+          "falta": "Prioridad Alta, Media o Baja por categoría de historia, razonada con valor de negocio y esfuerzo.",
+          "responsable": "Gestión de proyecto (usuario de la sesión)",
+          "decision_dependiente": "Priorización y orden de entrega de las historias (DEC-032); mientras tanto el orden es libre y varios componentes avanzan en paralelo."
+        },
+        {
+          "id": "CH-RF-09.5",
+          "estado": "BLOQUEADO_POR_INFORMACION",
+          "justificacion": "No hay una prioridad contra la cual comprobar coherencia con objetivos, urgencias, riesgos y dependencias: el campo está «No proporcionado» en las 70 historias porque Q-004 se cerró sin prioridad por categoría.",
+          "falta": "Prioridad por categoría y su razonamiento frente a urgencias, riesgos y dependencias.",
+          "responsable": "Gestión de proyecto (usuario de la sesión)",
+          "decision_dependiente": "Priorización y orden de entrega de las historias (DEC-032)."
+        }
+      ]
+    },
+    {
+      "id": "CH-RF-10",
+      "estado": "NO_CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-RF-10.1",
+          "estado": "CUMPLE",
+          "justificacion": "Revisé los 70 bloques «Como…»: 62 usan «desarrollador del generador de interfaces del ERP», 6 «Gestión de proyecto (usuario de la sesión)», 1 «El desarrollador» (rol que audita) y 1 «usuario de la librería publicada»; los cuatro son actores del modelo de negocio (Desarrolladores del framework generador, Gestión de proyecto, El desarrollador, Cualquier usuario de la librería publicada)."
+        },
+        {
+          "id": "CH-RF-10.2",
+          "estado": "CUMPLE",
+          "justificacion": "Las historias piden los componentes del inventario aprobado o el requisito común; las restricciones de implementación que aparecen (props, slots, Lucide, Playwright, Changesets) son decisiones confirmadas de Gestión de proyecto (DEC-013, DEC-016, DEC-017, DEC-020) y no una solución elegida por el redactor."
+        },
+        {
+          "id": "CH-RF-10.3",
+          "estado": "CUMPLE",
+          "justificacion": "El «para» de cada historia explica el valor (por ejemplo «sin construir cada control a mano», «para validar que cada componente está bien planeado sin escribir un ADR por componente») y no repite la acción con otras palabras."
+        },
+        {
+          "id": "CH-RF-10.4",
+          "estado": "NO_CUMPLE",
+          "justificacion": "La mayoría de las historias expresa un objetivo coherente, pero US-047 junta cuatro componentes sin relación de uso (NebulaDivider, NebulaStack y NebulaGrid, NebulaScrollArea y NebulaKbd) y US-049 junta tres necesidades independientes de los 26 existentes (textos, pruebas y documentación). Corregirlo exige dividir las historias, lo que cambia el documento ya revisado; la división propuesta consta en la evaluación INVEST del anexo para US-048 y US-049."
+        },
+        {
+          "id": "CH-RF-10.5",
+          "estado": "CUMPLE",
+          "justificacion": "Cada historia se traza a un proceso o alcance del negocio: las de componentes al inventario aprobado (DEC-050, FU-007) y las demás a decisiones confirmadas (DEC-035, DEC-054, DEC-049, DEC-004); el lenguaje es comprensible para negocio, desarrollo y pruebas.",
+          "evidencia_ref": [
+            "US-001",
+            "DEC-050",
+            "FU-007",
+            "US-066",
+            "DEC-035",
+            "US-058",
+            "DEC-004"
+          ]
+        },
+        {
+          "id": "CH-RF-10.6",
+          "estado": "CUMPLE",
+          "justificacion": "Las historias no presuponen permisos ni pantallas actuales: describen componentes por construir; lo que existe hoy (los 26 componentes y las piezas de la demo que US-050 y US-069 convierten en componentes) lo respalda la lectura del repositorio (main@e28eeeb) y las decisiones de Gestión de proyecto (DEC-017, DEC-049); las reglas citadas son las confirmadas del Entendimiento."
+        }
+      ]
+    },
+    {
+      "id": "CH-RF-11",
+      "estado": "NO_APLICA_JUSTIFICADO",
+      "comprobaciones": [
+        {
+          "id": "CH-RF-11.1",
+          "estado": "NO_APLICA_JUSTIFICADO",
+          "justificacion": "Ninguna de las 70 historias usa la variante técnica «sistema como actor»: todas tienen un rol humano o de rol (desarrollador del generador, Gestión de proyecto, «El desarrollador», usuario de la librería)."
+        },
+        {
+          "id": "CH-RF-11.2",
+          "estado": "NO_APLICA_JUSTIFICADO",
+          "justificacion": "No se usa la variante técnica en ninguna historia (ver CH-RF-11.1), así que no hay sistema o componente responsable que identificar."
+        },
+        {
+          "id": "CH-RF-11.3",
+          "estado": "NO_APLICA_JUSTIFICADO",
+          "justificacion": "No se usa la variante técnica en ninguna historia (ver CH-RF-11.1); no hay disparador de integración automática que explicar."
+        },
+        {
+          "id": "CH-RF-11.4",
+          "estado": "NO_APLICA_JUSTIFICADO",
+          "justificacion": "No hay historias de integración automática: los componentes solo avisan con eventos y la aplicación envía y persiste los datos (DEC-052); la integración con el generador se verifica en otro plan."
+        },
+        {
+          "id": "CH-RF-11.5",
+          "estado": "NO_APLICA_JUSTIFICADO",
+          "justificacion": "No se usa la variante técnica en ninguna historia (ver CH-RF-11.1)."
+        },
+        {
+          "id": "CH-RF-11.6",
+          "estado": "NO_APLICA_JUSTIFICADO",
+          "justificacion": "No se usa la variante técnica en ninguna historia (ver CH-RF-11.1); todas siguen el formato rol, capacidad y beneficio."
+        }
+      ]
+    },
+    {
+      "id": "CH-RF-12",
+      "estado": "CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-RF-12.1",
+          "script": "validate_expediente.py auto",
+          "salida": "Las 70 historias indican sus reglas de negocio aplicables",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "Las 70 historias indican sus reglas de negocio aplicables"
+          },
+          "estado": "CUMPLE",
+          "justificacion": "El comando auto confirma que las 70 historias indican sus reglas de negocio aplicables; en trazabilidad.json cada historia relaciona las reglas (RN-) y decisiones que la respaldan y esas reglas existen y están CONFIRMADAS.",
+          "evidencia_ref": [
+            "RN-001",
+            "RN-002",
+            "RN-004",
+            "RN-005",
+            "RN-006",
+            "RN-007",
+            "RN-008",
+            "RN-009",
+            "RN-010",
+            "RN-011",
+            "RN-012",
+            "RN-013",
+            "RN-014",
+            "RN-015"
+          ]
+        },
+        {
+          "id": "CH-RF-12.2",
+          "estado": "CUMPLE",
+          "justificacion": "Cada historia remite a la «Sección 9 del Entendimiento» y a los puntos de esa sección (definición de terminado, densidad, textos traducibles, accesibilidad, etcétera); las reglas RN-001 a RN-016 existen en el expediente, están CONFIRMADAS y sus decisiones de origen constan.",
+          "confirmacion_ref": [
+            "DEC-025",
+            "DEC-035",
+            "DEC-033",
+            "DEC-054"
+          ]
+        },
+        {
+          "id": "CH-RF-12.3",
+          "estado": "CUMPLE",
+          "justificacion": "Las historias de componentes remiten a la definición de terminado, la densidad, los textos y la accesibilidad, y añaden la regla específica cuando aplica (cifras tabulares, estados sobre cuatro tonos, persistencia a cargo de la aplicación, dependencias pesadas); verifiqué que las 70 tienen la línea «Reglas de negocio aplicables»."
+        },
+        {
+          "id": "CH-RF-12.4",
+          "estado": "CUMPLE",
+          "justificacion": "Las reglas citadas existen en el modelo de negocio con su respaldo confirmado; ninguna se creó para llenar el campo y las historias con una regla específica distinta (por ejemplo US-058, US-059, US-060) la indican con su enunciado.",
+          "confirmacion_ref": [
+            "DEC-018",
+            "DEC-010",
+            "DEC-013",
+            "DEC-004"
+          ]
+        },
+        {
+          "id": "CH-RF-12.5",
+          "estado": "CUMPLE",
+          "justificacion": "Las contradicciones que surgieron (cinco frente a cuatro tonos, 44 frente a 24 px, impresión y documento, conteo de 100 nuevos) se resolvieron en la fase de entendimiento (DEC-012, DEC-057, DEC-040, DEC-050) y constan en el anexo; ninguna historia introdujo una regla o contradicción nueva."
+        }
+      ]
+    },
+    {
+      "id": "CH-RF-13",
+      "estado": "CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-RF-13.1",
+          "estado": "CUMPLE",
+          "justificacion": "Las dependencias que el documento cita (US-066, US-051 a US-057, US-070, US-067, US-058, las historias de la carcasa y la demo) derivan de decisiones confirmadas: el checklist obligatorio (DEC-035), el catálogo de sub-estados (DEC-054), la carcasa y la demo (DEC-017, DEC-049) y la publicación (DEC-004).",
+          "confirmacion_ref": [
+            "DEC-035",
+            "DEC-054",
+            "DEC-017",
+            "DEC-049",
+            "DEC-004"
+          ]
+        },
+        {
+          "id": "CH-RF-13.2",
+          "estado": "CUMPLE",
+          "justificacion": "Cada dependencia dice qué se necesita (por ejemplo «US-066 (el checklist obligatorio)», «US-020 (el árbol que abre NebulaTreeSelect)», «la tabla que hoy vive en la demo»); en las historias de componentes el requisito común es lo que condiciona la aceptación, como indica el último criterio de cada una."
+        },
+        {
+          "id": "CH-RF-13.3",
+          "estado": "CUMPLE",
+          "justificacion": "El documento limpio solo lista dependencias respaldadas por decisiones confirmadas; los riesgos y supuestos (capacidad del equipo, estimación, scope @nebula) están en el anexo y no se presentan como dependencias.",
+          "confirmacion_ref": [
+            "DEC-035",
+            "DEC-054",
+            "DEC-032"
+          ]
+        },
+        {
+          "id": "CH-RF-13.4",
+          "estado": "CUMPLE",
+          "justificacion": "Las historias que declaran «Ninguna de otras historias» son US-051, US-052, US-055, US-056, US-057, US-060, US-067 y US-070 (requisitos comunes y trabajo de base que las historias de componentes usan): revisé que no necesitan otra historia previa; ninguna historia de componente declara «sin dependencias»."
+        },
+        {
+          "id": "CH-RF-13.5",
+          "estado": "CUMPLE",
+          "justificacion": "Las dependencias (por ejemplo de US-066 y US-051 a US-057) aparecen en el documento y se reflejan como «Parcial» en Independiente en el INVEST del anexo (61 historias); el orden de entrega es libre (DEC-032) y no se ocultan."
+        }
+      ]
+    },
+    {
+      "id": "CH-RF-14",
+      "estado": "NO_CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-RF-14.1",
+          "estado": "CUMPLE",
+          "justificacion": "Cada historia tiene al menos dos criterios que cubren el resultado principal de sus componentes (qué muestra o permite hacer cada uno) y, en las de componentes, el criterio de requisitos comunes y checklist. Las condiciones materiales confirmadas están recogidas; las que no se confirmaron constan en el anexo, en «Omitido por falta de confirmación», y los caminos de error se tratan en CH-RF-14.4."
+        },
+        {
+          "id": "CH-RF-14.2",
+          "estado": "CUMPLE",
+          "justificacion": "Los criterios nombran el componente y una condición que se verifica por demostración o inspección (por ejemplo «mide al menos 24×24 px CSS», «80 % de cobertura y 60 % de mutación», «México es el formato regional por defecto», «NebulaLightbox admite solo imágenes»); las reservas sobre la regla de visibilidad y el checklist se registran en CH-RF-15.4.",
+          "evidencia_ref": [
+            "AC-051.2",
+            "AC-056.1",
+            "AC-057.2",
+            "AC-070.2",
+            "AC-036.3"
+          ]
+        },
+        {
+          "id": "CH-RF-14.3",
+          "estado": "NO_CUMPLE",
+          "justificacion": "Varios criterios combinan resultados independientes en una sola viñeta: AC-015.1 enumera siete capacidades de NebulaTable (orden, selección múltiple, acciones por fila, encabezados, cabecera fija, totales y filas expandibles); AC-055.3 reúne cuatro condiciones (foco visible, teclado completo, etiqueta accesible y movimiento reducido); AC-032.4 describe dos componentes (NebulaTag y NebulaChip) y AC-001.3 y equivalentes remiten a todos los requisitos comunes a la vez. Dividirlos cambia criterios ya revisados y no lo hice."
+        },
+        {
+          "id": "CH-RF-14.4",
+          "estado": "BLOQUEADO_POR_INFORMACION",
+          "justificacion": "Los criterios cubren los límites y datos confirmados (24×24 px, 80 % y 60 %, 99+, tamaños de página 5, 8 y 12, presupuesto de peso) y la alternativa móvil, pero para varios componentes que reciben datos de la aplicación no se confirmó el camino de error o límite: por ejemplo el rechazo de un archivo por tipo o tamaño en NebulaFileUpload, la validación y los errores de NebulaForm o la falla de carga de NebulaCombobox. Inventarlos sería suponer comportamiento no confirmado.",
+          "falta": "Comportamiento ante error, rechazo o dato límite de los componentes que reciben datos de la aplicación (NebulaFileUpload, NebulaForm, NebulaCombobox, NebulaCommentThread y similares).",
+          "responsable": "Gestión de proyecto (usuario de la sesión)",
+          "decision_dependiente": "Criterios de aceptación de esos componentes y contenido del checklist obligatorio (US-066)."
+        },
+        {
+          "id": "CH-RF-14.5",
+          "script": "validate_expediente.py auto",
+          "salida": "Sin términos técnicos de la lista de reglas_limpieza.json",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "Sin términos técnicos de la lista de reglas_limpieza.json"
+          },
+          "estado": "CUMPLE",
+          "justificacion": "El comando auto no halla términos técnicos de la lista de reglas_limpieza.json en los criterios. Los términos de interfaz que aparecen (props, slots, eventos, Playwright, Changesets, Lucide) son restricciones confirmadas de Gestión de proyecto, no una estructura interna de código elegida por el redactor.",
+          "evidencia_ref": [
+            "DEC-017",
+            "DEC-016",
+            "DEC-020",
+            "DEC-013"
+          ]
+        },
+        {
+          "id": "CH-RF-14.6",
+          "estado": "CUMPLE",
+          "justificacion": "Busqué «rápido», «fácil», «adecuado», «intuitivo», «fluido», «amigable» y similares en el documento limpio: solo aparecen «filtros rápidos» y «detalle rápido» como nombre de función o descripción de un componente, no como atributo de calidad a medir. Los atributos medibles llevan cifra (24×24 px, 4.5:1, 3:1, 60 kB de JS, 80 % y 60 %). Términos visuales como «discreto» o «hundido» son vocabulario de DESIGN.md (FU-003)."
+        },
+        {
+          "id": "CH-RF-14.7",
+          "estado": "CUMPLE",
+          "justificacion": "Los criterios se derivan de las decisiones confirmadas y del inventario aprobado (cada historia lista sus decisiones de respaldo en trazabilidad.json); lo que el agente no pudo confirmar se omitió y consta en el anexo.",
+          "confirmacion_ref": [
+            "DEC-025",
+            "DEC-033",
+            "DEC-035",
+            "DEC-047",
+            "DEC-050",
+            "DEC-057"
+          ]
+        },
+        {
+          "id": "CH-RF-14.8",
+          "estado": "NO_APLICA_JUSTIFICADO",
+          "justificacion": "No hay documento de casos de prueba: los criterios conservan el marcador TC-XXX y no se inventan casos"
+        }
+      ]
+    },
+    {
+      "id": "CH-RF-15",
+      "estado": "NO_CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-RF-15.1",
+          "estado": "CUMPLE",
+          "justificacion": "Criterios con ID único y prefijo coherente en las 70 historias",
+          "script": "validate_expediente.py auto",
+          "salida": "Criterios con ID único y prefijo coherente en las 70 historias",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "Criterios con ID único y prefijo coherente en las 70 historias"
+          }
+        },
+        {
+          "id": "CH-RF-15.2",
+          "estado": "CUMPLE",
+          "justificacion": "Revisé los 251 criterios: cada uno nombra el componente o requisito y un resultado observable (mostrar, permitir, medir, publicar). El vocabulario visual («hundido», «elevada», «discreto») está definido en DESIGN.md (FU-003) y se comprueba con el catálogo y las capturas (US-054)."
+        },
+        {
+          "id": "CH-RF-15.3",
+          "estado": "CUMPLE",
+          "justificacion": "Los criterios incluyen los datos y límites confirmados (24×24 px, 4.5:1 y 3:1, 60 kB y 10 kB de JS y CSS gzip ampliables a 100 kB y 15 kB, 80 % y 60 %, 5, 8 o 12 filas, 99+, tres niveles de la barra lateral); lo no confirmado consta en el anexo."
+        },
+        {
+          "id": "CH-RF-15.4",
+          "estado": "BLOQUEADO_POR_INFORMACION",
+          "justificacion": "Aprobar o fallar no puede decidirse todavía en tres casos: AC-016.2 y AC-032.3 dejan la regla de visibilidad de NebulaPagination y NebulaCounterBadge al asistente de la sesión (aún no la fija) y el último criterio de las historias de componentes remite al checklist obligatorio de US-066, cuyo contenido aún no existe. Los demás criterios sí se deciden con una cifra o una condición.",
+          "falta": "Regla concreta de visibilidad de NebulaPagination y NebulaCounterBadge, y contenido del checklist obligatorio de US-066.",
+          "responsable": "El asistente de la sesión elabora; Gestión de proyecto (usuario de la sesión) revisa y aprueba",
+          "decision_dependiente": "DEC-045 (reglas de visibilidad) y DEC-035 (checklist obligatorio): aceptación de los componentes."
+        },
+        {
+          "id": "CH-RF-15.5",
+          "estado": "NO_CUMPLE",
+          "justificacion": "Los criterios con varias condiciones en una viñeta no cumplen la comprobación: AC-015.1 (siete capacidades), AC-055.3 (cuatro condiciones de accesibilidad), AC-032.4 (dos componentes) y AC-058.3 (cambio mayor y cambio menor). Los demás criterios expresan un resultado cada uno. Dividirlos cambia criterios ya revisados y no lo hice."
+        },
+        {
+          "id": "CH-RF-15.6",
+          "estado": "CUMPLE",
+          "justificacion": "El alcance de cada criterio coincide con el de su historia y con el Entendimiento: los componentes, cifras y reglas coinciden con la Sección 9 y las decisiones citadas (por ejemplo 24×24 px, DEC-057; cuatro tonos, DEC-012 y DEC-054)."
+        },
+        {
+          "id": "CH-RF-15.7",
+          "estado": "CUMPLE",
+          "justificacion": "Los criterios no especifican implementación salvo restricciones confirmadas: props, slots y servicios (DEC-017), Lucide (DEC-013), Histoire y Playwright (DEC-016), publicación desde CI con Changesets (DEC-020) y versionado semántico (DEC-018).",
+          "confirmacion_ref": [
+            "DEC-017",
+            "DEC-013",
+            "DEC-016",
+            "DEC-020",
+            "DEC-018"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH-RF-16",
+      "estado": "CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-RF-16.1",
+          "estado": "CUMPLE",
+          "justificacion": "Hay seis escenarios Dado-Cuando-Entonces, todos donde hay condición y resultado condicional (99+ de NebulaCounterBadge, objetivo táctil menor de 24×24 px, diccionario en inglés, estado «borrador», 75 % de cobertura, renombrar un token CSS)."
+        },
+        {
+          "id": "CH-RF-16.2",
+          "estado": "CUMPLE",
+          "justificacion": "GWT se usa solo en seis escenarios donde hay lógica condicional real (US-032, US-051, US-052, US-053, US-056 y US-058) y no se impone a los 251 criterios; los criterios sencillos quedan como frase simple."
+        },
+        {
+          "id": "CH-RF-16.3",
+          "estado": "CUMPLE",
+          "justificacion": "En los seis escenarios, «Dado» fija el estado inicial (valor mayor que 99, objetivo de menos de 24×24 px, diccionario en inglés, estado «borrador», 75 % de cobertura, token renombrado), «Cuando» una acción (se muestra, se revisa, se evalúa, se publica) y «Entonces» el resultado."
+        },
+        {
+          "id": "CH-RF-16.4",
+          "estado": "CUMPLE",
+          "justificacion": "Los escenarios no mencionan pantallas ni detalles de implementación más allá de lo necesario (por ejemplo «sobre el icono» en el contador)."
+        },
+        {
+          "id": "CH-RF-16.5",
+          "estado": "CUMPLE",
+          "justificacion": "Cada escenario describe un solo comportamiento y un solo resultado."
+        },
+        {
+          "id": "CH-RF-16.6",
+          "estado": "CUMPLE",
+          "justificacion": "El «Entonces» de cada escenario es verificable y las reglas que lo fundamentan están confirmadas: 99+ (inventario aprobado), 24×24 px (DEC-057), diccionario en inglés (DEC-014), borrador como información (DEC-012 y DEC-054), 75 % frente al umbral (DEC-015) y renombrar un token como cambio mayor (DEC-018).",
+          "confirmacion_ref": [
+            "FU-007",
+            "DEC-057",
+            "DEC-014",
+            "DEC-012",
+            "DEC-054",
+            "DEC-015",
+            "DEC-018"
+          ]
+        },
+        {
+          "id": "CH-RF-16.7",
+          "estado": "CUMPLE",
+          "justificacion": "Cada «Dado» describe solo las condiciones iniciales (el valor, la medida, el idioma, el estado, la cobertura o el cambio) sin adelantar acciones."
+        },
+        {
+          "id": "CH-RF-16.8",
+          "estado": "CUMPLE",
+          "justificacion": "Cada «Cuando» expresa una única acción o evento: mostrar, revisar, evaluar o publicar."
+        },
+        {
+          "id": "CH-RF-16.9",
+          "estado": "CUMPLE",
+          "justificacion": "Cada «Entonces» describe algo observable: el texto «99+», que el componente no se acepta o no cumple, el texto «Guardar» en inglés, el tono de información con icono y texto, o la versión publicada como cambio mayor."
+        },
+        {
+          "id": "CH-RF-16.10",
+          "estado": "CUMPLE",
+          "justificacion": "Cada escenario tiene una intención principal y con datos concretos (99, 24×24 px, 75 %), de modo que permite preparar una prueba; los escenarios corresponden a los criterios indicados.",
+          "evidencia_ref": [
+            "AC-032.2",
+            "AC-051.2",
+            "AC-052.1",
+            "AC-053.2",
+            "AC-056.1",
+            "AC-058.3"
+          ]
+        },
+        {
+          "id": "CH-RF-16.11",
+          "estado": "CUMPLE",
+          "justificacion": "Los escenarios traen datos de ejemplo y límites (valor mayor que 99, 24×24 px CSS, 75 % frente a 80 %, «Guardar» y «borrador»)."
+        },
+        {
+          "id": "CH-RF-16.12",
+          "estado": "CUMPLE",
+          "justificacion": "Cada escenario reexpresa un criterio confirmado (AC-032.2, AC-051.2, AC-052.1, AC-053.2, AC-056.1, AC-058.3); no introduce supuestos nuevos."
+        }
+      ]
+    },
+    {
+      "id": "CH-RF-17",
+      "estado": "CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-RF-17.1",
+          "estado": "NO_APLICA_JUSTIFICADO",
+          "justificacion": "No hay documento de casos de prueba: los criterios conservan el marcador TC-XXX y no se inventan casos"
+        },
+        {
+          "id": "CH-RF-17.2",
+          "script": "validate_expediente.py auto",
+          "salida": "Solo aparece el marcador TC-XXX; no se inventan casos de prueba",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "Solo aparece el marcador TC-XXX; no se inventan casos de prueba"
+          },
+          "estado": "NO_APLICA_JUSTIFICADO",
+          "justificacion": "No hay documento de casos de prueba: los criterios conservan el marcador TC-XXX y no se inventan casos"
+        },
+        {
+          "id": "CH-RF-17.3",
+          "estado": "NO_APLICA_JUSTIFICADO",
+          "justificacion": "No hay documento de casos de prueba: los criterios conservan el marcador TC-XXX y no se inventan casos"
+        },
+        {
+          "id": "CH-RF-17.4",
+          "estado": "NO_APLICA_JUSTIFICADO",
+          "justificacion": "No hay documento de casos de prueba: los criterios conservan el marcador TC-XXX y no se inventan casos"
+        },
+        {
+          "id": "CH-RF-17.5",
+          "estado": "CUMPLE",
+          "justificacion": "No existe documento de casos de prueba: cada historia lleva «Pruebas relacionadas: TC-XXX (ver el documento de casos de prueba)» y la tabla de trazabilidad usa TC-XXX; el anexo declara que no hay casos y no se afirma que la trazabilidad hacia pruebas esté completa; trazabilidad.json no registra ningún TC.",
+          "evidencia_ref": [
+            "US-001",
+            "US-070",
+            "AC-001.1",
+            "AC-070.1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH-RF-18",
+      "estado": "CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-RF-18.1",
+          "estado": "CUMPLE",
+          "justificacion": "Las 70 historias tienen su propio bloque con título, Feature, prioridad, rol, reglas, dependencias, criterios y pruebas; las comprobaciones automáticas de estructura y de IDs (CH-RF-09.1, CH-RF-15.1 y CH-RF-19.1) lo confirman."
+        },
+        {
+          "id": "CH-RF-18.2",
+          "estado": "CUMPLE",
+          "justificacion": "Las historias técnicas o de proceso (publicación, auditoría, umbrales, rendimiento, iconografía, gobierno, catálogo de sub-estados, guías) tienen su propio bloque igual que las de componentes; ninguna se omitió."
+        },
+        {
+          "id": "CH-RF-18.3",
+          "estado": "CUMPLE",
+          "justificacion": "Los IDs, la prioridad («No proporcionado» en las 70), las reglas, las dependencias, los AC y la marca TC-XXX son consistentes entre cada bloque, la tabla del documento y trazabilidad.json (70 historias y 251 criterios dados de alta); los comandos auto de IDs y tabla dan CUMPLE.",
+          "evidencia_ref": [
+            "US-001",
+            "US-035",
+            "US-070",
+            "AC-001.1",
+            "AC-070.3"
+          ]
+        },
+        {
+          "id": "CH-RF-18.4",
+          "estado": "CUMPLE",
+          "justificacion": "Las historias que parten de una misma regla repiten el mismo enunciado (por ejemplo la Sección 9 con la definición de terminado y los requisitos comunes de US-051 a US-057 en las historias de componentes) y las cifras coinciden (24×24 px en US-051; 80 % y 60 % en US-049 y US-056)."
+        }
+      ]
+    },
+    {
+      "id": "CH-RF-19",
+      "estado": "CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-RF-19.1",
+          "estado": "CUMPLE",
+          "justificacion": "La tabla incluye las 70 historias y todos sus criterios, sin duplicados",
+          "script": "validate_expediente.py auto",
+          "salida": "La tabla incluye las 70 historias y todos sus criterios, sin duplicados",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "La tabla incluye las 70 historias y todos sus criterios, sin duplicados"
+          }
+        },
+        {
+          "id": "CH-RF-19.2",
+          "estado": "CUMPLE",
+          "justificacion": "Cada Feature, historia y criterio de la tabla corresponde al elemento del documento",
+          "script": "validate_expediente.py auto",
+          "salida": "Cada Feature, historia y criterio de la tabla corresponde al elemento del documento",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "Cada Feature, historia y criterio de la tabla corresponde al elemento del documento"
+          }
+        },
+        {
+          "id": "CH-RF-19.3",
+          "estado": "CUMPLE",
+          "justificacion": "En la tabla de trazabilidad y en los bloques, EPIC-001 tiene 18 Features, cada Feature tiene historias y cada historia remite a una Feature existente; no hay padres huérfanos (el comando auto CH-RF-19.2 también lo confirma)."
+        },
+        {
+          "id": "CH-RF-19.4",
+          "estado": "CUMPLE",
+          "justificacion": "Comparé la columna Prioridad de la tabla con el bloque de cada historia: las 70 filas y las 70 historias dicen «No proporcionado»."
+        },
+        {
+          "id": "CH-RF-19.5",
+          "estado": "CUMPLE",
+          "justificacion": "Desde cada historia, la tabla y trazabilidad.json permiten llegar a sus criterios y a la marca TC-XXX, y desde el alcance (inventario aprobado de 138 componentes) a las historias que lo cubren con la tabla de cobertura del anexo.",
+          "evidencia_ref": [
+            "US-001",
+            "AC-001.1",
+            "DEC-050",
+            "FU-007"
+          ]
+        },
+        {
+          "id": "CH-RF-19.6",
+          "estado": "CUMPLE",
+          "justificacion": "No se inventó ningún TC: el comando auto de CH-RF-17.2 solo encuentra el marcador TC-XXX y trazabilidad.json no tiene casos de prueba; el anexo declara que no hay documento de casos de prueba y el documento no afirma cobertura completa. Las respuestas de Gestión de proyecto (FU-006, FU-008) no contienen casos de prueba; no hubo una confirmación específica sobre ellos.",
+          "confirmacion_ref": [
+            "FU-006",
+            "FU-008"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH-RF-20",
+      "estado": "CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-RF-20.1",
+          "estado": "CUMPLE",
+          "justificacion": "Clasificación Complejo: corresponde generar el documento",
+          "script": "validate_expediente.py auto",
+          "salida": "Clasificación Complejo: corresponde generar el documento",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "Clasificación Complejo: corresponde generar el documento"
+          }
+        },
+        {
+          "id": "CH-RF-20.2",
+          "estado": "CUMPLE",
+          "justificacion": "Cada Feature apunta a su Epic",
+          "script": "validate_expediente.py auto",
+          "salida": "Cada Feature apunta a su Epic",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "Cada Feature apunta a su Epic"
+          }
+        },
+        {
+          "id": "CH-RF-20.3",
+          "estado": "CUMPLE",
+          "justificacion": "La clasificación no está pendiente: Gestión de proyecto confirmó Complejo (DEC-002) y la generación partió de ella.",
+          "confirmacion_ref": [
+            "DEC-002"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH-RF-21",
+      "estado": "NO_CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-RF-21.1",
+          "estado": "CUMPLE",
+          "justificacion": "Las 70 historias documentan sus dependencias (US-066 y US-051 a US-057 en las de componentes) y el orden de entrega es libre porque no hay plazo (DEC-032); el anexo marca «Parcial» en 61 de ellas por esas dependencias, justificadas y no ocultas."
+        },
+        {
+          "id": "CH-RF-21.2",
+          "estado": "CUMPLE",
+          "justificacion": "Las 70 historias dicen qué debe hacer cada componente o requisito y no prescriben cómo construirlo; los nombres vienen del inventario aprobado (anexo: Negociable «Cumple» en las 70)."
+        },
+        {
+          "id": "CH-RF-21.3",
+          "estado": "CUMPLE",
+          "justificacion": "El beneficio de las 70 historias es de negocio (componer pantallas sin armar la pieza a mano, validar sin un ADR por componente, publicar) y cada una se entrega por sí misma (anexo: Valiosa «Cumple» en las 70)."
+        },
+        {
+          "id": "CH-RF-21.4",
+          "estado": "BLOQUEADO_POR_INFORMACION",
+          "justificacion": "En las 70 historias el anexo marca Estimable como «Parcial»: el alcance está descrito pero no hay estimación de esfuerzo ni capacidad del equipo (Q-005 se respondió sin cifra y sin capacidad del equipo; DEC-032 dice que no hay plazo ni límite de esfuerzo).",
+          "falta": "Estimación de esfuerzo y capacidad del equipo de desarrollo para las historias.",
+          "responsable": "Gestión de proyecto (usuario de la sesión) y el equipo de desarrollo",
+          "decision_dependiente": "Planificación y orden de entrega de las historias (DEC-032)."
+        },
+        {
+          "id": "CH-RF-21.5",
+          "estado": "NO_CUMPLE",
+          "justificacion": "El anexo evalúa Pequeña como «No cumple» en US-048 y US-049 (agrupan los 26 componentes existentes) y como «Parcial» en 23 historias (agrupan 2 a 5 componentes o un componente de complejidad alta) por capacidad del equipo no declarada. Las divisiones propuestas (por componente o por familia, sin cambiar el alcance) constan en el anexo; no se aplicaron al documento ya revisado."
+        },
+        {
+          "id": "CH-RF-21.6",
+          "estado": "BLOQUEADO_POR_INFORMACION",
+          "justificacion": "El anexo marca Comprobable como «Parcial» en 18 historias (US-003, US-016, US-032, US-039 a US-041, US-049, US-051 a US-053, US-055 a US-058, US-066 a US-068 y US-070) porque falta información que fija el criterio de pase o falla; las otras 52 historias cumplen.",
+          "falta": "Monedas de NebulaCurrencyInput y variante del español por defecto; reglas de visibilidad de NebulaPagination y NebulaCounterBadge; cómo se evita que el color sea el único canal en las gráficas; exenciones y alcance de «código modificado»; navegadores móviles; herramientas de accesibilidad; consecuencia de superar el presupuesto de rendimiento; compatibilidad debida a terceros; contenido del checklist y del catálogo de sub-estados.",
+          "responsable": "Gestión de proyecto (usuario de la sesión); el asistente de la sesión elabora el checklist, el catálogo y las reglas de visibilidad",
+          "decision_dependiente": "Criterios de aceptación de esas historias y aprobación del checklist obligatorio (DEC-035), del catálogo de sub-estados (DEC-054) y de las reglas de visibilidad (DEC-045)."
+        }
+      ]
+    },
+    {
+      "id": "CH-RF-22",
+      "estado": "CUMPLE",
+      "comprobaciones": [
+        {
+          "id": "CH-RF-22.1",
+          "estado": "CUMPLE",
+          "justificacion": "requerimientos.md, requerimientos.borrador.md: sin fallos en estructura",
+          "script": "validate_expediente.py auto",
+          "salida": "requerimientos.md, requerimientos.borrador.md: sin fallos en estructura",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "requerimientos.md, requerimientos.borrador.md: sin fallos en estructura"
+          }
+        },
+        {
+          "id": "CH-RF-22.2",
+          "estado": "CUMPLE",
+          "justificacion": "requerimientos.md, requerimientos.borrador.md: sin fallos en comentarios",
+          "script": "validate_expediente.py auto",
+          "salida": "requerimientos.md, requerimientos.borrador.md: sin fallos en comentarios",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "requerimientos.md, requerimientos.borrador.md: sin fallos en comentarios"
+          }
+        },
+        {
+          "id": "CH-RF-22.3",
+          "estado": "CUMPLE",
+          "justificacion": "requerimientos.md: sin fallos en referencias",
+          "script": "validate_expediente.py auto",
+          "salida": "requerimientos.md: sin fallos en referencias",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "requerimientos.md: sin fallos en referencias"
+          }
+        },
+        {
+          "id": "CH-RF-22.4",
+          "estado": "CUMPLE",
+          "justificacion": "requerimientos.md: sin fallos en pendientes",
+          "script": "validate_expediente.py auto",
+          "salida": "requerimientos.md: sin fallos en pendientes",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "requerimientos.md: sin fallos en pendientes"
+          }
+        },
+        {
+          "id": "CH-RF-22.5",
+          "estado": "CUMPLE",
+          "justificacion": "requerimientos.md, requerimientos.borrador.md: sin fallos en ac_pendientes",
+          "script": "validate_expediente.py auto",
+          "salida": "requerimientos.md, requerimientos.borrador.md: sin fallos en ac_pendientes",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "requerimientos.md, requerimientos.borrador.md: sin fallos en ac_pendientes"
+          }
+        },
+        {
+          "id": "CH-RF-22.6",
+          "estado": "CUMPLE",
+          "justificacion": "El borrador termina en .borrador.md, el limpio no, y los documentos existen con la puerta aprobada",
+          "script": "validate_expediente.py auto",
+          "salida": "El borrador termina en .borrador.md, el limpio no, y los documentos existen con la puerta aprobada",
+          "auto": {
+            "estado": "CUMPLE",
+            "salida": "El borrador termina en .borrador.md, el limpio no, y los documentos existen con la puerta aprobada"
+          }
+        },
+        {
+          "id": "CH-RF-22.7",
+          "estado": "CUMPLE",
+          "justificacion": "Existe documentos/anexo_requerimientos.md con la evaluación INVEST de las 70 historias, la cobertura del inventario, el respaldo por historia, las afirmaciones por categoría, las contradicciones, lo omitido por falta de confirmación y las decisiones pendientes.",
+          "evidencia_ref": [
+            "US-001",
+            "US-070",
+            "DEC-050"
+          ]
+        },
+        {
+          "id": "CH-RF-22.8",
+          "estado": "CUMPLE",
+          "justificacion": "Los componentes nuevos se presentan como entregables de la épica («La épica entrega…», historias y criterios como condición de aceptación); lo que existe hoy se dice como existente (26 componentes en @nebula/ui, piezas «que hoy viven en la demo») y lo futuro (checklist, catálogo, guías) como por elaborar."
+        },
+        {
+          "id": "CH-RF-22.9",
+          "estado": "CUMPLE",
+          "justificacion": "Revisión de coherencia entre Entendimiento y Requerimientos hecha el 2026-12-02 sobre los dos documentos limpios terminados. Se compararon: ID de iniciativa (EPIC-2026-001 en la cabecera de ambos; el Epic de la jerarquía se llama EPIC-001 y remite a esa iniciativa), título (unificado como «…librería de componentes para un generador de interfaces ERP»), alcance (138 componentes: US-001 a US-047 cubren las filas 1 a 100, US-048 y US-049 los 26 existentes, US-061 a US-064 los diez de mayor complejidad y US-065 impresión y documento), exclusiones (RTL fuera de la versión 1), reglas (prefijo Nebula, cuatro tonos con sub-estados, 24×24 px CSS, 80 % y 60 %, presupuesto 60/10 kB ampliable a 100/15 kB, persistencia en la aplicación), roles («El desarrollador» y Gestión de proyecto) y decisiones (DEC-033 a DEC-057). Coinciden con el Entendimiento. Diferencia declarada en los anexos: «22 componentes» de la familia de entrada son 22 entradas del inventario con 23 nombres."
+        },
+        {
+          "id": "CH-RF-22.10",
+          "estado": "CUMPLE",
+          "justificacion": "El documento no afirma aprobaciones: el anexo dice que ninguna persona ha aprobado el documento y mantiene como pendientes de elaboración y aprobación el checklist, el catálogo de sub-estados, las reglas de visibilidad y la verificación del scope @nebula; las 32 preguntas están resueltas y no hay decisiones ni reglas PENDIENTE.",
+          "confirmacion_ref": [
+            "FU-006",
+            "FU-008"
+          ]
+        }
+      ]
+    }
+  ]
+}

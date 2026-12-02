@@ -1,0 +1,55 @@
+{
+  "documento": "/home/mrendon/Documentos/Winter SaaS Framework/expedientes/EPIC-2026-001-sistema-diseno-nebula/documentos/entendimiento.md",
+  "tipo": "entendimiento",
+  "ronda": 3,
+  "parrafos": [
+    {
+      "parrafo_id": "P-105",
+      "reglas_aplicables": [
+        "RD-07",
+        "RD-14",
+        "RD-17",
+        "RD-30",
+        "RD-38"
+      ],
+      "aplicabilidad": [
+        {
+          "regla": "RD-07",
+          "cita": "ejecutada por «El desarrollador»"
+        },
+        {
+          "regla": "RD-14",
+          "cita": "WCAG 2.2 AA"
+        },
+        {
+          "regla": "RD-17",
+          "cita": "automática y manual, ejecutada por «El desarrollador»"
+        },
+        {
+          "regla": "RD-30",
+          "cita": "El resultado registrado de la auditoría WCAG 2.2 AA"
+        },
+        {
+          "regla": "RD-38",
+          "cita": "«El desarrollador»"
+        }
+      ],
+      "reglas_evaluadas_sin_hallazgo": [
+        "RD-07",
+        "RD-14",
+        "RD-17",
+        "RD-30",
+        "RD-38"
+      ],
+      "hallazgos": [],
+      "observaciones": [
+        "WCAG 2.2 AA está en el glosario; el actor está nombrado; «El desarrollador» es término definido entre comillas angulares; el resultado es observable."
+      ],
+      "no_evaluable": []
+    }
+  ],
+  "no_evaluable": [
+    "La verdad de los hechos (notificación a Compras, política de conservación de cinco años, fallas de entrega, auditoría WCAG).",
+    "Si el párrafo P-109 describe el estado actual o el propuesto."
+  ]
+}

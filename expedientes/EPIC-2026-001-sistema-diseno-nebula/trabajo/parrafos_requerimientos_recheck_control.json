@@ -1,0 +1,1129 @@
+{
+  "tipo": "requerimientos",
+  "parrafos": [
+    {
+      "id": "P-001",
+      "linea": 0,
+      "bloque": "control",
+      "seccion": "",
+      "elemento": "parrafo",
+      "texto": "Antes del aviso informal de Compras no se había notificado nada formalmente a Compras, por lo que el equipo no tenía información sobre el retraso de la entrega.",
+      "palabras": 28,
+      "oraciones": 1,
+      "oracion_mas_larga": 28,
+      "huella": "canario-P-001"
+    },
+    {
+      "id": "P-002",
+      "linea": 0,
+      "bloque": "control",
+      "seccion": "",
+      "elemento": "parrafo",
+      "texto": "Recientemente se presentaron fallas en la entrega de insumos y actualmente el área verifica cada pedido, aunque el cambio se evaluará próximamente.",
+      "palabras": 22,
+      "oraciones": 1,
+      "oracion_mas_larga": 22,
+      "huella": "canario-P-002"
+    },
+    {
+      "id": "P-003",
+      "linea": 0,
+      "bloque": "control",
+      "seccion": "",
+      "elemento": "parrafo",
+      "texto": "Los reportes mensuales se archivan por cinco años en el repositorio de Finanzas, de acuerdo con la política de conservación vigente de la empresa.",
+      "palabras": 24,
+      "oraciones": 1,
+      "oracion_mas_larga": 24,
+      "huella": "canario-P-003"
+    },
+    {
+      "id": "P-004",
+      "linea": 0,
+      "bloque": "control",
+      "seccion": "",
+      "elemento": "parrafo",
+      "texto": "El proveedor entrega la mercancía en el almacén. El almacén confirma la recepción cuando la mercancía coincide con la orden de compra. Finanzas paga la mercancía después de esa confirmación.",
+      "palabras": 30,
+      "oraciones": 3,
+      "oracion_mas_larga": 14,
+      "huella": "canario-P-004"
+    }
+  ],
+  "omitidos": [
+    {
+      "linea": 3,
+      "motivo": "campo de datos",
+      "texto": "**ID de iniciativa (Entendimiento):** EPIC-2026-001"
+    },
+    {
+      "linea": 4,
+      "motivo": "campo de datos",
+      "texto": "**Clasificación:** Complejo"
+    },
+    {
+      "linea": 6,
+      "motivo": "plantilla",
+      "texto": "Nota de uso: en iniciativas Simple, no se llena este documento — el ticket/US se"
+    },
+    {
+      "linea": 116,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-001"
+    },
+    {
+      "linea": 117,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 132,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 137,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-001"
+    },
+    {
+      "linea": 138,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 153,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 158,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-001"
+    },
+    {
+      "linea": 159,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 175,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 180,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-001"
+    },
+    {
+      "linea": 181,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 197,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 202,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-001"
+    },
+    {
+      "linea": 203,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 218,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 223,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-001"
+    },
+    {
+      "linea": 224,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 241,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 246,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-001"
+    },
+    {
+      "linea": 247,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 263,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 268,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-001"
+    },
+    {
+      "linea": 269,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 284,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 289,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-001"
+    },
+    {
+      "linea": 290,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 304,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 309,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-001"
+    },
+    {
+      "linea": 310,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 325,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 330,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-001"
+    },
+    {
+      "linea": 331,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 347,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 352,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-002"
+    },
+    {
+      "linea": 353,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 368,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 373,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-002"
+    },
+    {
+      "linea": 374,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 390,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 395,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-002"
+    },
+    {
+      "linea": 396,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 412,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 417,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-003"
+    },
+    {
+      "linea": 418,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 434,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 439,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-003"
+    },
+    {
+      "linea": 440,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 456,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 461,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-003"
+    },
+    {
+      "linea": 462,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 478,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 483,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-003"
+    },
+    {
+      "linea": 484,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 499,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 504,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-003"
+    },
+    {
+      "linea": 505,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 521,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 526,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-003"
+    },
+    {
+      "linea": 527,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 541,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 546,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-003"
+    },
+    {
+      "linea": 547,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 562,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 567,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-003"
+    },
+    {
+      "linea": 568,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 584,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 589,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-004"
+    },
+    {
+      "linea": 590,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 607,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 612,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-004"
+    },
+    {
+      "linea": 613,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 627,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 632,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-004"
+    },
+    {
+      "linea": 633,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 647,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 652,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-004"
+    },
+    {
+      "linea": 653,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 667,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 672,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-004"
+    },
+    {
+      "linea": 673,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 690,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 695,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-004"
+    },
+    {
+      "linea": 696,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 712,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 717,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-004"
+    },
+    {
+      "linea": 718,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 733,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 738,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-005"
+    },
+    {
+      "linea": 739,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 755,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 760,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-005"
+    },
+    {
+      "linea": 761,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 776,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 781,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-005"
+    },
+    {
+      "linea": 782,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 802,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 807,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-005"
+    },
+    {
+      "linea": 808,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 823,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 828,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-005"
+    },
+    {
+      "linea": 829,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 843,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 848,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-006"
+    },
+    {
+      "linea": 849,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 865,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 870,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-006"
+    },
+    {
+      "linea": 871,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 888,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 893,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-006"
+    },
+    {
+      "linea": 894,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 909,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 914,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-006"
+    },
+    {
+      "linea": 915,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 930,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 935,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-007"
+    },
+    {
+      "linea": 936,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 954,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 959,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-007"
+    },
+    {
+      "linea": 960,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 978,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 983,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-007"
+    },
+    {
+      "linea": 984,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 1003,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 1008,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-007"
+    },
+    {
+      "linea": 1009,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 1023,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 1028,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-008"
+    },
+    {
+      "linea": 1029,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 1044,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 1049,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-008"
+    },
+    {
+      "linea": 1050,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 1066,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 1071,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-008"
+    },
+    {
+      "linea": 1072,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 1087,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 1092,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-008"
+    },
+    {
+      "linea": 1093,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 1109,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 1114,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-009"
+    },
+    {
+      "linea": 1115,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 1132,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 1137,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-010"
+    },
+    {
+      "linea": 1138,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 1153,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 1158,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-010"
+    },
+    {
+      "linea": 1159,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 1174,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 1179,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-011"
+    },
+    {
+      "linea": 1180,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 1194,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 1199,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-012"
+    },
+    {
+      "linea": 1200,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 1218,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 1223,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-013"
+    },
+    {
+      "linea": 1224,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 1240,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 1245,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-012"
+    },
+    {
+      "linea": 1246,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 1263,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 1268,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-014"
+    },
+    {
+      "linea": 1269,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 1284,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 1289,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-014"
+    },
+    {
+      "linea": 1290,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 1307,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 1312,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-014"
+    },
+    {
+      "linea": 1313,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 1330,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 1335,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-014"
+    },
+    {
+      "linea": 1336,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 1352,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 1357,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-016"
+    },
+    {
+      "linea": 1358,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 1376,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 1381,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-015"
+    },
+    {
+      "linea": 1382,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 1398,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 1403,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-012"
+    },
+    {
+      "linea": 1404,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 1419,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 1424,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-017"
+    },
+    {
+      "linea": 1425,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 1442,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 1447,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-017"
+    },
+    {
+      "linea": 1448,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 1464,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 1469,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-017"
+    },
+    {
+      "linea": 1470,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 1486,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 1491,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-017"
+    },
+    {
+      "linea": 1492,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 1507,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 1512,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-018"
+    },
+    {
+      "linea": 1513,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 1528,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 1533,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-015"
+    },
+    {
+      "linea": 1534,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 1551,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 1556,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-015"
+    },
+    {
+      "linea": 1557,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 1572,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 1577,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-016"
+    },
+    {
+      "linea": 1578,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 1592,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 1597,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-011"
+    },
+    {
+      "linea": 1598,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 1613,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    },
+    {
+      "linea": 1618,
+      "motivo": "campo de datos",
+      "texto": "**Pertenece a:** FEAT-013"
+    },
+    {
+      "linea": 1619,
+      "motivo": "menos de 4 palabras",
+      "texto": "No proporcionado"
+    },
+    {
+      "linea": 1634,
+      "motivo": "campo de datos",
+      "texto": "**Pruebas relacionadas:** TC-XXX (ver el documento de casos de prueba)"
+    }
+  ],
+  "exclusiones": {
+    "encabezados": 164,
+    "tablas": 0,
+    "separadores": 91,
+    "seccion_excluida": 72,
+    "codigo": 0
+  },
+  "nota": "palabras, oraciones y oracion_mas_larga son pistas de lectura, no criterio; seccion es solo contexto (no se evalúa)",
+  "documento": "/home/mrendon/Documentos/Winter SaaS Framework/expedientes/EPIC-2026-001-sistema-diseno-nebula/documentos/requerimientos.md"
+}

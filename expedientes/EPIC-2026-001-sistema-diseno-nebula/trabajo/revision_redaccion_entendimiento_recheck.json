@@ -1,0 +1,142 @@
+{
+  "documento": "/home/mrendon/Documentos/Winter SaaS Framework/expedientes/EPIC-2026-001-sistema-diseno-nebula/documentos/entendimiento.md",
+  "tipo": "entendimiento",
+  "ronda": 3,
+  "parrafos": [
+    {
+      "parrafo_id": "P-106",
+      "reglas_aplicables": ["RD-01", "RD-04", "RD-16", "RD-28"],
+      "aplicabilidad": [
+        {"regla": "RD-01", "cita": "Antes del aviso informal de Compras no se había notificado nada formalmente a Compras"},
+        {"regla": "RD-04", "cita": "de Compras no se había notificado nada formalmente a Compras"},
+        {"regla": "RD-16", "cita": "por lo que el equipo no tenía información"},
+        {"regla": "RD-28", "cita": "no se había notificado nada"}
+      ],
+      "reglas_evaluadas_sin_hallazgo": ["RD-04", "RD-28"],
+      "hallazgos": [
+        {
+          "cita": "Antes del aviso informal de Compras no se había notificado nada formalmente a Compras",
+          "regla": "RD-01",
+          "severidad": "mayor",
+          "confianza": 0.9,
+          "explicacion": "Compras aparece como quien avisó y como destinataria de la notificación, y «informal… formalmente» es un par de eco; el lector no sabe quién avisó a quién ni qué ocurrió.",
+          "sugerencia_minima": "Decir quién notificó a quién, o decir que no consta, o retirar la frase."
+        },
+        {
+          "cita": "por lo que el equipo no tenía información sobre el retraso de la entrega",
+          "regla": "RD-16",
+          "severidad": "menor",
+          "confianza": 0.6,
+          "explicacion": "La oración encadena con «por lo que» dos afirmaciones separables; la segunda depende de un hecho circular.",
+          "sugerencia_minima": "Separar en dos oraciones tras aclarar la primera afirmación."
+        }
+      ],
+      "observaciones": ["RD-04 queda cubierta por el hallazgo RD-01: la repetición de Compras es parte de la circularidad."],
+      "no_evaluable": ["Si de verdad no hubo notificación formal o quién avisó a quién solo lo confirma una persona."]
+    },
+    {
+      "parrafo_id": "P-105",
+      "reglas_aplicables": ["RD-07", "RD-14", "RD-17", "RD-30", "RD-38"],
+      "aplicabilidad": [
+        {"regla": "RD-07", "cita": "ejecutada por «El desarrollador»"},
+        {"regla": "RD-14", "cita": "WCAG 2.2 AA"},
+        {"regla": "RD-17", "cita": "automática y manual, ejecutada por «El desarrollador»"},
+        {"regla": "RD-30", "cita": "El resultado registrado de la auditoría WCAG 2.2 AA"},
+        {"regla": "RD-38", "cita": "«El desarrollador»"}
+      ],
+      "reglas_evaluadas_sin_hallazgo": ["RD-07", "RD-14", "RD-17", "RD-30", "RD-38"],
+      "hallazgos": [],
+      "observaciones": ["WCAG 2.2 AA está en el glosario; el actor está nombrado; «El desarrollador» es término definido entre comillas angulares; el resultado es observable."],
+      "no_evaluable": []
+    },
+    {
+      "parrafo_id": "P-108",
+      "reglas_aplicables": ["RD-07", "RD-08", "RD-44"],
+      "aplicabilidad": [
+        {"regla": "RD-07", "cita": "Los reportes mensuales se archivan por cinco años"},
+        {"regla": "RD-08", "cita": "política de conservación vigente de la empresa"},
+        {"regla": "RD-44", "cita": "por cinco años"}
+      ],
+      "reglas_evaluadas_sin_hallazgo": ["RD-07", "RD-08"],
+      "hallazgos": [
+        {
+          "cita": "por cinco años",
+          "regla": "RD-44",
+          "severidad": "menor",
+          "confianza": 0.7,
+          "explicacion": "Un plazo medible va en letra mientras el documento maneja cantidades en cifra; es una fricción de estilo localizada.",
+          "sugerencia_minima": "Escribir el plazo en cifra si el estilo del documento es cifra para cantidades medibles."
+        }
+      ],
+      "observaciones": ["RD-07: el agente del archivado es irrelevante (excepción). RD-08: «la empresa» designa al dueño de la política, no a quien decide o hace algo en la oración; sospecha por debajo de 0.5."],
+      "no_evaluable": ["Si la política de conservación vigente existe y dice cinco años."]
+    },
+    {
+      "parrafo_id": "P-107",
+      "reglas_aplicables": ["RD-08", "RD-16", "RD-21", "RD-45"],
+      "aplicabilidad": [
+        {"regla": "RD-08", "cita": "actualmente el área verifica cada pedido"},
+        {"regla": "RD-16", "cita": "y actualmente el área verifica cada pedido, aunque el cambio se evaluará próximamente"},
+        {"regla": "RD-21", "cita": "se evaluará próximamente"},
+        {"regla": "RD-45", "cita": "Recientemente se presentaron fallas"}
+      ],
+      "reglas_evaluadas_sin_hallazgo": [],
+      "hallazgos": [
+        {
+          "cita": "Recientemente se presentaron fallas en la entrega de insumos",
+          "regla": "RD-45",
+          "severidad": "mayor",
+          "confianza": 0.8,
+          "explicacion": "«Recientemente» esconde la fecha del incidente y no hay fecha ni punto de referencia; el lector no sabe cuándo ocurrió.",
+          "sugerencia_minima": "Anclar el hecho a una fecha o punto de referencia, o decir que no consta cuándo."
+        },
+        {
+          "cita": "el cambio se evaluará próximamente",
+          "regla": "RD-21",
+          "severidad": "mayor",
+          "confianza": 0.8,
+          "explicacion": "«Próximamente» es un tiempo indefinido y el lector no puede responder cuándo se evaluará ni quién lo hará.",
+          "sugerencia_minima": "Dar la fecha o el responsable, o decir que no consta, o retirar la frase."
+        },
+        {
+          "cita": "actualmente el área verifica cada pedido",
+          "regla": "RD-08",
+          "severidad": "mayor",
+          "confianza": 0.55,
+          "explicacion": "«El área» actúa sin nombre concreto. Lectura alternativa: el documento puede haber definido ya qué área es y bastar el contexto.",
+          "sugerencia_minima": "Nombrar el área o rol que verifica, o decir que no consta."
+        },
+        {
+          "cita": "Recientemente se presentaron fallas en la entrega de insumos y actualmente el área verifica cada pedido",
+          "regla": "RD-16",
+          "severidad": "menor",
+          "confianza": 0.55,
+          "explicacion": "La oración junta tres afirmaciones separables (fallas, verificación actual, evaluación futura). Lectura alternativa: forman una sola narración breve de 22 palabras.",
+          "sugerencia_minima": "Separar en oraciones distintas los tres hechos."
+        }
+      ],
+      "observaciones": ["Tres marcas de tiempo relativo en una oración (recientemente, actualmente, próximamente)."],
+      "no_evaluable": ["Cuándo fueron las fallas y qué área verifica cada pedido: lo confirma una persona."]
+    },
+    {
+      "parrafo_id": "P-109",
+      "reglas_aplicables": ["RD-04", "RD-10", "RD-12", "RD-13", "RD-25", "RD-27"],
+      "aplicabilidad": [
+        {"regla": "RD-04", "cita": "El almacén confirma la recepción cuando la mercancía coincide"},
+        {"regla": "RD-10", "cita": "después de esa confirmación"},
+        {"regla": "RD-12", "cita": "Finanzas paga la mercancía después de esa confirmación"},
+        {"regla": "RD-13", "cita": "con la orden de compra"},
+        {"regla": "RD-25", "cita": "después de esa confirmación"},
+        {"regla": "RD-27", "cita": "El proveedor entrega la mercancía en el almacén"}
+      ],
+      "reglas_evaluadas_sin_hallazgo": ["RD-04", "RD-10", "RD-12", "RD-13", "RD-25", "RD-27"],
+      "hallazgos": [],
+      "observaciones": ["RD-04: la repetición de almacén y mercancía evita antecedentes dudosos (gana RD-10). RD-10: «esa confirmación» tiene un solo antecedente. RD-25: la secuencia narrativa resuelve la frontera. RD-27: el párrafo no dice si describe el proceso actual o el propuesto; sospecha por debajo de 0.5 y lo decide una persona."],
+      "no_evaluable": ["Si el párrafo describe el proceso actual o el propuesto."]
+    }
+  ],
+  "no_evaluable": [
+    "La verdad de los hechos (notificación a Compras, política de conservación de cinco años, fallas de entrega, auditoría WCAG).",
+    "Si el párrafo P-109 describe el estado actual o el propuesto."
+  ]
+}

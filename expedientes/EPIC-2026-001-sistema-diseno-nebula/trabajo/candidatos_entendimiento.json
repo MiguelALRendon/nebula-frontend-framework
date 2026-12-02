@@ -1,0 +1,593 @@
+{
+  "tipo": "entendimiento",
+  "aviso": "Candidatos: pistas deterministas, no hallazgos. Léelos en contexto y aplica la excepción de cada regla.",
+  "total": 85,
+  "candidatos": {
+    "P-001": [
+      {
+        "tipo": "tiempo relativo",
+        "fragmento": "hoy",
+        "regla_sugerida": "RD-45"
+      },
+      {
+        "tipo": "oración larga",
+        "fragmento": "Por eso se optó por un generador de interfaces: un sistema, en otro repositorio, que arma las pantallas de un sistema de gestión empresarial (ERP) a partir de m",
+        "regla_sugerida": "RD-16",
+        "nota": "37 palabras; solo es pista, juzga si junta varias ideas"
+      }
+    ],
+    "P-002": [
+      {
+        "tipo": "tiempo relativo",
+        "fragmento": "hoy",
+        "regla_sugerida": "RD-45"
+      },
+      {
+        "tipo": "absoluto",
+        "fragmento": "ninguna",
+        "regla_sugerida": "RD-24"
+      },
+      {
+        "tipo": "oración larga",
+        "fragmento": "La librería actual tiene 26 piezas visuales (22 componentes y 4 gráficas) y ninguna carcasa, tabla ni formulario reutilizables: la barra lateral, las pestañas, ",
+        "regla_sugerida": "RD-16",
+        "nota": "37 palabras; solo es pista, juzga si junta varias ideas"
+      },
+      {
+        "tipo": "oración larga",
+        "fragmento": "Esas 26 piezas tampoco cumplen los requisitos acordados: tienen los textos fijos en español, solo 3 de los 22 componentes tienen pruebas, y la revisión del códi",
+        "regla_sugerida": "RD-16",
+        "nota": "36 palabras; solo es pista, juzga si junta varias ideas"
+      }
+    ],
+    "P-003": [
+      {
+        "tipo": "modalidad débil o ambigua",
+        "fragmento": "podría",
+        "regla_sugerida": "RD-26"
+      },
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Según el solicitante, la causa de fondo es un código legado sin conocimiento compartido ni criterio común de validación; la revisión del código no lo comprobó.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-004": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "También se llama así una aplicación ficticia de demostración (la demo), construida para probar visualmente el sistema de diseño; esa aplicación no es el product",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-005": [
+      {
+        "tipo": "gerundio",
+        "fragmento": "comando",
+        "regla_sugerida": "RD-40",
+        "nota": "léelo: solo falla el de posterioridad, enlace o especificativo"
+      }
+    ],
+    "P-006": [
+      {
+        "tipo": "término vago o cuantificador sin cifra",
+        "fragmento": "varios",
+        "regla_sugerida": "RD-21"
+      },
+      {
+        "tipo": "punto y coma que encadena ideas",
+        "fragmento": "El estado actual, declarado por el solicitante, es un monorepo (un solo repositorio con varios paquetes) con los paquetes de tokens (variables de diseño como co",
+        "regla_sugerida": "RD-48"
+      },
+      {
+        "tipo": "oración larga",
+        "fragmento": "El estado actual, declarado por el solicitante, es un monorepo (un solo repositorio con varios paquetes) con los paquetes de tokens (variables de diseño como co",
+        "regla_sugerida": "RD-16",
+        "nota": "42 palabras; solo es pista, juzga si junta varias ideas"
+      },
+      {
+        "tipo": "punto y coma que encadena ideas",
+        "fragmento": "La línea base declarada es de ≈13 % de cobertura (porcentaje del código que recorren las pruebas) y ≈17 % de mutación (porcentaje de errores introducidos a prop",
+        "regla_sugerida": "RD-48"
+      },
+      {
+        "tipo": "oración larga",
+        "fragmento": "La línea base declarada es de ≈13 % de cobertura (porcentaje del código que recorren las pruebas) y ≈17 % de mutación (porcentaje de errores introducidos a prop",
+        "regla_sugerida": "RD-16",
+        "nota": "46 palabras; solo es pista, juzga si junta varias ideas"
+      },
+      {
+        "tipo": "paréntesis",
+        "fragmento": "(un solo repositorio con varios paquetes); (variables de diseño como color, radio y sombra); (porcentaje del código que recorren las pruebas); (porcentaje de er",
+        "regla_sugerida": "RD-06"
+      }
+    ],
+    "P-007": [
+      {
+        "tipo": "absoluto",
+        "fragmento": "Todos",
+        "regla_sugerida": "RD-24"
+      }
+    ],
+    "P-008": [
+      {
+        "tipo": "posible actor oculto",
+        "fragmento": "Es la única persona que autoriza enmiendas a DESIGN.md",
+        "regla_sugerida": "RD-07",
+        "nota": "¿quién actúa?"
+      }
+    ],
+    "P-011": [
+      {
+        "tipo": "tiempo relativo",
+        "fragmento": "hoy",
+        "regla_sugerida": "RD-45"
+      },
+      {
+        "tipo": "punto y coma",
+        "fragmento": "El programador encargado de turno: hoy decide y hace todo cambio de componentes en el código legado; no tiene un nombre definido.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-012": [
+      {
+        "tipo": "tiempo relativo",
+        "fragmento": "hoy",
+        "regla_sugerida": "RD-45"
+      }
+    ],
+    "P-013": [
+      {
+        "tipo": "gerundio",
+        "fragmento": "siguiendo",
+        "regla_sugerida": "RD-40",
+        "nota": "léelo: solo falla el de posterioridad, enlace o especificativo"
+      }
+    ],
+    "P-014": [
+      {
+        "tipo": "absoluto",
+        "fragmento": "ninguna",
+        "regla_sugerida": "RD-24"
+      },
+      {
+        "tipo": "posible actor oculto",
+        "fragmento": "Es una inferencia del asistente: ninguna fuente los nombra.",
+        "regla_sugerida": "RD-07",
+        "nota": "¿quién actúa?"
+      }
+    ],
+    "P-016": [
+      {
+        "tipo": "absoluto",
+        "fragmento": "todos",
+        "regla_sugerida": "RD-24"
+      },
+      {
+        "tipo": "oración larga",
+        "fragmento": "El inventario aprobado de 138 componentes en el paquete de componentes (@nebula/ui), todos con prefijo Nebula y nombres en inglés: 26 existentes, 100 de la list",
+        "regla_sugerida": "RD-16",
+        "nota": "37 palabras; solo es pista, juzga si junta varias ideas"
+      }
+    ],
+    "P-019": [
+      {
+        "tipo": "tiempo relativo",
+        "fragmento": "hoy",
+        "regla_sugerida": "RD-45"
+      }
+    ],
+    "P-020": [
+      {
+        "tipo": "oración larga",
+        "fragmento": "NebulaAppContainer, fila 50 del inventario y antes llamado NWorkspace: la carcasa que une la barra lateral, la barra superior y las pestañas, con espacios propi",
+        "regla_sugerida": "RD-16",
+        "nota": "47 palabras; solo es pista, juzga si junta varias ideas"
+      }
+    ],
+    "P-021": [
+      {
+        "tipo": "oración larga",
+        "fragmento": "Los 10 componentes de mayor complejidad, que se construyen en paralelo con los demás: NebulaGanttChart (diagrama de Gantt con dependencias y arrastre), NebulaRe",
+        "regla_sugerida": "RD-16",
+        "nota": "80 palabras; solo es pista, juzga si junta varias ideas"
+      },
+      {
+        "tipo": "paréntesis",
+        "fragmento": "(diagrama de Gantt con dependencias y arrastre); (agenda de recursos por día o semana); (organigrama jerárquico); (editor de texto enriquecido); (editor visual ",
+        "regla_sugerida": "RD-06"
+      }
+    ],
+    "P-023": [
+      {
+        "tipo": "oración larga",
+        "fragmento": "Trabajo que acompaña a los componentes sin ser componente: el checklist obligatorio, el catálogo de sub-estados, las guías y manuales públicos, los formatos reg",
+        "regla_sugerida": "RD-16",
+        "nota": "50 palabras; solo es pista, juzga si junta varias ideas"
+      }
+    ],
+    "P-024": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Los límites de la entrega: la librería es solo el sistema de diseño; el generador vive en otro repositorio.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-025": [
+      {
+        "tipo": "posible actor oculto",
+        "fragmento": "Es una decisión del solicitante para esa versión.",
+        "regla_sugerida": "RD-07",
+        "nota": "¿quién actúa?"
+      }
+    ],
+    "P-029": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "El solicitante lo revirtió («lo regresamos a 4»); los estados que no caben en los cuatro tonos se resuelven con sub-estados.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-032": [
+      {
+        "tipo": "tiempo relativo",
+        "fragmento": "hoy",
+        "regla_sugerida": "RD-45"
+      }
+    ],
+    "P-036": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "El ADR es el proceso formal; la práctica habitual descrita es duplicar componentes.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-038": [
+      {
+        "tipo": "posible actor oculto",
+        "fragmento": "Se verifica con revisiones automáticas en el equipo local (tipos",
+        "regla_sugerida": "RD-07",
+        "nota": "¿quién actúa?"
+      }
+    ],
+    "P-039": [
+      {
+        "tipo": "posible actor oculto",
+        "fragmento": "Se valida visualmente en la vista de catálogo de la demo.",
+        "regla_sugerida": "RD-07",
+        "nota": "¿quién actúa?"
+      }
+    ],
+    "P-041": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Este proceso es una propuesta con decisiones ya confirmadas por el solicitante; no existe todavía.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-042": [
+      {
+        "tipo": "término vago o cuantificador sin cifra",
+        "fragmento": "varios",
+        "regla_sugerida": "RD-21"
+      }
+    ],
+    "P-043": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Si el cambio es de diseño y DESIGN.md no lo cubre, sigue el camino del ADR aprobado; por ejemplo, el ADR 0018 acotó la paleta de comandos a navegación y accione",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-047": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "«El desarrollador» ejecuta la auditoría automática y manual antes de cada versión.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-010",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-048": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "El equipo abre un pull request, una solicitud de integración revisada, con commit convencional y un Changeset, que es la declaración del impacto del cambio; con",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-049": [
+      {
+        "tipo": "sigla sin definir",
+        "fragmento": "MIT",
+        "regla_sugerida": "RD-14"
+      }
+    ],
+    "P-052": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "El equipo lo construye con la búsqueda asíncrona activada por defecto; el componente avisa con eventos y la aplicación obtiene los datos.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-053": [
+      {
+        "tipo": "tiempo relativo",
+        "fragmento": "hoy",
+        "regla_sugerida": "RD-45"
+      },
+      {
+        "tipo": "punto y coma que encadena ideas",
+        "fragmento": "Cambia respecto de hoy: el checklist obligatorio sustituye al criterio informal de cada programador; la carcasa y la tabla pasan de la demo a la librería; los n",
+        "regla_sugerida": "RD-48"
+      },
+      {
+        "tipo": "oración larga",
+        "fragmento": "Cambia respecto de hoy: el checklist obligatorio sustituye al criterio informal de cada programador; la carcasa y la tabla pasan de la demo a la librería; los n",
+        "regla_sugerida": "RD-16",
+        "nota": "39 palabras; solo es pista, juzga si junta varias ideas"
+      }
+    ],
+    "P-054": [
+      {
+        "tipo": "absoluto",
+        "fragmento": "nunca",
+        "regla_sugerida": "RD-24"
+      },
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Cuando hace falta algo que DESIGN.md no cubre o hay que cambiar el diseño, se escribe un ADR y el solicitante lo aprueba; solo entonces se enmienda DESIGN.md.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      },
+      {
+        "tipo": "paréntesis",
+        "fragmento": "(densidad, cifras, estados, iconografía, widgets en modo de edición y paleta de comandos)",
+        "regla_sugerida": "RD-06"
+      },
+      {
+        "tipo": "sigla sin definir",
+        "fragmento": "DEMO",
+        "regla_sugerida": "RD-14"
+      },
+      {
+        "tipo": "sigla sin definir",
+        "fragmento": "NOTES",
+        "regla_sugerida": "RD-14"
+      }
+    ],
+    "P-056": [
+      {
+        "tipo": "lista abierta o «y/o»",
+        "fragmento": "Y/O",
+        "regla_sugerida": "RD-23"
+      }
+    ],
+    "P-058": [
+      {
+        "tipo": "absoluto",
+        "fragmento": "nunca",
+        "regla_sugerida": "RD-24"
+      },
+      {
+        "tipo": "posible actor oculto",
+        "fragmento": "Se distingue por icono y texto además del color",
+        "regla_sugerida": "RD-07",
+        "nota": "¿quién actúa?"
+      },
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Un estado de negocio nunca trae un color nuevo; «borrador» es información y «cancelado» es error.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-063": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Ningún texto interno queda fijo en un idioma; los textos del dominio los aporta el generador.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-064": [
+      {
+        "tipo": "absoluto",
+        "fragmento": "todos",
+        "regla_sugerida": "RD-24"
+      },
+      {
+        "tipo": "gerundio",
+        "fragmento": "comando",
+        "regla_sugerida": "RD-40",
+        "nota": "léelo: solo falla el de posterioridad, enlace o especificativo"
+      }
+    ],
+    "P-065": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Un componente o una versión publicada se acepta solo si cumple WCAG 2.2 nivel AA, el nivel AA de las pautas internacionales de accesibilidad web; esa exigencia ",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-066": [
+      {
+        "tipo": "absoluto",
+        "fragmento": "todos",
+        "regla_sugerida": "RD-24"
+      },
+      {
+        "tipo": "absoluto",
+        "fragmento": "todos",
+        "regla_sugerida": "RD-24"
+      },
+      {
+        "tipo": "oración larga",
+        "fragmento": "Un componente nuevo se considera terminado solo con pruebas, todos sus estados (reposo, hover, presionado, foco, deshabilitado y, si aplica, carga), versión cla",
+        "regla_sugerida": "RD-16",
+        "nota": "47 palabras; solo es pista, juzga si junta varias ideas"
+      }
+    ],
+    "P-067": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Mientras la línea base sea baja, el umbral es una meta y no un bloqueo para el código antiguo; la línea base sube gradualmente y el bloqueo se activa cuando lo ",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-068": [
+      {
+        "tipo": "oración larga",
+        "fragmento": "Cada punto de entrada, es decir, la importación de un componente suelto, debe mantenerse en 60 kB de JavaScript y 10 kB de CSS comprimidos (gzip) como base, amp",
+        "regla_sugerida": "RD-16",
+        "nota": "44 palabras; solo es pista, juzga si junta varias ideas"
+      }
+    ],
+    "P-069": [
+      {
+        "tipo": "absoluto",
+        "fragmento": "nunca",
+        "regla_sugerida": "RD-24"
+      }
+    ],
+    "P-071": [
+      {
+        "tipo": "absoluto",
+        "fragmento": "nunca",
+        "regla_sugerida": "RD-24"
+      },
+      {
+        "tipo": "punto y coma",
+        "fragmento": "NebulaFileUpload, NebulaCombobox, NebulaColumnChooser, NebulaAutosaveIndicator y NebulaCommentThread solo muestran estados y avisan con eventos; sus funciones v",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      },
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "La aplicación que usa los componentes envía, guarda y persiste los datos.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-045",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-073": [
+      {
+        "tipo": "gerundio",
+        "fragmento": "funcionando",
+        "regla_sugerida": "RD-40",
+        "nota": "léelo: solo falla el de posterioridad, enlace o especificativo"
+      }
+    ],
+    "P-075": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Renombrar un componente o un token obliga a un major y a avisar al generador; la migración al prefijo Nebula es un cambio de nombres de la API pública.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-081": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "El solicitante debe aprobar cada publicación; sin su aprobación, CI no publica.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-082": [
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Su consumo real se verifica en otro plan.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-051",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-084": [
+      {
+        "tipo": "absoluto",
+        "fragmento": "Ninguna",
+        "regla_sugerida": "RD-24"
+      },
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Ninguna fuente los nombra; es una inferencia del asistente.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      },
+      {
+        "tipo": "posible repetición de otro párrafo",
+        "fragmento": "Ninguna fuente los nombra; es una inferencia del asistente.",
+        "regla_sugerida": "RD-03",
+        "refiere_a": "P-014",
+        "nota": "léelo: ¿afirma lo mismo (misma regla, misma cifra)?"
+      }
+    ],
+    "P-086": [
+      {
+        "tipo": "punto y coma",
+        "fragmento": "Las revisiones automáticas del pipeline que no figuran como desactivadas se suponen activas; la revisión del código partió de esa suposición.",
+        "regla_sugerida": "RD-48",
+        "nota": "léelo: ¿las dos partes son una sola idea?"
+      }
+    ],
+    "P-089": [
+      {
+        "tipo": "sigla sin definir",
+        "fragmento": "MIT",
+        "regla_sugerida": "RD-14"
+      }
+    ],
+    "P-091": [
+      {
+        "tipo": "modalidad débil o ambigua",
+        "fragmento": "podría",
+        "regla_sugerida": "RD-26"
+      },
+      {
+        "tipo": "posible actor oculto",
+        "fragmento": "Se podría creer validado lo que no lo está.",
+        "regla_sugerida": "RD-07",
+        "nota": "¿quién actúa?"
+      }
+    ],
+    "P-095": [
+      {
+        "tipo": "tiempo relativo",
+        "fragmento": "hoy",
+        "regla_sugerida": "RD-45"
+      },
+      {
+        "tipo": "absoluto",
+        "fragmento": "todos",
+        "regla_sugerida": "RD-24"
+      }
+    ],
+    "P-099": [
+      {
+        "tipo": "gerundio",
+        "fragmento": "diciendo",
+        "regla_sugerida": "RD-40",
+        "nota": "léelo: solo falla el de posterioridad, enlace o especificativo"
+      }
+    ],
+    "P-103": [
+      {
+        "tipo": "posible actor oculto",
+        "fragmento": "Se entregan los 138 componentes del inventario aprobado",
+        "regla_sugerida": "RD-07",
+        "nota": "¿quién actúa?"
+      }
+    ]
+  }
+}

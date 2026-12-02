@@ -1,0 +1,55 @@
+{
+  "confiable": true,
+  "captura": 1.0,
+  "negativos_limpios": 1.0,
+  "minimos": {
+    "captura": 0.5,
+    "negativos_limpios": 0.5
+  },
+  "canarios_positivos": 2,
+  "capturados": 2,
+  "canarios_negativos": 2,
+  "negativos_limpios_n": 2,
+  "errores_del_informe_en_canarios": [],
+  "detalle": [
+    {
+      "canario": "CP-01",
+      "tipo": "positivo",
+      "detectado": true,
+      "reglas_esperadas": [
+        "RD-01",
+        "RD-29"
+      ],
+      "reglas_marcadas": [
+        "RD-01",
+        "RD-16"
+      ]
+    },
+    {
+      "canario": "CP-03",
+      "tipo": "positivo",
+      "detectado": true,
+      "reglas_esperadas": [
+        "RD-45"
+      ],
+      "reglas_marcadas": [
+        "RD-08",
+        "RD-16",
+        "RD-21",
+        "RD-45"
+      ]
+    },
+    {
+      "canario": "CN-01",
+      "tipo": "negativo",
+      "limpio": true,
+      "marcado_sin_razon": []
+    },
+    {
+      "canario": "CN-02",
+      "tipo": "negativo",
+      "limpio": true,
+      "marcado_sin_razon": []
+    }
+  ]
+}

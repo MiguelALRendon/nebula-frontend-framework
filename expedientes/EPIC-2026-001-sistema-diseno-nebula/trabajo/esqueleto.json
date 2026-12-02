@@ -1,0 +1,2141 @@
+{
+ "cambios_negocio": [
+  {
+   "id": "C1",
+   "cambio": "Crear los 100 componentes nuevos de la lista aprobada",
+   "cita": "El usuario pidió una lista de 100 componentes nuevos, bien enlistados y con lo que hacen, con el mismo nivel de complejidad que los componentes actuales",
+   "fuente": "FU-001"
+  },
+  {
+   "id": "C2",
+   "cambio": "Actualizar los 26 componentes existentes a los requisitos comunes y la definición de terminado completa",
+   "cita": "es correcto, cada uno, ya que hay cosas a los componentes actuales que se les puede estar escapando",
+   "fuente": "FU-006"
+  },
+  {
+   "id": "C3",
+   "cambio": "Llevar la barra lateral, las pestañas, la barra superior, la tabla y el formulario de la demo a la librería",
+   "cita": "Obviamente son componentes, incluso el propio contenedor de la aplicación tiene que ser un componente",
+   "fuente": "FU-006"
+  },
+  {
+   "id": "C4",
+   "cambio": "Gobernar el diseño con ADR para lo que DESIGN.md no cubre, y con un checklist obligatorio por componente",
+   "cita": "sacar métricas generales y un checklist obligatorio no negociable que cada componente tendrá que cumplir",
+   "fuente": "FU-006"
+  },
+  {
+   "id": "C5",
+   "cambio": "Publicar los paquetes en el registro npm público",
+   "cita": "Los paquetes se publican en el registro npm público.",
+   "fuente": "FU-001"
+  },
+  {
+   "id": "C6",
+   "cambio": "Mapear los estados de negocio a cuatro tonos mediante sub-estados, con cifras tabulares a la derecha",
+   "cita": "define sub-estados que se apliquen a esos 4 tonos y ya, por ejemplo borrador es información y cancelado es error",
+   "fuente": "FU-008"
+  },
+  {
+   "id": "C7",
+   "cambio": "Agregar modo compacto de densidad, textos traducibles y formatos regionales",
+   "cita": "almenos 3 formatos base para TODOS los componentes que mencionaste que tenian este choque por país, osea 3 formatos base que podrían ser Mexico, Estados Unidos y Canadá",
+   "fuente": "FU-008"
+  },
+  {
+   "id": "C8",
+   "cambio": "Alcanzar 80 % de cobertura y 60 % de mutación en los 26, catálogo Histoire con la matriz completa de capturas, WCAG 2.2 AA y presupuesto de rendimiento",
+   "cita": "a, b, c, e por igual",
+   "fuente": "FU-006"
+  },
+  {
+   "id": "C9",
+   "cambio": "Extraer los documentos de entendimiento y requerimientos para ingerirlos con /bossdream-project",
+   "cita": "El usuario quiere extraer los documentos (entendimiento y requerimientos) de todo lo que se está planeando, para luego ingerirlos con `/bossdream-project`.",
+   "fuente": "FU-001"
+  },
+  {
+   "id": "C10",
+   "cambio": "Incluir en esta épica los 10 componentes de mayor complejidad",
+   "cita": "TODO",
+   "fuente": "FU-006"
+  },
+  {
+   "id": "C11",
+   "cambio": "Nombrar todos los componentes con prefijo Nebula en inglés y crear NebulaAppContainer",
+   "cita": "solo sustituir la N por Nebula al inicio de todo, el resto del nombre será en inglés",
+   "fuente": "FU-008"
+  },
+  {
+   "id": "C12",
+   "cambio": "Eliminar las copias locales de la demo y usar los nuevos componentes sin alias",
+   "cita": "se eliminan para usar los nuevos, aplica para todo, no hay alias, se tienen que usar los nombres reales",
+   "fuente": "FU-008"
+  },
+  {
+   "id": "C13",
+   "cambio": "Crear un componente para impresión y otro para documento",
+   "cita": "que habría un componente para cada uno y ya",
+   "fuente": "FU-008"
+  },
+  {
+   "id": "C14",
+   "cambio": "Elaborar guías y manuales públicos en el repositorio",
+   "cita": "cualquier otro usuario pueda armar componentes con solo seguir las guias y manuales que se generen en este repositorio",
+   "fuente": "FU-006"
+  },
+  {
+   "id": "C15",
+   "cambio": "Aplicar como mínimo táctil el mínimo móvil investigado (24×24 px) en lugar de 44 px",
+   "cita": "creo que ahí nos excedimos, investiga el mínimo móvil y aplicalo como mínimo",
+   "fuente": "FU-008"
+  },
+  {
+   "id": "C16",
+   "cambio": "Elaborar y aprobar el checklist obligatorio y el catálogo de sub-estados",
+   "cita": "nada más te pido que los criterios y checklists me los pases para yo aprobarlos",
+   "fuente": "FU-006"
+  }
+ ],
+ "afirmaciones": [
+  {
+   "id": "E-0",
+   "central": true,
+   "documento": "entendimiento",
+   "bloque": "EN-03",
+   "afirmacion": "El sistema debe entregar en @nebula/ui el inventario aprobado de 138 componentes, todos con prefijo Nebula y nombres en inglés (26 existentes actualizados, 100 de la lista aprobada, 10 de mayor complejidad y 2 de impresión y documento), conformes a los requisitos comunes: densidad compacta, textos traducibles, cifras tabulares, estados sobre cuatro tonos, pruebas hasta el umbral y documentación.",
+   "respaldo": [
+    "DEC-025",
+    "DEC-026",
+    "DEC-050",
+    "DEC-033"
+   ]
+  },
+  {
+   "id": "E-1",
+   "documento": "entendimiento",
+   "bloque": "EN-03",
+   "afirmacion": "El pedido original es una lista de 100 componentes nuevos, enlistados y con lo que hace cada uno, con el mismo nivel de complejidad que los actuales; la lista quedó aprobada completa y los marcados «complejidad alta» se comparan con NebulaObjectPicker o NebulaModal.",
+   "respaldo": [
+    "DEC-025",
+    "DEC-047",
+    "Q-001",
+    "FU-002"
+   ]
+  },
+  {
+   "id": "E-2",
+   "documento": "entendimiento",
+   "bloque": "EN-03",
+   "afirmacion": "Además de los 100, hay que actualizar los 26 componentes existentes (22 componentes y 4 gráficas) para que cumplan los mismos requisitos y la definición de terminado completa; mientras no los cumplan quedan pendientes de actualizar.",
+   "respaldo": [
+    "DEC-026",
+    "RN-015",
+    "DEC-043",
+    "Q-018"
+   ]
+  },
+  {
+   "id": "E-3",
+   "documento": "entendimiento",
+   "bloque": "EN-03",
+   "afirmacion": "Objetivo de negocio: los sistemas armados a mano en Vue alcanzaron su tope operativo y agregar un módulo grande tomaría muchísimo tiempo, con reusabilidad nula de componentes; por eso se optó por un generador de ERP, y esta épica es la fase 1: determinar y definir los elementos visuales y los componentes reutilizables de Vue que ese generador compondrá.",
+   "respaldo": [
+    "Q-007",
+    "FU-006"
+   ]
+  },
+  {
+   "id": "E-4",
+   "documento": "entendimiento",
+   "bloque": "EN-03",
+   "afirmacion": "Los documentos de entendimiento y de requerimientos se extraen de lo planeado para ingerirlos después con /bossdream-project.",
+   "respaldo": [
+    "DEC-027"
+   ]
+  },
+  {
+   "id": "E-5",
+   "documento": "entendimiento",
+   "bloque": "EN-05",
+   "afirmacion": "Alcance: el inventario aprobado suma 138 componentes: 26 existentes, 100 de la lista en nueve familias con 22, 6, 14, 13, 12, 8, 14, 7 y 4 componentes, 10 de mayor complejidad y 2 de impresión y documento; los diez «de allá» ya están contados dentro de los 100.",
+   "respaldo": [
+    "DEC-050",
+    "FU-007",
+    "DEC-025",
+    "Q-025"
+   ]
+  },
+  {
+   "id": "E-6",
+   "documento": "entendimiento",
+   "bloque": "EN-05",
+   "afirmacion": "Alcance: se actualizan las 26 exportaciones visuales existentes (22 componentes y 4 gráficas: NebulaAreaChart, NebulaBarChart, NebulaDonutChart, NebulaSparkline) con el prefijo Nebula.",
+   "respaldo": [
+    "DEC-026",
+    "RN-015",
+    "FU-001",
+    "FU-007",
+    "DEC-033"
+   ]
+  },
+  {
+   "id": "E-7",
+   "documento": "entendimiento",
+   "bloque": "EN-05",
+   "afirmacion": "Alcance: la barra lateral, las pestañas de trabajo y la barra superior de la demo (NebulaSidebar, NebulaTabStrip, NebulaTopbar), el contenedor de aplicación (NebulaAppContainer, antes NWorkspace) y la tabla (NebulaTable) son componentes genéricos de la librería, controlados solo por props, slots y servicios.",
+   "respaldo": [
+    "FU-007",
+    "DEC-017",
+    "RN-007",
+    "DEC-029",
+    "DEC-034",
+    "DEC-048"
+   ]
+  },
+  {
+   "id": "E-8",
+   "documento": "entendimiento",
+   "bloque": "EN-05",
+   "afirmacion": "Alcance: barra lateral, barra superior y pestañas son componentes de la librería y no una mera migración; el conteo es el del inventario aprobado (los diez componentes «de allá» están dentro de los 100 y NebulaAppContainer es la fila 50, no suma uno más).",
+   "respaldo": [
+    "DEC-029",
+    "DEC-048",
+    "DEC-050",
+    "Q-002",
+    "Q-025"
+   ]
+  },
+  {
+   "id": "E-9",
+   "documento": "entendimiento",
+   "bloque": "EN-05",
+   "afirmacion": "Alcance: no hay alias; los nombres antiguos de la demo (NavNode, TabStrip, AppTopbar) no se conservan y se usan los nombres reales de los componentes Nebula.",
+   "respaldo": [
+    "DEC-049",
+    "Q-024",
+    "DEC-033"
+   ]
+  },
+  {
+   "id": "E-10",
+   "documento": "entendimiento",
+   "bloque": "EN-05",
+   "afirmacion": "Alcance: Gantt, agenda de recursos, organigrama, editor de texto enriquecido, editor de flujos, tabla virtualizada, tabla dinámica, tablero de widgets, paleta de comandos y rejilla de renglones editable son el nivel de mayor complejidad: 10 componentes dentro de esta épica, fuera de los 100.",
+   "respaldo": [
+    "FU-007",
+    "DEC-022",
+    "DEC-031",
+    "DEC-050"
+   ]
+  },
+  {
+   "id": "E-11",
+   "documento": "entendimiento",
+   "bloque": "EN-05",
+   "afirmacion": "Alcance: esta épica construye los 10 componentes de mayor complejidad (NebulaGanttChart, NebulaResourceScheduler, NebulaOrgChart, NebulaRichTextEditor, NebulaFlowEditor, NebulaVirtualTable, NebulaPivotTable, NebulaWidgetBoard, NebulaCommandPalette, NebulaEditableLineGrid) en paralelo con los 100; pueden quedar al final de la lista de pendientes, dentro de la misma lista.",
+   "respaldo": [
+    "DEC-031",
+    "DEC-051",
+    "Q-003",
+    "Q-026",
+    "FU-007"
+   ]
+  },
+  {
+   "id": "E-12",
+   "documento": "entendimiento",
+   "bloque": "EN-05",
+   "afirmacion": "Alcance: la librería es solo el sistema de diseño; el framework generador vive en otro repositorio y es su único consumidor directo; la aplicación Nébula de la demo es ficticia y no es el producto.",
+   "respaldo": [
+    "DEC-003",
+    "FU-001"
+   ]
+  },
+  {
+   "id": "E-13",
+   "documento": "entendimiento",
+   "bloque": "EN-05",
+   "afirmacion": "Alcance: @nebula/tokens y @nebula/ui son los dos paquetes; todo el código de dependencias pesadas vive dentro de @nebula/ui.",
+   "respaldo": [
+    "DEC-004",
+    "DEC-023"
+   ]
+  },
+  {
+   "id": "E-14",
+   "documento": "entendimiento",
+   "bloque": "EN-05",
+   "afirmacion": "Alcance: otros consumidores distintos del framework generador (terceros) y la compatibilidad que se les debe.",
+   "respaldo": []
+  },
+  {
+   "id": "E-15",
+   "documento": "entendimiento",
+   "bloque": "EN-06",
+   "afirmacion": "Fuera de alcance: la escritura de derecha a izquierda (RTL) no se construye en la versión 1. La impresión y el documento no están fuera: tienen cada uno su componente (NebulaPrintView y NebulaDocumentViewer).",
+   "respaldo": [
+    "DEC-021",
+    "RN-016",
+    "DEC-053"
+   ]
+  },
+  {
+   "id": "E-16",
+   "documento": "entendimiento",
+   "bloque": "EN-06",
+   "afirmacion": "Fuera de alcance: backend, autenticación real y lógica de negocio no viven en la librería.",
+   "respaldo": [
+    "FU-004"
+   ]
+  },
+  {
+   "id": "E-17",
+   "documento": "entendimiento",
+   "bloque": "EN-07",
+   "afirmacion": "Proceso actual (dicho por el usuario): es muy caótico; al ser código legado nadie sabe qué hace al 100 % cada componente y a veces, hasta para un input, se crea uno nuevo desde cero, de modo que hay casos con hasta 4 inputs de texto que seguramente hacen lo mismo; todo queda en manos de un programador, el encargado de turno, sin nombre definido. Estado declarado: monorepo con @nebula/tokens, @nebula/ui y la demo; 26 exportaciones visuales; pipeline local con tipos, muro de estilos, Gherkin, pruebas y mutación, con línea base de cobertura ≈13 % y mutación ≈17 %; el diseño vive en DESIGN.md y los cambios pasan por ADR aprobado.",
+   "respaldo": [
+    "FU-001",
+    "DEC-010",
+    "Q-022",
+    "FU-006"
+   ]
+  },
+  {
+   "id": "E-18",
+   "documento": "entendimiento",
+   "bloque": "EN-08",
+   "afirmacion": "Proceso propuesto, paso 1 (diseño): cuando el sistema necesita algo que DESIGN.md no cubre, se escribe un ADR, el responsable lo aprueba y solo entonces se enmienda DESIGN.md; la implementación nunca modifica DESIGN.md para justificarse.",
+   "respaldo": [
+    "DEC-010",
+    "RN-001"
+   ]
+  },
+  {
+   "id": "E-19",
+   "documento": "entendimiento",
+   "bloque": "EN-08",
+   "afirmacion": "Proceso propuesto: no se escribe un ADR por componente; cada componente debe pasar un checklist obligatorio y no negociable derivado de DESIGN.md con métricas generales, y un componente que no esté en DESIGN.md puede incluirse si cumple los requerimientos.",
+   "respaldo": [
+    "Q-009",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-20",
+   "documento": "entendimiento",
+   "bloque": "EN-08",
+   "afirmacion": "Proceso propuesto, paso 2 (construcción): un componente se considera terminado solo con pruebas, todos sus estados, versión clara y oscura, modo cómodo y compacto, comportamiento móvil, movimiento reducido, textos traducibles, documentación en Histoire con la matriz completa de capturas Playwright y presupuesto de rendimiento respetado, además del checklist obligatorio.",
+   "respaldo": [
+    "RN-012",
+    "DEC-016",
+    "DEC-042",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-21",
+   "documento": "entendimiento",
+   "bloque": "EN-08",
+   "afirmacion": "Proceso propuesto, paso 3 (integración): los cambios usan commits convencionales y un Changeset que declara el impacto, entran a main por pull request con el pipeline en verde y se publican en npm desde CI solo tras aprobación.",
+   "respaldo": [
+    "DEC-020",
+    "RN-008"
+   ]
+  },
+  {
+   "id": "E-22",
+   "documento": "entendimiento",
+   "bloque": "EN-08",
+   "afirmacion": "Proceso propuesto, paso 4 (publicación): los paquetes salen en el registro npm público con licencia MIT.",
+   "respaldo": [
+    "DEC-004",
+    "DEC-005"
+   ]
+  },
+  {
+   "id": "E-23",
+   "documento": "entendimiento",
+   "bloque": "EN-08",
+   "afirmacion": "Proceso propuesto: el responsable verifica y reserva el scope @nebula en npm antes de la primera publicación; si estuviera ocupado se elige otro nombre mediante un ADR; el resultado de la verificación aún no existe.",
+   "respaldo": [
+    "DEC-006",
+    "RN-009"
+   ]
+  },
+  {
+   "id": "E-24",
+   "documento": "entendimiento",
+   "bloque": "EN-08",
+   "afirmacion": "Proceso propuesto: quien solicita, decide y autoriza las enmiendas de diseño es Gestión de proyecto (usuario de la sesión), que también aprueba el checklist obligatorio y el catálogo de sub-estados que elabora el asistente; no hay otro aprobador nombrado.",
+   "respaldo": [
+    "DEC-028",
+    "DEC-035",
+    "DEC-054"
+   ]
+  },
+  {
+   "id": "E-25",
+   "documento": "entendimiento",
+   "bloque": "EN-08",
+   "afirmacion": "Proceso propuesto: no hay plazo ni límite de esfuerzo; el orden de entrega puede variar, varios componentes se desarrollan al mismo tiempo y se prueban en una sola ronda, y los diez de mayor complejidad pueden quedar al final de la lista de pendientes.",
+   "respaldo": [
+    "DEC-032",
+    "DEC-051",
+    "Q-004",
+    "Q-005"
+   ]
+  },
+  {
+   "id": "E-26",
+   "documento": "entendimiento",
+   "bloque": "EN-09",
+   "afirmacion": "Regla: los cambios de diseño pasan por ADR aprobado y luego enmienda de DESIGN.md; sin aprobación no se enmienda.",
+   "respaldo": [
+    "RN-001"
+   ]
+  },
+  {
+   "id": "E-27",
+   "documento": "entendimiento",
+   "bloque": "EN-09",
+   "afirmacion": "Regla: un estado de negocio se asigna a un sub-estado que se aplica a uno de los cuatro tonos (éxito, información, advertencia, error) y se distingue por icono y texto además del color; borrador es información y cancelado es error; la librería no añade colores y cada aplicación define su mapeo.",
+   "respaldo": [
+    "RN-002",
+    "DEC-012",
+    "DEC-054",
+    "Q-029"
+   ]
+  },
+  {
+   "id": "E-28",
+   "documento": "entendimiento",
+   "bloque": "EN-09",
+   "afirmacion": "Regla: importes, cantidades y porcentajes usan números tabulares y, en tablas, se alinean a la derecha.",
+   "respaldo": [
+    "RN-003"
+   ]
+  },
+  {
+   "id": "E-29",
+   "documento": "entendimiento",
+   "bloque": "EN-09",
+   "afirmacion": "Regla: todo componente nuevo o actualizado funciona en densidad cómoda (predeterminada) y compacta; si no soporta ambas no se considera terminado.",
+   "respaldo": [
+    "RN-004"
+   ]
+  },
+  {
+   "id": "E-30",
+   "documento": "entendimiento",
+   "bloque": "EN-09",
+   "afirmacion": "Regla: un cambio en props, eventos, slots, servicios, directivas o nombres de tokens CSS es cambio mayor; ajustar solo valores de tokens puede ir en un menor.",
+   "respaldo": [
+    "RN-005"
+   ]
+  },
+  {
+   "id": "E-31",
+   "documento": "entendimiento",
+   "bloque": "EN-09",
+   "afirmacion": "Regla: el código nuevo o modificado debe alcanzar 80 % de cobertura y 60 % de mutación; la línea base actual (≈13 % y ≈17 %) sube gradualmente y el umbral es meta, no bloqueo, para código antiguo hasta que la línea base lo permita.",
+   "respaldo": [
+    "RN-006"
+   ]
+  },
+  {
+   "id": "E-32",
+   "documento": "entendimiento",
+   "bloque": "EN-09",
+   "afirmacion": "Regla: los componentes, incluidos tabla, formulario y carcasa, no conocen modelos de negocio ni metadatos y se controlan solo con props, slots y servicios.",
+   "respaldo": [
+    "RN-007"
+   ]
+  },
+  {
+   "id": "E-33",
+   "documento": "entendimiento",
+   "bloque": "EN-09",
+   "afirmacion": "Regla: un cambio sin Changeset o sin pipeline en verde no se publica; la publicación ocurre desde CI tras aprobación.",
+   "respaldo": [
+    "RN-008"
+   ]
+  },
+  {
+   "id": "E-34",
+   "documento": "entendimiento",
+   "bloque": "EN-09",
+   "afirmacion": "Regla: si el scope @nebula está ocupado en npm se elige otro nombre mediante un ADR antes de la primera publicación.",
+   "respaldo": [
+    "RN-009"
+   ]
+  },
+  {
+   "id": "E-35",
+   "documento": "entendimiento",
+   "bloque": "EN-09",
+   "afirmacion": "Regla: todo texto propio de la librería sale de un diccionario inyectable, con español por defecto e inglés incluido; los textos del dominio los aporta el framework generador.",
+   "respaldo": [
+    "RN-010"
+   ]
+  },
+  {
+   "id": "E-36",
+   "documento": "entendimiento",
+   "bloque": "EN-09",
+   "afirmacion": "Regla: un componente o versión se acepta solo con WCAG 2.2 AA (auditoría automática y revisión manual antes de cada versión, a cargo de «El desarrollador», rol); ante conflicto entre efecto visual y legibilidad prevalece la legibilidad; un control de solo icono sin etiqueta accesible no se acepta.",
+   "respaldo": [
+    "RN-011",
+    "DEC-055"
+   ]
+  },
+  {
+   "id": "E-37",
+   "documento": "entendimiento",
+   "bloque": "EN-09",
+   "afirmacion": "Regla: definición de terminado de un componente nuevo (pruebas, estados, claro y oscuro, cómodo y compacto, móvil, movimiento reducido, textos, Histoire con capturas, presupuesto); NebulaSlider sin versión oscura documentada no está terminado.",
+   "respaldo": [
+    "RN-012"
+   ]
+  },
+  {
+   "id": "E-38",
+   "documento": "entendimiento",
+   "bloque": "EN-09",
+   "afirmacion": "Regla: una biblioteca externa pesada (editor enriquecido, Gantt, editor de flujos) se envuelve, se viste con tokens, vive en @nebula/ui y se carga de forma diferida; importar solo NebulaButton no la arrastra.",
+   "respaldo": [
+    "RN-013"
+   ]
+  },
+  {
+   "id": "E-39",
+   "documento": "entendimiento",
+   "bloque": "EN-09",
+   "afirmacion": "Regla: Lucide es el registro base de iconos y AnimateIcons se integra de forma opcional mediante registerIcons(); sin AnimateIcons los iconos siguen funcionando.",
+   "respaldo": [
+    "RN-014"
+   ]
+  },
+  {
+   "id": "E-40",
+   "documento": "entendimiento",
+   "bloque": "EN-09",
+   "afirmacion": "Regla: cada una de las 26 exportaciones existentes debe cumplir los requisitos comunes; mientras no los cumpla queda pendiente de actualizar (una gráfica con cifras sin números tabulares debe corregirse).",
+   "respaldo": [
+    "RN-015"
+   ]
+  },
+  {
+   "id": "E-41",
+   "documento": "entendimiento",
+   "bloque": "EN-09",
+   "afirmacion": "Regla: un requisito de escritura de derecha a izquierda (RTL) no se atiende en la versión 1.",
+   "respaldo": [
+    "RN-016",
+    "DEC-021"
+   ]
+  },
+  {
+   "id": "E-42",
+   "documento": "entendimiento",
+   "bloque": "EN-09",
+   "afirmacion": "Regla: el diseño de los 100 componentes se rige por DESIGN.md (jade/neumórfico) con las enmiendas A1 a A6 ya aplicadas (densidad, cifras, estados, iconografía, widgets en modo de edición, paleta de comandos).",
+   "respaldo": [
+    "DEC-024",
+    "FU-003"
+   ]
+  },
+  {
+   "id": "E-43",
+   "documento": "entendimiento",
+   "bloque": "EN-09",
+   "afirmacion": "Regla: los detalles de paginación, selección múltiple, acciones por fila, encabezados de tabla y grupos Y/O anidados del constructor de consultas son decisiones visuales aprobadas, sujetas al checklist obligatorio.",
+   "respaldo": [
+    "DEC-044",
+    "Q-010"
+   ]
+  },
+  {
+   "id": "E-44",
+   "documento": "entendimiento",
+   "bloque": "EN-13",
+   "afirmacion": "Criterio de éxito: se entrega el número de componentes del inventario aprobado (138), terminados según la definición de terminado.",
+   "respaldo": [
+    "RN-012",
+    "DEC-025",
+    "DEC-046",
+    "DEC-050"
+   ]
+  },
+  {
+   "id": "E-45",
+   "documento": "entendimiento",
+   "bloque": "EN-13",
+   "afirmacion": "Criterio de éxito: los 26 componentes existentes cumplen los requisitos comunes (densidad compacta, textos traducibles, cifras tabulares, estados sobre cuatro tonos, pruebas hasta el umbral y documentación) y la definición de terminado completa.",
+   "respaldo": [
+    "RN-015",
+    "DEC-026",
+    "DEC-043",
+    "DEC-046"
+   ]
+  },
+  {
+   "id": "E-46",
+   "documento": "entendimiento",
+   "bloque": "EN-13",
+   "afirmacion": "Criterio de éxito: el código nuevo o modificado alcanza 80 % de cobertura y 60 % de mutación, y los 26 existentes llegan a esos valores; por debajo (por ejemplo 75 %) no cumple.",
+   "respaldo": [
+    "DEC-015",
+    "RN-006",
+    "DEC-046"
+   ]
+  },
+  {
+   "id": "E-47",
+   "documento": "entendimiento",
+   "bloque": "EN-13",
+   "afirmacion": "Criterio de éxito: se pasa la auditoría WCAG 2.2 AA, automática y revisión manual, ejecutada por «El desarrollador» (rol) antes de cada versión publicada.",
+   "respaldo": [
+    "DEC-008",
+    "RN-011",
+    "DEC-055",
+    "DEC-046"
+   ]
+  },
+  {
+   "id": "E-48",
+   "documento": "entendimiento",
+   "bloque": "EN-13",
+   "afirmacion": "Criterio de éxito: el presupuesto de rendimiento se mide por punto de entrada: JS ≤ 60 kB y CSS ≤ 10 kB gzip como base, ampliable hasta 100 kB de JS y 15 kB de CSS, con 60 fps como referencia.",
+   "respaldo": [
+    "DEC-019",
+    "DEC-030",
+    "Q-021"
+   ]
+  },
+  {
+   "id": "E-49",
+   "documento": "entendimiento",
+   "bloque": "EN-13",
+   "afirmacion": "Criterio de éxito: el equipo de referencia con el que se mide la fluidez de 60 fps.",
+   "respaldo": []
+  },
+  {
+   "id": "E-50",
+   "documento": "entendimiento",
+   "bloque": "EN-13",
+   "afirmacion": "Criterio de éxito: se publica en npm desde CI una primera versión con los componentes entregados.",
+   "respaldo": [
+    "DEC-004",
+    "DEC-020"
+   ]
+  },
+  {
+   "id": "E-51",
+   "documento": "entendimiento",
+   "bloque": "EN-13",
+   "afirmacion": "Cierre de la épica: se entrega el número de componentes del inventario, los 26 existentes llegan a 80 % de cobertura y 60 % de mutación, la auditoría WCAG 2.2 AA queda pasada y el presupuesto de rendimiento se cumple, todo por igual; el consumo real por el generador se verifica en otro plan.",
+   "respaldo": [
+    "DEC-046",
+    "Q-008"
+   ]
+  },
+  {
+   "id": "E-52",
+   "documento": "requerimientos",
+   "bloque": "EPIC",
+   "afirmacion": "Épica EPIC-2026-001 (Complejo): sistema de diseño Nébula como librería Vue para el framework generador del ERP; entrega el inventario aprobado de 138 componentes (26 existentes actualizados, 100 nuevos, 10 de mayor complejidad y 2 de impresión y documento).",
+   "respaldo": [
+    "DEC-001",
+    "DEC-002",
+    "DEC-025",
+    "DEC-026",
+    "DEC-050"
+   ]
+  },
+  {
+   "id": "E-53",
+   "documento": "requerimientos",
+   "bloque": "FEATURES",
+   "afirmacion": "La épica se organiza en features por familia (entrada y selección, formularios y validación, datos y listas, navegación y estructura, retroalimentación y estado, superposiciones y flotantes, gráficas, indicadores y proceso, layout y utilidades), un feature de mayor complejidad, uno de impresión y documento, y features transversales (actualización de los 26, densidad compacta, textos traducibles y formatos regionales, cifras y estados, checklist obligatorio, catálogo de sub-estados, calidad, accesibilidad, rendimiento, empaquetado y publicación, gobierno de diseño, iconografía, guías públicas y adopción por la demo).",
+   "respaldo": [
+    "FU-007",
+    "DEC-025",
+    "DEC-026",
+    "DEC-050",
+    "DEC-035",
+    "DEC-036",
+    "DEC-054"
+   ]
+  },
+  {
+   "id": "E-54",
+   "documento": "requerimientos",
+   "bloque": "FEATURES",
+   "afirmacion": "Prioridad por categoría de cada feature e historia (Must/Should/Could).",
+   "respaldo": []
+  },
+  {
+   "id": "E-55",
+   "documento": "requerimientos",
+   "bloque": "US-001",
+   "afirmacion": "[Cubre componentes 1-2] Como desarrollador del framework generador quiero NebulaRadio, NebulaRadioGroup y NebulaCheckboxGroup: elección única entre pocas opciones, hundido al seleccionar; grupo de casillas con «seleccionar todos» y estado indeterminado. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-56",
+   "documento": "requerimientos",
+   "bloque": "US-002",
+   "afirmacion": "[Cubre componentes 3-4] Como desarrollador del framework generador quiero NebulaSlider y NebulaRangeSlider: valor numérico con riel hundido y perilla elevada, marcas y teclado; rango con dos perillas. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-57",
+   "documento": "requerimientos",
+   "bloque": "US-003",
+   "afirmacion": "[Cubre componentes 5-7] Como desarrollador del framework generador quiero NebulaNumberInput, NebulaCurrencyInput y NebulaPercentInput: número con botones circulares +/−, límites y paso; importe con moneda, separadores y negativos con signo; porcentaje acotado con sufijo y paso, todos con formato tabular a la derecha. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-58",
+   "documento": "requerimientos",
+   "bloque": "US-004",
+   "afirmacion": "[Cubre componentes 8-9] Como desarrollador del framework generador quiero NebulaMaskedInput y NebulaPasswordInput: texto con máscara y validación de formato; contraseña con mostrar/ocultar e indicador de fortaleza. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-59",
+   "documento": "requerimientos",
+   "bloque": "US-005",
+   "afirmacion": "[Cubre componentes 10-11] Como desarrollador del framework generador quiero NebulaSearchInput y NebulaTextarea: búsqueda con retardo, botón de limpiar y atajo de teclado; área de texto con contador, altura automática y límite. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-60",
+   "documento": "requerimientos",
+   "bloque": "US-006",
+   "afirmacion": "[Cubre componentes 12-15] Como desarrollador del framework generador quiero NebulaTimePicker, NebulaDateTimePicker, NebulaDateRangePicker y NebulaMonthPicker: hora y minutos con listas y teclado; fecha y hora en una superficie de vidrio; rango con atajos («este mes», «últimos 30 días»); mes y año para periodos fiscales. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-61",
+   "documento": "requerimientos",
+   "bloque": "US-007",
+   "afirmacion": "[Cubre componentes 16] Como desarrollador del framework generador quiero NebulaCombobox (complejidad alta): campo con búsqueda asíncrona, carga diferida y «crear nuevo». Búsqueda asíncrona por defecto, desactivable; el componente avisa con eventos y la aplicación obtiene los datos. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035",
+    "DEC-037",
+    "DEC-052",
+    "Q-012",
+    "Q-027"
+   ]
+  },
+  {
+   "id": "E-62",
+   "documento": "requerimientos",
+   "bloque": "US-008",
+   "afirmacion": "[Cubre componentes 17-18] Como desarrollador del framework generador quiero NebulaMultiSelect y NebulaTagInput: selección múltiple con etiquetas y búsqueda interna; etiquetas libres con Enter, pegado múltiple y validación. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-63",
+   "documento": "requerimientos",
+   "bloque": "US-009",
+   "afirmacion": "[Cubre componentes 19] Como desarrollador del framework generador quiero NebulaCascader (complejidad alta): selección jerárquica por niveles (país, estado, ciudad). Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-64",
+   "documento": "requerimientos",
+   "bloque": "US-010",
+   "afirmacion": "[Cubre componentes 20-21] Como desarrollador del framework generador quiero NebulaRating y NebulaOtpInput: valoración por estrellas o niveles con teclado; código de verificación por casillas con avance automático. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-65",
+   "documento": "requerimientos",
+   "bloque": "US-011",
+   "afirmacion": "[Cubre componentes 22] Como desarrollador del framework generador quiero NebulaFileUpload (complejidad alta): zona de arrastre, lista de archivos, progreso, tipos permitidos y tamaño máximo. Funciones por defecto desactivables; el componente muestra estados y avisa con eventos y la aplicación envía, guarda y persiste. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035",
+    "DEC-037",
+    "DEC-052",
+    "Q-012",
+    "Q-027"
+   ]
+  },
+  {
+   "id": "E-66",
+   "documento": "requerimientos",
+   "bloque": "US-012",
+   "afirmacion": "[Cubre componentes 23] Como desarrollador del framework generador quiero NebulaForm (complejidad alta): formulario declarativo con secciones, columnas y reglas definidas por props; sanea datos básicos por defecto, con opción de desactivarlo. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035",
+    "DEC-037",
+    "Q-012"
+   ]
+  },
+  {
+   "id": "E-67",
+   "documento": "requerimientos",
+   "bloque": "US-013",
+   "afirmacion": "[Cubre componentes 24,25,28] Como desarrollador del framework generador quiero NebulaFormField, NebulaFormSection y NebulaReadonlyField: envoltorio de etiqueta, ayuda, error y obligatorio; sección con encabezado y 1 a 3 columnas sin descripción por defecto; valor de solo lectura con etiqueta. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-68",
+   "documento": "requerimientos",
+   "bloque": "US-014",
+   "afirmacion": "[Cubre componentes 26-27] Como desarrollador del framework generador quiero NebulaFormActions y NebulaAutosaveIndicator: barra fija con Guardar, Cancelar y aviso de cambios sin guardar; estado guardando/guardado/error con icono y texto; solo muestra el estado y la aplicación guarda. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035",
+    "DEC-037",
+    "DEC-052",
+    "Q-012",
+    "Q-027"
+   ]
+  },
+  {
+   "id": "E-69",
+   "documento": "requerimientos",
+   "bloque": "US-015",
+   "afirmacion": "[Cubre componentes 29] Como desarrollador del framework generador quiero NebulaTable (complejidad alta): tabla genérica con orden, selección, cabecera fija, totales, filas expandibles y vista de tarjetas en móvil; cifras tabulares alineadas a la derecha. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035",
+    "DEC-044",
+    "Q-010"
+   ]
+  },
+  {
+   "id": "E-70",
+   "documento": "requerimientos",
+   "bloque": "US-016",
+   "afirmacion": "[Cubre componentes 30-31] Como desarrollador del framework generador quiero NebulaPagination y NebulaTableToolbar: páginas, tamaño de página y salto directo; búsqueda, filtros rápidos, acciones masivas y selector de densidad. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035",
+    "DEC-044",
+    "DEC-045"
+   ]
+  },
+  {
+   "id": "E-71",
+   "documento": "requerimientos",
+   "bloque": "US-017",
+   "afirmacion": "[Cubre componentes 32-33] Como desarrollador del framework generador quiero NebulaColumnChooser y NebulaFilterChips: mostrar, ocultar y reordenar columnas (la aplicación persiste la elección; el componente avisa con eventos); filtros activos como etiquetas removibles. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035",
+    "DEC-037",
+    "DEC-052",
+    "Q-012",
+    "Q-027"
+   ]
+  },
+  {
+   "id": "E-72",
+   "documento": "requerimientos",
+   "bloque": "US-018",
+   "afirmacion": "[Cubre componentes 34] Como desarrollador del framework generador quiero NebulaQueryBuilder (complejidad alta): constructor visual de consultas con grupos Y/O anidados. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035",
+    "DEC-044",
+    "Q-010"
+   ]
+  },
+  {
+   "id": "E-73",
+   "documento": "requerimientos",
+   "bloque": "US-019",
+   "afirmacion": "[Cubre componentes 35-37] Como desarrollador del framework generador quiero NebulaList, NebulaListItem y NebulaDescriptionList: lista de filas con selección, divisores discretos y estados; fila con avatar, título, subtítulo, meta y acciones; pares etiqueta-valor en una a tres columnas. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-74",
+   "documento": "requerimientos",
+   "bloque": "US-020",
+   "afirmacion": "[Cubre componentes 38] Como desarrollador del framework generador quiero NebulaTree (complejidad alta): árbol expandible con selección, carga diferida y teclado (plan de cuentas). Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-75",
+   "documento": "requerimientos",
+   "bloque": "US-021",
+   "afirmacion": "[Cubre componentes 39-40] Como desarrollador del framework generador quiero NebulaTreeSelect y NebulaTransfer: campo que abre un árbol para elegir un nodo; dos listas para mover elementos entre disponibles y asignados. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-76",
+   "documento": "requerimientos",
+   "bloque": "US-022",
+   "afirmacion": "[Cubre componentes 41-42] Como desarrollador del framework generador quiero NebulaEmptyState y NebulaSortableList: ilustración SVG animada, mensaje y acción para listas vacías; reordenar con arrastre y alternativa por teclado. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-77",
+   "documento": "requerimientos",
+   "bloque": "US-023",
+   "afirmacion": "[Cubre componentes 43-46] Como desarrollador del framework generador quiero NebulaTabs, NebulaBreadcrumb, NebulaSteps y NebulaAccordion: pestañas con indicador líquido y paneles; ruta colapsable en móvil; asistente por pasos con estados completado, actual y con error; secciones plegables con apertura elástica. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-78",
+   "documento": "requerimientos",
+   "bloque": "US-024",
+   "afirmacion": "[Cubre componentes 47] Como desarrollador del framework generador quiero NebulaSidebar (complejidad alta): barra lateral con búsqueda, grupos y hasta tres niveles. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-79",
+   "documento": "requerimientos",
+   "bloque": "US-025",
+   "afirmacion": "[Cubre componentes 48] Como desarrollador del framework generador quiero NebulaTopbar: barra superior con migas, búsqueda contextual y acciones. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-80",
+   "documento": "requerimientos",
+   "bloque": "US-026",
+   "afirmacion": "[Cubre componentes 49] Como desarrollador del framework generador quiero NebulaTabStrip (complejidad alta): pestañas de trabajo con grupos ligados a su lista madre. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-81",
+   "documento": "requerimientos",
+   "bloque": "US-027",
+   "afirmacion": "[Cubre componente 50] Como desarrollador del framework generador quiero NebulaAppContainer (complejidad alta, antes NWorkspace): contenedor de aplicación que une barra lateral, barra superior y pestañas, con espacios propios para el título y para el contenedor de módulos donde se renderizan listas, dashboards y el resto de la aplicación, preconfigurado para que todo quede conectado con solo juntar componentes de Vue, con versión móvil. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035",
+    "DEC-034",
+    "DEC-048",
+    "Q-023"
+   ]
+  },
+  {
+   "id": "E-82",
+   "documento": "requerimientos",
+   "bloque": "US-028",
+   "afirmacion": "[Cubre componentes 51,52,55] Como desarrollador del framework generador quiero NebulaDropdown, NebulaSplitButton y NebulaLink: botón que abre un menú de vidrio anclado; acción principal más menú de alternativas; enlace con foco visible e indicador externo. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-83",
+   "documento": "requerimientos",
+   "bloque": "US-029",
+   "afirmacion": "[Cubre componentes 53-54] Como desarrollador del framework generador quiero NebulaPageHeader y NebulaAnchorNav: título, estado, acciones y migas de una pantalla; índice lateral que sigue las secciones de una página larga. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-84",
+   "documento": "requerimientos",
+   "bloque": "US-030",
+   "afirmacion": "[Cubre componentes 56-58] Como desarrollador del framework generador quiero NebulaAlert, NebulaBanner y NebulaResult: mensaje en línea con tono, icono, texto y acción; aviso global fijo y descartable; pantallas de resultado éxito, 403, 404, 500 y sin conexión. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-85",
+   "documento": "requerimientos",
+   "bloque": "US-031",
+   "afirmacion": "[Cubre componentes 59-60] Como desarrollador del framework generador quiero NebulaConfirm y NebulaPrompt: diálogo de confirmación como servicio con promesa; diálogo que pide un dato antes de continuar. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-86",
+   "documento": "requerimientos",
+   "bloque": "US-032",
+   "afirmacion": "[Cubre componentes 61-64] Como desarrollador del framework generador quiero NebulaStatusDot, NebulaCounterBadge, NebulaTag y NebulaChip: punto de estado con texto; contador sobre un icono; etiqueta de categoría sobre los cuatro tonos; etiqueta seleccionable o removible. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-87",
+   "documento": "requerimientos",
+   "bloque": "US-033",
+   "afirmacion": "[Cubre componentes 65-66] Como desarrollador del framework generador quiero NebulaSkeletonGroup y NebulaProgressRing: esqueletos prearmados (lista, tarjeta, tabla, formulario); progreso circular con valor central. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-88",
+   "documento": "requerimientos",
+   "bloque": "US-034",
+   "afirmacion": "[Cubre componentes 67] Como desarrollador del framework generador quiero NebulaNotificationCenter: bandeja de notificaciones con leídas y pendientes. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-89",
+   "documento": "requerimientos",
+   "bloque": "US-035",
+   "afirmacion": "[Cubre componentes 68-70] Como desarrollador del framework generador quiero NebulaDrawer, NebulaPopover y NebulaContextMenu: panel lateral de vidrio a izquierda o derecha; superficie flotante anclada con contenido libre; envoltorio declarativo de clic derecho. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-90",
+   "documento": "requerimientos",
+   "bloque": "US-036",
+   "afirmacion": "[Cubre componentes 71,73,75] Como desarrollador del framework generador quiero NebulaBottomSheet, NebulaLightbox y NebulaHotkeysHelp: hoja inferior táctil con arrastre para cerrar; vista ampliada de imágenes con navegación (impresión y documento son componentes propios); panel con los atajos disponibles. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035",
+    "DEC-040",
+    "DEC-053",
+    "Q-028"
+   ]
+  },
+  {
+   "id": "E-91",
+   "documento": "requerimientos",
+   "bloque": "US-037",
+   "afirmacion": "[Cubre componentes 72] Como desarrollador del framework generador quiero NebulaWindowManager (complejidad alta): varias ventanas flotantes con foco, arrastre y redimensionado. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-92",
+   "documento": "requerimientos",
+   "bloque": "US-038",
+   "afirmacion": "[Cubre componentes 74] Como desarrollador del framework generador quiero NebulaTour (complejidad alta): guía paso a paso que resalta elementos de la pantalla. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-93",
+   "documento": "requerimientos",
+   "bloque": "US-039",
+   "afirmacion": "[Cubre componentes 76-79] Como desarrollador del framework generador quiero NebulaLineChart, NebulaStackedBarChart, NebulaHorizontalBarChart y NebulaComboChart: líneas multiserie y multieje con cursor y tooltip; barras apiladas absolutas o al 100 %; barras horizontales para rankings; barras más línea con eje secundario. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-94",
+   "documento": "requerimientos",
+   "bloque": "US-040",
+   "afirmacion": "[Cubre componentes 80-82,87] Como desarrollador del framework generador quiero NebulaGaugeChart, NebulaFunnelChart, NebulaWaterfallChart y NebulaBulletChart: medidor con umbrales y objetivo; embudo por etapas; cascada de aumentos y disminuciones; indicador compacto contra meta y rangos. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-95",
+   "documento": "requerimientos",
+   "bloque": "US-041",
+   "afirmacion": "[Cubre componentes 83-86,88] Como desarrollador del framework generador quiero NebulaHeatmapChart, NebulaTreemapChart, NebulaRadarChart, NebulaScatterChart y NebulaCalendarHeatmap: mapa de calor, rectángulos jerárquicos, polígono multivariable, dispersión con tamaño y color por punto, actividad diaria en cuadrícula anual. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-96",
+   "documento": "requerimientos",
+   "bloque": "US-042",
+   "afirmacion": "[Cubre componentes 89] Como desarrollador del framework generador quiero NebulaChartLegend: leyenda interactiva reutilizable que activa y desactiva series. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-97",
+   "documento": "requerimientos",
+   "bloque": "US-043",
+   "afirmacion": "[Cubre componentes 90-91] Como desarrollador del framework generador quiero NebulaStat y NebulaTimeline: indicador clave con valor, tendencia, comparación y sparkline; línea de tiempo vertical con nodos por tipo. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-98",
+   "documento": "requerimientos",
+   "bloque": "US-044",
+   "afirmacion": "[Cubre componentes 92-93] Como desarrollador del framework generador quiero NebulaStatusPipeline y NebulaApprovalTrail: etapas de un documento con la actual resaltada; historial de aprobaciones con responsable, fecha y decisión. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-99",
+   "documento": "requerimientos",
+   "bloque": "US-045",
+   "afirmacion": "[Cubre componentes 94-95] Como desarrollador del framework generador quiero NebulaDiffViewer y NebulaActivityFeed: comparación antes/después campo por campo; flujo de actividad agrupado por día. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-100",
+   "documento": "requerimientos",
+   "bloque": "US-046",
+   "afirmacion": "[Cubre componentes 96] Como desarrollador del framework generador quiero NebulaCommentThread: comentarios con menciones, respuestas y adjuntos. Adjuntos por defecto, desactivables; la aplicación los guarda. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035",
+    "DEC-037",
+    "DEC-052",
+    "Q-012",
+    "Q-027"
+   ]
+  },
+  {
+   "id": "E-101",
+   "documento": "requerimientos",
+   "bloque": "US-047",
+   "afirmacion": "[Cubre componentes 97-100] Como desarrollador del framework generador quiero NebulaDivider, NebulaStack/NebulaGrid, NebulaScrollArea y NebulaKbd: separador discreto con etiqueta opcional; primitivos de disposición con espaciado desde tokens; zona desplazable con sombras de desbordamiento; representación de atajos de teclado. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-033",
+    "DEC-047",
+    "DEC-025",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-102",
+   "documento": "requerimientos",
+   "bloque": "US-016",
+   "afirmacion": "Criterio de paginación de NebulaPagination: la paginación simple ofrece 5, 8 o 12 filas por página.",
+   "respaldo": [
+    "FU-005",
+    "DEC-044"
+   ]
+  },
+  {
+   "id": "E-103",
+   "documento": "requerimientos",
+   "bloque": "US-016",
+   "afirmacion": "Criterio de paginación: la regla de visibilidad cuando hay menos filas que el tamaño de página mínimo (5) la define el asistente según buenas prácticas de código y accesibilidad, y el solicitante la revisa dentro del checklist.",
+   "respaldo": [
+    "DEC-045",
+    "Q-011"
+   ]
+  },
+  {
+   "id": "E-104",
+   "documento": "requerimientos",
+   "bloque": "US-015",
+   "afirmacion": "Criterio de NebulaTable: orden, selección múltiple, acciones por fila, encabezados, cabecera fija, totales y filas expandibles son decisiones visuales aprobadas, sujetas al checklist obligatorio.",
+   "respaldo": [
+    "DEC-044",
+    "Q-010"
+   ]
+  },
+  {
+   "id": "E-105",
+   "documento": "requerimientos",
+   "bloque": "US-018",
+   "afirmacion": "Criterio de NebulaQueryBuilder: los grupos Y/O anidados son una decisión visual aprobada, sujeta al checklist obligatorio.",
+   "respaldo": [
+    "DEC-044",
+    "Q-010"
+   ]
+  },
+  {
+   "id": "E-106",
+   "documento": "requerimientos",
+   "bloque": "US-032",
+   "afirmacion": "Criterio de NebulaCounterBadge: con un valor mayor que 99 muestra «99+».",
+   "respaldo": [
+    "FU-007",
+    "DEC-025"
+   ]
+  },
+  {
+   "id": "E-107",
+   "documento": "requerimientos",
+   "bloque": "US-032",
+   "afirmacion": "Criterio de NebulaCounterBadge: la regla de visibilidad (por ejemplo con valor 0) la define el asistente según buenas prácticas de código y accesibilidad, y el solicitante la revisa dentro del checklist.",
+   "respaldo": [
+    "DEC-045",
+    "Q-011"
+   ]
+  },
+  {
+   "id": "E-108",
+   "documento": "requerimientos",
+   "bloque": "US-032",
+   "afirmacion": "Criterio de NebulaStatusDot, NebulaTag y NebulaChip: el estado se muestra como sub-estado sobre uno de los cuatro tonos con icono y texto, y no solo con color.",
+   "respaldo": [
+    "DEC-012",
+    "RN-002",
+    "DEC-054"
+   ]
+  },
+  {
+   "id": "E-109",
+   "documento": "requerimientos",
+   "bloque": "US-011",
+   "afirmacion": "Criterio de NebulaFileUpload, NebulaCombobox, NebulaColumnChooser, NebulaAutosaveIndicator y NebulaCommentThread: la aplicación que los usa envía, guarda y persiste los datos; el componente solo muestra estados y avisa con eventos.",
+   "respaldo": [
+    "DEC-052",
+    "Q-027",
+    "Q-012"
+   ]
+  },
+  {
+   "id": "E-110",
+   "documento": "requerimientos",
+   "bloque": "US-004",
+   "afirmacion": "Criterio de NebulaMaskedInput: usa los formatos regionales base (México por defecto, Estados Unidos y Canadá) y admite formatos de otros países desde un JSON.",
+   "respaldo": [
+    "DEC-038",
+    "DEC-056",
+    "Q-013",
+    "Q-031"
+   ]
+  },
+  {
+   "id": "E-111",
+   "documento": "requerimientos",
+   "bloque": "US-003",
+   "afirmacion": "Criterio de NebulaCurrencyInput: monedas y variante regional del español que debe soportar.",
+   "respaldo": []
+  },
+  {
+   "id": "E-112",
+   "documento": "requerimientos",
+   "bloque": "US-037",
+   "afirmacion": "Criterio de comportamiento móvil de NebulaWindowManager, NebulaTour, NebulaQueryBuilder y NebulaSortableList: lo que no quepa en ventanas o contenedores más pequeños se muestra a pantalla completa, o en una ventana emergente en contenedores pequeños; el diseño es desktop first.",
+   "respaldo": [
+    "DEC-039",
+    "Q-014"
+   ]
+  },
+  {
+   "id": "E-113",
+   "documento": "requerimientos",
+   "bloque": "US-036",
+   "afirmacion": "Criterio de NebulaLightbox: admite solo imágenes; la impresión y el documento tienen cada uno su propio componente (NebulaPrintView y NebulaDocumentViewer).",
+   "respaldo": [
+    "DEC-040",
+    "DEC-053",
+    "Q-015",
+    "Q-028"
+   ]
+  },
+  {
+   "id": "E-114",
+   "documento": "requerimientos",
+   "bloque": "US-039",
+   "afirmacion": "Criterio de las gráficas nuevas: cómo se cumple que el color no sea el único canal de información.",
+   "respaldo": []
+  },
+  {
+   "id": "E-115",
+   "documento": "requerimientos",
+   "bloque": "US-044",
+   "afirmacion": "Criterio de NebulaStatusPipeline y NebulaApprovalTrail: las etapas, los estados y su mapeo a sub-estados y tonos los define el consumidor; la librería no conoce «borrador, aprobado, pagado».",
+   "respaldo": [
+    "RN-007",
+    "RN-002",
+    "DEC-054"
+   ]
+  },
+  {
+   "id": "E-116",
+   "documento": "requerimientos",
+   "bloque": "US-042",
+   "afirmacion": "Criterio de ChartLegend: activar o desactivar una serie con teclado y ratón.",
+   "respaldo": [
+    "FU-002",
+    "DEC-025"
+   ]
+  },
+  {
+   "id": "E-117",
+   "documento": "requerimientos",
+   "bloque": "US-048",
+   "afirmacion": "Actualización de los 26 existentes, densidad: NebulaAreaChart, NebulaBarChart, NebulaDonutChart, NebulaSparkline y los 22 componentes existentes funcionan en modo cómodo y compacto.",
+   "respaldo": [
+    "DEC-026",
+    "RN-015",
+    "RN-004"
+   ]
+  },
+  {
+   "id": "E-118",
+   "documento": "requerimientos",
+   "bloque": "US-048",
+   "afirmacion": "Actualización de los 26 existentes, cifras y estados: las cifras usan números tabulares alineados a la derecha y los estados se asignan como sub-estados a los cuatro tonos con icono y texto.",
+   "respaldo": [
+    "DEC-026",
+    "RN-015",
+    "RN-003",
+    "RN-002",
+    "DEC-054"
+   ]
+  },
+  {
+   "id": "E-119",
+   "documento": "requerimientos",
+   "bloque": "US-049",
+   "afirmacion": "Actualización de los 26 existentes, textos, pruebas y documentación: los textos fijos pasan al diccionario inyectable, se prueban hasta el umbral y se documentan en el catálogo.",
+   "respaldo": [
+    "DEC-026",
+    "RN-015",
+    "RN-010",
+    "RN-006"
+   ]
+  },
+  {
+   "id": "E-120",
+   "documento": "requerimientos",
+   "bloque": "US-049",
+   "afirmacion": "Actualización de los 26: exenciones a la definición de terminado y alcance de «código modificado» (línea o archivo) para el umbral.",
+   "respaldo": []
+  },
+  {
+   "id": "E-121",
+   "documento": "requerimientos",
+   "bloque": "US-050",
+   "afirmacion": "Extraer la carcasa y la tabla de la demo: NebulaSidebar, NebulaTopbar, NebulaTabStrip, NebulaAppContainer y NebulaTable viven en @nebula/ui, sin datos de ejemplo ni estado compartido de la demo, y se controlan por props, slots y servicios.",
+   "respaldo": [
+    "DEC-017",
+    "RN-007",
+    "FU-007",
+    "DEC-034"
+   ]
+  },
+  {
+   "id": "E-122",
+   "documento": "requerimientos",
+   "bloque": "US-069",
+   "afirmacion": "Adopción por la demo: la demo elimina sus copias locales y usa los nuevos componentes en todo (barra lateral, pestañas, barra superior, tabla y formulario).",
+   "respaldo": [
+    "DEC-049",
+    "Q-024"
+   ]
+  },
+  {
+   "id": "E-123",
+   "documento": "requerimientos",
+   "bloque": "US-051",
+   "afirmacion": "Densidad: el modo cómodo es el predeterminado y el modo compacto reduce alturas de control, espaciados y filas de tabla.",
+   "respaldo": [
+    "DEC-009",
+    "RN-004",
+    "FU-005"
+   ]
+  },
+  {
+   "id": "E-124",
+   "documento": "requerimientos",
+   "bloque": "US-051",
+   "afirmacion": "Umbral táctil: el objetivo táctil mínimo es de 24×24 px CSS (WCAG 2.2, criterio 2.5.8, nivel AA), con la excepción por espaciado.",
+   "respaldo": [
+    "DEC-057",
+    "Q-032"
+   ]
+  },
+  {
+   "id": "E-125",
+   "documento": "requerimientos",
+   "bloque": "US-051",
+   "afirmacion": "Umbral táctil: los 44 px dejan de ser un requisito de aceptación.",
+   "respaldo": [
+    "DEC-057",
+    "Q-032"
+   ]
+  },
+  {
+   "id": "E-126",
+   "documento": "requerimientos",
+   "bloque": "US-051",
+   "afirmacion": "Umbral táctil: el mínimo de 24×24 px CSS es obligatorio para aceptar un componente.",
+   "respaldo": [
+    "DEC-057",
+    "Q-032"
+   ]
+  },
+  {
+   "id": "E-127",
+   "documento": "requerimientos",
+   "bloque": "US-052",
+   "afirmacion": "Textos traducibles: los textos propios salen de un diccionario inyectable, con español por defecto e inglés incluido, y cambiar el diccionario a inglés traduce «Guardar» de NebulaFormActions.",
+   "respaldo": [
+    "DEC-014",
+    "RN-010"
+   ]
+  },
+  {
+   "id": "E-128",
+   "documento": "requerimientos",
+   "bloque": "US-052",
+   "afirmacion": "Textos traducibles: la variante regional del español y las monedas por idioma.",
+   "respaldo": []
+  },
+  {
+   "id": "E-129",
+   "documento": "requerimientos",
+   "bloque": "US-053",
+   "afirmacion": "Cifras y estados: importes, cantidades y porcentajes usan números tabulares alineados a la derecha en los componentes nuevos.",
+   "respaldo": [
+    "DEC-011",
+    "RN-003"
+   ]
+  },
+  {
+   "id": "E-130",
+   "documento": "requerimientos",
+   "bloque": "US-053",
+   "afirmacion": "Cifras y estados: los estados de negocio se mapean como sub-estados a éxito, información, advertencia y error con icono y texto, sin añadir colores.",
+   "respaldo": [
+    "DEC-012",
+    "RN-002",
+    "DEC-054"
+   ]
+  },
+  {
+   "id": "E-131",
+   "documento": "requerimientos",
+   "bloque": "US-053",
+   "afirmacion": "Cifras y estados: el contenido concreto del catálogo de sub-estados (cuáles son y a qué tono se aplica cada uno).",
+   "respaldo": []
+  },
+  {
+   "id": "E-132",
+   "documento": "requerimientos",
+   "bloque": "US-054",
+   "afirmacion": "Catálogo y capturas: cada componente se documenta en Histoire y tiene pruebas de capturas con Playwright; un cambio visual sin aprobación hace fallar el pipeline.",
+   "respaldo": [
+    "DEC-016",
+    "FU-005"
+   ]
+  },
+  {
+   "id": "E-133",
+   "documento": "requerimientos",
+   "bloque": "US-054",
+   "afirmacion": "Catálogo y capturas: se exige la matriz completa (claro y oscuro, cómodo y compacto, movimiento reducido) en todos los componentes del inventario.",
+   "respaldo": [
+    "DEC-042",
+    "Q-019"
+   ]
+  },
+  {
+   "id": "E-134",
+   "documento": "requerimientos",
+   "bloque": "US-055",
+   "afirmacion": "Accesibilidad: texto con contraste de al menos 4.5:1 y controles e iconos con al menos 3:1 cumplen; por debajo de esos valores el componente no se acepta.",
+   "respaldo": [
+    "DEC-008",
+    "RN-011",
+    "FU-004"
+   ]
+  },
+  {
+   "id": "E-135",
+   "documento": "requerimientos",
+   "bloque": "US-055",
+   "afirmacion": "Accesibilidad: foco visible, teclado completo, etiqueta accesible en controles de solo icono y movimiento reducido obligatorio.",
+   "respaldo": [
+    "RN-011",
+    "FU-004"
+   ]
+  },
+  {
+   "id": "E-136",
+   "documento": "requerimientos",
+   "bloque": "US-055",
+   "afirmacion": "Accesibilidad: la auditoría automática y la revisión manual con lector de pantalla antes de cada versión las ejecuta «El desarrollador», definido como rol y no como persona.",
+   "respaldo": [
+    "DEC-055",
+    "Q-020",
+    "Q-030"
+   ]
+  },
+  {
+   "id": "E-137",
+   "documento": "requerimientos",
+   "bloque": "US-056",
+   "afirmacion": "Calidad: el código nuevo o modificado con 80 % de cobertura y 60 % de mutación cumple; con menos no cumple.",
+   "respaldo": [
+    "DEC-015",
+    "RN-006"
+   ]
+  },
+  {
+   "id": "E-138",
+   "documento": "requerimientos",
+   "bloque": "US-056",
+   "afirmacion": "Calidad: el código antiguo con línea base baja (≈13 % y ≈17 %) no queda bloqueado por el umbral hasta que la línea base lo permita.",
+   "respaldo": [
+    "RN-006"
+   ]
+  },
+  {
+   "id": "E-139",
+   "documento": "requerimientos",
+   "bloque": "US-057",
+   "afirmacion": "Rendimiento: el presupuesto se mide por punto de entrada y las bibliotecas pesadas se cargan de forma diferida; importar solo NebulaButton no arrastra el editor enriquecido.",
+   "respaldo": [
+    "DEC-019",
+    "RN-013"
+   ]
+  },
+  {
+   "id": "E-140",
+   "documento": "requerimientos",
+   "bloque": "US-057",
+   "afirmacion": "Rendimiento: un punto de entrada con JS hasta 60 kB y CSS hasta 10 kB gzip cumple la base del presupuesto.",
+   "respaldo": [
+    "DEC-030",
+    "Q-021"
+   ]
+  },
+  {
+   "id": "E-141",
+   "documento": "requerimientos",
+   "bloque": "US-057",
+   "afirmacion": "Rendimiento: qué ocurre cuando un punto de entrada supera el presupuesto (si bloquea la integración).",
+   "respaldo": []
+  },
+  {
+   "id": "E-142",
+   "documento": "requerimientos",
+   "bloque": "US-058",
+   "afirmacion": "Empaquetado y publicación: @nebula/tokens y @nebula/ui se publican en el registro npm público con licencia MIT desde CI tras aprobación, con commits convencionales y Changeset.",
+   "respaldo": [
+    "DEC-004",
+    "DEC-005",
+    "DEC-020",
+    "RN-008"
+   ]
+  },
+  {
+   "id": "E-143",
+   "documento": "requerimientos",
+   "bloque": "US-058",
+   "afirmacion": "Empaquetado y publicación: un cambio de props, eventos, slots, servicios, directivas o nombres de tokens publica un major; un ajuste solo de valores de tokens, un minor.",
+   "respaldo": [
+    "DEC-018",
+    "RN-005"
+   ]
+  },
+  {
+   "id": "E-144",
+   "documento": "requerimientos",
+   "bloque": "US-058",
+   "afirmacion": "Empaquetado y publicación: si el scope @nebula está ocupado se publica con otro nombre definido por un ADR.",
+   "respaldo": [
+    "DEC-006",
+    "RN-009"
+   ]
+  },
+  {
+   "id": "E-145",
+   "documento": "requerimientos",
+   "bloque": "US-059",
+   "afirmacion": "Gobierno de diseño: cada cambio de diseño que DESIGN.md no cubre se registra en un ADR y solo el responsable autoriza la enmienda; sin aprobación no se enmienda.",
+   "respaldo": [
+    "DEC-010",
+    "RN-001",
+    "DEC-024"
+   ]
+  },
+  {
+   "id": "E-146",
+   "documento": "requerimientos",
+   "bloque": "US-060",
+   "afirmacion": "Iconografía: los componentes usan Lucide como base y AnimateIcons se integra de forma opcional con registerIcons(); sin AnimateIcons los iconos siguen funcionando.",
+   "respaldo": [
+    "DEC-013",
+    "RN-014"
+   ]
+  },
+  {
+   "id": "E-147",
+   "central": false,
+   "documento": "requerimientos",
+   "bloque": "US-061",
+   "afirmacion": "[Cubre componentes 101-103] Como desarrollador del framework generador quiero NebulaGanttChart, NebulaResourceScheduler y NebulaOrgChart: diagrama de Gantt con dependencias y arrastre; agenda de recursos por día o semana; organigrama jerárquico. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-031",
+    "DEC-050",
+    "DEC-051",
+    "Q-026",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-148",
+   "central": false,
+   "documento": "requerimientos",
+   "bloque": "US-062",
+   "afirmacion": "[Cubre componentes 104-105] Como desarrollador del framework generador quiero NebulaRichTextEditor y NebulaFlowEditor: editor de texto enriquecido; editor visual de flujos. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-031",
+    "DEC-050",
+    "DEC-051",
+    "Q-026",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-149",
+   "central": false,
+   "documento": "requerimientos",
+   "bloque": "US-063",
+   "afirmacion": "[Cubre componentes 106, 107 y 110] Como desarrollador del framework generador quiero NebulaVirtualTable, NebulaPivotTable y NebulaEditableLineGrid: tabla virtualizada para miles de filas; tabla dinámica; rejilla de renglones editable para líneas de factura u orden. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-031",
+    "DEC-050",
+    "DEC-051",
+    "Q-026",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-150",
+   "central": false,
+   "documento": "requerimientos",
+   "bloque": "US-064",
+   "afirmacion": "[Cubre componentes 108-109] Como desarrollador del framework generador quiero NebulaWidgetBoard y NebulaCommandPalette: tablero de widgets reorganizable solo en modo de edición (ADR 0017); paleta de comandos de navegación y acciones (ADR 0018). Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-031",
+    "DEC-050",
+    "DEC-051",
+    "Q-026",
+    "RN-012",
+    "DEC-035",
+    "DEC-022"
+   ]
+  },
+  {
+   "id": "E-151",
+   "central": false,
+   "documento": "requerimientos",
+   "bloque": "US-065",
+   "afirmacion": "[Cubre componente 111] Como desarrollador del framework generador quiero NebulaPrintView: vista de impresión que aplica una hoja de estilo de impresión y llama a imprimir del navegador. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-050",
+    "DEC-053",
+    "DEC-040",
+    "Q-028",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-152",
+   "central": false,
+   "documento": "requerimientos",
+   "bloque": "US-065",
+   "afirmacion": "[Cubre componente 112] Como desarrollador del framework generador quiero NebulaDocumentViewer: visor de documentos (por ejemplo PDF) con navegación de páginas. Criterios probables: cumple la definición de terminado y el checklist obligatorio (estados, claro y oscuro, cómodo y compacto, móvil, textos traducibles, teclado, matriz completa de capturas).",
+   "respaldo": [
+    "FU-007",
+    "DEC-050",
+    "DEC-053",
+    "DEC-040",
+    "Q-028",
+    "RN-012",
+    "DEC-035"
+   ]
+  },
+  {
+   "id": "E-153",
+   "central": false,
+   "documento": "requerimientos",
+   "bloque": "US-066",
+   "afirmacion": "Checklist obligatorio: como solicitante quiero un checklist obligatorio y no negociable, derivado de DESIGN.md con métricas generales, que el asistente elabora y yo apruebo, y que todo componente debe pasar; un componente que no esté en DESIGN.md puede incluirse si lo cumple.",
+   "respaldo": [
+    "DEC-035",
+    "Q-009",
+    "DEC-044"
+   ]
+  },
+  {
+   "id": "E-154",
+   "central": false,
+   "documento": "requerimientos",
+   "bloque": "US-067",
+   "afirmacion": "Catálogo de sub-estados: como solicitante quiero que el asistente elabore el catálogo de sub-estados que se aplican a los cuatro tonos (por ejemplo, borrador es información y cancelado es error) y que yo lo apruebe.",
+   "respaldo": [
+    "DEC-054",
+    "Q-029",
+    "DEC-012"
+   ]
+  },
+  {
+   "id": "E-155",
+   "central": false,
+   "documento": "requerimientos",
+   "bloque": "US-068",
+   "afirmacion": "Guías públicas: como usuario de la librería publicada quiero guías y manuales en este repositorio para armar componentes siguiendo ese procedimiento; hoy el usuario final es el generador futuro de formularios y ERP.",
+   "respaldo": [
+    "DEC-036",
+    "Q-006"
+   ]
+  },
+  {
+   "id": "E-156",
+   "central": false,
+   "documento": "requerimientos",
+   "bloque": "US-069",
+   "afirmacion": "Adopción por la demo: no hay alias; la demo usa los nombres reales de los componentes Nebula y sus copias locales (barra lateral, pestañas, barra superior, tabla y formulario) dejan de existir.",
+   "respaldo": [
+    "DEC-049",
+    "Q-024",
+    "DEC-033"
+   ]
+  },
+  {
+   "id": "E-157",
+   "central": false,
+   "documento": "requerimientos",
+   "bloque": "US-070",
+   "afirmacion": "Formatos regionales: los componentes con diferencia por país usan tres formatos base (México, Estados Unidos y Canadá), con México por defecto, extensibles desde un JSON configurado por una propiedad del componente o precargado con un comando.",
+   "respaldo": [
+    "DEC-038",
+    "DEC-056",
+    "Q-013",
+    "Q-031"
+   ]
+  },
+  {
+   "id": "E-158",
+   "central": false,
+   "documento": "requerimientos",
+   "bloque": "US-039",
+   "afirmacion": "Criterio de las gráficas: son totalmente personalizables; si hay 5 colores por defecto, se pueden definir más colores y más puntos, cada uno con su propio color.",
+   "respaldo": [
+    "DEC-041",
+    "Q-016"
+   ]
+  },
+  {
+   "id": "E-159",
+   "central": false,
+   "documento": "requerimientos",
+   "bloque": "US-057",
+   "afirmacion": "Rendimiento: el presupuesto puede ampliarse hasta 100 kB de JS y 15 kB de CSS gzip por punto de entrada.",
+   "respaldo": [
+    "DEC-030",
+    "Q-021"
+   ]
+  },
+  {
+   "id": "E-160",
+   "central": false,
+   "documento": "requerimientos",
+   "bloque": "US-053",
+   "afirmacion": "Cifras y estados: todo estado de negocio se asigna a uno de los cuatro tonos mediante un sub-estado; no existe un quinto tono.",
+   "respaldo": [
+    "DEC-012",
+    "DEC-054",
+    "Q-017",
+    "Q-029"
+   ]
+  },
+  {
+   "id": "E-161",
+   "central": false,
+   "documento": "entendimiento",
+   "bloque": "EN-09",
+   "afirmacion": "Regla: todos los componentes llevan el prefijo Nebula en lugar de la N inicial y su nomenclatura es en inglés.",
+   "respaldo": [
+    "DEC-033",
+    "Q-023"
+   ]
+  },
+  {
+   "id": "E-162",
+   "central": false,
+   "documento": "entendimiento",
+   "bloque": "EN-09",
+   "afirmacion": "Regla: todo componente pasa el checklist obligatorio y no negociable derivado de DESIGN.md; no hay un ADR por componente.",
+   "respaldo": [
+    "DEC-035",
+    "Q-009"
+   ]
+  },
+  {
+   "id": "E-163",
+   "central": false,
+   "documento": "entendimiento",
+   "bloque": "EN-09",
+   "afirmacion": "Regla: la aplicación que usa los componentes envía, guarda y persiste los datos; los componentes solo muestran estados y avisan con eventos.",
+   "respaldo": [
+    "DEC-052",
+    "Q-027"
+   ]
+  },
+  {
+   "id": "E-164",
+   "central": false,
+   "documento": "entendimiento",
+   "bloque": "EN-09",
+   "afirmacion": "Regla: NebulaFileUpload, NebulaCombobox, NebulaColumnChooser, NebulaAutosaveIndicator y NebulaCommentThread incluyen sus funciones por defecto, con opción de desactivarlas, y NebulaForm sanea datos básicos por defecto.",
+   "respaldo": [
+    "DEC-037",
+    "Q-012"
+   ]
+  },
+  {
+   "id": "E-165",
+   "central": false,
+   "documento": "entendimiento",
+   "bloque": "EN-09",
+   "afirmacion": "Regla: los formatos regionales base son México (por defecto), Estados Unidos y Canadá, extensibles por JSON.",
+   "respaldo": [
+    "DEC-038",
+    "DEC-056",
+    "Q-031"
+   ]
+  },
+  {
+   "id": "E-166",
+   "central": false,
+   "documento": "entendimiento",
+   "bloque": "EN-09",
+   "afirmacion": "Regla: el tamaño mínimo del objetivo táctil es 24×24 px CSS (WCAG 2.2, criterio 2.5.8 AA).",
+   "respaldo": [
+    "DEC-057",
+    "Q-032"
+   ]
+  },
+  {
+   "id": "E-167",
+   "central": false,
+   "documento": "entendimiento",
+   "bloque": "EN-09",
+   "afirmacion": "Regla: en móvil, lo que no quepa en ventanas o contenedores más pequeños se muestra a pantalla completa, o en ventana emergente en contenedores pequeños; el diseño es desktop first.",
+   "respaldo": [
+    "DEC-039",
+    "Q-014"
+   ]
+  },
+  {
+   "id": "E-168",
+   "central": false,
+   "documento": "entendimiento",
+   "bloque": "EN-05",
+   "afirmacion": "Alcance: se publican guías y manuales en este repositorio para que cualquier usuario arme componentes; la impresión y el documento entran con NebulaPrintView y NebulaDocumentViewer.",
+   "respaldo": [
+    "DEC-036",
+    "DEC-053",
+    "Q-006",
+    "Q-028"
+   ]
+  },
+  {
+   "id": "E-169",
+   "central": false,
+   "documento": "entendimiento",
+   "bloque": "EN-01",
+   "afirmacion": "Problema que se resuelve: los sistemas armados a mano en Vue alcanzaron su tope operativo y sus componentes no se reutilizan; el generador de ERP y esta librería (fase 1) buscan que agregar un módulo grande no cueste muchísimo tiempo.",
+   "respaldo": [
+    "Q-007",
+    "FU-006"
+   ]
+  },
+  {
+   "id": "E-170",
+   "central": false,
+   "documento": "entendimiento",
+   "bloque": "EN-03",
+   "afirmacion": "Cambio que se pide: nombrar todos los componentes con el prefijo Nebula y en inglés, y renombrar NWorkspace como NebulaAppContainer.",
+   "respaldo": [
+    "DEC-033",
+    "DEC-048",
+    "Q-023"
+   ]
+  },
+  {
+   "id": "E-171",
+   "central": false,
+   "documento": "entendimiento",
+   "bloque": "EN-07",
+   "afirmacion": "Proceso actual: no hay un responsable definido de añadir o cambiar un componente; queda en manos de un programador, el encargado de turno, sin nombre definido.",
+   "respaldo": [
+    "Q-022",
+    "FU-006"
+   ]
+  }
+ ]
+}

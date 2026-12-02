@@ -1,0 +1,983 @@
+{
+  "epics": {
+    "EPIC-001": {
+      "features": {
+        "FEAT-001": {
+          "stories": {}
+        },
+        "FEAT-002": {
+          "stories": {}
+        },
+        "FEAT-003": {
+          "stories": {}
+        },
+        "FEAT-004": {
+          "stories": {}
+        },
+        "FEAT-005": {
+          "stories": {}
+        },
+        "FEAT-006": {
+          "stories": {}
+        },
+        "FEAT-007": {
+          "stories": {}
+        },
+        "FEAT-008": {
+          "stories": {}
+        },
+        "FEAT-009": {
+          "stories": {}
+        },
+        "FEAT-010": {
+          "stories": {}
+        },
+        "FEAT-011": {
+          "stories": {}
+        },
+        "FEAT-012": {
+          "stories": {}
+        },
+        "FEAT-013": {
+          "stories": {}
+        },
+        "FEAT-014": {
+          "stories": {}
+        },
+        "FEAT-015": {
+          "stories": {}
+        },
+        "FEAT-016": {
+          "stories": {}
+        },
+        "FEAT-017": {
+          "stories": {}
+        },
+        "FEAT-018": {
+          "stories": {
+            "US-001": {
+              "acceptanceCriteria": [
+                "AC-001.1",
+                "AC-001.2",
+                "AC-001.3"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-002": {
+              "acceptanceCriteria": [
+                "AC-002.1",
+                "AC-002.2",
+                "AC-002.3"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-003": {
+              "acceptanceCriteria": [
+                "AC-003.1",
+                "AC-003.2",
+                "AC-003.3",
+                "AC-003.4"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-004": {
+              "acceptanceCriteria": [
+                "AC-004.1",
+                "AC-004.2",
+                "AC-004.3",
+                "AC-004.4"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-005": {
+              "acceptanceCriteria": [
+                "AC-005.1",
+                "AC-005.2",
+                "AC-005.3"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-006": {
+              "acceptanceCriteria": [
+                "AC-006.1",
+                "AC-006.2",
+                "AC-006.3",
+                "AC-006.4",
+                "AC-006.5"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-007": {
+              "acceptanceCriteria": [
+                "AC-007.1",
+                "AC-007.2",
+                "AC-007.3",
+                "AC-007.4"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-008": {
+              "acceptanceCriteria": [
+                "AC-008.1",
+                "AC-008.2",
+                "AC-008.3"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-009": {
+              "acceptanceCriteria": [
+                "AC-009.1",
+                "AC-009.2"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-010": {
+              "acceptanceCriteria": [
+                "AC-010.1",
+                "AC-010.2",
+                "AC-010.3"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-011": {
+              "acceptanceCriteria": [
+                "AC-011.1",
+                "AC-011.2",
+                "AC-011.3",
+                "AC-011.4"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-012": {
+              "acceptanceCriteria": [
+                "AC-012.1",
+                "AC-012.2",
+                "AC-012.3"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-013": {
+              "acceptanceCriteria": [
+                "AC-013.1",
+                "AC-013.2",
+                "AC-013.3",
+                "AC-013.4"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-014": {
+              "acceptanceCriteria": [
+                "AC-014.1",
+                "AC-014.2",
+                "AC-014.3",
+                "AC-014.4"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-015": {
+              "acceptanceCriteria": [
+                "AC-015.1",
+                "AC-015.2",
+                "AC-015.3",
+                "AC-015.4"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-016": {
+              "acceptanceCriteria": [
+                "AC-016.1",
+                "AC-016.2",
+                "AC-016.3",
+                "AC-016.4"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-017": {
+              "acceptanceCriteria": [
+                "AC-017.1",
+                "AC-017.2",
+                "AC-017.3",
+                "AC-017.4"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-018": {
+              "acceptanceCriteria": [
+                "AC-018.1",
+                "AC-018.2",
+                "AC-018.3"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-019": {
+              "acceptanceCriteria": [
+                "AC-019.1",
+                "AC-019.2",
+                "AC-019.3",
+                "AC-019.4"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-020": {
+              "acceptanceCriteria": [
+                "AC-020.1",
+                "AC-020.2"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-021": {
+              "acceptanceCriteria": [
+                "AC-021.1",
+                "AC-021.2",
+                "AC-021.3"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-022": {
+              "acceptanceCriteria": [
+                "AC-022.1",
+                "AC-022.2",
+                "AC-022.3",
+                "AC-022.4"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-023": {
+              "acceptanceCriteria": [
+                "AC-023.1",
+                "AC-023.2",
+                "AC-023.3",
+                "AC-023.4",
+                "AC-023.5"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-024": {
+              "acceptanceCriteria": [
+                "AC-024.1",
+                "AC-024.2"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-025": {
+              "acceptanceCriteria": [
+                "AC-025.1",
+                "AC-025.2"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-026": {
+              "acceptanceCriteria": [
+                "AC-026.1",
+                "AC-026.2"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-027": {
+              "acceptanceCriteria": [
+                "AC-027.1",
+                "AC-027.2",
+                "AC-027.3",
+                "AC-027.4",
+                "AC-027.5"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-028": {
+              "acceptanceCriteria": [
+                "AC-028.1",
+                "AC-028.2",
+                "AC-028.3",
+                "AC-028.4"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-029": {
+              "acceptanceCriteria": [
+                "AC-029.1",
+                "AC-029.2",
+                "AC-029.3"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-030": {
+              "acceptanceCriteria": [
+                "AC-030.1",
+                "AC-030.2",
+                "AC-030.3",
+                "AC-030.4"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-031": {
+              "acceptanceCriteria": [
+                "AC-031.1",
+                "AC-031.2",
+                "AC-031.3"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-032": {
+              "acceptanceCriteria": [
+                "AC-032.1",
+                "AC-032.2",
+                "AC-032.3",
+                "AC-032.4",
+                "AC-032.5",
+                "AC-032.6"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-033": {
+              "acceptanceCriteria": [
+                "AC-033.1",
+                "AC-033.2",
+                "AC-033.3"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-034": {
+              "acceptanceCriteria": [
+                "AC-034.1",
+                "AC-034.2"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-035": {
+              "acceptanceCriteria": [
+                "AC-035.1",
+                "AC-035.2",
+                "AC-035.3",
+                "AC-035.4"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-036": {
+              "acceptanceCriteria": [
+                "AC-036.1",
+                "AC-036.2",
+                "AC-036.3",
+                "AC-036.4",
+                "AC-036.5"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-037": {
+              "acceptanceCriteria": [
+                "AC-037.1",
+                "AC-037.2",
+                "AC-037.3"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-038": {
+              "acceptanceCriteria": [
+                "AC-038.1",
+                "AC-038.2",
+                "AC-038.3"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-039": {
+              "acceptanceCriteria": [
+                "AC-039.1",
+                "AC-039.2",
+                "AC-039.3",
+                "AC-039.4",
+                "AC-039.5",
+                "AC-039.6"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-040": {
+              "acceptanceCriteria": [
+                "AC-040.1",
+                "AC-040.2",
+                "AC-040.3",
+                "AC-040.4",
+                "AC-040.5",
+                "AC-040.6"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-041": {
+              "acceptanceCriteria": [
+                "AC-041.1",
+                "AC-041.2",
+                "AC-041.3",
+                "AC-041.4",
+                "AC-041.5",
+                "AC-041.6",
+                "AC-041.7"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-042": {
+              "acceptanceCriteria": [
+                "AC-042.1",
+                "AC-042.2"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-043": {
+              "acceptanceCriteria": [
+                "AC-043.1",
+                "AC-043.2",
+                "AC-043.3"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-044": {
+              "acceptanceCriteria": [
+                "AC-044.1",
+                "AC-044.2",
+                "AC-044.3",
+                "AC-044.4"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-045": {
+              "acceptanceCriteria": [
+                "AC-045.1",
+                "AC-045.2",
+                "AC-045.3"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-046": {
+              "acceptanceCriteria": [
+                "AC-046.1",
+                "AC-046.2",
+                "AC-046.3",
+                "AC-046.4"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-047": {
+              "acceptanceCriteria": [
+                "AC-047.1",
+                "AC-047.2",
+                "AC-047.3",
+                "AC-047.4",
+                "AC-047.5"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-048": {
+              "acceptanceCriteria": [
+                "AC-048.1",
+                "AC-048.2",
+                "AC-048.3"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-049": {
+              "acceptanceCriteria": [
+                "AC-049.1",
+                "AC-049.2",
+                "AC-049.3"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-050": {
+              "acceptanceCriteria": [
+                "AC-050.1",
+                "AC-050.2"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-051": {
+              "acceptanceCriteria": [
+                "AC-051.1",
+                "AC-051.2",
+                "AC-051.3",
+                "AC-051.4"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-052": {
+              "acceptanceCriteria": [
+                "AC-052.1",
+                "AC-052.2"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-053": {
+              "acceptanceCriteria": [
+                "AC-053.1",
+                "AC-053.2",
+                "AC-053.3"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-054": {
+              "acceptanceCriteria": [
+                "AC-054.1",
+                "AC-054.2",
+                "AC-054.3"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-055": {
+              "acceptanceCriteria": [
+                "AC-055.1",
+                "AC-055.2",
+                "AC-055.3",
+                "AC-055.4",
+                "AC-055.5"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-056": {
+              "acceptanceCriteria": [
+                "AC-056.1",
+                "AC-056.2",
+                "AC-056.3"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-057": {
+              "acceptanceCriteria": [
+                "AC-057.1",
+                "AC-057.2",
+                "AC-057.3",
+                "AC-057.4"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-058": {
+              "acceptanceCriteria": [
+                "AC-058.1",
+                "AC-058.2",
+                "AC-058.3",
+                "AC-058.4"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-059": {
+              "acceptanceCriteria": [
+                "AC-059.1",
+                "AC-059.2",
+                "AC-059.3",
+                "AC-059.4"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-060": {
+              "acceptanceCriteria": [
+                "AC-060.1",
+                "AC-060.2",
+                "AC-060.3"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-061": {
+              "acceptanceCriteria": [
+                "AC-061.1",
+                "AC-061.2",
+                "AC-061.3",
+                "AC-061.4",
+                "AC-061.5"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-062": {
+              "acceptanceCriteria": [
+                "AC-062.1",
+                "AC-062.2",
+                "AC-062.3",
+                "AC-062.4"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-063": {
+              "acceptanceCriteria": [
+                "AC-063.1",
+                "AC-063.2",
+                "AC-063.3",
+                "AC-063.4"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-064": {
+              "acceptanceCriteria": [
+                "AC-064.1",
+                "AC-064.2",
+                "AC-064.3"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-065": {
+              "acceptanceCriteria": [
+                "AC-065.1",
+                "AC-065.2",
+                "AC-065.3"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-066": {
+              "acceptanceCriteria": [
+                "AC-066.1",
+                "AC-066.2",
+                "AC-066.3",
+                "AC-066.4",
+                "AC-066.5"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-067": {
+              "acceptanceCriteria": [
+                "AC-067.1",
+                "AC-067.2",
+                "AC-067.3"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-068": {
+              "acceptanceCriteria": [
+                "AC-068.1",
+                "AC-068.2"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-069": {
+              "acceptanceCriteria": [
+                "AC-069.1",
+                "AC-069.2",
+                "AC-069.3"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            },
+            "US-070": {
+              "acceptanceCriteria": [
+                "AC-070.1",
+                "AC-070.2",
+                "AC-070.3",
+                "AC-001.1",
+                "AC-001.2",
+                "AC-001.3",
+                "AC-002.1",
+                "AC-002.2",
+                "AC-002.3",
+                "AC-003.1",
+                "AC-003.2",
+                "AC-003.3",
+                "AC-003.4",
+                "AC-004.1",
+                "AC-004.2",
+                "AC-004.3",
+                "AC-004.4",
+                "AC-005.1",
+                "AC-005.2",
+                "AC-005.3",
+                "AC-006.1",
+                "AC-006.2",
+                "AC-006.3",
+                "AC-006.4",
+                "AC-006.5",
+                "AC-007.1",
+                "AC-007.2",
+                "AC-007.3",
+                "AC-007.4",
+                "AC-008.1",
+                "AC-008.2",
+                "AC-008.3",
+                "AC-009.1",
+                "AC-009.2",
+                "AC-010.1",
+                "AC-010.2",
+                "AC-010.3",
+                "AC-011.1",
+                "AC-011.2",
+                "AC-011.3",
+                "AC-011.4",
+                "AC-012.1",
+                "AC-012.2",
+                "AC-012.3",
+                "AC-013.1",
+                "AC-013.2",
+                "AC-013.3",
+                "AC-013.4",
+                "AC-014.1",
+                "AC-014.2",
+                "AC-014.3",
+                "AC-014.4",
+                "AC-015.1",
+                "AC-015.2",
+                "AC-015.3",
+                "AC-015.4",
+                "AC-016.1",
+                "AC-016.2",
+                "AC-016.3",
+                "AC-016.4",
+                "AC-017.1",
+                "AC-017.2",
+                "AC-017.3",
+                "AC-017.4",
+                "AC-018.1",
+                "AC-018.2",
+                "AC-018.3",
+                "AC-019.1",
+                "AC-019.2",
+                "AC-019.3",
+                "AC-019.4",
+                "AC-020.1",
+                "AC-020.2",
+                "AC-021.1",
+                "AC-021.2",
+                "AC-021.3",
+                "AC-022.1",
+                "AC-022.2",
+                "AC-022.3",
+                "AC-022.4",
+                "AC-023.1",
+                "AC-023.2",
+                "AC-023.3",
+                "AC-023.4",
+                "AC-023.5",
+                "AC-024.1",
+                "AC-024.2",
+                "AC-025.1",
+                "AC-025.2",
+                "AC-026.1",
+                "AC-026.2",
+                "AC-027.1",
+                "AC-027.2",
+                "AC-027.3",
+                "AC-027.4",
+                "AC-027.5",
+                "AC-028.1",
+                "AC-028.2",
+                "AC-028.3",
+                "AC-028.4",
+                "AC-029.1",
+                "AC-029.2",
+                "AC-029.3",
+                "AC-030.1",
+                "AC-030.2",
+                "AC-030.3",
+                "AC-030.4",
+                "AC-031.1",
+                "AC-031.2",
+                "AC-031.3",
+                "AC-032.1",
+                "AC-032.2",
+                "AC-032.3",
+                "AC-032.4",
+                "AC-032.5",
+                "AC-032.6",
+                "AC-033.1",
+                "AC-033.2",
+                "AC-033.3",
+                "AC-034.1",
+                "AC-034.2",
+                "AC-035.1",
+                "AC-035.2",
+                "AC-035.3",
+                "AC-035.4",
+                "AC-036.1",
+                "AC-036.2",
+                "AC-036.3",
+                "AC-036.4",
+                "AC-036.5",
+                "AC-037.1",
+                "AC-037.2",
+                "AC-037.3",
+                "AC-038.1",
+                "AC-038.2",
+                "AC-038.3",
+                "AC-039.1",
+                "AC-039.2",
+                "AC-039.3",
+                "AC-039.4",
+                "AC-039.5",
+                "AC-039.6",
+                "AC-040.1",
+                "AC-040.2",
+                "AC-040.3",
+                "AC-040.4",
+                "AC-040.5",
+                "AC-040.6",
+                "AC-041.1",
+                "AC-041.2",
+                "AC-041.3",
+                "AC-041.4",
+                "AC-041.5",
+                "AC-041.6",
+                "AC-041.7",
+                "AC-042.1",
+                "AC-042.2",
+                "AC-043.1",
+                "AC-043.2",
+                "AC-043.3",
+                "AC-044.1",
+                "AC-044.2",
+                "AC-044.3",
+                "AC-044.4",
+                "AC-045.1",
+                "AC-045.2",
+                "AC-045.3",
+                "AC-046.1",
+                "AC-046.2",
+                "AC-046.3",
+                "AC-046.4",
+                "AC-047.1",
+                "AC-047.2",
+                "AC-047.3",
+                "AC-047.4",
+                "AC-047.5",
+                "AC-048.1",
+                "AC-048.2",
+                "AC-048.3",
+                "AC-049.1",
+                "AC-049.2",
+                "AC-049.3",
+                "AC-050.1",
+                "AC-050.2",
+                "AC-051.1",
+                "AC-051.2",
+                "AC-051.3",
+                "AC-051.4",
+                "AC-052.1",
+                "AC-052.2",
+                "AC-053.1",
+                "AC-053.2",
+                "AC-053.3",
+                "AC-054.1",
+                "AC-054.2",
+                "AC-054.3",
+                "AC-055.1",
+                "AC-055.2",
+                "AC-055.3",
+                "AC-055.4",
+                "AC-055.5",
+                "AC-056.1",
+                "AC-056.2",
+                "AC-056.3",
+                "AC-057.1",
+                "AC-057.2",
+                "AC-057.3",
+                "AC-057.4",
+                "AC-058.1",
+                "AC-058.2",
+                "AC-058.3",
+                "AC-058.4",
+                "AC-059.1",
+                "AC-059.2",
+                "AC-059.3",
+                "AC-059.4",
+                "AC-060.1",
+                "AC-060.2",
+                "AC-060.3",
+                "AC-061.1",
+                "AC-061.2",
+                "AC-061.3",
+                "AC-061.4",
+                "AC-061.5",
+                "AC-062.1",
+                "AC-062.2",
+                "AC-062.3",
+                "AC-062.4",
+                "AC-063.1",
+                "AC-063.2",
+                "AC-063.3",
+                "AC-063.4",
+                "AC-064.1",
+                "AC-064.2",
+                "AC-064.3",
+                "AC-065.1",
+                "AC-065.2",
+                "AC-065.3",
+                "AC-066.1",
+                "AC-066.2",
+                "AC-066.3",
+                "AC-066.4",
+                "AC-066.5",
+                "AC-067.1",
+                "AC-067.2",
+                "AC-067.3",
+                "AC-068.1",
+                "AC-068.2",
+                "AC-069.1",
+                "AC-069.2",
+                "AC-069.3"
+              ],
+              "tests": [],
+              "estado": "Definido"
+            }
+          }
+        }
+      }
+    }
+  },
+  "testCases": {}
+}

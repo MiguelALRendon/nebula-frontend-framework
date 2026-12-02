@@ -1,0 +1,111 @@
+{
+  "tipo": "entendimiento",
+  "parrafos": [
+    {
+      "id": "P-106",
+      "linea": 154,
+      "bloque": "EN-13",
+      "seccion": "13. Criterios de éxito",
+      "elemento": "item_lista",
+      "texto": "Antes del aviso informal de Compras no se había notificado nada formalmente a Compras, por lo que el equipo no tenía información sobre el retraso de la entrega.",
+      "palabras": 28,
+      "oraciones": 1,
+      "oracion_mas_larga": 28,
+      "huella": "1b8cf414"
+    },
+    {
+      "id": "P-105",
+      "linea": 154,
+      "bloque": "EN-13",
+      "seccion": "13. Criterios de éxito",
+      "elemento": "item_lista",
+      "texto": "El resultado registrado de la auditoría WCAG 2.2 AA, automática y manual, ejecutada por «El desarrollador», está pasado.",
+      "palabras": 18,
+      "oraciones": 1,
+      "oracion_mas_larga": 18,
+      "huella": "00fd4317"
+    },
+    {
+      "id": "P-108",
+      "linea": 154,
+      "bloque": "EN-13",
+      "seccion": "13. Criterios de éxito",
+      "elemento": "item_lista",
+      "texto": "Los reportes mensuales se archivan por cinco años en el repositorio de Finanzas, de acuerdo con la política de conservación vigente de la empresa.",
+      "palabras": 24,
+      "oraciones": 1,
+      "oracion_mas_larga": 24,
+      "huella": "e86b9ce7"
+    },
+    {
+      "id": "P-107",
+      "linea": 154,
+      "bloque": "EN-13",
+      "seccion": "13. Criterios de éxito",
+      "elemento": "item_lista",
+      "texto": "Recientemente se presentaron fallas en la entrega de insumos y actualmente el área verifica cada pedido, aunque el cambio se evaluará próximamente.",
+      "palabras": 22,
+      "oraciones": 1,
+      "oracion_mas_larga": 22,
+      "huella": "0abe9f92"
+    },
+    {
+      "id": "P-109",
+      "linea": 154,
+      "bloque": "EN-13",
+      "seccion": "13. Criterios de éxito",
+      "elemento": "item_lista",
+      "texto": "El proveedor entrega la mercancía en el almacén. El almacén confirma la recepción cuando la mercancía coincide con la orden de compra. Finanzas paga la mercancía después de esa confirmación.",
+      "palabras": 30,
+      "oraciones": 3,
+      "oracion_mas_larga": 14,
+      "huella": "8807876e"
+    }
+  ],
+  "omitidos": [
+    {
+      "linea": 3,
+      "motivo": "plantilla",
+      "texto": "¿Qué es este documento? Es donde dejamos por escrito qué entendimos que necesita"
+    },
+    {
+      "linea": 5,
+      "motivo": "campo de datos",
+      "texto": "**ID de iniciativa:** EPIC-2026-001"
+    },
+    {
+      "linea": 6,
+      "motivo": "campo de datos",
+      "texto": "**Fecha:** 2026-12-02"
+    },
+    {
+      "linea": 7,
+      "motivo": "campo de datos",
+      "texto": "**Solicitado por:** Gestión de proyecto (usuario de la sesión)"
+    },
+    {
+      "linea": 8,
+      "motivo": "campo de datos",
+      "texto": "**Preparado por:** bossdream-hyper-contextualizer (asistente de documentación), "
+    },
+    {
+      "linea": 9,
+      "motivo": "campo de datos",
+      "texto": "**Clasificación (uso interno del equipo):** Complejo"
+    },
+    {
+      "linea": 60,
+      "motivo": "plantilla",
+      "texto": "Esta sección es tan importante como la anterior. Si algo no está aquí ni en el a"
+    }
+  ],
+  "exclusiones": {
+    "encabezados": 18,
+    "tablas": 0,
+    "separadores": 2,
+    "seccion_excluida": 11,
+    "codigo": 0
+  },
+  "nota": "palabras, oraciones y oracion_mas_larga son pistas de lectura, no criterio; seccion es solo contexto (no se evalúa)",
+  "documento": "/home/mrendon/Documentos/Winter SaaS Framework/expedientes/EPIC-2026-001-sistema-diseno-nebula/documentos/entendimiento.md"
+}
