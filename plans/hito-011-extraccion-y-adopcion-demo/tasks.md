@@ -1,7 +1,41 @@
 # Tareas — HITO-011 Extracción y adopción por la demo
 
-> Derivadas de plan.md.
+> Derivadas de plan.md: una linea por paso.
 
-- [ ] 1. Extraer la carcasa y la tabla de la demo (US-050)
-- [ ] 2. Adopción de los componentes por la demo (US-069)
-- [ ] 3. QA Increment con pruebas simultaneas
+## Increment 1 — Verificar la extraccion de la carcasa y la tabla (US-050)
+- [ ] 1.1 Comprobar precondiciones HITO-001/002/003/006/007/009 y detener si faltan (AC-050.1)
+- [ ] 1.2 Verificar los cinco exports y archivos Nebula* en packages/ui (AC-050.1)
+- [ ] 1.3 Crear packages/ui/tests/aislamiento-demo.test.ts (AC-050.2)
+- [ ] 1.4 Caso de control por props/slots/eventos en NebulaSidebar.test.ts (AC-050.2)
+- [ ] 1.5 Caso de control por props/slots/eventos en NebulaTopbar.test.ts (AC-050.2)
+- [ ] 1.6 Caso de control por props/slots/eventos en NebulaTabStrip.test.ts (AC-050.2)
+- [ ] 1.7 Caso de control por props/slots/eventos en NebulaAppContainer.test.ts (AC-050.2)
+- [ ] 1.8 Caso de control por props/slots en NebulaTable.test.ts (AC-050.2)
+- [ ] 1.9 Escribir hito-011-us-050.feature y sus steps (AC-050.1, AC-050.2)
+- [ ] 1.10 Verificar el empaquetado con npm run build:lib y grep en dist (AC-050.1)
+- [ ] 1.11 doc-check de docs/ARCHITECTURE.md (AC-050.1)
+
+## Increment 2 — Adopcion de los componentes por la demo (US-069)
+- [ ] 2.1 Linea base: typecheck, build:lib, build NEBULA_DIST=1 y escenarios 2.14 antes de tocar (AC-069.1)
+- [ ] 2.2 Mover navTree.ts a apps/demo/src/data/ (AC-069.3)
+- [ ] 2.3 Escribir hito-011-us-069.feature y sus steps (AC-069.1, AC-069.2, AC-069.3)
+- [ ] 2.4 Sustituir AppSidebar y NavNode por NebulaSidebar en App.vue y borrarlos (AC-069.1, AC-069.2)
+- [ ] 2.5 Sustituir AppTopbar por NebulaTopbar y borrarlo (AC-069.1, AC-069.2, AC-069.3)
+- [ ] 2.6 Sustituir TabStrip por NebulaTabStrip y borrarlo (AC-069.1, AC-069.2)
+- [ ] 2.7 Sustituir la carcasa inline de App.vue por NebulaAppContainer y borrar components/layout/ (AC-069.1)
+- [ ] 2.8 Sustituir la tabla de ProjectsView.vue por NebulaTable y NebulaPagination (AC-069.1, AC-069.3)
+- [ ] 2.9 Sustituir el marcado de ProjectFormView.vue por NebulaForm, NebulaFormSection y NebulaFormField (AC-069.1)
+- [ ] 2.10 Verificar eliminacion de copias y ausencia de alias con grep (AC-069.1, AC-069.2)
+- [ ] 2.11 Verificar que adaptadores, vistas, datos y estado siguen en la demo (AC-069.3)
+- [ ] 2.12 Matriz de capturas claro/oscuro x comodo/compacto x movimiento reducido en la demo (AC-069.2)
+- [ ] 2.13 Accesibilidad de la demo: axe, contraste, teclado y arbol de accesibilidad (AC-069.2)
+- [ ] 2.14 Verificacion funcional con Playwright: cuatro escenarios contra la linea base (AC-069.1, AC-069.2, AC-069.3)
+- [ ] 2.15 Typecheck, build:lib y NEBULA_DIST=1 npm run build -w @nebula/demo (AC-069.2)
+- [ ] 2.16 Decision documentada sobre pruebas unitarias de apps/demo (AC-069.3)
+- [ ] 2.17 doc-check de docs/ARCHITECTURE.md (AC-069.1)
+
+## Increment 3 — QA Increment con pruebas simultaneas
+- [ ] 3.1 Ejecutar bossdream-core:qa-increment con qa-run en modo costoso (AC-050.1, AC-050.2, AC-069.1, AC-069.2, AC-069.3)
+- [ ] 3.2 Flujo abrir proyecto, editar, guardar y cerrar con bossdream-core:flow-test-gen (AC-069.1, AC-069.3)
+- [ ] 3.3 Pruebas simultaneas dentro de cada ejecutor y casos serializados con motivo (AC-050.2, AC-069.1)
+- [ ] 3.4 Tabla paralelo / serial / motivo con tiempos en el Reporte de Desarrollo (AC-050.1, AC-050.2, AC-069.1, AC-069.2, AC-069.3)

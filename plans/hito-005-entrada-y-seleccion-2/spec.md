@@ -4,7 +4,7 @@
 
 ## Problema
 
-Segunda mitad de FEAT-001: campo con búsqueda asíncrona, selección múltiple y etiquetas libres, selección jerárquica, valoración, código de verificación y carga de archivos.
+Segunda mitad de FEAT-001: la librería no tiene campo con búsqueda asíncrona, selección múltiple, etiquetas libres, selección jerárquica, valoración, código de verificación ni carga de archivos. Hoy solo existen NSelect (lista cerrada, `packages/ui/src/components/NSelect.vue:7`) y NObjectPicker (selección en ventana, `NObjectPicker.vue:11`), que no cubren estos casos.
 
 ## Comportamiento esperado
 
@@ -39,12 +39,15 @@ Segunda mitad de FEAT-001: campo con búsqueda asíncrona, selección múltiple 
 
 ## Fuera de alcance
 
-Escritura de derecha a izquierda (RTL), motor del generador, backend, autenticacion y logica de negocio (epic EPIC-001). Cualquier US de otro hito.
+Escritura de derecha a izquierda (RTL), motor del generador, backend, autenticacion y logica de negocio (epic EPIC-001). Cualquier US de otro hito. Dentro de este hito no se migran NSelect, NObjectPicker ni el z-index de las capas (HITO-013, ADR 0026) ni el renombrado de componentes existentes (HITO-019).
 
-## Dependencias
+## Dependencias de hitos previos
 
-- US-007: US-066 y los requisitos comunes de US-051 a US-057.
-- US-008: US-066 y los requisitos comunes de US-051 a US-057.
-- US-009: US-066 y los requisitos comunes de US-051 a US-057.
-- US-010: US-066 y los requisitos comunes de US-051 a US-057.
-- US-011: US-066 y los requisitos comunes de US-051 a US-057.
+Detener si alguna no se cumple.
+
+- HITO-001 cerrado (US-066 checklist aprobado, AC-066.2; US-067 catálogo de sub-estados aprobado, AC-067.2): existen `docs/catalog/checklist-validacion-componentes.md` y `docs/catalog/catalogo-subestados.md`. Comprobable: ambos archivos existen y su estado es «aprobado».
+- HITO-002 cerrado (US-051, US-052, US-053, US-060, US-070): densidad `--density`, diccionario inyectable es/en, cifras tabulares, registro de iconos con `@lucide/vue` y formatos regionales MX/US/CA. Comprobable: `grep -rn "density" packages/tokens/css packages/ui/src` devuelve la implementación y `packages/ui/package.json` depende de `@lucide/vue`.
+- HITO-003 cerrado (US-054 a US-057): happy-dom y @vue/test-utils (hoy `packages/ui/vitest.config.ts:9` usa `jsdom`), Histoire 1.0.0-beta.2, `@playwright/test`, `@axe-core/playwright`, Stryker con `src/components/**`, umbrales 80/60 y concurrencia (Vitest `fileParallelism`, Playwright `workers`, Stryker `concurrency`), workflow de CI para capturas. Comprobable: `npm test -w @nebula/ui` corre con happy-dom y `npx stryker run stryker-config.json` incluye `src/components/**`.
+- HITO-004 recomendado (patrón de estructura de los primeros componentes `Nebula*`; no hay dependencia de código).
+
+Dependencias internas entre increments: ninguna; cada US es independiente. Orden: US-007, US-008, US-009, US-010, US-011 (el orden de la biblia).

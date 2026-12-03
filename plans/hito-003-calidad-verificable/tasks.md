@@ -1,9 +1,58 @@
 # Tareas — HITO-003 Calidad verificable
 
-> Derivadas de plan.md.
+> Derivadas de plan.md. Una linea por paso.
 
-- [ ] 1. Catálogo y regresión visual (US-054)
-- [ ] 2. Auditoría de accesibilidad (US-055)
-- [ ] 3. Umbrales de cobertura y mutación (US-056)
-- [ ] 4. Presupuesto de rendimiento (US-057)
-- [ ] 5. QA Increment con pruebas simultaneas
+## Increment 1 — US-056 Umbrales de cobertura y mutacion
+- [ ] 1.1 Instalar happy-dom, cambiar `environment`, fileParallelism y reporter json en packages/ui/vitest.config.ts (AC-056.1)
+- [ ] 1.2 Quitar jsdom de packages/ui/package.json y regenerar package-lock.json (AC-056.1)
+- [ ] 1.3 Verificar que ninguna exencion de bossdream.json cubre .vue (AC-056.1)
+- [ ] 1.4 Ampliar `mutate` y fijar `concurrency` en stryker-config.json, `break` en 0 (AC-056.1, AC-056.2)
+- [ ] 1.5 scripts/check-changed-thresholds.mjs: cobertura 80 % solo en archivos cambiados (AC-056.1, AC-056.2)
+- [ ] 1.6 Mutacion 60 % solo en archivos cambiados (AC-056.1, AC-056.2)
+- [ ] 1.7 scripts/baseline-report.mjs y docs/catalog/baseline-calidad.md (AC-056.2, AC-056.3)
+- [ ] 1.8 Gherkin tests/features/hito003-us056.feature y steps (AC-056.1, AC-056.2, AC-056.3)
+- [ ] 1.9 Pruebas unitarias de la logica de umbral (AC-056.1, AC-056.2)
+- [ ] 1.10 packages/ui/tests/NButton.test.ts en happy-dom (AC-056.1)
+- [ ] 1.11 doc-check quality-pipeline.md y ARCHITECTURE.md (AC-056.1)
+
+## Increment 2 — US-054 Catalogo y regresion visual
+- [ ] 2.1 Verificar precondicion HITO-001 / US-066 (AC-054.1)
+- [ ] 2.2 Instalar histoire 1.0.0-beta.2, engines Node y Vue (AC-054.1)
+- [ ] 2.3 histoire.config.ts y histoire.setup.ts con tokens y tema (AC-054.1)
+- [ ] 2.4 NButton.story.vue con seis estados (AC-054.1)
+- [ ] 2.5 @playwright/test y playwright.config.ts con workers (AC-054.2)
+- [ ] 2.6 e2e/matrix.ts con las 12 combinaciones (AC-054.3)
+- [ ] 2.7 e2e/NButton.visual.spec.ts (AC-054.2, AC-054.3)
+- [ ] 2.8 .github/workflows/visual-baseline.yml (AC-054.2)
+- [ ] 2.9 Compuerta de aprobacion de cambios visuales (AC-054.2)
+- [ ] 2.10 Gherkin tests/features/hito003-us054.feature y steps (AC-054.1, AC-054.2, AC-054.3)
+- [ ] 2.11 Pruebas unitarias de buildMatrix (AC-054.3)
+- [ ] 2.12 doc-check catalogo-visual.md y registro-validacion/NButton.md (AC-054.1)
+
+## Increment 3 — US-055 Auditoria de accesibilidad
+- [ ] 3.1 Instalar @axe-core/playwright (AC-055.1)
+- [ ] 3.2 e2e/a11y.ts auditStory (AC-055.1)
+- [ ] 3.3 Pruebas de contraste 4.5:1 y 3:1 (AC-055.2)
+- [ ] 3.4 Pruebas de foco, teclado, etiqueta accesible y movimiento reducido (AC-055.3)
+- [ ] 3.5 politica-legibilidad.md y prueba con blur (AC-055.4)
+- [ ] 3.6 Guion de revision manual con lector de pantalla (AC-055.1)
+- [ ] 3.7 Columna de auditoria WCAG en baseline-calidad.md (AC-055.5)
+- [ ] 3.8 Gherkin tests/features/hito003-us055.feature y steps (AC-055.1 a AC-055.5)
+- [ ] 3.9 Pruebas unitarias de la razon de contraste (AC-055.2)
+- [ ] 3.10 doc-check quality-pipeline.md y script test:a11y (AC-055.1)
+
+## Increment 4 — US-057 Presupuesto de rendimiento
+- [ ] 4.1 scripts/measure-entry-weight.mjs (AC-057.1)
+- [ ] 4.2 packages/ui/perf-budget.json con base y tope (AC-057.2, AC-057.3)
+- [ ] 4.3 perf-heavy.json y prueba de no arrastre (AC-057.4)
+- [ ] 4.4 e2e/NButton.perf.spec.ts de 60 fps (AC-057.1)
+- [ ] 4.5 vite.perf.config.ts separada (AC-057.1)
+- [ ] 4.6 Gherkin tests/features/hito003-us057.feature y steps (AC-057.1 a AC-057.4)
+- [ ] 4.7 Pruebas unitarias de evaluarPresupuesto (AC-057.2, AC-057.3)
+- [ ] 4.8 doc-check quality-pipeline.md y script perf (AC-057.1)
+
+## Increment 5 — QA Increment
+- [ ] 5.1 bossdream-core:qa-increment y bossdream-core:qa-run en modo costoso (AC-054.1 a AC-057.4)
+- [ ] 5.2 Pruebas simultaneas dentro de cada ejecutor (directiva del usuario)
+- [ ] 5.3 Tabla paralelo / serial / motivo con tiempos en el Reporte de Desarrollo
+- [ ] 5.4 bossdream-core:flow-test-gen para los flujos de aprobacion visual y de presupuesto

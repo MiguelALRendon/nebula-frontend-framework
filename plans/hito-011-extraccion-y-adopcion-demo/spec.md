@@ -1,15 +1,29 @@
 # Spec — HITO-011 Extracción y adopción por la demo
 
-> QUE y POR QUE. Sin codigo ni el «como». Origen: biblia del proyecto `sistema-diseno-nebula`; propuesta del planner para el agrupamiento.
+> QUE y POR QUE. Sin codigo ni el «como». Origen: biblia del proyecto `sistema-diseno-nebula` (`requerimientos.md:73` FEAT-011, `:1178` US-050, `:1596` US-069).
 
 ## Problema
 
-Verifica la extracción de la carcasa y la tabla y hace que la demo use los componentes nuevos sin alias. La demo conserva sus datos de ejemplo, vistas y estado propio.
+Los componentes de la carcasa (barra lateral, barra superior, pestañas de trabajo, contenedor de aplicación) y la tabla se crean en HITO-006, HITO-007 y HITO-009. Este hito NO los crea: comprueba que están en la librería y que se controlan solo con props, slots y servicios (US-050), y sustituye en `apps/demo` las copias locales por los componentes reales, sin alias (US-069). La demo conserva sus datos de ejemplo, sus vistas y su estado propio.
+
+Estado verificado del repositorio al redactar (2026-12-02):
+- `packages/ui/src/index.ts` aun no exporta ningun componente `Nebula*` salvo `NebulaProvider` (grep `Nebula` en el archivo).
+- Copias locales de la demo: `apps/demo/src/components/layout/AppSidebar.vue`, `AppTopbar.vue`, `NavNode.vue`, `TabStrip.vue` (y el dato `navTree.ts`). La carcasa inline esta en `apps/demo/src/App.vue:42-65`. La tabla local es `<table class="tbl">` en `apps/demo/src/views/ProjectsView.vue:137`. El formulario es la vista `apps/demo/src/views/ProjectFormView.vue` (`<form class="page">` en `:66`).
+
+## Dependencias de hitos previos
+
+Detener la implementacion si alguna no esta cerrada:
+- HITO-001, HITO-002, HITO-003: checklist `docs/catalog/checklist-validacion-componentes.md` aprobado (AC-066.2), diccionario inyectable y densidad (HITO-002), happy-dom + @vue/test-utils, Histoire 1.0.0-beta.2, @playwright/test, @axe-core/playwright y Stryker sobre `src/components/**` (HITO-003). Comprobable: `grep -n "happy-dom" packages/ui/vitest.config.ts`.
+- HITO-006 (US-012 NebulaForm), HITO-007 (US-015 NebulaTable), HITO-009 (US-024 a US-027). Comprobable: `grep -nE "Nebula(Form|Table|Sidebar|Topbar|TabStrip|AppContainer)\b" packages/ui/src/index.ts` devuelve 6 lineas.
+
+Dependencias por historia (biblia):
+- US-050: US-015; US-024; US-025; US-026; US-027.
+- US-069: US-012; US-015; US-024; US-025; US-026; US-050 (la extraccion se verifica primero).
 
 ## Comportamiento esperado
 
-- **US-050 — Extraer la carcasa y la tabla de la demo** (FEAT-011): que NebulaSidebar, NebulaTopbar, NebulaTabStrip, NebulaAppContainer y NebulaTable vivan en la librería, sin datos de ejemplo ni estado compartido de la demo, para que la librería no dependa de la demo y los componentes se controlen solo con props, slots y servicios.
-- **US-069 — Adopción de los componentes por la demo** (FEAT-011): que la demostración use los nuevos componentes en lugar de sus copias locales, para que la demo valide visualmente los componentes reales de la librería.
+- **US-050 — Extraer la carcasa y la tabla de la demo** (FEAT-011): NebulaSidebar, NebulaTopbar, NebulaTabStrip, NebulaAppContainer y NebulaTable viven en la librería, sin datos de ejemplo ni estado compartido de la demo, y se controlan solo con props, slots y servicios.
+- **US-069 — Adopción de los componentes por la demo** (FEAT-011): la demo usa los componentes nuevos en lugar de sus copias locales, para que valide visualmente los componentes reales.
 
 ## Criterios de aceptacion
 
@@ -19,15 +33,13 @@ Verifica la extracción de la carcasa y la tabla y hace que la demo use los comp
 - [ ] AC-069.2 (US-069): La demo usa los nuevos componentes con sus nombres reales, sin alias.
 - [ ] AC-069.3 (US-069): Los adaptadores de datos ficticios, las vistas, los datos de ejemplo y el estado propio de la demo se quedan en la demo y no se convierten en componentes.
 
+Interpretacion de AC-069.1 (supuesto — verificar con el usuario): «copia local del formulario» es el marcado `<form>` + `NCard` de `ProjectFormView.vue`, que se reemplaza por NebulaForm; la vista `ProjectFormView.vue` se conserva (AC-069.3: las vistas se quedan).
+
 ## Criterio de pruebas del hito
 
 - [ ] Directiva del usuario (prueba de multitesting simultaneo): en el QA Increment, todas las pruebas que puedan probarse en simultaneo se prueban en simultaneo. Con `qa.mode = costoso` (decision del usuario: ningun componente sin probar) `qa-run` orquesta los casos obligatorios uno por uno, asi que el paralelismo se exige dentro de cada ejecutor: Vitest con archivos en paralelo, Playwright con varios workers (accesibilidad y regresion visual en la misma tanda de navegador) y Stryker con concurrencia. Lo que comparte estado o depende de orden se serializa con motivo escrito. El reporte declara que corrio en paralelo, que en serie y por que, con tiempos.
+- [ ] `apps/demo` no tiene pruebas ni script de test (`apps/demo/package.json` solo declara `typecheck`; `tests/` no existe). La adopcion se prueba con: (a) `npm run typecheck`; (b) `NEBULA_DIST=1 npm run build -w @nebula/demo`; (c) escenarios Gherkin con `fs` en `tests/features/hito-011-us-069.feature`; (d) Playwright sobre la demo en `http://localhost:5173` (`apps/demo/vite.config.ts:21`); (e) pruebas de aislamiento de la libreria en `packages/ui/tests/`.
 
 ## Fuera de alcance
 
-Escritura de derecha a izquierda (RTL), motor del generador, backend, autenticacion y logica de negocio (epic EPIC-001). Cualquier US de otro hito.
-
-## Dependencias
-
-- US-050: US-015 (NebulaTable); US-024 (NebulaSidebar); US-025 (NebulaTopbar); US-026 (NebulaTabStrip); US-027 (NebulaAppContainer).
-- US-069: US-012 (NebulaForm); US-015 (NebulaTable); US-024 (NebulaSidebar); US-025 (NebulaTopbar); US-026 (NebulaTabStrip); US-050 (la extracción de la carcasa y la tabla).
+Crear o modificar los componentes (los entregan HITO-006/007/009; si falta algo se reabre ese hito), renombrar los 25 componentes existentes (HITO-019: la demo sigue importando `NButton`, `NField`, etc. con su nombre actual), RTL, motor del generador, backend, autenticacion y logica de negocio (EPIC-001). Cualquier US de otro hito.

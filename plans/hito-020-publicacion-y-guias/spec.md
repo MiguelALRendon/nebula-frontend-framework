@@ -1,15 +1,15 @@
 # Spec — HITO-020 Publicación y guías
 
-> QUE y POR QUE. Sin codigo ni el «como». Origen: biblia del proyecto `sistema-diseno-nebula`; propuesta del planner para el agrupamiento.
+> QUE y POR QUE. Origen: biblia del proyecto `sistema-diseno-nebula` (US-058 en `biblia/requerimientos.md:1356`, US-068 en `:1576`). Este hito lo ejecuta el usuario a mano.
 
 ## Problema
 
-Empaquetado y publicación de @nebula/tokens y @nebula/ui en el registro npm público con Changesets, y guías y manuales públicos.
+Los paquetes `@nebula/tokens` y `@nebula/ui` no se pueden publicar hoy: el repositorio no tiene `LICENSE`, ni campos `license`/`repository`/`publishConfig` en los `package.json`, ni `.changeset/`, ni workflow de publicación (solo existe `.github/workflows/quality-gate.yml`). Tampoco hay guías públicas para armar componentes con la librería publicada.
 
 ## Comportamiento esperado
 
 - **US-058 — Empaquetado y publicación** (FEAT-016): que @nebula/tokens y @nebula/ui se publiquen en el registro npm público con licencia MIT, para actualizar la dependencia del generador con versiones controladas.
-- **US-068 — Guías y manuales públicos** (FEAT-016): guías y manuales en este repositorio para armar componentes siguiendo un procedimiento, para armar componentes sin depender de quien construyó la librería.
+- **US-068 — Guías y manuales públicos** (FEAT-016): guías y manuales en este repositorio para armar componentes siguiendo un procedimiento, sin depender de quien construyó la librería.
 
 ## Criterios de aceptacion
 
@@ -20,15 +20,17 @@ Empaquetado y publicación de @nebula/tokens y @nebula/ui en el registro npm pú
 - [ ] AC-068.1 (US-068): El repositorio incluye guías y manuales públicos para armar componentes después de la publicación.
 - [ ] AC-068.2 (US-068): Las guías están dirigidas a cualquier usuario de la librería publicada, y no solo al generador de interfaces del ERP.
 
-## Criterio de pruebas del hito
+## Dependencias de hitos previos (precondiciones comprobables; detener si no se cumplen)
 
-- [ ] Directiva del usuario (prueba de multitesting simultaneo): en el QA Increment, todas las pruebas que puedan probarse en simultaneo se prueban en simultaneo. Con `qa.mode = costoso` (decision del usuario: ningun componente sin probar) `qa-run` orquesta los casos obligatorios uno por uno, asi que el paralelismo se exige dentro de cada ejecutor: Vitest con archivos en paralelo, Playwright con varios workers (accesibilidad y regresion visual en la misma tanda de navegador) y Stryker con concurrencia. Lo que comparte estado o depende de orden se serializa con motivo escrito. El reporte declara que corrio en paralelo, que en serie y por que, con tiempos.
+- HITO-001, HITO-002, HITO-003 cerrados (US-066 checklist aprobado, iconos migrados, umbrales y entorno de pruebas). Comprobable: existen `docs/catalog/checklist-validacion-componentes.md` y `docs/catalog/catalogo-subestados.md`; `packages/ui/vitest.config.ts` usa `happy-dom`; existe `docs/adr/0019-*.md`.
+- HITO-019 cerrado: sin él los nombres de la API pública cambiarían después de publicar (un renombrado es cambio mayor, entendimiento.md §9 «Versionado semántico»). Comprobable: `grep -n "export" packages/ui/src/index.ts` no muestra exportaciones `N[A-Z]` sin prefijo `Nebula`.
+- Dependencias de la biblia: US-058 depende de US-056 y US-066 (`requerimientos.md:1366`); US-068 depende de US-058 (`:1586`).
+- Dependencia interna: el Increment 2 (guías) va después del Increment 1; las guías mencionan `npm install` de la versión publicada.
 
 ## Fuera de alcance
 
-Escritura de derecha a izquierda (RTL), motor del generador, backend, autenticacion y logica de negocio (epic EPIC-001). Cualquier US de otro hito.
+Escritura de derecha a izquierda (RTL), motor del generador, backend, autenticación, lógica de negocio (EPIC-001), el primer consumo real por el generador (entendimiento.md:157) y cualquier US de otro hito.
 
-## Dependencias
+## Criterio de pruebas del hito
 
-- US-058: US-056 (el pipeline en verde con los umbrales de pruebas); US-066 (el checklist obligatorio).
-- US-068: US-058 (la publicación de la librería).
+- [ ] Directiva del usuario (prueba de multitesting simultaneo): en el QA Increment, todas las pruebas que puedan probarse en simultaneo se prueban en simultaneo. Con `qa.mode = costoso` (decision del usuario: ningun componente sin probar) `qa-run` orquesta los casos obligatorios uno por uno, asi que el paralelismo se exige dentro de cada ejecutor: Vitest con archivos en paralelo, Playwright con varios workers (accesibilidad y regresion visual en la misma tanda de navegador) y Stryker con concurrencia. Lo que comparte estado o depende de orden se serializa con motivo escrito. El reporte declara que corrio en paralelo, que en serie y por que, con tiempos.

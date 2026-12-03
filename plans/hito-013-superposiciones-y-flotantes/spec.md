@@ -1,35 +1,43 @@
 # Spec — HITO-013 Superposiciones y flotantes
 
-> QUE y POR QUE. Sin codigo ni el «como». Origen: biblia del proyecto `sistema-diseno-nebula`; propuesta del planner para el agrupamiento.
+> QUE y POR QUE. Sin codigo ni el «como». Origen: biblia del proyecto `sistema-diseno-nebula` (`bossdream_projects/sistema-diseno-nebula/biblia/requerimientos.md`); agrupamiento propuesto por el planner.
 
 ## Problema
 
-Panel lateral, superficie anclada y menú contextual; hoja inferior, vista ampliada y ayuda de atajos; administrador de ventanas; recorrido guiado.
+La libreria no tiene panel lateral, superficie anclada, menu contextual como componente, hoja inferior, vista ampliada de imagenes, ayuda de atajos, administrador de ventanas flotantes ni recorrido guiado. Las superposiciones que ya existen (NModal, GlassMenu, ToastHost, TooltipHost, NSelect, FloatingBar) fijan su `z-index` a mano (1100, 1000, 1300, 1200, 900, 800) y cada una resuelve por su cuenta posicion, cierre al clic fuera y trampa de foco (deuda TD-09), asi que apilar una superposicion nueva sobre otra puede dejar una tapada o sin foco.
 
 ## Comportamiento esperado
 
-- **US-035 — Panel lateral, superficie anclada y menú contextual** (FEAT-006): NebulaDrawer, NebulaPopover y NebulaContextMenu, para mostrar detalle rápido o contenido anclado sin salir de la pantalla.
-- **US-036 — Hoja inferior, vista ampliada y ayuda de atajos** (FEAT-006): NebulaBottomSheet, NebulaLightbox y NebulaHotkeysHelp, para ofrecer opciones táctiles en móvil, ver imágenes ampliadas y consultar los atajos de teclado.
+- **US-035 — Panel lateral, superficie anclada y menu contextual** (FEAT-006): NebulaDrawer, NebulaPopover y NebulaContextMenu, para mostrar detalle rapido o contenido anclado sin salir de la pantalla.
+- **US-036 — Hoja inferior, vista ampliada y ayuda de atajos** (FEAT-006): NebulaBottomSheet, NebulaLightbox y NebulaHotkeysHelp, para ofrecer opciones tactiles en movil, ver imagenes ampliadas y consultar los atajos de teclado.
 - **US-037 — Administrador de ventanas** (FEAT-006): NebulaWindowManager, un administrador de ventanas flotantes, para trabajar con varias ventanas a la vez dentro de una pantalla.
-- **US-038 — Recorrido guiado** (FEAT-006): NebulaTour, una guía paso a paso, para guiar a la persona por la pantalla resaltando cada elemento.
+- **US-038 — Recorrido guiado** (FEAT-006): NebulaTour, una guia paso a paso, para guiar a la persona por la pantalla resaltando cada elemento.
+- **Habilitador transversal (decision de design.md, ADR 0026):** un servicio de capas unico que ordena todas las superposiciones, nuevas y existentes. No es una US de la biblia; existe porque las cuatro US lo necesitan y la decision esta registrada en design.md.
 
 ## Criterios de aceptacion
 
-- [ ] AC-035.1 (US-035): NebulaDrawer muestra un panel lateral de vidrio para detalle rápido, a la izquierda o a la derecha.
+Textos tal cual en la biblia (`requerimientos.md:860-863`, `882-886`, `905-907`, `926-928`).
+
+- [ ] AC-035.1 (US-035): NebulaDrawer muestra un panel lateral de vidrio para detalle rapido, a la izquierda o a la derecha.
 - [ ] AC-035.2 (US-035): NebulaPopover muestra una superficie flotante anclada con contenido libre.
-- [ ] AC-035.3 (US-035): NebulaContextMenu es un envoltorio declarativo de clic derecho, la versión como componente de la directiva v-ctx.
+- [ ] AC-035.3 (US-035): NebulaContextMenu es un envoltorio declarativo de clic derecho, la version como componente de la directiva v-ctx.
 - [ ] AC-035.4 (US-035): Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.
-- [ ] AC-036.1 (US-036): NebulaBottomSheet muestra una hoja inferior táctil para móvil que se cierra arrastrándola.
-- [ ] AC-036.2 (US-036): NebulaLightbox muestra una vista ampliada de imágenes, con navegación.
-- [ ] AC-036.3 (US-036): NebulaLightbox admite solo imágenes; la impresión y el documento los cubren NebulaPrintView y NebulaDocumentViewer.
+- [ ] AC-036.1 (US-036): NebulaBottomSheet muestra una hoja inferior tactil para movil que se cierra arrastrandola.
+- [ ] AC-036.2 (US-036): NebulaLightbox muestra una vista ampliada de imagenes, con navegacion.
+- [ ] AC-036.3 (US-036): NebulaLightbox admite solo imagenes; la impresion y el documento los cubren NebulaPrintView y NebulaDocumentViewer.
 - [ ] AC-036.4 (US-036): NebulaHotkeysHelp muestra un panel con los atajos de teclado disponibles.
 - [ ] AC-036.5 (US-036): Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.
 - [ ] AC-037.1 (US-037): NebulaWindowManager muestra varias ventanas flotantes con foco, arrastre y redimensionado.
-- [ ] AC-037.2 (US-037): En móvil, lo que no cabe en NebulaWindowManager se muestra a pantalla completa o, en contenedores pequeños, en una ventana emergente.
+- [ ] AC-037.2 (US-037): En movil, lo que no cabe en NebulaWindowManager se muestra a pantalla completa o, en contenedores pequenos, en una ventana emergente.
 - [ ] AC-037.3 (US-037): Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.
-- [ ] AC-038.1 (US-038): NebulaTour muestra una guía paso a paso que resalta elementos de la pantalla.
-- [ ] AC-038.2 (US-038): En móvil, lo que no cabe en NebulaTour se muestra a pantalla completa o, en contenedores pequeños, en una ventana emergente.
+- [ ] AC-038.1 (US-038): NebulaTour muestra una guia paso a paso que resalta elementos de la pantalla.
+- [ ] AC-038.2 (US-038): En movil, lo que no cabe en NebulaTour se muestra a pantalla completa o, en contenedores pequenos, en una ventana emergente.
 - [ ] AC-038.3 (US-038): Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.
+
+Criterios propios del habilitador (derivados de design.md, no de la biblia):
+
+- [ ] HAB-1: el servicio de capas asigna el orden de apilado de toda superposicion; ninguna superposicion nueva ni migrada declara un `z-index` numerico propio.
+- [ ] HAB-2: cerrar la superposicion superior con Escape devuelve el foco al elemento que la abrio y no cierra las de abajo.
 
 ## Criterio de pruebas del hito
 
@@ -37,11 +45,22 @@ Panel lateral, superficie anclada y menú contextual; hoja inferior, vista ampli
 
 ## Fuera de alcance
 
-Escritura de derecha a izquierda (RTL), motor del generador, backend, autenticacion y logica de negocio (epic EPIC-001). Cualquier US de otro hito.
+- Escritura de derecha a izquierda (RTL), motor del generador, backend, autenticacion y logica de negocio (epic EPIC-001). Cualquier US de otro hito.
+- NebulaPrintView y NebulaDocumentViewer (HITO-016): NebulaLightbox solo admite imagenes (AC-036.3).
+- Renombrado de los componentes existentes al prefijo Nebula (HITO-019): este hito los toca solo para integrarlos al servicio de capas y los llama por su nombre actual.
+- Refactor interno de NSelect y NDatePicker hacia los composables nuevos (HITO-004/005) y separacion `NebulaDialog`/`NebulaFloatingWindow` de NModal (HITO-005/019): ver design.md, deuda TD-09 y TD-22.
 
-## Dependencias
+## Dependencias de hitos previos: HITO-001, HITO-002, HITO-003 — detener si no estan cerrados
 
-- US-035: US-066 y los requisitos comunes de US-051 a US-057.
-- US-036: US-066 y los requisitos comunes de US-051 a US-057.
-- US-037: US-066 y los requisitos comunes de US-051 a US-057.
-- US-038: US-066 y los requisitos comunes de US-051 a US-057.
+- HITO-001 (US-066): existen `docs/catalog/checklist-validacion-componentes.md` y `docs/catalog/catalogo-subestados.md`, y el checklist esta aprobado (AC-066.2). Comprobable con `test -f docs/catalog/checklist-validacion-componentes.md` y el campo `estado` del encabezado. Si no esta aprobado, detener (supuesto — verificar).
+- HITO-002 (US-051, US-052, US-053, US-060, US-070): existen el diccionario inyectable es/en, el mecanismo de densidad y el registro de iconos con Lucide. Comprobable con `grep -n "registerIcons" packages/ui/src/icons/index.ts` y la existencia del composable de textos (nombre fijado por HITO-002; supuesto — verificar).
+- HITO-003 (US-054, US-055, US-056, US-057): happy-dom y `@vue/test-utils` instalados (hoy `packages/ui/vitest.config.ts:9` usa `jsdom` y happy-dom no esta instalado), Histoire 1.0.0-beta.2, `@playwright/test`, `@axe-core/playwright`, Stryker con `src/components/**`, umbrales 80 % / 60 %, y workflow de CI de capturas. Comprobable con `grep -n "happy-dom" packages/ui/package.json packages/ui/vitest.config.ts`.
+- HITO-012 no es precondicion: no hay dependencia declarada en la biblia (`requerimientos.md:860,882,905,926`).
+
+Dependencias de la biblia por US: US-035, US-036, US-037 y US-038 dependen de US-066 y de los requisitos comunes de US-051 a US-057 (`requerimientos.md:856,878,901,922`).
+
+## Dependencias internas entre increments
+
+1. Servicio de capas y composables (habilitador) primero: lo usan las cuatro US.
+2. US-035 antes de US-038: NebulaTour compone NebulaPopover para el globo del paso (supuesto — verificar en design.md).
+3. US-036 y US-037 solo dependen del habilitador.

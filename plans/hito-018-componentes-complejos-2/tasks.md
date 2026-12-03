@@ -1,7 +1,59 @@
 # Tareas — HITO-018 Componentes complejos II
 
-> Derivadas de plan.md.
+> Derivadas de plan.md. Una linea por paso.
 
-- [ ] 1. Tablas virtualizada, dinámica y de renglones editables (US-063)
-- [ ] 2. Tablero de widgets y paleta de comandos (US-064)
-- [ ] 3. QA Increment con pruebas simultaneas
+## Increment 1 — US-063
+- [ ] 1.1 Comprobar precondiciones de HITO-001, 002, 003 y 007 (NebulaTable, checklist, happy-dom) y detener si faltan (AC-063.4)
+- [ ] 1.2 Crear packages/ui/src/components/NebulaVirtualTable.vue con su API de props, eventos y slots (AC-063.1)
+- [ ] 1.3 Calcular la ventana de filas virtualizada de NebulaVirtualTable para 10 000 filas (AC-063.1)
+- [ ] 1.4 Agregar roles ARIA de rejilla y navegacion por teclado a NebulaVirtualTable (AC-063.1, AC-063.4)
+- [ ] 1.5 Crear packages/ui/src/utils/pivot.ts con la funcion pura buildPivot y sus totales (AC-063.2)
+- [ ] 1.6 Crear packages/ui/src/components/NebulaPivotTable.vue sobre NebulaTable con recalculo por props (AC-063.2)
+- [ ] 1.7 Crear packages/ui/src/components/NebulaEditableLineGrid.vue con v-model, columnas, total y agregar renglon (AC-063.3)
+- [ ] 1.8 Validacion por celda, errores visibles y navegacion por teclado en NebulaEditableLineGrid (AC-063.3)
+- [ ] 1.9 Densidad comoda y compacta y objetivo tactil de 24 px en las tres tablas (AC-063.4, US-051)
+- [ ] 1.10 Textos del diccionario inyectable en es y en para las tres tablas (AC-063.4, US-052)
+- [ ] 1.11 Cifras tabulares a la derecha, negativos con signo y totales en las tres tablas (AC-063.4, US-053)
+- [ ] 1.12 Iconos Lucide con etiqueta accesible en las tres tablas (AC-063.4, US-060)
+- [ ] 1.13 Formato regional de fechas, importes y cantidades en las tres tablas (AC-063.4, US-070)
+- [ ] 1.14 Accesibilidad WCAG 2.2 AA: foco, contraste 4.5:1 y 3:1, axe y lector de pantalla en las tres tablas (AC-063.4, US-055)
+- [ ] 1.15 Exportar las tres tablas desde index.ts y declarar sus puntos de entrada en vite.config.ts (AC-063.4)
+- [ ] 1.16 Medir el presupuesto de peso gzip por punto de entrada de las tres tablas (AC-063.4, US-057)
+- [ ] 1.17 Historias Histoire y matriz de capturas claro/oscuro, comodo/compacto y movimiento reducido (AC-063.4, US-054)
+- [ ] 1.18 Registrar el checklist US-066 de las tres tablas en docs/catalog/registro-validacion (AC-063.4)
+- [ ] 1.19 Escribir tests/features/h018-us063.feature con escenarios adversariales primero y @cubre (AC-063.1, AC-063.2, AC-063.3)
+- [ ] 1.20 Escribir las pruebas unitarias de las tres tablas y de pivot.ts en happy-dom (AC-063.1, AC-063.2, AC-063.3, AC-063.4)
+- [ ] 1.21 Escribir los steps cucumber de US-063 y correr la mutacion con Stryker (AC-063.1, AC-063.2, AC-063.3)
+- [ ] 1.22 Actualizar docs/catalog/ui-components.md con las tres tablas (AC-063.4)
+
+## Increment 2 — US-064
+- [ ] 2.1 Comprobar precondiciones de servicio de capas, atajos, nodos de navegacion y checklist (AC-064.3)
+- [ ] 2.2 Crear packages/ui/src/components/NebulaWidgetBoard.vue con v-model, editing, rejilla y slots (AC-064.1)
+- [ ] 2.3 Implementar el modo de edicion explicito y bloquear el arrastre fuera de el (AC-064.1)
+- [ ] 2.4 Crear utils/gridLayout.ts y arrastrar y redimensionar con ajuste a rejilla (AC-064.1)
+- [ ] 2.5 Confirmar o cancelar la disposicion con un solo gesto y restaurar la copia al cancelar (AC-064.1)
+- [ ] 2.6 Alternativa por teclado al arrastre con flechas, Shift y anuncio aria-live (AC-064.1, AC-064.3)
+- [ ] 2.7 Verificar que el tablero no registra listeners globales ni altera la carcasa (AC-064.1)
+- [ ] 2.8 Crear packages/ui/src/components/NebulaCommandPalette.vue con modules, actions y hotkey (AC-064.2)
+- [ ] 2.9 Crear utils/commandSearch.ts que solo busca en modulos y acciones y nunca en registros (AC-064.2)
+- [ ] 2.10 Superficie de vidrio, atajo, escala desde lastPointer, cierre y retorno de foco en la paleta (AC-064.2)
+- [ ] 2.11 Teclado completo y anuncios en la paleta con combobox y listbox (AC-064.2, AC-064.3)
+- [ ] 2.12 Densidad comoda y compacta y objetivo tactil de 24 px en tablero y paleta (AC-064.3, US-051)
+- [ ] 2.13 Textos del diccionario inyectable en es y en para tablero y paleta (AC-064.3, US-052)
+- [ ] 2.14 Iconos Lucide con etiqueta accesible en tablero y paleta (AC-064.3, US-060)
+- [ ] 2.15 Accesibilidad WCAG 2.2 AA: foco, movimiento reducido, contraste, axe y lector de pantalla (AC-064.3, US-055)
+- [ ] 2.16 Exportar tablero y paleta desde index.ts y declarar sus puntos de entrada en vite.config.ts (AC-064.3)
+- [ ] 2.17 Medir el presupuesto de peso gzip por punto de entrada de tablero y paleta (AC-064.3, US-057)
+- [ ] 2.18 Historias Histoire y matriz de capturas de tablero y paleta (AC-064.3, US-054)
+- [ ] 2.19 Registrar el checklist US-066 de tablero y paleta en docs/catalog/registro-validacion (AC-064.3)
+- [ ] 2.20 Escribir tests/features/h018-us064.feature con escenarios adversariales primero y @cubre (AC-064.1, AC-064.2)
+- [ ] 2.21 Escribir las pruebas unitarias de tablero, paleta, gridLayout y commandSearch en happy-dom (AC-064.1, AC-064.2, AC-064.3)
+- [ ] 2.22 Escribir los steps cucumber de US-064 y correr la mutacion con Stryker (AC-064.1, AC-064.2)
+- [ ] 2.23 Actualizar docs/catalog/ui-components.md con tablero y paleta (AC-064.3)
+
+## Increment 3 — QA Increment
+- [ ] 3.1 Ejecutar bossdream-core:qa-increment y bossdream-core:qa-run en modo costoso (AC-063.1 a AC-064.3)
+- [ ] 3.2 Generar las Pruebas de Flujo con bossdream-core:flow-test-gen para tablero, rejilla de renglones y paleta (AC-063.3, AC-064.1, AC-064.2)
+- [ ] 3.3 Ejecutar en simultaneo dentro de cada ejecutor todas las pruebas paralelizables (AC-063.1 a AC-064.3)
+- [ ] 3.4 Declarar los casos serializados con motivo escrito (lastPointer, atajos, referencias de captura) (AC-064.2)
+- [ ] 3.5 Incluir la tabla paralelo / serial / motivo con tiempos en el Reporte de Desarrollo (AC-063.1 a AC-064.3)

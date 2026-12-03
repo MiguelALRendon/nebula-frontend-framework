@@ -1,17 +1,17 @@
 # Spec — HITO-007 Tablas y filtros
 
-> QUE y POR QUE. Sin codigo ni el «como». Origen: biblia del proyecto `sistema-diseno-nebula`; propuesta del planner para el agrupamiento.
+> QUE y POR QUE. Sin codigo ni el «como». Origen: biblia del proyecto `sistema-diseno-nebula`; agrupamiento propuesto por el planner.
 
 ## Problema
 
-Convierte la tabla de la demo en NebulaTable genérica y añade paginación, barra de herramientas, selector de columnas, chips de filtro y constructor de consultas.
+La tabla de la demo (`apps/demo/src/views/ProjectsView.vue:136-161`, con paginador en `:164-170` y constructor de condiciones plano, sin grupos, en `:120-131`) vive acoplada a los datos y estados de la demo (entendimiento.md:141). El generador de interfaces necesita componentes genericos para mostrar registros, paginarlos, filtrarlos, elegir columnas y armar consultas. Este hito entrega seis componentes nuevos: NebulaTable, NebulaPagination, NebulaTableToolbar, NebulaColumnChooser, NebulaFilterChips y NebulaQueryBuilder.
 
 ## Comportamiento esperado
 
-- **US-015 — Tabla genérica** (FEAT-003): NebulaTable, una tabla genérica, para mostrar registros en filas y columnas sin armar una tabla en cada pantalla.
-- **US-016 — Paginación y barra de herramientas de tabla** (FEAT-003): NebulaPagination y NebulaTableToolbar, para paginar y filtrar los registros de una tabla.
-- **US-017 — Selector de columnas y chips de filtro** (FEAT-003): NebulaColumnChooser y NebulaFilterChips, para dejar que la persona elija qué columnas ve y qué filtros están activos.
-- **US-018 — Constructor de consultas** (FEAT-003): NebulaQueryBuilder, un constructor visual de consultas, para armar consultas con condiciones combinadas sin escribirlas a mano.
+- **US-015 — Tabla generica** (FEAT-003): NebulaTable recibe columnas y filas por props y no conoce modelos de negocio (entendimiento.md:109).
+- **US-016 — Paginacion y barra de herramientas de tabla** (FEAT-003): NebulaPagination y NebulaTableToolbar.
+- **US-017 — Selector de columnas y chips de filtro** (FEAT-003): NebulaColumnChooser y NebulaFilterChips. La persistencia la hace la aplicacion, no el componente.
+- **US-018 — Constructor de consultas** (FEAT-003): NebulaQueryBuilder con grupos Y/O anidados.
 
 ## Criterios de aceptacion
 
@@ -33,15 +33,21 @@ Convierte la tabla de la demo en NebulaTable genérica y añade paginación, bar
 
 ## Criterio de pruebas del hito
 
-- [ ] Directiva del usuario (prueba de multitesting simultaneo): en el QA Increment, todas las pruebas que puedan probarse en simultaneo se prueban en simultaneo. Con `qa.mode = costoso` (decision del usuario: ningun componente sin probar) `qa-run` orquesta los casos obligatorios uno por uno, asi que el paralelismo se exige dentro de cada ejecutor: Vitest con archivos en paralelo, Playwright con varios workers (accesibilidad y regresion visual en la misma tanda de navegador) y Stryker con concurrencia. Lo que comparte estado o depende de orden se serializa con motivo escrito. El reporte declara que corrio en paralelo, que en serie y por que, con tiempos.
+- [ ] Directiva del usuario (prueba de multitesting simultaneo): en el QA Increment, todas las pruebas que puedan probarse en simultaneo se prueban en simultaneo. Con `qa.mode = costoso` (decision del usuario: ningun componente sin probar) `qa-run` orquesta los casos obligatorios uno por uno, asi que el paralelismo se exige dentro de cada ejecutor: Vitest con archivos en paralelo (`fileParallelism`), Playwright con varios workers (accesibilidad y regresion visual en la misma tanda de navegador) y Stryker con concurrencia. Lo que comparte estado o depende de orden se serializa con motivo escrito. El reporte declara que corrio en paralelo, que en serie y por que, con tiempos.
+- [ ] Cobertura 80 % y mutacion 60 % sobre todo el codigo nuevo (los seis `.vue` incluidos; sin exencion de presentacion/UI), pruebas con happy-dom y @vue/test-utils.
 
 ## Fuera de alcance
 
-Escritura de derecha a izquierda (RTL), motor del generador, backend, autenticacion y logica de negocio (epic EPIC-001). Cualquier US de otro hito.
+Escritura de derecha a izquierda (RTL), motor del generador, backend, autenticacion y logica de negocio (epic EPIC-001). Adoptar los componentes en la demo y borrar su tabla (HITO-011, US-050). Virtualizacion de miles de filas (NebulaVirtualTable, otro hito). Renombrar componentes existentes (HITO-019). Cualquier US de otro hito.
 
-## Dependencias
+## Dependencias de hitos previos
 
-- US-015: US-066 y los requisitos comunes de US-051 a US-057; la tabla que hoy vive en la demo y que esta historia convierte en componente.
-- US-016: US-066 y los requisitos comunes de US-051 a US-057.
-- US-017: US-066 y los requisitos comunes de US-051 a US-057.
-- US-018: US-066 y los requisitos comunes de US-051 a US-057.
+Detener la implementacion si alguna no esta cerrada:
+- HITO-001 (US-066, US-067): existen `docs/catalog/checklist-validacion-componentes.md` y `docs/catalog/catalogo-subestados.md` y el checklist esta aprobado (AC-066.2). Comprobable: ambos archivos existen y el registro de aprobacion esta en el checklist.
+- HITO-002 (US-051, US-052, US-053, US-060, US-070): existen el mecanismo de densidad (`--density`), el diccionario inyectable de textos, la utilidad de cifras tabulares, el registro de iconos sobre `@lucide/vue` y el formato regional. Comprobable: `grep -rn "density" packages/tokens/css` devuelve el token y `npm test -w @nebula/ui` pasa sus pruebas.
+- HITO-003 (US-054, US-055, US-056, US-057): happy-dom y @vue/test-utils instalados (hoy `packages/ui/vitest.config.ts:9` usa `jsdom` y happy-dom no esta instalado), Histoire 1.0.0-beta.2, @playwright/test, @axe-core/playwright, Stryker apuntando tambien a `packages/ui/src/components/**`, medicion de peso por punto de entrada y workflow de CI para capturas. Comprobable: `grep -n "happy-dom" packages/ui/vitest.config.ts` y `stryker-config.json` incluye `components`.
+
+Dependencias por historia:
+- US-015: US-066 y requisitos comunes US-051 a US-057 (via los hitos anteriores); la tabla de la demo es referencia visual, no se mueve.
+- US-016, US-017, US-018: US-066 y requisitos comunes US-051 a US-057.
+- Internas: US-015 primero (NebulaTable define el modelo de columnas `TableColumn` que reutilizan NebulaColumnChooser y NebulaTableToolbar); US-016 antes de US-017 (el selector de densidad de la barra y los chips conviven en los flujos); US-018 al final (compone NModal existente).

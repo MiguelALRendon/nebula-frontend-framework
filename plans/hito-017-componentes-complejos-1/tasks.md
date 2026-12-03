@@ -1,7 +1,61 @@
 # Tareas — HITO-017 Componentes complejos I
 
-> Derivadas de plan.md.
+> Derivadas de plan.md. Una linea por paso.
 
-- [ ] 1. Gantt, agenda de recursos y organigrama (US-061)
-- [ ] 2. Editor de texto enriquecido y editor de flujos (US-062)
-- [ ] 3. QA Increment con pruebas simultaneas
+## Increment 1: Gantt, agenda de recursos y organigrama (US-061)
+
+- [ ] 1.1 Verificar precondiciones de HITO-001, HITO-002 y HITO-003 y detener si falta alguna (AC-061.5)
+- [ ] 1.2 Spike descartable de la puerta del Gantt con los criterios G1 a G5 sobre frappe-gantt 1.2.2 (AC-061.4)
+- [ ] 1.3 Redactar docs/adr/0023-biblioteca-del-gantt.md con la plantilla, status proposed, y esperar aprobacion (AC-061.4)
+- [ ] 1.4 Entradas multiples en vite.config.ts, exports y dependencies en package.json de packages/ui (AC-061.4)
+- [ ] 1.5 Crear NebulaGanttChart.vue con carga diferida de frappe-gantt, tipos y export (AC-061.1, AC-061.4)
+- [ ] 1.6 Dependencias, arrastre, teclado y validaciones del Gantt (AC-061.1)
+- [ ] 1.7 Rama B: Gantt propio con carga diferida, solo si el spike fallo algun criterio (AC-061.4)
+- [ ] 1.8 Crear NebulaResourceScheduler.vue con vistas dia y semana, teclado y validaciones (AC-061.2)
+- [ ] 1.9 Crear NebulaOrgChart.vue con arbol accesible, huerfanos, ciclos y varias raices (AC-061.3)
+- [ ] 1.10 Densidad y objetivo tactil de 24 px en los tres componentes (AC-061.5, AC-051.1, AC-051.2)
+- [ ] 1.11 Textos traducibles es y en de los tres componentes (AC-061.5, AC-052.1, AC-052.2)
+- [ ] 1.12 Cifras tabulares en Gantt y agenda; estados no aplican (AC-061.5, AC-053.1)
+- [ ] 1.13 Iconos Lucide con NIcon y etiquetas accesibles (AC-061.5, AC-060.1, AC-060.3)
+- [ ] 1.14 Formato regional en Gantt y agenda (AC-061.5, AC-070.1, AC-070.2)
+- [ ] 1.15 Accesibilidad automatica: foco, contraste, movimiento reducido y axe (AC-061.5, AC-055.2, AC-055.3)
+- [ ] 1.16 Revision manual con lector de pantalla, a cargo del usuario (AC-061.5, AC-055.1)
+- [ ] 1.17 Historias de Histoire y capturas de la matriz de 12 combinaciones (AC-061.5, AC-054.1 a AC-054.3)
+- [ ] 1.18 Presupuesto de peso por punto de entrada y aislamiento de frappe-gantt (AC-061.4, AC-057.1 a AC-057.4)
+- [ ] 1.19 Checklist US-066 y registro de validacion de los tres componentes (AC-061.5, AC-066.3)
+- [ ] 1.20 Escenarios Gherkin en tests/features/hito-017-us-061.feature con @cubre (AC-061.1 a AC-061.5)
+- [ ] 1.21 Pruebas unitarias de NebulaGanttChart con happy-dom, 80 % cobertura y 60 % mutacion (AC-061.1, AC-061.4)
+- [ ] 1.22 Pruebas unitarias de NebulaResourceScheduler, 80 % cobertura y 60 % mutacion (AC-061.2)
+- [ ] 1.23 Pruebas unitarias de NebulaOrgChart, 80 % cobertura y 60 % mutacion (AC-061.3)
+- [ ] 1.24 doc-check de docs/catalog/ui-components.md con las tres entradas (AC-061.5)
+
+## Increment 2: Editor de texto enriquecido y editor de flujos (US-062)
+
+- [ ] 2.1 Verificar precondiciones del increment 1 y del ADR 0023 y detener si falta alguna (AC-062.4)
+- [ ] 2.2 Redactar docs/adr/0024-tiptap-editor-de-texto-enriquecido.md, status proposed, y esperar aprobacion (AC-062.3)
+- [ ] 2.3 Redactar docs/adr/0025-vue-flow-editor-de-flujos.md, status proposed, y esperar aprobacion (AC-062.3)
+- [ ] 2.4 Entradas rich-text-editor y flow-editor, externals y dependencias de Tiptap y Vue Flow (AC-062.3)
+- [ ] 2.5 Crear NebulaRichTextEditor.vue con v-model HTML y carga diferida de Tiptap (AC-062.1, AC-062.3)
+- [ ] 2.6 Barra de herramientas accesible, enlace en linea y saneamiento de HTML (AC-062.1)
+- [ ] 2.7 Crear NebulaFlowEditor.vue con v-model de nodos y aristas y carga diferida de Vue Flow (AC-062.2, AC-062.3)
+- [ ] 2.8 Validacion de aristas y nodos y teclado del editor de flujos (AC-062.2)
+- [ ] 2.9 Densidad y objetivo tactil de 24 px en ambos editores (AC-062.4, AC-051.1, AC-051.2)
+- [ ] 2.10 Textos traducibles es y en de ambos editores (AC-062.4, AC-052.1, AC-052.2)
+- [ ] 2.11 Iconos Lucide nuevos en el registro y etiquetas accesibles (AC-062.4, AC-060.1, AC-060.3)
+- [ ] 2.12 Accesibilidad automatica de ambos editores: foco, contraste, movimiento reducido y axe (AC-062.4, AC-055.2, AC-055.3)
+- [ ] 2.13 Revision manual con lector de pantalla, a cargo del usuario (AC-062.4, AC-055.1)
+- [ ] 2.14 Historias de Histoire y capturas de la matriz de 12 combinaciones (AC-062.4, AC-054.1 a AC-054.3)
+- [ ] 2.15 Presupuesto de peso por punto de entrada y aislamiento de Tiptap y Vue Flow (AC-062.3, AC-057.1 a AC-057.4)
+- [ ] 2.16 Checklist US-066 y registro de validacion de NebulaRichTextEditor (AC-062.4, AC-066.3)
+- [ ] 2.17 Checklist US-066 y registro de validacion de NebulaFlowEditor (AC-062.4, AC-066.3)
+- [ ] 2.18 Escenarios Gherkin en tests/features/hito-017-us-062.feature con @cubre (AC-062.1 a AC-062.4)
+- [ ] 2.19 Pruebas unitarias de NebulaRichTextEditor, 80 % cobertura y 60 % mutacion (AC-062.1, AC-062.3)
+- [ ] 2.20 Pruebas unitarias de NebulaFlowEditor, 80 % cobertura y 60 % mutacion (AC-062.2, AC-062.3)
+- [ ] 2.21 doc-check de docs/catalog/ui-components.md con ambos editores (AC-062.4)
+
+## Increment 3 (ultimo): QA Increment
+
+- [ ] 3.1 Ejecutar bossdream-core:qa-increment con inventario, QA Manager, qa-run en modo costoso y Test Critic (AC-061.1 a AC-062.4)
+- [ ] 3.2 Pruebas de flujo con bossdream-core:flow-test-gen para los cuatro flujos multi-componente (AC-061.2, AC-061.4, AC-062.1, AC-062.2)
+- [ ] 3.3 Pruebas simultaneas dentro de cada ejecutor, serializando solo con motivo escrito (AC-061.1 a AC-062.4)
+- [ ] 3.4 Reporte de Desarrollo con la tabla paralelo / serial / motivo y tiempos (AC-061.1 a AC-062.4)

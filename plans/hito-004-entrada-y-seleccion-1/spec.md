@@ -4,7 +4,17 @@
 
 ## Problema
 
-Primera mitad de FEAT-001: elección única y grupos de casillas, deslizadores, entradas numéricas, con máscara, búsqueda y área de texto, y selectores de fecha, hora y periodo.
+Primera mitad de FEAT-001: el generador de interfaces del ERP necesita controles de captura listos para usar con la apariencia de Nébula: elección única y grupos de casillas, deslizadores, entradas numéricas, de importe y de porcentaje, con máscara y de contraseña, búsqueda y área de texto, y selectores de hora, fecha-hora, rango de fechas y mes. Hoy la librería solo ofrece `NCheckbox`, `NField`, `NSelect` y `NDatePicker`, que no cubren estos casos.
+
+## Dependencias de hitos previos
+
+HITO-001, HITO-002, HITO-003 — detener si no están cerrados. Precondiciones comprobables antes de empezar:
+
+- HITO-001 cerrado y checklist aprobado (AC-066.2): existe `docs/catalog/checklist-validacion-componentes.md` (supuesto — verificar: ruta fijada por la decisión común; si no existe o no está aprobado, detener).
+- HITO-002 cerrado: existen el diccionario inyectable de textos (US-052), los formatos regionales México/EE. UU./Canadá (US-070), el token `--density` y el mínimo táctil de 24 px (US-051), las cifras tabulares (US-053) y el registro de iconos Lucide (US-060). Comprobable con `grep -n "registerIcons" packages/ui/src/icons/index.ts` y revisando que el cierre de HITO-002 dejó tests verdes.
+- HITO-003 cerrado: `packages/ui/vitest.config.ts` usa `environment: 'happy-dom'` (hoy línea 9 dice `jsdom`), `happy-dom`, `@playwright/test`, `@axe-core/playwright` y Histoire 1.0.0-beta.2 instalados, `stryker-config.json` con `mutate` que incluye `packages/ui/src/components/**`, y el script de presupuesto de peso por punto de entrada. Comprobable con `grep -n "happy-dom" packages/ui/vitest.config.ts` y `grep -n "components" stryker-config.json`.
+
+Dependencias internas entre increments: ninguna entre US-001 a US-006 (cada una es independiente). US-006 reutiliza utilidades creadas dentro de este mismo hito para el calendario (increment 6) y US-003 comparte el composable numérico entre NebulaNumberInput, NebulaCurrencyInput y NebulaPercentInput (dentro del increment 3).
 
 ## Comportamiento esperado
 
@@ -43,16 +53,8 @@ Primera mitad de FEAT-001: elección única y grupos de casillas, deslizadores, 
 ## Criterio de pruebas del hito
 
 - [ ] Directiva del usuario (prueba de multitesting simultaneo): en el QA Increment, todas las pruebas que puedan probarse en simultaneo se prueban en simultaneo. Con `qa.mode = costoso` (decision del usuario: ningun componente sin probar) `qa-run` orquesta los casos obligatorios uno por uno, asi que el paralelismo se exige dentro de cada ejecutor: Vitest con archivos en paralelo, Playwright con varios workers (accesibilidad y regresion visual en la misma tanda de navegador) y Stryker con concurrencia. Lo que comparte estado o depende de orden se serializa con motivo escrito. El reporte declara que corrio en paralelo, que en serie y por que, con tiempos.
+- [ ] Cobertura 80 % y mutación 60 % sobre todo el código nuevo de este hito, presentación incluida, sin exención de presentación/UI (ADR 0012:15 y 21; decisión del usuario en `biblia/notas.md`).
 
 ## Fuera de alcance
 
-Escritura de derecha a izquierda (RTL), motor del generador, backend, autenticacion y logica de negocio (epic EPIC-001). Cualquier US de otro hito.
-
-## Dependencias
-
-- US-001: US-066 y los requisitos comunes de US-051 a US-057.
-- US-002: US-066 y los requisitos comunes de US-051 a US-057.
-- US-003: US-066 y los requisitos comunes de US-051 a US-057.
-- US-004: US-066 y los requisitos comunes de US-051 a US-057; US-070 (los formatos regionales que usa la máscara).
-- US-005: US-066 y los requisitos comunes de US-051 a US-057.
-- US-006: US-066 y los requisitos comunes de US-051 a US-057.
+Escritura de derecha a izquierda (RTL), motor del generador, backend, autenticacion y logica de negocio (epic EPIC-001). Cualquier US de otro hito. Renombrar o modificar los componentes existentes (`NCheckbox`, `NField`, `NSelect`, `NDatePicker`): se renombran en HITO-019 sin alias; este hito los usa con su nombre actual y no los edita.

@@ -1,36 +1,28 @@
 # Plan — HITO-001 Gobierno de diseño
 
-> Producto de `/bossdream-plan`. Referencia: `spec.md` (QUE), `design.md` (diseno). Agrupamiento: propuesta del planner confirmada por el usuario.
+> Producto de `/bossdream-plan`. Referencia: `spec.md` (QUE), `design.md` (diseno). Agrupamiento: propuesta del planner confirmada por el usuario. Reescrito tras revision adversarial 2026-12-02.
 
 ## Rama
-- Rama actual: main
-- Rama de trabajo: feature/sistema-diseno-nebula
-- Decision: main es intocable y no existe `dev`; el usuario eligio una sola rama de trabajo compartida por los 20 hitos, creada desde main si aun no existe
+- Rama de origen: main · rama actual y de trabajo: feature/sistema-diseno-nebula
+- Decision: main es intocable y no existe `dev`; una sola rama de trabajo compartida por los 20 hitos (`git branch -a` muestra `feature/sistema-diseno-nebula` y `main`)
 
 ## Commitear al finalizar
-- Commitear al finalizar: si
-- Al cerrar el hito con todo en verde se commitea en feature/sistema-diseno-nebula, sin push (decision del usuario: dejar rastro por hito)
+- Commitear al finalizar: si (sin push; decision del usuario en `notas.md:11`)
 
 ## Modulo
 - tipo: nuevo
-- nombre: gobierno-de-diseno
+- nombre: gobierno-de-diseno (documental: solo `docs/`, `DEMO-NOTES.md`, `tests/features`, `tests/steps`)
 
 ## Razon de ser
 
-Fija las reglas con las que se acepta cualquier componente: el gobierno por ADR de lo que DESIGN.md no cubre, el checklist obligatorio de validación (US-066) y el catálogo de sub-estados (US-067). Es la fundación de los 19 hitos siguientes: casi toda US de componente depende de US-066.
+Fija las reglas con las que se acepta cualquier componente: checklist obligatorio (US-066), catálogo de sub-estados (US-067) y gobierno por ADR (US-059). Es la fundación de los 19 hitos siguientes: casi toda US de componente depende de US-066.
 
 ## Decisiones del usuario aplicables a este plan
 
-- Pruebas: ningun componente sin probar. No hay exencion de presentacion/UI; cobertura 80 % y mutacion 60 % sobre todo el codigo nuevo o modificado.
-- Entorno de pruebas de componentes: happy-dom con @vue/test-utils (jsdom 31 exige Node >=22.22.2 y el repo usa 22.22.1; Stryker no soporta el modo navegador de Vitest). Playwright solo para capturas y accesibilidad.
-- Capturas de regresion visual: Playwright en navegador real; las referencias se generan solo en CI (Linux de GitHub).
-- Iconos: @lucide/vue (lucide-vue-next esta obsoleto en npm). AnimateIcons: solo punto de extension registerIcons, sin integracion oficial.
-- Histoire 1.0.0-beta.2 autorizada; minimos Node >=22.12 y Vue >=3.5.26.
-- qa.mode = costoso.
-
-## Justificacion
-
-El hito agrupa US cuyas dependencias declaradas ya estan cubiertas por hitos anteriores (orden por dependencias, no por prioridad). Alternativas de agrupamiento: ver `bossdream_projects/sistema-diseno-nebula/.bossdream-project/hitos.json`.
+- Fuente de 24 px y cuatro tonos: biblia US-051 AC-051.2 y AC-051.4 (`requerimientos.md:1198-1215`: los 44 px no se exigen), `entendimiento.md:97` y `biblia/notas.md:6`. ADR 0004 se cita solo por el mecanismo `--density` (superado en 44 px; lo reemplaza el ADR 0019 de HITO-001). ADR 0006 superado por ADR 0019.
+- Pruebas: ningun componente sin probar; cobertura 80 % y mutacion 60 % sobre codigo nuevo o modificado (`notas.md:7`). Este hito no crea codigo en `packages/`.
+- qa.mode = costoso (`bossdream.json`).
+- Commit por hito sin push (`notas.md:11`).
 
 ## Pruebas simultaneas (directiva del usuario)
 
@@ -38,97 +30,103 @@ Directiva del usuario (prueba de multitesting simultaneo): en el QA Increment, t
 
 ## Flujo (que / por que)
 
-Un increment por US (US-059, US-066, US-067) y un QA Increment final. Cada increment es entregable y verificable por separado.
+Orden: Increment 1 US-066, Increment 2 US-067, Increment 3 US-059, Increment 4 QA. US-059 va despues de US-066 porque la declara como dependencia (`requerimientos.md:1389`). Cada increment es entregable y verificable por separado. Los AC de puerta humana (P) quedan «pendientes de aprobacion»; el asistente nunca los marca cerrados.
 
 ## Clasificacion
 
-tipo: new   ·   complejidad: large
+tipo: new   ·   complejidad: medium (documental con una decision de gobierno que contradice documentos aceptados)
 
 ## Investigacion (research-log)
 | Pregunta | Tool/agente | Hallazgo | Como informo el plan |
 |---|---|---|---|
-| Que cubre el hito y que depende de que | Read biblia | US-059, US-066, US-067; dependencias en spec.md | Orden de increments |
-| Estado actual de la libreria | Read packages/ui/src/index.ts:7-31 | 22 componentes y 4 graficas exportados con prefijo N | Convencion de nombres y solapes (ver Impacto) |
-| Reglas vigentes de diseno | Read docs/adr/0004-0018 | ADR aceptados; los de cinco tonos y 44 px contradicen la biblia (entendimiento.md:146) | La biblia manda; correccion en HITO-001 |
+| Que contradice la biblia | Grep `cinco tonos`, `44 px` en docs/ y DESIGN.md | cinco tonos: `docs/constitution.md:36`, `DESIGN.md:101`, `docs/adr/0006-*.md`, `docs/adr/README.md:12`. 44 px: `DESIGN.md:53`, `docs/adr/0004-*.md:24,36`, `docs/adr/0010-*.md:23`. `docs/constitution.md` NO contiene 44 px | Inventario en design.md; ADR 0019 lo reemplaza, sin editar lo aceptado |
+| Hay convencion de .feature/steps | Read `cucumber.js:1`, ls tests/ | rutas `tests/features/**/*.feature` y `tests/steps/**/*.ts`; ambas carpetas vacias | Pasos 1.7, 2.9, 3.9 crean features con prefijo `hito-001-` |
+| Donde van los documentos | Read `docs/README.md:5-10`, ls docs/ | carpetas catalog, concepts, to-skills; un solo modo por archivo; no existen `docs/catalog/checklist-*` ni `catalogo-subestados` | Tabla de documentos en design.md |
+| Que criterios generales exige la biblia | Read `entendimiento.md:92-118` | densidad, 24 px, WCAG 2.2 AA, textos traducibles, cifras tabulares, definicion de terminado, cobertura/mutacion, presupuesto 60/10 kB | Criterios CL-02 a CL-18 del paso 1.2 |
+| Hay etapa e2e | Read `pipeline.json` | e2e deshabilitada; build, theme-check, gherkin, unit, bdd, mutation habilitadas | Seccion de pipeline por increment |
 
 ## Impacto cross-flow
 | Flujo afectado | Verificado con | ¿Choca? | Mitigacion |
 |---|---|---|---|
-| docs/adr/ y docs/constitution.md | Grep de «cinco tonos» y «44 px» en docs/ | Sí: ADR 0004/0006 y constitución contradicen la biblia (entendimiento.md:146) | ADR nuevo que reemplaza; no se edita lo aceptado sin aprobación |
-| DESIGN.md | CLAUDE.md: no se modifica para justificar implementación | Posible: enmienda A3 dice cinco tonos | Se documenta en DEMO-NOTES.md; no se edita DESIGN.md |
+| docs/adr/ y docs/constitution.md | Grep (ver research-log) | Si: cinco tonos y 44 px contradicen la biblia | ADR 0019 `proposed` con enmiendas pendientes; sin editar lo aceptado sin aprobacion (paso 3.3, 3.6) |
+| DESIGN.md:53,101,526 | CLAUDE.md: no se modifica para justificar implementacion | Si | Se documenta en DEMO-NOTES.md (paso 3.5); `git diff --name-only` no debe listar DESIGN.md (paso 3.10) |
+| Hitos 002 a 020 | `requerimientos.md:124,145,166...` | Dependen de US-066 | Los hitos posteriores citan el checklist y su aprobacion como precondicion |
 
 ## Deuda tecnica (informativa, NO bloqueante)
-| Ubicacion | Deuda | Impacto | Remediacion | Esfuerzo | ¿Se paga en este plan? |
-|---|---|---|---|---|---|
-| packages/ui/tests | Cobertura ≈13 % y mutacion ≈17 % (docs/ARCHITECTURE.md, ADR 0012) | Los umbrales no bloquean lo antiguo | HITO-003 y HITO-019 | alto | No, se cubre en HITO-003/019 |
+Ver docs/TECH_DEBT.md, filas con Hito = HITO-001 (el orquestador las completa).
 
 ## Decisiones (opcion elegida vs descartadas)
-| Decision | Elegida | Descartadas + por que | ADR |
-|---|---|---|---|
-| Dónde viven el checklist y el catálogo | docs/ como documentos Diátaxis referenciados desde docs/ARCHITECTURE.md | Dentro de DESIGN.md (descartado: CLAUDE.md prohíbe modificar DESIGN.md para justificar implementación); como JSON en packages/ (descartado: el checklist lo leen personas, no el runtime) | nuevo ADR |
-| Contradicción 5 tonos / 44 px de los ADR 0004-0006 y la constitución contra la biblia (4 tonos, 24 px) | Decision del usuario: cuatro tonos (biblia). Un ADR nuevo reemplaza (supersedes) el ADR 0006 y lo que fija 44 px; editar ADR existentes y constitución requiere aprobación explícita del usuario | Editar los ADR aceptados en sitio (descartado: reescribe historia de decisiones); ignorar la contradicción (descartado: entendimiento §12 la declara riesgo) | ADR nuevo |
+Ver `design.md`, tabla «Decisiones». ADR nuevo: 0019 (cuatro tonos y 24 px; reemplaza ADR 0006 y lo de 44 px en ADR 0004/0010).
 
 ## Increments
 
-### Increment 1: Gobierno de diseño por ADR (US-059) — cubre spec AC-059.1, AC-059.2, AC-059.3, AC-059.4
-- Justificacion / fuentes: US-059 en `bossdream_projects/sistema-diseno-nebula/biblia/requerimientos.md:1380`. Dependencias declaradas: US-066 (el checklist obligatorio que sustituye al ADR por componente). Se entrega como increment propio porque cada US tiene criterios de aceptacion verificables de forma independiente.
-- Pasos:
-  - [ ] 1.1 Redactar el entregable documental de US-059 en `docs/` segun Diataxis, enlazado desde `docs/ARCHITECTURE.md` — docs-rewrite · fuente: docs/README.md y biblia/requerimientos.md:1380; porque: el proyecto organiza su documentacion con Diataxis
-  - [ ] 1.2 Cumplir AC-059.1: Cada cambio de diseño que DESIGN.md no cubre se registra en un ADR. — fuente: biblia/requerimientos.md:1393; porque: criterio de aceptacion de US-059
-  - [ ] 1.3 Cumplir AC-059.2: Solo Gestión de proyecto autoriza la enmienda a DESIGN.md; sin su aprobación no se enmienda. — fuente: biblia/requerimientos.md:1394; porque: criterio de aceptacion de US-059
-  - [ ] 1.4 Cumplir AC-059.3: La implementación no modifica DESIGN.md para justificarse; las ambigüedades se anotan en DEMO-NOTES.md. — fuente: biblia/requerimientos.md:1395; porque: criterio de aceptacion de US-059
-  - [ ] 1.5 Cumplir AC-059.4: Un componente que DESIGN.md no define puede incluirse si cumple el checklist obligatorio, sin un ADR por componente. — fuente: biblia/requerimientos.md:1396; porque: criterio de aceptacion de US-059
-  - [ ] 1.6 Dejar el documento en estado «propuesto, pendiente de aprobacion de Gestion de proyecto»; la aprobacion es una puerta humana y no se marca sola — fuente: biblia/entendimiento.md §12 (criterios que dependen de documentos por aprobar); porque: el asistente elabora, el solicitante aprueba
-  - [ ] 1.7 pruebas unitarias — no aplica: el entregable es solo documental, sin codigo de logica; se comprueba con docs-rewrite --check
-  - [ ] 1.8 doc-check — revisar/actualizar docs del flujo con docs-rewrite
-- Conexiones: docs-rewrite (cada una citada en el paso correspondiente)
-- Pipeline del increment: `docs-rewrite --check` sin hallazgos
-- Criterio de aceptacion: todos los AC de US-059 verificables y verdes; sin colores, radios ni sombras quemados
-- Verificacion funcional: no aplica: entregable solo documental
-- Revision de planeacion: PENDIENTE (borrador generado desde la biblia: cada paso trae fuente y porque, pero no paso document-explorer ni revision adversarial)
+Pipeline comun (alinea con `pipeline.json`): `npm run typecheck` (build), theme-check, gherkin, `npm test -w @nebula/ui` (unit), `npx cucumber-js` (bdd), `npx stryker run stryker-config.json` (mutation). Como el hito no modifica `packages/`, unit y mutation corren como regresion sin cambios. La etapa e2e esta deshabilitada y no hay UI: no hay verificacion con Playwright en este hito.
 
-### Increment 2: Checklist obligatorio de validación (US-066) — cubre spec AC-066.1, AC-066.2, AC-066.3, AC-066.4, AC-066.5
-- Justificacion / fuentes: US-066 en `bossdream_projects/sistema-diseno-nebula/biblia/requerimientos.md:1532`. Dependencias declaradas: DESIGN.md, de donde el asistente de la sesión deriva los criterios. Se entrega como increment propio porque cada US tiene criterios de aceptacion verificables de forma independiente.
+### Increment 1: Checklist obligatorio de validación (US-066) — cubre AC-066.1, AC-066.2 (puerta), AC-066.3, AC-066.4, AC-066.5
+- Justificacion / fuentes: US-066 en `biblia/requerimientos.md:1532`; dependencia: `DESIGN.md` (`requerimientos.md:1541`). Va primero porque US-059 depende de ella.
 - Pasos:
-  - [ ] 2.1 Redactar el entregable documental de US-066 en `docs/` segun Diataxis, enlazado desde `docs/ARCHITECTURE.md` — docs-rewrite · fuente: docs/README.md y biblia/requerimientos.md:1532; porque: el proyecto organiza su documentacion con Diataxis
-  - [ ] 2.2 Cumplir AC-066.1: El asistente de la sesión elabora los criterios y el checklist a partir de DESIGN.md, con métricas generales. — fuente: biblia/requerimientos.md:1545; porque: criterio de aceptacion de US-066
-  - [ ] 2.3 Cumplir AC-066.2: Gestión de proyecto aprueba los criterios y el checklist antes de que se usen para aceptar componentes. — fuente: biblia/requerimientos.md:1546; porque: criterio de aceptacion de US-066
-  - [ ] 2.4 Cumplir AC-066.3: Un componente que no pasa el checklist no se acepta, y la exigencia no se negocia caso por caso. — fuente: biblia/requerimientos.md:1547; porque: criterio de aceptacion de US-066
-  - [ ] 2.5 Cumplir AC-066.4: Un componente que no está en DESIGN.md puede incluirse si cumple el checklist. — fuente: biblia/requerimientos.md:1548; porque: criterio de aceptacion de US-066
-  - [ ] 2.6 Cumplir AC-066.5: Las reglas de visibilidad de NebulaPagination y NebulaCounterBadge forman parte del checklist para la revisión de Gestión de proyecto. — fuente: biblia/requerimientos.md:1549; porque: criterio de aceptacion de US-066
-  - [ ] 2.7 Dejar el documento en estado «propuesto, pendiente de aprobacion de Gestion de proyecto»; la aprobacion es una puerta humana y no se marca sola — fuente: biblia/entendimiento.md §12 (criterios que dependen de documentos por aprobar); porque: el asistente elabora, el solicitante aprueba
-  - [ ] 2.8 pruebas unitarias — no aplica: el entregable es solo documental, sin codigo de logica; se comprueba con docs-rewrite --check
-  - [ ] 2.9 doc-check — revisar/actualizar docs del flujo con docs-rewrite
-- Conexiones: docs-rewrite (cada una citada en el paso correspondiente)
-- Pipeline del increment: `docs-rewrite --check` sin hallazgos
-- Criterio de aceptacion: todos los AC de US-066 verificables y verdes; sin colores, radios ni sombras quemados
-- Verificacion funcional: no aplica: entregable solo documental
-- Revision de planeacion: PENDIENTE (borrador generado desde la biblia: cada paso trae fuente y porque, pero no paso document-explorer ni revision adversarial)
+  - [ ] 1.1 Crear `docs/catalog/checklist-validacion-componentes.md` (modo Catalog) con encabezado `estado: propuesto, pendiente de aprobacion de Gestion de proyecto` y secciones: Alcance, Criterios (tabla), Reglas de visibilidad, Aplicacion no negociable, Registro de aprobacion. Columnas de la tabla: ID, criterio, metrica verificable, fuente (archivo:linea), como se comprueba. — fuente: `docs/README.md:5-10` (un modo por archivo) y `requerimientos.md:1537` («derivado de DESIGN.md con métricas generales»); porque: AC-066.1 exige criterios con metricas y el proyecto organiza docs con Diataxis. Verificacion: `test -f` del archivo y `grep -c '^| CL-' ` >= 18 (se completa en 1.2)
+  - [ ] 1.2 Rellenar la tabla con los criterios CL-01 a CL-18, cada uno con metrica y fuente: CL-01 estilos solo con variables de `@nebula/tokens`, 0 colores/radios/sombras literales, comprobacion `theme-check` (fuente `DESIGN.md:468` §15.3, CLAUDE.md Stack); CL-02 densidad comoda por defecto y compacta con `--density` (fuente AC-051.1, `requerimientos.md:1211`; mecanismo ADR 0004, superado en 44 px por ADR 0019); CL-03 objetivo tactil >= 24x24 px CSS salvo excepcion WCAG 2.5.8; 44 px no es requisito (AC-051.2 y AC-051.4, `requerimientos.md:1212,1214`); CL-04 contraste texto >= 4.5:1 y controles/iconos >= 3:1 (AC-055.2, `requerimientos.md:1302`); CL-05 foco visible y teclado completo (AC-055.3, `requerimientos.md:1303`; `DESIGN.md:423-433` §13); CL-06 estado con icono + texto + color, nunca solo color (`DESIGN.md:346-352` §10.3); CL-07 `prefers-reduced-motion` respetado (`DESIGN.md:248` §8.5); CL-08 control solo-icono con etiqueta accesible (`DESIGN.md:423-433`); CL-09 textos propios de la libreria desde diccionario inyectable es/en (AC-052.1, `requerimientos.md:1235`); CL-10 importes/cantidades/porcentajes con `font-variant-numeric: tabular-nums` y a la derecha en tablas (AC-053.1, `requerimientos.md:1257`); CL-11 estados de negocio por sub-estado del catalogo y uno de cuatro tonos (AC-053.2, `requerimientos.md:1258`); CL-12 version clara y oscura (`DESIGN.md:104` §3.5; `entendimiento.md:105` definicion de terminado); CL-13 comportamiento movil (`DESIGN.md:409` §12); CL-14 estados reposo, hover, presionado, foco, deshabilitado y, si aplica, carga; sin depender solo de hover (`DESIGN.md:423-433`); CL-15 cobertura >= 80 % y mutacion >= 60 % sobre lo nuevo o modificado (ADR 0012:21); CL-16 presupuesto por punto de entrada <= 60 kB JS y <= 10 kB CSS gzip, ampliable a 100/15 kB con justificacion (AC-057.2 y AC-057.3, `requerimientos.md:1348-1349`); CL-17 documentacion en Histoire con matriz de capturas claro/oscuro x comodo/compacto x movimiento reducido (AC-054.1 y AC-054.3, `requerimientos.md:1280,1282`); CL-18 componente agnostico del dominio, solo props, slots y servicios, nombre con prefijo `Nebula` (nombres `entendimiento.md:96`; agnosticismo `entendimiento.md:109`). Verificacion: `grep -c '^| CL-' docs/catalog/checklist-validacion-componentes.md` devuelve 18 y ninguna fila tiene la columna fuente vacia. — fuente: las citadas en cada criterio; porque: AC-066.1 pide criterios derivados de DESIGN.md con metricas generales y la biblia fija los umbrales. Los umbrales de CL-04, CL-15 y CL-16 se toman tal cual de la biblia y ADR 0012; no se inventan otros (ver pregunta abierta 7)
+  - [ ] 1.3 Escribir la seccion «Reglas de visibilidad» con dos criterios adicionales CL-19 (NebulaPagination) y CL-20 (NebulaCounterBadge). CL-19: con menos de 5 filas totales (tamano minimo de pagina, AC-016.1) se ocultan los controles de pagina y el selector de tamano y se mantiene visible el texto de total; con 5 o mas se muestran. CL-20: valor 0 no pinta la burbuja pero el control conserva su etiqueta accesible con «0»; 1 a 99 muestra el numero; mayor que 99 muestra «99+» (AC-032.2). Marcar ambos «supuesto — verificar: propuesta del asistente pendiente de revision de Gestion de proyecto». — fuente: `requerimientos.md:451-452` (AC-016.1 y AC-016.2), `requerimientos.md:794-795` (AC-032.2 y AC-032.3), `requerimientos.md:1549` (AC-066.5), `entendimiento.md:95`; porque: la biblia delega la regla al asistente «con el criterio de buenas practicas de codigo y accesibilidad» y exige que Gestion de proyecto la revise dentro del checklist. Verificacion: `grep -n 'CL-19\|CL-20' docs/catalog/checklist-validacion-componentes.md` muestra ambas filas con la marca «supuesto — verificar»
+  - [ ] 1.4 Escribir la seccion «Aplicacion no negociable» con: (a) regla «un componente que incumple un solo criterio CL no se acepta; no hay excepciones por caso ni por prioridad» (AC-066.3); (b) regla «un componente ausente de DESIGN.md se incluye si cumple todos los CL; no requiere ADR por componente» (AC-066.4); (c) donde se registra el resultado: `docs/catalog/registro-validacion/<componente>.md`; (d) que cambiar un criterio del checklist exige un ADR aprobado (AC-059.1). Crear `docs/catalog/registro-validacion/_plantilla.md` con campos: componente, hito, fecha, resultado por criterio CL-xx (cumple / no cumple / no aplica con motivo), evidencia (comando o captura) y veredicto. — fuente: `entendimiento.md:94` («no se discute caso por caso», «un componente ausente de DESIGN.md puede incluirse si cumple el checklist»); porque: AC-066.3 y AC-066.4. Verificacion: `grep -n 'no se acepta' docs/catalog/checklist-validacion-componentes.md` y `test -f docs/catalog/registro-validacion/_plantilla.md`
+  - [ ] 1.5 Escribir la seccion «Registro de aprobacion» con la tabla: aprobado por, fecha, version aprobada, estado. Dejarla con `estado: propuesto, pendiente de aprobacion de Gestion de proyecto`, sin nombre ni fecha. Anadir la precondicion para hitos posteriores: «supuesto — verificar: HITO-001 cerrado y checklist aprobado (AC-066.2); si no, detener». — fuente: `entendimiento.md:145` y AC-066.2 (`requerimientos.md:1546`); porque: sin aprobacion el checklist no puede usarse para aceptar componentes y la aprobacion es una puerta humana, no automatizable. Verificacion: `grep -n 'pendiente de aprobacion' docs/catalog/checklist-validacion-componentes.md`
+  - [ ] 1.6 Enlazar el checklist y la plantilla desde `docs/ARCHITECTURE.md` en la seccion «## Decisiones» (linea 49) con una linea nueva. — fuente: `docs/ARCHITECTURE.md:49-51`; porque: el documento es el mapa del sistema (CLAUDE.md, Contexto) y el checklist debe ser descubrible. Verificacion: `grep -n 'checklist-validacion-componentes' docs/ARCHITECTURE.md`
+  - [ ] 1.7 Crear `tests/features/hito-001-us-066.feature` (idioma es) con escenarios, cada uno con etiqueta `@cubre AC-066.x`: (1) el checklist existe y declara estado propuesto (AC-066.2); (2) la tabla tiene criterios CL-01 a CL-20 y toda fila trae fuente (AC-066.1); (3) CL-19 y CL-20 estan presentes y marcados como supuesto (AC-066.5); (4) el documento declara que el incumplimiento no se negocia y que un componente fuera de DESIGN.md puede incluirse (AC-066.3, AC-066.4). Crear `tests/steps/hito-001-us-066.steps.ts` con steps que leen el archivo con `node:fs` y comprueban con `node:assert`; sin comentarios. — fuente: `cucumber.js:1`, skill `bossdream-core:gherkin-gen`; porque: pipeline `gherkin` y `bdd` son hard y el hito necesita prueba ejecutable de su estructura. Supuesto — verificar: que `gherkin-check` acepte features cuyo objeto es un documento (si lo rechaza, se registra y se pregunta al usuario). Verificacion: `npx cucumber-js tests/features/hito-001-us-066.feature` en verde
+  - [ ] 1.8 Cierre del increment: ejecutar el pipeline comun y `docs-rewrite --check` (skill `bossdream-core:docs-rewrite`, modo read-only) sin hallazgos en los archivos nuevos; comprobar enlaces con `for f in docs/catalog/checklist-validacion-componentes.md docs/ARCHITECTURE.md; do grep -o '](\([^)#]*\.md\)' "$f" | sed 's/](//' | while read l; do test -f "$(dirname "$f")/$l" || echo "ROTO $f $l"; done; done` (sin salida). — fuente: `pipeline.json`, `completion.json`; porque: «Done» = gates en verde con evidencia
+- Conexiones: `bossdream-core:docs-rewrite`, `bossdream-core:gherkin-gen`
+- Pipeline del increment: el comun; `docs-rewrite --check` sin hallazgos; `npx cucumber-js tests/features/hito-001-us-066.feature` en verde
+- Criterio de aceptacion: AC-066.1, .3, .4, .5 verificables y verdes; AC-066.2 registrado «pendiente de puerta humana»
+- Verificacion funcional (sin UI): escenarios observables: (a) `grep -c '^| CL-'` = 20; (b) abrir el documento y ver el estado `propuesto` sin firma; (c) `test -f` de la plantilla; (d) enlace desde ARCHITECTURE.md resoluble
+- Revision de planeacion: PENDIENTE (reescrito tras revision adversarial 2026-12-02; falta segunda pasada independiente)
 
-### Increment 3: Catálogo de sub-estados (US-067) — cubre spec AC-067.1, AC-067.2, AC-067.3
-- Justificacion / fuentes: US-067 en `bossdream_projects/sistema-diseno-nebula/biblia/requerimientos.md:1555`. Dependencias declaradas: Ninguna de otras historias. Se entrega como increment propio porque cada US tiene criterios de aceptacion verificables de forma independiente.
+### Increment 2: Catálogo de sub-estados (US-067) — cubre AC-067.1, AC-067.2 (puerta), AC-067.3
+- Justificacion / fuentes: US-067 en `biblia/requerimientos.md:1555`; sin dependencias (`requerimientos.md:1563`). La consumen US-053 y los componentes de estado (HITO-002, HITO-012).
 - Pasos:
-  - [ ] 3.1 Redactar el entregable documental de US-067 en `docs/` segun Diataxis, enlazado desde `docs/ARCHITECTURE.md` — docs-rewrite · fuente: docs/README.md y biblia/requerimientos.md:1555; porque: el proyecto organiza su documentacion con Diataxis
-  - [ ] 3.2 Cumplir AC-067.1: El asistente de la sesión elabora el catálogo completo de sub-estados. — fuente: biblia/requerimientos.md:1568; porque: criterio de aceptacion de US-067
-  - [ ] 3.3 Cumplir AC-067.2: Gestión de proyecto aprueba el catálogo de sub-estados. — fuente: biblia/requerimientos.md:1569; porque: criterio de aceptacion de US-067
-  - [ ] 3.4 Cumplir AC-067.3: Cada sub-estado del catálogo se asigna a uno de los cuatro tonos; por ejemplo, borrador es información y cancelado es error. — fuente: biblia/requerimientos.md:1570; porque: criterio de aceptacion de US-067
-  - [ ] 3.5 Dejar el documento en estado «propuesto, pendiente de aprobacion de Gestion de proyecto»; la aprobacion es una puerta humana y no se marca sola — fuente: biblia/entendimiento.md §12 (criterios que dependen de documentos por aprobar); porque: el asistente elabora, el solicitante aprueba
-  - [ ] 3.6 pruebas unitarias — no aplica: el entregable es solo documental, sin codigo de logica; se comprueba con docs-rewrite --check
-  - [ ] 3.7 doc-check — revisar/actualizar docs del flujo con docs-rewrite
-- Conexiones: docs-rewrite (cada una citada en el paso correspondiente)
-- Pipeline del increment: `docs-rewrite --check` sin hallazgos
-- Criterio de aceptacion: todos los AC de US-067 verificables y verdes; sin colores, radios ni sombras quemados
-- Verificacion funcional: no aplica: entregable solo documental
-- Revision de planeacion: PENDIENTE (borrador generado desde la biblia: cada paso trae fuente y porque, pero no paso document-explorer ni revision adversarial)
+  - [ ] 2.1 Crear `docs/catalog/catalogo-subestados.md` (Catalog) con estado `propuesto, pendiente de aprobacion de Gestion de proyecto` y una tabla por tono con columnas: sub-estado (id estable), tono (uno de exito, informacion, advertencia, error), icono Lucide (nombre), texto es, texto en. Nota: el icono es `supuesto — verificar` contra `@lucide/vue` cuando HITO-002 lo instale (`notas.md:8`). — fuente: `requerimientos.md:1560-1562` (la US exige tono, icono y texto) y `entendimiento.md:97`; porque: sin icono y texto el catalogo incumpliria la finalidad de la US (el plan anterior solo cubria el tono). Verificacion: `test -f docs/catalog/catalogo-subestados.md`
+  - [ ] 2.2 Rellenar el tono **informacion** con: borrador (file-pen-line, Borrador / Draft), pendiente (clock, Pendiente / Pending), en-revision (eye, En revision / In review), enviado (send, Enviado / Sent), en-proceso (loader, En proceso / In progress), programado (calendar-clock, Programado / Scheduled), archivado (archive, Archivado / Archived), inactivo (circle-dashed, Inactivo / Inactive). Archivado e inactivo: `supuesto — verificar` (pregunta abierta 1). — fuente: AC-067.3 («borrador es informacion», `requerimientos.md:1570`), `entendimiento.md:97`; porque: el ejemplo oficial fija borrador en informacion y el resto sigue la misma logica de estado no concluyente. Verificacion: `grep -c 'informacion' ` de la tabla >= 8
+  - [ ] 2.3 Rellenar el tono **exito** con: aprobado (circle-check, Aprobado / Approved), pagado (badge-check, Pagado / Paid), completado (check-check, Completado / Completed), activo (circle-check-big, Activo / Active), entregado (package-check, Entregado / Delivered), conciliado (git-compare, Conciliado / Reconciled). — fuente: `entendimiento.md:97` («una orden pagada puede mapearse a exito con icono y la palabra Pagada»); porque: AC-067.1 exige catalogo completo, y «pagado» es el ejemplo de la biblia. Verificacion: las seis filas existen
+  - [ ] 2.4 Rellenar el tono **advertencia** con: por-vencer (clock-alert, Por vencer / Due soon), parcial (circle-dot-dashed, Parcial / Partial), en-espera (pause, En espera / On hold), suspendido (circle-pause, Suspendido / Suspended), con-observaciones (triangle-alert, Con observaciones / With remarks). — fuente: `DESIGN.md:90-102` §3.4 (tono de advertencia), AC-053.2 (`requerimientos.md:1258`); porque: estados que requieren atencion sin ser fallo. Verificacion: las cinco filas existen
+  - [ ] 2.5 Rellenar el tono **error** con: cancelado (circle-x, Cancelado / Cancelled), rechazado (ban, Rechazado / Rejected), vencido (octagon-alert, Vencido / Overdue), fallido (circle-x, Fallido / Failed), anulado (file-x, Anulado / Voided), bloqueado (lock, Bloqueado / Blocked). Marcar `vencido` como `supuesto — verificar` (pregunta abierta 2). — fuente: AC-067.3 («cancelado es error», `requerimientos.md:1570`); porque: el ejemplo oficial fija cancelado en error. Verificacion: las seis filas existen
+  - [ ] 2.6 Escribir la seccion «Reglas de uso»: (a) todo estado de negocio se asigna a un sub-estado y este a uno de los cuatro tonos, sin tono neutro ni color nuevo (AC-053.2, AC-053.3); (b) icono y texto son obligatorios ademas del color (`DESIGN.md:346-352`); (c) un sub-estado fuera del catalogo se agrega solo con aprobacion de Gestion de proyecto (modificacion del catalogo, AC-067.2); (d) cada aplicacion mapea su estado de dominio a un sub-estado, y la libreria no conoce modelos de negocio (`entendimiento.md`, `entendimiento.md:109`). — fuente: AC-053.2/.3 en `requerimientos.md:1258-1259`; porque: AC-067.3 pide asignacion a un solo tono y la biblia prohibe colores nuevos. Verificacion: `grep -n 'neutro' docs/catalog/catalogo-subestados.md` solo aparece en la frase que lo excluye
+  - [ ] 2.7 Escribir la seccion «Registro de aprobacion» (aprobado por, fecha, version, estado) en estado `propuesto, pendiente de aprobacion de Gestion de proyecto`, sin firma. — fuente: AC-067.2 (`requerimientos.md:1569`), `entendimiento.md:145`; porque: la aprobacion es de Gestion de proyecto y no se marca sola. Verificacion: `grep -n 'pendiente de aprobacion' docs/catalog/catalogo-subestados.md`
+  - [ ] 2.8 Enlazar el catalogo desde `docs/ARCHITECTURE.md` (seccion «Decisiones») y desde el checklist (criterio CL-11). — fuente: `docs/ARCHITECTURE.md:49-51`; porque: descubribilidad y trazabilidad CL-11 → catalogo. Verificacion: `grep -n 'catalogo-subestados' docs/ARCHITECTURE.md docs/catalog/checklist-validacion-componentes.md`
+  - [ ] 2.9 Crear `tests/features/hito-001-us-067.feature` y `tests/steps/hito-001-us-067.steps.ts` con escenarios etiquetados `@cubre`: (1) cada fila trae tono en {exito, informacion, advertencia, error} (AC-067.3); (2) `borrador` esta en informacion y `cancelado` en error (AC-067.3); (3) cada fila trae icono, texto es y texto en no vacios (AC-067.1); (4) el estado es propuesto y no hay firma (AC-067.2). — fuente: `cucumber.js:1`; porque: pipeline `bdd` hard. Verificacion: `npx cucumber-js tests/features/hito-001-us-067.feature` en verde
+  - [ ] 2.10 Cierre del increment: pipeline comun, `docs-rewrite --check` sin hallazgos y comprobacion de enlaces como en 1.8 sobre `docs/catalog/catalogo-subestados.md`. — fuente: `completion.json`; porque: «Done» con evidencia
+- Conexiones: `bossdream-core:docs-rewrite`, `bossdream-core:gherkin-gen`
+- Pipeline del increment: el comun; cucumber del feature en verde
+- Criterio de aceptacion: AC-067.1 y AC-067.3 verificables y verdes; AC-067.2 pendiente de puerta humana
+- Verificacion funcional (sin UI): (a) 25 filas (8+6+5+6) con tono valido; (b) borrador=informacion y cancelado=error; (c) ninguna fila con icono o texto vacio; (d) estado `propuesto` sin firma
+- Revision de planeacion: PENDIENTE (reescrito tras revision adversarial 2026-12-02; falta segunda pasada independiente)
 
-### Increment 4 (ultimo): QA Increment - cubre spec AC-059.1, AC-059.2, AC-059.3, AC-059.4, AC-066.1, AC-066.2, AC-066.3, AC-066.4, AC-066.5, AC-067.1, AC-067.2, AC-067.3
+### Increment 3: Gobierno de diseño por ADR (US-059) — cubre AC-059.1, AC-059.2 (puerta en la parte de aprobacion), AC-059.3, AC-059.4
+- Justificacion / fuentes: US-059 en `biblia/requerimientos.md:1380`; depende de US-066 (`requerimientos.md:1389`), ya entregada en el increment 1.
+- Pasos:
+  - [ ] 3.1 Crear `docs/concepts/gobierno-de-diseno-por-adr.md` (Concept): por que todo cambio de diseno que DESIGN.md no cubre pasa por ADR; por que lo autoriza solo Gestion de proyecto; por que un componente que DESIGN.md no define se valida con el checklist y no con un ADR por componente (enlace a `docs/catalog/checklist-validacion-componentes.md`); cita las enmiendas A1 a A6 como precedente (`entendimiento.md:93`; `DESIGN.md:518-535`). — fuente: `docs/constitution.md:21`, `entendimiento.md:93-94`, ADR 0001; porque: AC-059.1, AC-059.2 y AC-059.4 piden la regla escrita y su razon. Verificacion: `test -f` y `grep -n 'checklist-validacion' docs/concepts/gobierno-de-diseno-por-adr.md`
+  - [ ] 3.2 Crear `docs/to-skills/proponer-cambio-de-diseno-con-adr.md` (To-skill): procedimiento numerado: (1) detectar que DESIGN.md no cubre la necesidad; (2) redactar `docs/adr/00NN-<titulo>.md` con la plantilla `docs/adr/0000-template.md` con `status: proposed`; (3) pedir aprobacion a Gestion de proyecto; (4) solo tras aprobar, enmendar DESIGN.md y anotar la fila en «Historial de enmiendas» (`DESIGN.md:518-526`); (5) mientras tanto, la implementacion no modifica DESIGN.md y las ambiguedades se anotan en `DEMO-NOTES.md`; (6) si el componente solo carece de definicion en DESIGN.md, aplicar el checklist y no abrir ADR. — fuente: `docs/adr/0000-template.md`, `docs/constitution.md:21`, `entendimiento.md:93`; porque: AC-059.1, .2, .3 y .4 como procedimiento ejecutable. Verificacion: `grep -n 'DEMO-NOTES.md' docs/to-skills/proponer-cambio-de-diseno-con-adr.md`
+  - [ ] 3.3 Redactar `docs/adr/0019-cuatro-tonos-y-objetivo-tactil-24px.md` con la plantilla `docs/adr/0000-template.md` (`adr-new` no es invocable por el modelo), `status: proposed`, `deciders: []`. Contenido: contexto (contradiccion, tabla de textos afectados de `design.md`), decision (cuatro tonos exito, informacion, advertencia, error; objetivo tactil minimo 24x24 px CSS, los 44 px no se exigen), reemplaza al ADR 0006 completo y solo lo de 44 px de los ADR 0004 (lineas 24 y 36) y 0010 (linea 23); el mecanismo `--density` del ADR 0004 sigue vigente. Fuentes en el ADR: `requerimientos.md:1198-1215`, `notas.md:6`. — fuente: las citadas; porque: AC-059.1 (es el primer cambio de diseno registrado) y decision del usuario del 2026-12-02. Verificacion: `grep -n 'supersedes\|status: proposed' docs/adr/0019-*.md`
+  - [ ] 3.4 Anadir la fila 0019 con estado `proposed` al indice `docs/adr/README.md` (junto a la fila de 0006, linea 12). No cambiar el estado de 0006 (accepted) hasta que se apruebe 0019. — fuente: `docs/adr/README.md:12`; porque: AC-059.1 (el ADR queda registrado) sin reescribir historia de decisiones. Verificacion: `grep -n '0019' docs/adr/README.md`
+  - [ ] 3.5 Anotar en `DEMO-NOTES.md` una entrada «Ambiguedad: cinco tonos y 44 px en DESIGN.md:53,101 contra la biblia; ver ADR 0019 (proposed)». No tocar `DESIGN.md`. — fuente: `CLAUDE.md` (Contexto: las ambiguedades se documentan en DEMO-NOTES.md), `requerimientos.md:1395`; porque: AC-059.3. Verificacion: `grep -n '0019' DEMO-NOTES.md` y `git diff --name-only | grep -x DESIGN.md` sin salida
+  - [ ] 3.6 En el ADR 0019 anadir la seccion «Enmiendas pendientes de aprobacion» con la lista exacta de lo que se editaria SOLO tras aprobar: `DESIGN.md:53` y `:101` y una fila nueva en `DESIGN.md:526`; `docs/constitution.md:36`; `docs/adr/0006` (estado superseded) y `docs/adr/README.md:12`; `docs/adr/0004` lineas 24 y 36; `docs/adr/0010` linea 23. Cada linea marcada «no ejecutada». Anotar que editar ADR aceptados y constitucion requiere aprobacion explicita del usuario. — fuente: `design.md` (inventario), `notas.md:6`; porque: AC-059.2: sin aprobacion no se enmienda. Verificacion: `git diff --name-only` no lista `DESIGN.md`, `docs/constitution.md`, `docs/adr/0004*`, `docs/adr/0006*` ni `docs/adr/0010*`
+  - [ ] 3.7 Escribir en el concepto (3.1) y en el checklist (1.4) la regla AC-059.4 con un ejemplo: un componente que DESIGN.md no define (p. ej. NebulaCommandPalette fuera de §9.2, ya cubierto por ADR 0018) se acepta con el registro `docs/catalog/registro-validacion/<componente>.md` y sin ADR propio. — fuente: `entendimiento.md:94`, `requerimientos.md:1396`; porque: evita un ADR por componente. Verificacion: `grep -n 'sin ADR\|sin un ADR' docs/concepts/gobierno-de-diseno-por-adr.md`
+  - [ ] 3.8 Escribir en el ADR 0019 la seccion «Registro de aprobacion» (aprobado por, fecha, estado) con `estado: propuesto, pendiente de aprobacion de Gestion de proyecto`. La parte P de AC-059.2 queda pendiente. — fuente: AC-059.2 (`requerimientos.md:1394`), `entendimiento.md:145`; porque: la aprobacion es humana. Verificacion: `grep -n 'pendiente de aprobacion' docs/adr/0019-*.md`
+  - [ ] 3.9 Crear `tests/features/hito-001-us-059.feature` y `tests/steps/hito-001-us-059.steps.ts` con escenarios `@cubre`: (1) el ADR 0019 existe con `status: proposed` (AC-059.1); (2) el procedimiento exige aprobacion antes de enmendar DESIGN.md (AC-059.2); (3) DEMO-NOTES.md menciona 0019 y `git diff --quiet HEAD -- DESIGN.md` devuelve 0, es decir DESIGN.md no cambio (AC-059.3); (4) el concepto declara que un componente fuera de DESIGN.md se acepta con el checklist sin ADR (AC-059.4). — fuente: `cucumber.js:1`; porque: pipeline `bdd` hard. Verificacion: `npx cucumber-js tests/features/hito-001-us-059.feature` en verde
+  - [ ] 3.10 Cierre del increment: pipeline comun, `docs-rewrite --check` sin hallazgos, comprobacion de enlaces como en 1.8 sobre los 4 archivos nuevos de este increment y `git diff --name-only | grep -x DESIGN.md` sin salida. — fuente: `completion.json`; porque: «Done» con evidencia
+- Conexiones: `bossdream-core:docs-rewrite`, `bossdream-core:gherkin-gen`
+- Pipeline del increment: el comun; cucumber del feature en verde
+- Criterio de aceptacion: AC-059.1, .3, .4 y la parte E de AC-059.2 verdes; la aprobacion del ADR 0019 pendiente de puerta humana
+- Verificacion funcional (sin UI): (a) ADR 0019 `proposed` presente en el indice; (b) `DESIGN.md` sin diferencias; (c) entrada en DEMO-NOTES.md; (d) el procedimiento enlaza checklist y plantilla de ADR
+- Revision de planeacion: PENDIENTE (reescrito tras revision adversarial 2026-12-02; falta segunda pasada independiente)
+
+### Increment 4 (ultimo): QA Increment — cubre AC-066.1, AC-066.3, AC-066.4, AC-066.5, AC-067.1, AC-067.3, AC-059.1, AC-059.3, AC-059.4 y registra AC-066.2, AC-067.2, AC-059.2 como pendientes de puerta humana
 - Justificacion / fuentes: ultimo increment obligatorio de `/bossdream-plan`; QA profundo en `bossdream.json > qa.mode` = costoso.
 - Pasos:
-  - [ ] 4.1 ejecutar el skill `/qa-increment` (lo invoca el agente en `/bossdream-implement`, no el usuario): inventario de pruebas, QA Manager, `qa-run` en el modo de `bossdream.json > qa.mode`, Test Critic, re-verificacion — fuente: skills/qa-increment; porque: cierre de calidad del hito
-  - [ ] 4.2 PRUEBAS SIMULTANEAS OBLIGATORIAS: el Test Inventory marca por caso si es paralelizable (sin estado compartido ni orden). se ejecutan en simultaneo, dentro de cada ejecutor (Vitest, Playwright, Stryker), todas las pruebas paralelizables: unitarias, Gherkin, accesibilidad, regresion visual y mutacion por archivo independiente; `qa-run` en modo costoso sigue recorriendo los casos obligatorios uno por uno y ninguno se omite. Solo se serializa con justificacion escrita — fuente: instruccion del usuario en `/bossdream-plan`; porque: se esta probando la capacidad de multitesting simultaneo
-  - [ ] 4.3 el Reporte de Desarrollo incluye la tabla «paralelo / serial / motivo» con tiempos de cada tanda — fuente: misma instruccion; porque: es la evidencia de que el multitesting funciono
+  - [ ] 4.1 Ejecutar la skill `bossdream-core:qa-increment` (la invoca el agente en `/bossdream-implement`, no el usuario): inventario de pruebas, QA Manager, `bossdream-core:qa-run` en modo costoso (recorre los casos obligatorios uno por uno), Test Critic, re-verificacion. — fuente: `bossdream.json` (qa.mode), skill `bossdream-core:qa-increment`; porque: cierre de calidad del hito
+  - [ ] 4.2 PRUEBAS SIMULTANEAS OBLIGATORIAS: el Test Inventory marca por caso si es paralelizable. Casos reales de este hito documental: (paralelo) los 3 `.feature` con `npx cucumber-js --parallel 3`; la comprobacion de enlaces de los 6 documentos y del indice; la suite de regresion `npm test -w @nebula/ui` con archivos de Vitest en paralelo (`fileParallelism`); `npm run typecheck`. (serial, con motivo) `npx stryker run stryker-config.json`: no hay codigo nuevo en `packages/`, corre una vez como regresion y se serializa porque su configuracion de mutantes depende de la corrida unit previa; `docs-rewrite --check` al final porque lee el estado final de `docs/`; el cierre del `git diff --name-only` porque depende de que ningun paso anterior termine escribiendo. No hay casos de Playwright, accesibilidad ni regresion visual (no hay UI): se declara «no aplica: sin componentes» en el reporte. — fuente: instruccion del usuario en `/bossdream-plan`; porque: se esta probando la capacidad de multitesting simultaneo y ninguna prueba paralelizable se corre en serie sin motivo
+  - [ ] 4.3 El Reporte de Desarrollo incluye la tabla «paralelo / serial / motivo» con tiempos de cada tanda y con el resultado de cada comando. — fuente: misma instruccion; porque: es la evidencia de que el multitesting funciono
+  - [ ] 4.4 Flujos multi-componente: no aplica; el hito no tiene flujos (se omite `bossdream-core:flow-test-gen`, declarado en el reporte). — fuente: spec.md, naturaleza del hito; porque: no hay transiciones de estado que cubrir
+  - [ ] 4.5 Cierre: verificar que el `git diff --name-only` solo lista rutas de `docs/`, `DEMO-NOTES.md`, `tests/features`, `tests/steps` y `plans/`; presentar a Gestion de proyecto los tres documentos y el ADR 0019 como «propuesto, pendiente de aprobacion»; commitear en `feature/sistema-diseno-nebula` sin push. Las aprobaciones se registran despues, en las secciones «Registro de aprobacion», por Gestion de proyecto. — fuente: `notas.md:11`, `completion.json`; porque: Done = propuesto y verificable; la aprobacion es una puerta humana
 - Conexiones: `qa-increment`, `qa-run`, `bossdream-qa-planner`, `bossdream-qa-auditor`
 - Pipeline del increment: `test-checks` en verde con veredicto `QA VERDICT: ACCEPTED`
 - Criterio de aceptacion: veredicto ACCEPTED sin razones abiertas y reporte con la tabla paralelo/serial; ninguna prueba paralelizable corrida en serie sin justificacion
-- Verificacion funcional: la ejecuta `qa-run` (Playwright si hay UI, dbhub si hay datos)
-- Revision de planeacion: PENDIENTE
+- Verificacion funcional: la ejecuta `qa-run`; sin UI ni datos no hay Playwright ni dbhub; el caso real es la comprobacion de estructura de los documentos (features) y de enlaces
+- Revision de planeacion: PENDIENTE (reescrito tras revision adversarial 2026-12-02; falta segunda pasada independiente)
