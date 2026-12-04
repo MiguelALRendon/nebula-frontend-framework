@@ -4,7 +4,7 @@
 
 ## Contexto
 
-Fija las reglas con las que se acepta cualquier componente: checklist obligatorio (US-066), catálogo de sub-estados (US-067) y gobierno por ADR (US-059). No toca `packages/` ni `apps/`.
+Fija las reglas con las que se acepta cualquier componente: checklist obligatorio (US-066), catálogo de sub-estados (US-067) y gobierno por ADR (US-059). No toca `packages/` ni `apps/`; solo ajusta el runner BDD en la raíz (plan, paso 1.0).
 
 ## Documentos y modo Diátaxis (docs/README.md:5-10: un solo modo por archivo)
 
@@ -26,6 +26,8 @@ Todos se enlazan desde `docs/ARCHITECTURE.md` (sección «Decisiones», línea 4
 | Donde viven checklist y catalogo | `docs/catalog/` como documentos Catalog | Dentro de DESIGN.md (CLAUDE.md prohibe modificarlo para justificar implementacion); JSON en packages/ (el checklist lo leen personas, no el runtime) | 0019 solo para tonos/24 px; la ubicacion no requiere ADR (no cambia diseno) |
 | Contradiccion cinco tonos / 44 px vs biblia (cuatro tonos, 24 px) | Decision del usuario (`notas.md:6`, 2026-12-02): la biblia manda. ADR 0019 nuevo reemplaza ADR 0006 y lo de 44 px; fuentes: biblia US-051 AC-051.2 y AC-051.4 (`requerimientos.md:1198-1215`) y `notas.md`. ADR 0004 se cita solo por el mecanismo `--density` (superado en 44 px; lo reemplaza el ADR 0019) | Editar ADR aceptados en sitio (reescribe historia); ignorar (entendimiento §12 lo declara riesgo, `entendimiento.md:146`) | 0019 |
 | Orden de increments | US-066, US-067, US-059 | Orden numerico (US-059 depende de US-066, `requerimientos.md:1389`) | no aplica |
+| Carga de steps `.ts` | `tsx` como dependencia de desarrollo raíz con `requireModule` en `cucumber.js` (probado 2026-12-04) | Tipado nativo de Node (el Node instalado, 22.22.1, no lo trae: `process.features.typescript=false`); steps en `.js` (los 20 planes prevén `.ts`) | no aplica |
+| Pruebas de estado de aprobación | Comprueban coherencia estado/firma | Exigir `propuesto` fijo (la suite fallaría en cuanto Gestión de proyecto apruebe) | no aplica |
 | Cierre del hito | «propuesto, pendiente de aprobacion»; AC tipo P pendientes de puerta | Marcar aprobado por el asistente (prohibido: AC-059.2, AC-066.2, AC-067.2) | no aplica |
 
 ## Textos que contradicen la biblia (inventario verificado con Grep, 2026-12-02)
@@ -37,7 +39,7 @@ Todos se enlazan desde `docs/ARCHITECTURE.md` (sección «Decisiones», línea 4
 | `docs/constitution.md:36` | «cinco tonos existentes (... neutro)» | enmienda propuesta en 0019, no ejecutada |
 | `DESIGN.md:101` | cinco tonos (ADR 0006) | enmienda propuesta, no ejecutada (CLAUDE.md) |
 | `DESIGN.md:53` | 44 px en movil (ADR 0004) | enmienda propuesta, no ejecutada |
-| `docs/adr/0004-modo-de-densidad-compacto.md:24,36` | 44 px | 0019 reemplaza solo lo de 44 px; el mecanismo `--density` sigue vigente |
+| `docs/adr/0004-modo-de-densidad-compacto.md:24,36` | 44 px | 0019 reemplaza solo lo de 44 px; el mecanismo `--density` sigue vigente; el texto aceptado no se reescribe |
 | `docs/adr/0010-accesibilidad-wcag-22-aa.md:23` | «44 px en movil como objetivo de diseno» | 0019 reemplaza solo lo de 44 px |
 | `docs/constitution.md` | no contiene «44 px» (Grep sin coincidencias) | el plan anterior lo afirmaba: corregido |
 
@@ -49,7 +51,7 @@ Todos se enlazan desde `docs/ARCHITECTURE.md` (sección «Decisiones», línea 4
 
 ## Tabla de requisitos comunes (US-051 a US-070) por componente
 
-No aplica: HITO-001 no crea componentes. Los requisitos comunes entran al checklist como criterios CL-02 a CL-16 (ver plan, paso 1.2) y cada hito posterior los aplica con su propia tabla.
+No aplica: HITO-001 no crea componentes. Los requisitos comunes entran al checklist como criterios CL-02 a CL-17, CL-24 y CL-25; CL-21 a CL-23 recogen geometría, superficies y vidrio de `DESIGN.md` §4 a §6 (ver plan, pasos 1.2 y 1.3; 25 criterios en total). Cada hito posterior aplica TODOS los CL, marcando «no aplica» con motivo.
 
 ## Preguntas abiertas para el usuario
 
@@ -57,9 +59,13 @@ No aplica: HITO-001 no crea componentes. Los requisitos comunes entran al checkl
 2. Vencido: propuesta error; «por vencer» advertencia. ¿Correcto para el negocio? (supuesto — verificar)
 3. Regla de visibilidad de NebulaPagination (AC-016.2, `requerimientos.md:452`): propuesta, con menos de 5 filas totales se ocultan los controles de página y selector de tamaño y se mantiene el texto de total. ¿Se aprueba? (supuesto — verificar)
 4. Regla de visibilidad de NebulaCounterBadge (AC-032.3, `requerimientos.md:795`): propuesta, con valor 0 no se pinta la burbuja y el control conserva su etiqueta accesible con «0»; 1 a 99 el número; más de 99 «99+» (AC-032.2). ¿Se aprueba? (supuesto — verificar)
-5. Nombres de iconos Lucide del catálogo de sub-estados: se proponen por nombre; se verificarán contra el paquete `@lucide/vue` cuando HITO-002 lo instale. ¿Se acepta que el catálogo quede «icono propuesto» hasta ese hito? (supuesto — verificar)
+5. Nombres de iconos Lucide del catálogo de sub-estados: existen en `lucide-vue-next` 1.0.0 instalado (comprobado 2026-12-04); falta confirmarlos contra `@lucide/vue` cuando HITO-002 lo instale. ¿Se acepta que el catálogo quede «icono propuesto» hasta ese hito? (supuesto — verificar)
 6. ¿El ADR 0019 incluye también la enmienda de constitución, ADR 0004/0010 y DESIGN.md (§3.4, §2.1), o se separan en ADR distintos? El plan los agrupa en uno solo con «enmiendas pendientes» listadas (supuesto — verificar).
 7. «Métricas generales» (AC-066.1): el plan define cada criterio con una métrica medible (px, razón de contraste, porcentaje, kB). ¿Se aprueban los valores tomados de la biblia y ADR 0010/0012, sin añadir otros?
+8. ¿Se acepta `tsx` como dependencia de desarrollo para ejecutar los steps `.ts`? Recomendación: sí; la alternativa es instalar un Node con tipado nativo en cada máquina y CI. (supuesto — verificar)
+9. Sub-estados que otros hitos consumen y la biblia no nombra: guardando, guardado (HITO-006), en-cola, subiendo (HITO-005), en-linea, ocupado, desconectado (HITO-012). Recomendación: incluirlos en el catálogo propuesto con los tonos del plan (desconectado en error; si se ve como no fallo, pasarlo a advertencia). HITO-005 y HITO-006 reutilizan completado/fallido donde dicen done/saved/error. (supuesto — verificar)
+10. `docs/TECH_DEBT.md` asigna a HITO-001 TD-05, TD-11, TD-14, TD-15 y TD-26 y este hito no toca código. Recomendación: reasignar TD-05, TD-11 y TD-14 a HITO-002, TD-15 a HITO-019 y TD-26 a HITO-009, y que cada uno lo recoja en su plan. (supuesto — verificar)
+11. `theme-check` analiza `packages/ui/coverage/` y falla tras correr las pruebas. Este hito lo esquiva borrando la carpeta. Recomendación: excluir `coverage` en el chequeo (HITO-003). (supuesto — verificar)
 
 ## Prueba simultanea
 

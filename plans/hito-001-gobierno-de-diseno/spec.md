@@ -12,7 +12,7 @@ Ninguna: HITO-001 es el primer hito. Precondición comprobable: `git branch --sh
 
 ## Naturaleza del hito
 
-Hito documental. No crea ni modifica código en `packages/` ni `apps/`. Los entregables son documentos en `docs/` (Diátaxis, `docs/README.md:5-10`), un ADR propuesto y escenarios Gherkin que comprueban la existencia y estructura de esos documentos.
+Hito documental. No crea ni modifica código en `packages/` ni `apps/`. Los entregables son documentos en `docs/` (Diátaxis, `docs/README.md:5-10`), un ADR propuesto y escenarios Gherkin que comprueban la existencia y estructura de esos documentos. Única excepción de herramienta: habilitar la ejecución de steps TypeScript (`cucumber.js`, `package.json` y `package-lock.json` raíz), porque hoy la etapa `bdd` no puede cargarlos.
 
 ## Orden de las historias
 
