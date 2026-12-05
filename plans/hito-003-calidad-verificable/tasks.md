@@ -15,6 +15,7 @@
 - [ ] 1.10 packages/ui/tests/NButton.test.ts en happy-dom (AC-056.1)
 - [ ] 1.11 doc-check quality-pipeline.md y ARCHITECTURE.md (AC-056.1)
 - [ ] 1.12 Paso check:changed en quality-gate.yml (AC-056.1)
+- [ ] 1.13 Compuerta de estilos en .vue: scripts/check-vue-styles.mjs y etapa theme-check-vue (AC-056.1)
 
 ## Increment 2 — US-054 Catalogo y regresion visual
 - [ ] 2.1 Verificar precondiciones HITO-001 / US-066 y data-density de HITO-002 (AC-054.1, AC-054.3)

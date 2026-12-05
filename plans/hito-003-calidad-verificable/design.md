@@ -38,6 +38,8 @@ Este hito no entrega componentes; la tabla cubre el piloto `NButton` y fija el c
 
 ## Contratos que exporta este hito
 
+- Estilos en `.vue`: `scripts/check-vue-styles.mjs --base <ref>` y etapa `theme-check-vue` de `pipeline.json` (paso 1.13); los demas planes pueden usarla en lugar de un grep propio.
+
 Fuente unica para los hitos 004-020. Todos los comandos se corren desde la raiz con `-w @nebula/ui`.
 
 Rutas:
