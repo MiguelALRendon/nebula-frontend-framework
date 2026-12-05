@@ -66,3 +66,4 @@
 - [ ] 4.3 Ejecutar en simultaneo todas las pruebas paralelizables dentro de cada ejecutor [directiva del usuario]
 - [ ] 4.4 Declarar los casos que corren en serie con su motivo escrito [directiva del usuario]
 - [ ] 4.5 Incluir en el Reporte de Desarrollo la tabla «paralelo / serial / motivo» con tiempos de cada tanda [directiva del usuario]
+- [ ] 4.6 Cerrar el hito: commit con `plans/` y `bossdream_projects/` y apuntar `.claude/.active-plan` a `hito-007-tablas-y-filtros` [directiva del usuario]

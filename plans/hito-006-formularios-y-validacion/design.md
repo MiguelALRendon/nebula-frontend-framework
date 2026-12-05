@@ -37,6 +37,7 @@ Seis componentes nuevos, todos `Nebula*` desde el inicio (`packages/ui/src/compo
 - Textos, formato y estados: APIs de HITO-002 (`useI18n`, `useRegion`, `formatDate`, `formatNumber`, `resolveStatus`).
 - Pruebas de navegador: contratos de HITO-003 (`packages/ui/e2e/`, `__sandbox.html`, matriz de 8).
 - Hasta HITO-019 el hito usa los componentes existentes con su nombre actual (`NIcon`, `NButton`, `NField`...), tal como los exporta `packages/ui/src/index.ts`.
+- NebulaForm trabaja sobre un borrador interno y no lee `props.modelValue` en los manejadores (plan 3.6).
 - Sin comentarios en el codigo (`.claude/rules/comentarios.md`).
 - Gobierno: checklist `docs/catalog/checklist-validacion-componentes.md` (CL-01 a CL-25), sub-estados `docs/catalog/catalogo-subestados.md`; resultado por componente en `docs/catalog/registro-validacion/<componente>.md`.
 
