@@ -137,4 +137,4 @@
 - [ ] 7.2 Flujos multi-componente con bossdream-core:flow-test-gen — AC-004.2, AC-003.2, AC-003.3, AC-006.3, AC-005.1
 - [ ] 7.3 Pruebas simultaneas obligatorias y serializados con motivo — todos los AC
 - [ ] 7.4 Tabla paralelo / serial / motivo con tiempos en el Reporte de Desarrollo — directiva del usuario
-- [ ] 7.5 Verificar los 16 registros de validacion y el commit sin push — AC-001.3, AC-002.3, AC-003.4, AC-004.4, AC-005.3, AC-006.5
+- [ ] 7.5 Verificar los 16 registros, marcar casillas, commit sin push (con plans/ y bossdream_projects/) y .active-plan a hito-005-entrada-y-seleccion-2 — AC-001.3, AC-002.3, AC-003.4, AC-004.4, AC-005.3, AC-006.5

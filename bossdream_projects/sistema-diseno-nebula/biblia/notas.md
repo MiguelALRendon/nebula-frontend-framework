@@ -10,3 +10,4 @@
 - Decision del usuario (2026-12-02): HITO-020 se ejecuta a mano por el usuario; cuenta npm, OIDC o token, remoto de GitHub y aprobacion de publicacion quedan diferidos a ese hito.
 - Decision del usuario (2026-12-02): cada hito se commitea al cerrarse en feature/sistema-diseno-nebula, sin push.
 - Decision del usuario (2026-12-04): el commit de cierre de cada hito incluye tambien plans/ y bossdream_projects/ (casillas marcadas y notas) para dejar rastro, aunque /bossdream-implement por defecto no los agregue. Al cerrar un hito, apuntar .claude/.active-plan al slug del hito siguiente.
+- Regla tecnica comprobada en ensayo (2026-12-04, todos los hitos): en los .vue no usar `defineModel` ni `defineEmits([...])` con arreglo porque hacen fallar Stryker; declarar props y emits con tipos; `useI18n()` va en el nivel superior del setup y no dentro de `computed`.
