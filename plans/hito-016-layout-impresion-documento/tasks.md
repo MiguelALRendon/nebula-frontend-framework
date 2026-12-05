@@ -44,3 +44,4 @@
 - [ ] 3.2 Pruebas simultaneas obligatorias dentro de cada ejecutor, con casos en serie justificados — AC-047.1 a AC-065.3
 - [ ] 3.3 Tabla paralelo / serial / motivo con tiempos en el Reporte de Desarrollo — AC-047.1 a AC-065.3
 - [ ] 3.4 Flujo multi-componente con bossdream-core:flow-test-gen — AC-065.1, AC-047.2
+- [ ] 3.5 Cierre: casillas, commit con plans/ y bossdream_projects/ sin push y .active-plan a hito-017-componentes-complejos-1 — AC-047.1 a AC-065.3

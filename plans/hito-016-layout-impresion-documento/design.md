@@ -58,8 +58,8 @@ Reglas: lo exportado solo por una subruta no se reexporta desde la raíz; si `ap
 | NebulaGrid | `columns: number \| string`, `gap: 1..9`, `minItemWidth?` | — | `default` | `display:grid`; con `minItemWidth`, `repeat(auto-fill, minmax(...))` |
 | NebulaScrollArea | `axis: 'y' \| 'x' \| 'both'`, `maxHeight?`, `label: string` (nombre accesible) | `scroll` | `default` | Sombras superior/inferior visibles solo si hay desbordamiento en esa dirección; `tabindex="0"`, `role="region"` |
 | NebulaKbd | `keys: string[]` o texto en slot, `separator?: string` | — | `default` | Renderiza `<kbd>`; nombres accesibles de teclas desde el diccionario (Ctrl, Mayús, Intro) |
-| NebulaPrintView | `documentTitle?: string`, `showButton: boolean` (def. true) | `before-print`, `after-print` | `default` (contenido a imprimir) | Expone `print()`; botón NButton con icono de impresora |
-| NebulaDocumentViewer | `src: string \| ArrayBuffer \| Uint8Array`, `v-model:page` (number, def. 1), `scale?`, `label?` | `load`, `error`, `update:page` | `loading`, `error` | Punto de entrada propio `@nebula/ui/document-viewer`; teclas ←/→/PageUp/PageDown/Home/End |
+| NebulaPrintView | `documentTitle?: string`, `showButton: boolean` (def. true) | `before-print`, `after-print` | `default` (contenido a imprimir), `actions` | Slot `actions` con `{ print, printing }` (sin `defineExpose`); botón NButton con icono de impresora (clave nueva `printer`) |
+| NebulaDocumentViewer | `src: string \| ArrayBuffer \| Uint8Array`, `page` (number, def. 1) con `update:page` (sin `defineModel`), `scale?`, `label?` | `load`, `error`, `update:page` | `loading`, `error` | Punto de entrada propio `@nebula/ui/document-viewer`; teclas ←/→/PageUp/PageDown/Home/End |
 
 La entrada `document-viewer` exporta además `configurePdfViewer({ workerSrc?, load? })` (supuesto — verificar). El consumidor aporta la URL del worker (en Vite: `import url from 'pdfjs-dist/build/pdf.worker.min.mjs?url'`); la librería no lo empaqueta. `load` permite sustituir pdfjs en pruebas.
 
@@ -92,7 +92,7 @@ Todas son supuesto — verificar; el plan avanza con la recomendación.
 5. Subruta `@nebula/ui/document-viewer` y worker aportado por el consumidor con `configurePdfViewer`: ¿se acepta? Recomendado: sí (el modo lib de Vite incrustaría el worker).
 6. Presupuesto del visor (ADR 0014 deja "presupuesto propio" sin valor). Recomendado: entrada estática dentro de 60/10 kB; el chunk diferido de pdfjs y el worker se miden y anotan sin límite, porque previsiblemente superan el tope de 100 kB.
 7. Imprimir desde el menú del navegador, sin `print()`, no aísla el contenido de NebulaPrintView. Recomendado: aceptarlo; AC-065.1 pide que el componente llame a imprimir.
-8. Navegadores mínimos de pdfjs-dist 6.5.438 frente al ADR 0011: si el build estándar no los cumple, ¿usar el build `legacy`? Recomendado: decidirlo en el ADR 0022 con la medición.
+8. Navegadores mínimos de pdfjs-dist 6.5.438 frente al ADR 0011: si el build estándar no los cumple, ¿usar el build `legacy`? Recomendado: decidirlo en el ADR 0022 con la medición (ensayo 2026-12-04: el build estándar renderiza en Chrome 158 y usa `Map.prototype.getOrInsertComputed` sin polyfill).
 
 ## Prueba simultanea
 
