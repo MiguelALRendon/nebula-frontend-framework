@@ -84,3 +84,4 @@
 - [ ] 5.2 Pruebas de flujo con bossdream-core:flow-test-gen: leyenda + grafica (AC-042.1)
 - [ ] 5.3 Pruebas simultaneas obligatorias, con casos serializados justificados (todos los AC)
 - [ ] 5.4 Reporte de Desarrollo con la tabla paralelo / serial / motivo y tiempos (todos los AC)
+- [ ] 5.5 Cierre: marcar casillas, commit sin push con plans/ y bossdream_projects/, y apuntar .claude/.active-plan a hito-015-indicadores-y-proceso (todos los AC)
