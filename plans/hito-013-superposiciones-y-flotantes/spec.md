@@ -36,7 +36,7 @@ Textos tal cual en la biblia (`requerimientos.md:860-863`, `882-886`, `905-907`,
 
 Criterios propios del habilitador (derivados de design.md, no de la biblia):
 
-- [ ] HAB-1: el servicio de capas asigna el orden de apilado de toda superposicion; ninguna superposicion nueva ni migrada declara un `z-index` numerico propio.
+- [ ] HAB-1: el servicio de capas asigna el orden de apilado de toda superposicion (las barras persistentes, toast y tooltip usan tokens fijos de la misma escala); ninguna superposicion nueva ni migrada declara un `z-index` numerico propio.
 - [ ] HAB-2: cerrar la superposicion superior con Escape devuelve el foco al elemento que la abrio y no cierra las de abajo.
 
 ## Criterio de pruebas del hito
@@ -48,14 +48,14 @@ Criterios propios del habilitador (derivados de design.md, no de la biblia):
 - Escritura de derecha a izquierda (RTL), motor del generador, backend, autenticacion y logica de negocio (epic EPIC-001). Cualquier US de otro hito.
 - NebulaPrintView y NebulaDocumentViewer (HITO-016): NebulaLightbox solo admite imagenes (AC-036.3).
 - Renombrado de los componentes existentes al prefijo Nebula (HITO-019): este hito los toca solo para integrarlos al servicio de capas y los llama por su nombre actual.
-- Refactor interno de NSelect y NDatePicker hacia los composables nuevos (HITO-004/005) y separacion `NebulaDialog`/`NebulaFloatingWindow` de NModal (HITO-005/019): ver design.md, deuda TD-09 y TD-22.
+- Refactor interno de posicion y cierre de NSelect y NDatePicker hacia los composables nuevos (TD-09; aqui solo adoptan capas y Escape) y separacion `NebulaDialog`/`NebulaFloatingWindow` de NModal (TD-22). HITO-004 y HITO-005 no hacen ninguno de los dos y HITO-019 hoy solo renombra: quedan sin dueno (supuesto — verificar, design.md pregunta 14).
 
 ## Dependencias de hitos previos: HITO-001, HITO-002, HITO-003 — detener si no estan cerrados
 
 - HITO-001 (US-066): existen `docs/catalog/checklist-validacion-componentes.md` y `docs/catalog/catalogo-subestados.md`, y el checklist esta aprobado (AC-066.2). Comprobable con `test -f docs/catalog/checklist-validacion-componentes.md` y el campo `estado` del encabezado. Si no esta aprobado, detener (supuesto — verificar).
 - HITO-002 (US-051, US-052, US-053, US-060, US-070): existen el diccionario inyectable es/en, el mecanismo de densidad y el registro de iconos con Lucide. Comprobable con `grep -n "registerIcons" packages/ui/src/icons/index.ts` y la existencia del composable de textos (nombre fijado por HITO-002; supuesto — verificar).
 - HITO-003 (US-054, US-055, US-056, US-057): happy-dom y `@vue/test-utils` instalados (hoy `packages/ui/vitest.config.ts:9` usa `jsdom` y happy-dom no esta instalado), Histoire 1.0.0-beta.2, `@playwright/test`, `@axe-core/playwright`, Stryker con `src/components/**`, umbrales 80 % / 60 %, y workflow de CI de capturas. Comprobable con `grep -n "happy-dom" packages/ui/package.json packages/ui/vitest.config.ts`.
-- HITO-012 no es precondicion: no hay dependencia declarada en la biblia (`requerimientos.md:860,882,905,926`).
+- HITO-004 a HITO-012: la biblia no declara dependencia (`requerimientos.md:860,882,905,926`), pero el habilitador absorbe sus capas provisionales (design.md, «Pendientes de hitos previos»), asi que son precondicion tecnica del Increment 1. Si alguno no esta cerrado, detener (supuesto — verificar; recomendacion: ejecutar en orden).
 
 Dependencias de la biblia por US: US-035, US-036, US-037 y US-038 dependen de US-066 y de los requisitos comunes de US-051 a US-057 (`requerimientos.md:856,878,901,922`).
 

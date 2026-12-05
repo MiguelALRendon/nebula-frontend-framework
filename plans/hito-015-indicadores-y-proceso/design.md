@@ -13,10 +13,11 @@ Los componentes existentes conservan su nombre actual hasta HITO-019 (renombrado
 | Decision | Elegida | Descartadas + por que | Fuente |
 |---|---|---|---|
 | Sparkline de NebulaStat | Componer el `Sparkline` existente (`packages/ui/src/charts/Sparkline.vue`, props `data: number[]`, `tone?: 'up'\|'down'`, `aria-hidden`) | Dibujar un SVG propio (duplica; TD-24 pide reutilizar). Esperar a NebulaSparkline (HITO-014/019 solo renombra; sin dependencia funcional) | `Sparkline.vue:3,7`; `requerimientos.md:1149` |
-| Estados de documento | Se reciben como datos (`etapa.estado`) y el consumidor aporta tono y sub-estado; la libreria valida que el tono sea uno de cuatro (`success`, `info`, `warning`, `error`) | Estados incorporados (descartado: AC-044.3). Cinco tonos con `neutral` como el `NBadge` actual (`NBadge.vue:5`): superado por ADR 0019 | biblia AC-044.3, AC-053.2 (`requerimientos.md:1063, 1258`); `notas.md:6` |
-| Tono, icono y texto de un estado | Reusar el catalogo de sub-estados de HITO-001 (`docs/catalog/catalogo-subestados.md`) para el icono y el texto por defecto; el consumidor puede sobrescribir | Colores propios del componente (descartado: AC-053.3 "la librería no añade colores") | `requerimientos.md:1259` |
-| Composicion con `NBadge` | Coexistir: NebulaStatusPipeline y NebulaApprovalTrail NO usan `NBadge` porque su `tone` admite `neutral` (cinco tonos). Pintan el estado con su propio chip de cuatro tonos + icono + texto; la migracion de `NBadge` a cuatro tonos es de HITO-019 | Envolver `NBadge` (heredaria el quinto tono) | `NBadge.vue:5` |
-| Persistencia de comentarios | Solo eventos (`submit`, `reply`, `attach`, `remove-attachment`, `mention-query`); la app guarda | Guardar en un store de la libreria (descartado: AC-046.3, `entendimiento.md:147`) | `requerimientos.md:1106` |
+| Estados de documento | Se reciben como datos (clave `state`/`decision` mas `tone`, `icon` y texto opcionales); cuatro tonos normalizados con `resolveTone` (`utils/tones.ts`, HITO-012) | Estados incorporados (descartado: AC-044.3). Cinco tonos con `neutral`: superado por ADR 0019 | biblia AC-044.3, AC-053.2 (`requerimientos.md:1063, 1258`); `notas.md:6` |
+| Tono, icono y texto de un estado | `hasStatus` y despues `resolveStatus` (HITO-002) sobre el catalogo de sub-estados; el consumidor puede sobrescribir | Colores propios (descartado: AC-053.3) | `requerimientos.md:1259`; design.md de HITO-002 |
+| Chip de estado | Componer `NebulaTag` (HITO-012) en NebulaStatusPipeline, NebulaApprovalTrail y NebulaTimeline | Chip propio (duplica `NebulaTag`); `NBadge` (admite `neutral`, `NBadge.vue:5`) | design.md de HITO-012 |
+| Redaccion y adjuntos de comentarios | Componer `NebulaTextarea` (HITO-004) y `NebulaFileUpload` (HITO-005) | `<textarea>` y selector propios (duplican) | design.md de HITO-004 y HITO-005 |
+| Persistencia de comentarios | Solo eventos (`submit`, `reply`, `attach`, `remove-attachment`, `retry-attachment`, `cancel-attachment`, `mention-query`); la app guarda | Guardar en un store de la libreria (descartado: AC-046.3, `entendimiento.md:147`) | `requerimientos.md:1106` |
 | Agrupar por dia | Se agrupa por la fecha local del navegador tras formatear con el modulo de formato regional de HITO-002 | Agrupar por UTC (el usuario veria eventos nocturnos en otro dia) — supuesto — verificar | design, pregunta 5 |
 
 ## Tabla de requisitos comunes por componente
@@ -59,5 +60,6 @@ La biblia no fija estos puntos; cada uno aparece en el plan como "supuesto — v
 5. NebulaActivityFeed: zona horaria para agrupar por dia. Supuesto: fecha local del navegador.
 6. NebulaDiffViewer: granularidad del cambio (valor completo o diferencia de caracteres). Supuesto: por campo y valor completo, sin diff de caracteres.
 7. NebulaCommentThread: origen de la lista de menciones. Supuesto: el consumidor responde al evento `mention-query` con la prop `mention-options`.
-8. NebulaCommentThread: tipos y tamano maximo de adjunto. Supuesto: la libreria no valida; solo emite `attach` con el `File`.
-9. Catalogo Histoire: URL base de las historias para la verificacion en navegador. Supuesto: `http://localhost:6006` (valor por defecto de Histoire, HITO-003).
+8. NebulaCommentThread: tipos y tamano maximo de adjunto. Supuesto: sin limites por defecto (los de `NebulaFileUpload`); la app mantiene `pendingAttachments`. Recomendacion: exponer `accept`/`maxSize` solo si se piden.
+9. NebulaCommentThread: adjuntos en respuestas, envio solo con adjuntos y descarga de adjuntos publicados. Supuesto y recomendacion: no incluirlos en este hito.
+10. Migracion de las tarjetas de la demo a NebulaStat (TD-24): ningun hito aprobado la cubre (HITO-011 es anterior). Recomendacion: HITO-019.

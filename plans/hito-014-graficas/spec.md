@@ -11,8 +11,8 @@ El generador de interfaces del ERP necesita presentar series, comparaciones, met
 HITO-001, HITO-002 y HITO-003 — detener si no estan cerrados. Precondiciones comprobables:
 
 - HITO-001: existen `docs/catalog/checklist-validacion-componentes.md` y `docs/catalog/catalogo-subestados.md`, y el checklist esta aprobado (AC-066.2). supuesto — verificar: HITO-001 cerrado y checklist aprobado (AC-066.2); si no, detener.
-- HITO-002: existen `useI18n` y los diccionarios `es`/`en` (`packages/ui/src/utils/i18n.ts`), el formato regional (`packages/ui/src/utils/region.ts`, con `formatNumber` y `formatDate`) y la densidad por `--density`. supuesto — verificar nombres exactos contra el plan cerrado de HITO-002.
-- HITO-003: happy-dom y `@vue/test-utils` instalados (hoy `packages/ui/vitest.config.ts:9` usa `jsdom`), Histoire 1.0.0-beta.2, `@playwright/test`, `@axe-core/playwright`, Stryker con `src/components/**`, umbrales 80 % / 60 %, y la matriz de capturas `buildMatrix()` (claro/oscuro x comodo/compacto x movimiento normal/reducido).
+- HITO-002: existen `useI18n` y los diccionarios `es`/`en` (`packages/ui/src/utils/i18n.ts`), el formato regional (`packages/ui/src/utils/region.ts`, con `useRegion`, `formatNumber` y `formatDate`), `resolveStatus`/`hasStatus`, la clase `.n-num` y la densidad por `data-density` con `--tap` (firmas en `plans/hito-002-requisitos-comunes/design.md`).
+- HITO-003: happy-dom y `@vue/test-utils` instalados (hoy `packages/ui/vitest.config.ts:9` usa `jsdom`), Histoire 1.0.0-beta.2, `@playwright/test`, `@axe-core/playwright`, Stryker con `src/components/**`, umbrales 80 % / 60 %, y la matriz de capturas `buildMatrix()` (8 combinaciones: claro/oscuro x comodo/compacto x movimiento normal/reducido), `check:changed`, `theme-check-vue` y el script `perf`.
 
 Dependencias internas: US-039, US-040 y US-041 no dependen entre si. US-042 (leyenda) no depende de las demas, pero su verificacion de flujo compone NebulaLineChart (US-039), por eso va despues. Las utilidades compartidas de escala y paleta se crean en el Increment 1 y las consumen los Increments 2 y 3.
 

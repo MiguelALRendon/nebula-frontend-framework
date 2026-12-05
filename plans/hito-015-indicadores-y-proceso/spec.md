@@ -8,10 +8,12 @@ El generador de interfaces del ERP necesita siete componentes agnosticos del dom
 
 ## Dependencias de hitos previos (detener si no estan cerrados)
 
-HITO-001, HITO-002, HITO-003 — detener si no estan cerrados. Precondiciones comprobables:
+HITO-001, HITO-002, HITO-003, HITO-004, HITO-005 y HITO-012 — detener si no estan cerrados. Precondiciones comprobables:
+
+- HITO-004, HITO-005 y HITO-012 (dependencia de reutilizacion): existen `NebulaTextarea.vue`, `NebulaFileUpload.vue`, `NebulaTag.vue` y `utils/tones.ts`.
 
 - HITO-001: existen `docs/catalog/checklist-validacion-componentes.md` y `docs/catalog/catalogo-subestados.md` y el checklist esta aprobado por Gestion de proyecto (AC-066.2, `requerimientos.md:1546`). Si no, detener. El resultado de validar cada componente se registra en `docs/catalog/registro-validacion/<componente>.md`. Tambien debe existir el ADR 0019 (cuatro tonos y 24 px), que reemplaza al ADR 0006 y lo de 44 px en los ADR 0004 y 0010.
-- HITO-002: existen el diccionario de textos inyectable (US-052), la densidad cómoda/compacta (US-051), los formatos regionales (US-070) y los iconos Lucide (US-060, ADR 0020). Comprobar con `grep -rn "density" packages/tokens/css` y `ls packages/ui/src/utils`.
+- HITO-002: existen el diccionario de textos inyectable (US-052), la densidad cómoda/compacta (US-051), los formatos regionales (US-070) y los iconos Lucide (US-060, ADR 0020). Comprobar con `grep -rn "density" packages/tokens/css` y `ls packages/ui/src/utils/{i18n.ts,region.ts,status.ts}`.
 - HITO-003: instalados happy-dom, @vue/test-utils, Histoire 1.0.0-beta.2, @playwright/test, @axe-core/playwright, Stryker con `src/components/**` y los umbrales (hoy `packages/ui/vitest.config.ts:9` aun usa jsdom: si sigue asi, detener).
 
 Dependencias entre US declaradas en la biblia (todas externas al hito): US-043..046 dependen de US-066 y de US-051 a US-057 (`requerimientos.md:1036, 1057, 1079, 1100`); US-044 ademas usa el catalogo de sub-estados US-067 (via US-053, `requerimientos.md:1253`). Entre las cuatro US del hito no hay dependencia; solo coexistencia: NebulaStat compone el `Sparkline` existente (ver design.md).

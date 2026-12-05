@@ -4,7 +4,7 @@
 
 ## Increment 1: Servicio de capas y composables (HAB-1, HAB-2)
 - [ ] 1.1 Redactar ADR 0026 en `docs/adr/0026-servicio-de-capas.md` (status proposed) — HAB-1
-- [ ] 1.2 Token `--z-layer-base` en `packages/tokens/css/tokens.css` — HAB-1
+- [ ] 1.2 Escala de tokens `--z-sticky`, `--z-bar`, `--z-layer-base`, `--z-pinned` — HAB-1
 - [ ] 1.3 `utils/layers.ts`: `useLayer` y `closeTop` — HAB-1
 - [ ] 1.4 `utils/layers.ts`: Escape global y retorno de foco — HAB-2
 - [ ] 1.5 `utils/useFocusTrap.ts` — HAB-2
@@ -15,15 +15,23 @@
 - [ ] 1.10 Migrar GlassMenu al servicio de capas — HAB-1
 - [ ] 1.11 Migrar ToastHost al servicio de capas — HAB-1
 - [ ] 1.12 Migrar TooltipHost al servicio de capas — HAB-1
-- [ ] 1.13 Migrar NSelect y FloatingBar al servicio de capas — HAB-1
-- [ ] 1.14 Declarar capas fuera del servicio (NDatePicker, TD-09) — HAB-1
+- [ ] 1.13 Migrar NSelect y NDatePicker a capas; FloatingBar a `--z-bar` — HAB-1, HAB-2
+- [ ] 1.14 Inventario de capas y consumidores de Escape — HAB-1
 - [ ] 1.15 `utils/hotkeys.ts`: registro de atajos — AC-036.4
 - [ ] 1.16 Gherkin `tests/features/hito-013-capas.feature` — HAB-1, HAB-2
 - [ ] 1.17 Pruebas de `layers.ts` — HAB-1, HAB-2
 - [ ] 1.18 Pruebas de composables y `hotkeys.ts` — HAB-2, AC-036.4
-- [ ] 1.19 Pruebas de integracion de capas en los seis existentes — HAB-1
+- [ ] 1.19 Pruebas de integracion de capas en los siete existentes (ampliar GlassMenu.test.ts) — HAB-1
 - [ ] 1.20 Suite completa existente en verde — HAB-1
 - [ ] 1.21 doc-check: `docs/ARCHITECTURE.md` y `docs/adr/README.md` — HAB-1
+- [ ] 1.22 Absorber `--z-popover` y `pickerLayer.ts` (HITO-004) — HAB-1, HAB-2
+- [ ] 1.23 Migrar paneles de Combobox, MultiSelect y Cascader (HITO-005) — HAB-1, HAB-2
+- [ ] 1.24 Absorber `--z-form-actions`, `--z-query-panel`, `--z-drawer*` (HITO-006/007/009) — HAB-1
+- [ ] 1.25 Migrar TreeSelect y SortableList y su Escape (HITO-008) — HAB-1, HAB-2
+- [ ] 1.26 Migrar Banner, NotificationCenter, Confirm y Prompt (HITO-012) — HAB-1, HAB-2
+- [ ] 1.27 Stores `notifications` y `dialogs` como fabrica con inject (TD-13) — HAB-1
+- [ ] 1.28 Historia y spec de flujo `NebulaLayers` — HAB-1, HAB-2
+- Orden de ejecucion: 1.1 a 1.15, 1.22 a 1.28, 1.16 a 1.21
 
 ## Increment 2: US-035 NebulaDrawer, NebulaPopover, NebulaContextMenu
 - [ ] 2.1 Crear `NebulaDrawer.vue` (API y marcado) — AC-035.1

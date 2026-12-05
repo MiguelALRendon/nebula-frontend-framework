@@ -32,14 +32,16 @@ Catorce componentes nuevos, todos con prefijo Nebula desde el inicio y en `packa
 | Archivo | Contenido |
 |---|---|
 | `packages/ui/src/utils/chartTypes.ts` | `ChartSeries`, `ChartPoint`, `ChartThreshold`, `ChartNode` |
-| `packages/ui/src/utils/chartScale.ts` | `linearScale`, `niceTicks`, `stackSeries`, `squarify` con guardas |
+| `packages/ui/src/utils/chartScale.ts` | `linearScale`, `niceTicks`, `stackSeries` con guardas |
+| `packages/ui/src/utils/treemapLayout.ts` | `squarify` con guardas |
 | `packages/ui/src/utils/chartPalette.ts` | `seriesColor(index, override?)`, `rampColor(t)` |
 | `packages/ui/src/components/Nebula<Nombre>.vue` | los 14 componentes |
-| `packages/ui/src/components/Nebula<Nombre>.story.vue` | historia de Histoire (convencion del piloto de HITO-003, supuesto — verificar) |
+| `packages/ui/src/components/Nebula<Nombre>.story.vue` | historia de Histoire (HITO-003, «Contratos que exporta este hito») |
 | `packages/ui/tests/Nebula<Nombre>.test.ts` | pruebas del componente |
 | `tests/features/hito-014-us-039.feature` (y us-040, us-041, us-042) | escenarios Gherkin |
 | `tests/steps/hito-014-us-0NN.steps.ts` | pasos |
-| `packages/ui/e2e/Nebula<Nombre>.visual.spec.ts` y `.a11y.spec.ts` | capturas y accesibilidad (convencion de HITO-003, supuesto — verificar) |
+| `packages/ui/e2e/Nebula<Nombre>.visual.spec.ts`, `.a11y.spec.ts`, `.browsers.spec.ts` (y `NebulaLineChart.perf.spec.ts`) | capturas (matriz de 8), accesibilidad, navegadores y fluidez sobre `__sandbox.html` (HITO-003) |
+| `packages/ui/perf-entries.json` | una entrada por componente |
 | `docs/catalog/registro-validacion/Nebula<Nombre>.md` | resultado del checklist por componente |
 
 ## API propuesta por componente (todo nombre de prop es supuesto — verificar)
@@ -52,7 +54,7 @@ La biblia no fija nombres de props. Esta es la propuesta; se confirma con el usu
 | NebulaStackedBarChart | `categories`, `series` (igual), `mode: 'absolute'\|'percent'`, `hiddenIds?` | `@select({seriesId,index})` | `tooltip` |
 | NebulaHorizontalBarChart | `items: {id,label,value,color?}[]`, `sort?: 'none'\|'asc'\|'desc'` | `@select(id)` | `tooltip` |
 | NebulaComboChart | `categories`, `bars: series[]`, `line: series` (eje secundario), `hiddenIds?` | `@cursor(index)` | `tooltip` |
-| NebulaGaugeChart | `value`, `min`, `max`, `target?`, `thresholds: {upTo:number,color?,label}[]` | — | `center({value})` |
+| NebulaGaugeChart | `value`, `min`, `max`, `target?`, `thresholds: {upTo:number,color?,label,status?:string}[]` | — | `center({value})` |
 | NebulaFunnelChart | `stages: {id,label,value,color?}[]` | `@select(id)` | `tooltip` |
 | NebulaWaterfallChart | `steps: {id,label,value,kind?:'delta'\|'total',color?}[]` | `@select(id)` | `tooltip` |
 | NebulaBulletChart | `value`, `target`, `ranges: {upTo:number,color?,label}[]`, `label` | — | — |
@@ -61,9 +63,9 @@ La biblia no fija nombres de props. Esta es la propuesta; se confirma con el usu
 | NebulaRadarChart | `axes: string[]`, `series`, `max?`, `hiddenIds?` | `@select({seriesId,axis})` | `tooltip` |
 | NebulaScatterChart | `points: {id,x,y,size?,color?,label?}[]` | `@select(id)` | `tooltip` |
 | NebulaCalendarHeatmap | `year: number`, `days: {date:'YYYY-MM-DD',value:number,color?}[]` | `@select(date)` | `tooltip` |
-| NebulaChartLegend | `items: {id,label,color}[]`, `v-model: string[]` (ids activos), `orientation?` | `update:modelValue` | `item({item,active})` |
+| NebulaChartLegend | `items: {id,label,color?}[]`, `v-model: string[]` (ids activos), `orientation?`, `minActive?` | `update:modelValue` | `item({item,active})` |
 
-Reglas comunes (supuesto — verificar): entrada vacia muestra un estado vacio con texto traducible y no lanza error; `NaN`, `Infinity` y negativos fuera de dominio se descartan con guardas (TD-16); cada grafica expone `role="img"` con `aria-label` y una tabla de datos visualmente oculta como alternativa para lector de pantalla.
+Reglas comunes (supuesto — verificar): entrada vacia muestra un estado vacio con texto traducible y no lanza error; `NaN`, `Infinity` y negativos fuera de dominio se descartan con guardas (TD-16); las graficas sin interaccion (Gauge, Bullet) usan `role="img"` con `aria-label`; las interactivas usan `role="group"` con marcas `role="button"` y una sola parada de tabulacion (nunca `role="img"` sobre contenido enfocable); todas llevan una tabla de datos visualmente oculta, fuera del `role="img"`, como alternativa para lector de pantalla. Las que formatean cifras o fechas aceptan `region?: string` (AC-070.3). `series[]` admite `pointColors?` en Line, StackedBar, Combo y Radar.
 
 ## Tabla de requisitos comunes (componente x requisito)
 
@@ -71,7 +73,7 @@ Columnas: US-051 densidad y 24 px (AC-051.1, 051.2; `requerimientos.md:1198-1215
 
 | Componente | US-051 | US-052 | US-053 cifras | US-053 estados | US-054 | US-055 | US-057 | US-060 | US-070 |
 |---|---|---|---|---|---|---|---|---|---|
-| NebulaLineChart | aplica (margenes y altura por `--density`; puntos enfocables >= 24 px de zona activa) | aplica (etiqueta, estado vacio) | aplica (ejes y tooltip) | no aplica: series no son estados de negocio | aplica | aplica | aplica | no aplica: no muestra iconos | aplica (numeros) |
+| NebulaLineChart | aplica (margenes y altura por tokens derivados de `data-density`; puntos enfocables >= `--tap`) | aplica (etiqueta, estado vacio) | aplica (ejes y tooltip) | no aplica: series no son estados de negocio | aplica | aplica | aplica | no aplica: no muestra iconos | aplica (numeros) |
 | NebulaStackedBarChart | aplica | aplica | aplica (incluye % en modo percent) | no aplica: ídem | aplica | aplica | aplica | no aplica | aplica |
 | NebulaHorizontalBarChart | aplica (filas >= 24 px) | aplica | aplica | no aplica | aplica | aplica | aplica | no aplica | aplica |
 | NebulaComboChart | aplica | aplica | aplica (dos ejes) | no aplica | aplica | aplica | aplica | no aplica | aplica |
@@ -95,7 +97,8 @@ Columnas: US-051 densidad y 24 px (AC-051.1, 051.2; `requerimientos.md:1198-1215
 5. Alternativa tabular accesible: ¿tabla oculta para lector de pantalla en cada grafica (propuesta) o descripcion resumida?
 6. NebulaCalendarHeatmap en modo compacto: ¿mantener celdas de 24 px con scroll horizontal o permitir celdas menores bajo la excepcion de espaciado de WCAG 2.2 2.5.8 (AC-051.2)?
 7. Directorio y refactor de las cuatro graficas existentes con las utilidades nuevas (TD-16): el plan lo asigna a HITO-019. ¿Se confirma?
-8. NebulaCalendarHeatmap: primer dia de la semana por region (supuesto: domingo en US y CA, lunes en MX); confirmar con el usuario.
+8. NebulaCalendarHeatmap: primer dia de la semana por region (supuesto — verificar: `firstDayOfWeek` de HITO-002, domingo en US y CA, lunes en MX; recomendacion: usarlo).
+9. supuesto — verificar: rectangulos muy pequenos del treemap, segmentos apilados diminutos y puntos solapados no alcanzan 24 px sin falsear la proporcion, y AC-051.2 solo cita la excepcion por espaciado. Recomendacion: mantener la proporcion, medir 24 px en las marcas que quepan o cumplan espaciado y dar la misma seleccion por teclado y desde un listado alternativo.
 
 ## Lineamientos comunes
 

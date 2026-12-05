@@ -28,7 +28,7 @@
 
 - [ ] 2.1 Crear NebulaStatusPipeline.vue con stages, current y slot (AC-044.1)
 - [ ] 2.2 NebulaStatusPipeline: resaltar la etapa actual con aria-current (AC-044.1)
-- [ ] 2.3 Chip de estado de cuatro tonos con icono y texto desde el catalogo de sub-estados, sin estados de negocio en la libreria (AC-044.3)
+- [ ] 2.3 Estado con NebulaTag (HITO-012), cuatro tonos con icono y texto desde el catalogo de sub-estados, sin estados de negocio en la libreria (AC-044.3)
 - [ ] 2.4 Crear NebulaApprovalTrail.vue con responsable, fecha y decision (AC-044.2)
 - [ ] 2.5 Densidad comoda/compacta y objetivo tactil de 24 px (AC-044.4)
 - [ ] 2.6 Textos del diccionario inyectable es/en (AC-044.4)
@@ -70,7 +70,7 @@
 - [ ] 4.1 Crear NebulaCommentThread.vue con props, eventos y borrador v-model (AC-046.1, AC-046.3)
 - [ ] 4.2 Menciones: chip en el texto y lista navegable con mention-query (AC-046.1)
 - [ ] 4.3 Respuestas anidadas, boton Responder y reply con padre huerfano (AC-046.1)
-- [ ] 4.4 Adjuntos activados por defecto, desactivables y sin guardar el archivo (AC-046.1, AC-046.2)
+- [ ] 4.4 Adjuntos con NebulaFileUpload, activados por defecto, desactivables y sin guardar el archivo (AC-046.1, AC-046.2)
 - [ ] 4.5 Solo estados y eventos: sin fetch ni almacenamiento y submit vacio no emite (AC-046.3)
 - [ ] 4.6 Densidad comoda/compacta y objetivo tactil de 24 px (AC-046.4)
 - [ ] 4.7 Textos del diccionario inyectable es/en (AC-046.4)
