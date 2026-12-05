@@ -22,7 +22,7 @@
 - [ ] 1.17 US-057 presupuesto de peso por punto de entrada (AC-023.5)
 - [ ] 1.18 Exportar los cuatro componentes desde `index.ts` (AC-023.5)
 - [ ] 1.19 US-066 checklist y registro de validacion de los cuatro (AC-023.5)
-- [ ] 1.20 Gherkin `hito-010-us-023.feature` y steps (AC-023.1 a AC-023.4)
+- [ ] 1.20 Gherkin `hito-010-us-023.feature` y steps (AC-023.1 a AC-023.5)
 - [ ] 1.21 Pruebas unitarias de los cuatro componentes y compuertas `check:changed` y `theme-check-vue` (AC-023.1 a AC-023.5)
 - [ ] 1.22 doc-check con docs-rewrite y changeset (AC-023.5)
 
@@ -43,7 +43,7 @@
 - [ ] 2.14 US-057 presupuesto de peso por punto de entrada (AC-028.4)
 - [ ] 2.15 Exportar los tres componentes desde `index.ts` (AC-028.4)
 - [ ] 2.16 US-066 checklist y registro de validacion de los tres (AC-028.4)
-- [ ] 2.17 Gherkin `hito-010-us-028.feature` y steps (AC-028.1 a AC-028.3)
+- [ ] 2.17 Gherkin `hito-010-us-028.feature` y steps (AC-028.1 a AC-028.4)
 - [ ] 2.18 Pruebas unitarias de los tres componentes (AC-028.1 a AC-028.4)
 - [ ] 2.19 doc-check con docs-rewrite y changeset (AC-028.4)
 
@@ -62,7 +62,7 @@
 - [ ] 3.12 US-054 historias de Histoire y matriz de capturas (AC-029.3)
 - [ ] 3.13 US-057 presupuesto de peso por punto de entrada (AC-029.3)
 - [ ] 3.14 US-066 checklist y registro de validacion de los dos (AC-029.3)
-- [ ] 3.15 Gherkin `hito-010-us-029.feature` y steps (AC-029.1, AC-029.2)
+- [ ] 3.15 Gherkin `hito-010-us-029.feature` y steps (AC-029.1 a AC-029.3)
 - [ ] 3.16 Pruebas unitarias de los dos componentes (AC-029.1 a AC-029.3)
 - [ ] 3.17 doc-check con docs-rewrite y changeset (AC-029.3)
 
@@ -71,3 +71,4 @@
 - [ ] 4.2 `bossdream-core:qa-increment` y `bossdream-core:qa-run` en modo costoso (todos los AC del hito)
 - [ ] 4.3 Pruebas simultaneas dentro de cada ejecutor y casos serializados con motivo (todos los AC del hito)
 - [ ] 4.4 Tabla «paralelo / serial / motivo» con tiempos en el Reporte de Desarrollo (todos los AC del hito)
+- [ ] 4.5 Cierre: casillas, commit sin push con `plans/` y `bossdream_projects/`, y `.active-plan` a hito-011 (todos los AC del hito)
