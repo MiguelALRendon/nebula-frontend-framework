@@ -50,7 +50,7 @@ tipo: add-to-flow   ·   complejidad: large
 | ¿Hay colision con un NebulaBarChart? | Read biblia :939-942 y US-048 :1136 | No: este hito crea StackedBar/HorizontalBar/Combo; NebulaBarChart es el renombre de BarChart en HITO-019 | Impacto: coexistir; sin pasos de migracion aqui |
 | ¿Que guardas faltan en las graficas actuales? | Read `Sparkline.vue:4` | `i / (props.data.length - 1)` divide entre cero con un solo dato; TD-16 lo confirma | Paso 1.2: utilidades con guardas y pruebas adversariales |
 | ¿Donde estan los .feature y las pruebas? | Read `cucumber.js:1`, `ls tests/features tests/steps packages/ui/tests` | features y steps vacios; tests solo `components.test.ts` y `stores.test.ts`; `vitest.config.ts:9` usa jsdom | Rutas por hito en cada paso; precondicion HITO-003 |
-| ¿Que presupuesto aplica? | Read ADR 0014 :26 | JS <= 60 kB y CSS <= 10 kB gzip por punto de entrada, ampliable segun la biblia AC-057.3 (100 kB / 15 kB) | Paso de medicion por componente; la entrada multiple de Vite es TD-25 (HITO-017) |
+| ¿Que presupuesto aplica? | Read ADR 0014 :26 | JS <= 60 kB y CSS <= 10 kB gzip por punto de entrada, ampliable segun la biblia AC-057.3 (100 kB / 15 kB) | Paso de medicion por componente; la entrada multiple de Vite es TD-25 (HITO-016) |
 | ¿Que reutiliza el hito de HITO-002 y HITO-003? | Read `design.md` de ambos (secciones de contratos) | `useI18n`, `useRegion`/`formatNumber`/`formatDate`, `resolveStatus`, `.n-num`, `--tap`, historias `*.story.vue`, `buildMatrix()` (8), script `perf`, `check:changed` | Los pasos consumen esos contratos (ver «Convencion de pasos») |
 
 ## Impacto cross-flow

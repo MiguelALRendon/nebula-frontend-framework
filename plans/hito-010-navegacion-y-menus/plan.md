@@ -69,7 +69,7 @@ Filas de `docs/TECH_DEBT.md` cuya columna Hito incluye HITO-010 (leidas en las l
 | ID | Ubicacion | Deuda | ¿Se paga en este plan? |
 |---|---|---|---|
 | TD-28 | `TabStrip.vue:16,41,43,50,66-80` | Plantillas de pestaña raiz e hija duplicadas; remediacion `TabItem` y `useLiquidIndicator` | `useLiquidIndicator` lo paga HITO-009 y aqui se reutiliza (paso 1.2); parcialmente en 1.3 (subcomponente interno de pestaña, sin duplicar plantillas). La adopcion en la demo la hace HITO-011 |
-| TD-08 | `apps/demo/src/stores/workspace.ts:6-24,29-37,46-52,59-92` | Estado de pestañas mezclado con el dominio de proyectos | No se paga: es codigo de la demo (fuera de alcance de este hito). Lo paga HITO-011 (y HITO-009 en la carcasa). NebulaTabs es controlado por `v-model`, no hereda ese acoplamiento |
+| TD-08 | `apps/demo/src/stores/workspace.ts:6-24,29-37,46-52,59-92` | Estado de pestañas mezclado con el dominio de proyectos | No se paga: es codigo de la demo (fuera de alcance de este hito). HITO-011 lo paga solo en parte (y HITO-009 en la carcasa). NebulaTabs es controlado por `v-model`, no hereda ese acoplamiento |
 
 Deuda de cobertura del paquete (≈13 % y ≈17 %, ADR 0012): no se paga aqui; el umbral aplica solo al codigo nuevo (AC-056.2) y los 26 existentes los paga HITO-019.
 
