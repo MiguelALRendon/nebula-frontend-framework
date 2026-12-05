@@ -1,7 +1,6 @@
 {
-  "status": "not-started",
-  "planned": [],
-  "pending": [
+  "status": "complete",
+  "planned": [
     "HITO-001",
     "HITO-002",
     "HITO-003",
@@ -22,5 +21,8 @@
     "HITO-018",
     "HITO-019",
     "HITO-020"
-  ]
+  ],
+  "pending": [],
+  "lastSession": "2026-12-04",
+  "notes": "plan en PASO tras segunda pasada 2026-12-04"
 }
