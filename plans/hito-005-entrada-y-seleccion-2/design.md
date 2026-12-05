@@ -10,7 +10,8 @@ Segunda mitad de FEAT-001. Hoy solo hay NSelect (lista cerrada con `modelValue: 
 
 - Funciones por defecto sin efecto real (entendimiento.md:147): se documenta en el catálogo y en el paso 1.6/5.4, y se cubre con pruebas de comportamiento por defecto (búsqueda activada, «crear nuevo» activado, zona de arrastre, lista y progreso activados).
 - Los hitos 001, 002 y 003 aún no están ejecutados. Los nombres que este hito consume son los que fijan sus planes aprobados: `plans/hito-002-requisitos-comunes/design.md`, «API publica que exporta este hito» (`useI18n`, `createI18n`, `NEBULA_I18N`, `setLocale`, `formatNumber`, `registerRegion`, `setRegion`, `resolveStatus`, clase `.n-num`, atributo `data-density`, tokens `--h-control`, `--h-row`, `--tap`; `--density` es solo informativo) y `plans/hito-003-calidad-verificable/design.md`, «Contratos que exporta este hito» (historias, `e2e/`, `buildMatrix`, `auditStory`, `measureContrast`, `perf`, `check:changed`). Si al ejecutar difieren, manda lo implementado y se anota en el Reporte.
-- Cucumber no sabe cargar archivos `.vue`: HITO-001 (paso 1.0) solo añade `tsx` para `.ts` y ningún plan de HITO-001 a HITO-004 añade un cargador de SFC. El paso 1.17 lo crea si no existe (supuesto — verificar).
+- Cucumber carga `.vue` con `tests/support/vue-sfc.cjs`, que crea HITO-002 (paso 1.0); este hito solo lo consume y se detiene si falta.
+- `Intl` escribe las unidades de tamaño como `kB`, `MB`, `GB`, y los bytes varian por region (ensayo en copia 2026-12-04, paso 5.11).
 - Las superposiciones (listbox del combobox, del multiselect y panel del cascader) se posicionan con el patrón de NSelect (`Teleport to="body"`, `position: fixed`, `NSelect.vue:18-23` y `:83`) porque el servicio de capas llega en HITO-013 (ADR 0026); HITO-013 debe migrarlas (ver pregunta 12).
 
 ## Decisiones (opcion elegida vs descartadas)
@@ -60,11 +61,11 @@ Segunda mitad de FEAT-001. Hoy solo hay NSelect (lista cerrada con `modelValue: 
 10. NebulaFileUpload: ¿`accept` se evalúa por extensión, por MIME o ambos?; ¿lectura de «tamaño máximo» en bytes? ¿Cuál es el límite por defecto (se asume sin límite) — supuesto — verificar.
 11. Resuelta por el plan de HITO-003: historia junto al componente, `npm run perf`, `npm run test:visual`.
 12. HITO-013 debe incluir en su migración al servicio de capas (ADR 0026) los listbox/paneles de NebulaCombobox, NebulaMultiSelect y NebulaCascader, que en este hito usan el z-index del patrón de NSelect. ¿Se acepta asignarlo a HITO-013?
-13. Los pasos de cucumber montan componentes Vue desde `tests/steps/*.steps.ts` y ningún hito previo planea compilar `.vue` ni dar DOM a cucumber. Recomendación: crear el soporte en el primer hito de componentes (HITO-004) y que este solo lo reutilice; si no existe, lo crea el paso 1.17 — supuesto — verificar.
+13. Resuelta por el plan de HITO-002 (paso 1.0): cargador `.vue` y DOM para cucumber.
 14. TD-23 (principal HITO-005) no se paga porque no se toca NObjectPicker, y HITO-013 atribuye a HITO-004/005 el refactor de NSelect/NDatePicker (TD-09) y la separación de NModal (TD-22), fuera del alcance de estas US. Recomendación: reasignar TD-09, TD-22 y TD-23 a HITO-019 — supuesto — verificar.
 15. La revisión manual con lector de pantalla (AC-055.1) la ejecuta una persona. Recomendación: el asistente deja el guion y el registro en «pendiente», y ningún componente se declara aceptado hasta que la persona lo firme — supuesto — verificar.
 16. Sin remoto de GitHub no hay referencias de capturas de CI (HITO-003, pregunta 7). Recomendación: crear el remoto antes de HITO-004; mientras tanto AC-054.2 se reporta parcial con referencias locales — supuesto — verificar.
-17. `accept`: se asume extensión (`.pdf`, sin distinguir mayúsculas) y MIME (`image/png`, `image/*`), basta una coincidencia; `maxFiles` cuenta los `files` ya listados más la selección; un archivo de 0 bytes se acepta; una carpeta soltada se trata como el `File` que entregue el navegador. Unidades B/KB/MB/GB en base 1024 — supuesto — verificar.
+17. `accept`: se asume extensión (`.pdf`, sin distinguir mayúsculas) y MIME (`image/png`, `image/*`), basta una coincidencia; `maxFiles` cuenta los `files` ya listados más la selección; un archivo de 0 bytes se acepta; una carpeta soltada se trata como el `File` que entregue el navegador. Unidades de `Intl` (byte/kB/MB/GB) con divisor 1024 — supuesto — verificar.
 18. En móvil (`BP.mobile`) el panel de NebulaCascader pasa a pantalla completa (`entendimiento.md:101`); los listbox de Combobox y MultiSelect se limitan al ancho del campo — supuesto — verificar.
 
 ## Lineamientos comunes
