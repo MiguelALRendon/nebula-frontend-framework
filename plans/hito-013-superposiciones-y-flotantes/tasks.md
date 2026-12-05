@@ -108,3 +108,4 @@
 - [ ] 6.2 Pruebas simultaneas dentro de cada ejecutor, con serializados justificados — todos los AC y HAB
 - [ ] 6.3 Flujos multi-componente con `bossdream-core:flow-test-gen` — HAB-2, AC-035.3, AC-037.1, AC-038.1, AC-036.2
 - [ ] 6.4 Reporte de Desarrollo con tabla paralelo / serial / motivo y estado del ADR 0026 — todos los AC y HAB
+- [ ] 6.5 Cierre: casillas, commit sin push con `plans/` y `bossdream_projects/`, y `.active-plan` a hito-014-graficas — todos los AC y HAB
