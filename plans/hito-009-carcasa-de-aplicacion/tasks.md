@@ -1,12 +1,12 @@
 # Tareas — HITO-009 Carcasa de aplicación
 
-> Derivadas de plan.md: una linea por paso, con su AC. Cada increment cierra con las convenciones K1 a K7 de plan.md (compuertas K5: check:changed, test:visual, test:a11y, test:browsers, density, perf, grep C12).
+> Derivadas de plan.md: una linea por paso, con su AC. Cada increment cierra con las convenciones K1 a K8 de plan.md (compuertas K5: check:changed, test:visual, test:a11y, test:browsers, density, perf, theme-check-vue --base HEAD, grep de px).
 
 ## Increment 1 — NebulaSidebar (US-024)
 - [ ] 1.1 Precondiciones HITO-001/002/003 cerradas, checklist aprobado (AC-066.2)
 - [ ] 1.2 utils/shell/nav.ts: tipos, NAV_MAX_DEPTH, filterNav, containsId (AC-024.1)
 - [ ] 1.3 NebulaSidebarNode.vue interno recursivo a tres niveles (AC-024.1)
-- [ ] 1.4 NebulaSidebar.vue: grupos, busqueda, v-model (AC-024.1)
+- [ ] 1.4 NebulaSidebar.vue: grupos, busqueda, v-model con utils/shell/model.ts (AC-024.1)
 - [ ] 1.5 Modo colapsado con menu aplanado (AC-024.1, AC-024.2)
 - [ ] 1.6 US-051 densidad y 24 px (AC-024.2)
 - [ ] 1.7 US-052 textos del diccionario (AC-024.2)
@@ -79,3 +79,4 @@
 - [ ] 5.3 Pruebas simultaneas obligatorias dentro de cada ejecutor (todos los AC)
 - [ ] 5.4 Casos serializados con motivo: openMenu/matchMedia en un mismo proceso, peso, capturas de CI (todos los AC)
 - [ ] 5.5 Tabla paralelo / serial / motivo con tiempos en el Reporte de Desarrollo (todos los AC)
+- [ ] 5.6 Cierre: casillas, commit con plans/ y bossdream_projects/ sin push, .claude/.active-plan a hito-010-navegacion-y-menus (todos los AC)

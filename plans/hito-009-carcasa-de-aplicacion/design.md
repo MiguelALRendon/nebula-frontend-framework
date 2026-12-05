@@ -36,7 +36,7 @@ Las cuatro piezas nacen de código de la demo. El riesgo conocido (entendimiento
 - NebulaTabStrip: `v-model:tabs`, `v-model:active`, `v-model:collapsed-groups` (Record<string, boolean>); eventos `close(id)`, `close-others(id)`, `close-right(id)`; la pestaña inicial no cerrable la fija la prop `pinned?: string[]` (supuesto).
 - NebulaAppContainer: props `nav`, `pinned?`, `resolveTab?: (item: NavItem) => ShellTab | null` (por defecto `{ id, title: label, icon }`; `null` no abre pestaña), `activeNavId?` (sustituye el activo derivado); `v-model:tabs`, `v-model:active`, `v-model:collapsed-groups`, `v-model:sidebar-collapsed`; evento `navigate(item)`; slots por defecto `{ tabs, active }` (módulos), `#title`, `#sidebar`, `#topbar`, `#tabs` (para sustituir una pieza).
 - Nombres distintos a proposito: `collapsed` (Sidebar, boolean) y `collapsedGroups` (TabStrip) no comparten clave en el contexto.
-- Resolucion de cada valor en las piezas: prop explicita > contexto > estado local. Las props booleanas (`collapsed`, `floating`, `mobile`) se declaran con `withDefaults(..., { x: undefined })`, porque Vue convierte un booleano ausente en `false` y taparia el contexto.
+- Resolucion de cada valor en las piezas: prop explicita > contexto > estado local (helper `utils/shell/model.ts`, K8 de plan.md). El contexto incluye `floating?`, que solo provee el panel movil. Las props booleanas (`collapsed`, `floating`, `mobile`) se declaran con `withDefaults(..., { x: undefined })`, porque Vue convierte un booleano ausente en `false` y taparia el contexto.
 - Las piezas actuan sobre el contexto por si mismas (Sidebar llama `select`, Topbar llama `openMobileNav`, TabStrip escribe pestañas) ademas de emitir, para que una pieza puesta en `#sidebar`/`#topbar`/`#tabs` quede igual de conectada (AC-027.3). `#title` del contenedor se reenvia al `#title` del Topbar por defecto (un solo `h1`); quien sustituye `#topbar` usa el `#title` del Topbar. `#actions`, `#user` y `#search-results` se llenan poniendo un `NebulaTopbar` propio en `#topbar`.
 
 ## Reutilizacion de hitos previos (nombres exactos)
@@ -57,7 +57,7 @@ Las cuatro piezas nacen de código de la demo. El riesgo conocido (entendimiento
 ## Lineamientos comunes
 
 - Estilos solo con variables CSS de `@nebula/tokens`; DESIGN.md no se modifica (CLAUDE.md). Los valores de `AppSidebar.vue:76-94` ya usan tokens (`--card`, `--sp-*`, `--r-card`); el `44px` de `.search` (:83,87) se reemplaza por `--h-control` (cambia con `data-density`) con objetivo mínimo `var(--tap)`, por AC-051.2 (requerimientos.md:1212; AC-051.4 :1214 dice que 44 px no se exige). El ADR 0004 se cita solo por el mecanismo de densidad: superado en 44 px, lo reemplaza el ADR 0019 de HITO-001.
-- `theme-check` no lee `.vue`: la verificación es el grep C12 de `plans/hito-004-entrada-y-seleccion-1/design.md` sobre `components/Nebula*.vue` y `components/internal/*.vue`. Los anchos de la demo (288, 88, 48, 340 px, líneas de 1 y 2 px) pasan a tokens `--shell-*` en `packages/tokens/css` (o a `calc()` sobre tokens existentes).
+- `theme-check` no lee `.vue`: la verificación es la etapa `theme-check-vue` (`node scripts/check-vue-styles.mjs --base HEAD`) y el grep de px de K5 (plan.md). Los anchos de la demo (288, 88, 48, 340 px, líneas de 1 y 2 px) pasan a tokens `--shell-*` en `packages/tokens/css` (o a `calc()` sobre tokens existentes).
 - Cuatro tonos: no aplica a este hito (la carcasa no maneja estados de negocio).
 - Sin comentarios en el código (`.claude/rules/comentarios.md`).
 
