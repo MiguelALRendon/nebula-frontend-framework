@@ -8,7 +8,7 @@
 - [ ] 0.2 Comprobar HITO-003 cerrado (happy-dom, Playwright, axe, Stryker en components, presupuesto) — dependencia
 - [ ] 0.3 Presentar las preguntas abiertas de design.md (sin respuesta se aplica la recomendacion) — supuestos
 - [ ] 0.4 Confirmar rama feature/sistema-diseno-nebula — decision de rama
-- [ ] 0.5 Cargador de .vue para los steps de cucumber (tests/support/vue-sfc.cjs) — dependencia de los AC con Gherkin
+- [ ] 0.5 Comprobar el cargador de .vue para cucumber que crea HITO-002 (tests/support/vue-sfc.cjs) — dependencia de los AC con Gherkin
 
 ## Increment 1: US-001 Elección única y grupos de casillas
 

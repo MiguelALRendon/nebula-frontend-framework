@@ -3,7 +3,7 @@
 > Derivadas de plan.md. Una linea por paso, con su AC; el detalle y la verificacion estan en plan.md.
 
 ## Increment 1: Campo, sección y campo de solo lectura (US-013)
-- [ ] 1.0 Comprobar el cargador `tsx` y habilitar la carga de SFC `.vue` en cucumber (`tests/support/vue-sfc.cjs`) si ningun hito previo la dejo [AC-013.4]
+- [ ] 1.0 Comprobar los cargadores `tsx` y `.vue` de cucumber que dejan HITO-001 y HITO-002 [AC-013.4]
 - [ ] 1.1 Crear `packages/ui/src/components/NebulaFormField.vue` con slot `{ id, describedBy, invalid }` y props de etiqueta, ayuda, error y obligatorio [AC-013.1]
 - [ ] 1.2 Crear `packages/ui/src/components/NebulaFormSection.vue` con encabezado, una a tres columnas y descripcion oculta por defecto [AC-013.2]
 - [ ] 1.3 Crear `packages/ui/src/components/NebulaReadonlyField.vue` con `dl/dt/dd`, texto de valor vacio y formato de numeros y fechas [AC-013.3, AC-053.1]

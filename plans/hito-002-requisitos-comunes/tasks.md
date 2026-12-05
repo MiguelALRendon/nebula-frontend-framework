@@ -3,7 +3,7 @@
 > Derivadas de plan.md. Una linea por paso, con su AC.
 
 ## Increment 1 — US-051
-- [ ] 1.0 comprobar cargador de steps TypeScript (tsx) y `# language: es` (todos los AC)
+- [ ] 1.0 comprobar cargador tsx y `# language: es`, y crear el cargador de `.vue` para cucumber (`tests/support/vue-sfc.cjs`) (todos los AC)
 - [ ] 1.1 tokens.css: `--h-row` y bloque `[data-density='compact']` (AC-051.1)
 - [ ] 1.2 tokens.css:45 `--tap` a 24 px (AC-051.2, AC-051.4)
 - [ ] 1.3 stores/density.ts (AC-051.1)
