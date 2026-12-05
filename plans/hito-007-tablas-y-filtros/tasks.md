@@ -2,6 +2,11 @@
 
 > Derivadas de plan.md: una linea por paso.
 
+## Increment 0 — Comprobacion de prerrequisitos
+- [ ] 0.1 Comprobar HITO-001 y HITO-002 cerrados (bloquea todos los AC)
+- [ ] 0.2 Comprobar HITO-003 y HITO-004 cerrados y anotar el commit base de check:changed (bloquea todos los AC)
+- [ ] 0.3 Preguntas abiertas y nota en DEMO-NOTES.md
+
 ## Increment 1 — Tabla generica (US-015)
 - [ ] 1.1 Crear NebulaTable.vue con tipos TableColumn, props, slots y tabla semantica (AC-015.1)
 - [ ] 1.2 Orden con v-model:sort, aria-sort y orden local estable (AC-015.1)
@@ -30,7 +35,7 @@
 - [ ] 2.1 Crear NebulaPagination.vue con paginas y navegacion (AC-016.1)
 - [ ] 2.2 Tamaño de pagina 5, 8 o 12 (AC-016.1)
 - [ ] 2.3 Salto directo a una pagina (AC-016.1)
-- [ ] 2.4 Regla de visibilidad con total menor o igual a 5 y registro para revision (AC-016.2)
+- [ ] 2.4 Regla de visibilidad CL-19 (total menor que 5) y registro para revision (AC-016.2)
 - [ ] 2.5 Crear NebulaTableToolbar.vue con busqueda y filtros rapidos (AC-016.3)
 - [ ] 2.6 Acciones masivas segun seleccion (AC-016.3)
 - [ ] 2.7 Selector de densidad con NSegmented (AC-016.3)
@@ -69,7 +74,7 @@
 - [ ] 4.1 Crear NebulaQueryBuilder.vue con tipos y arbol de consulta (AC-018.1)
 - [ ] 4.2 Condiciones con campo, operador y valor segun tipo (AC-018.1)
 - [ ] 4.3 Grupos Y/O anidados hasta maxDepth (AC-018.1)
-- [ ] 4.4 Panel a pantalla completa en movil y NModal en contenedor pequeño (AC-018.2)
+- [ ] 4.4 Panel propio: pantalla completa en movil y ventana emergente en contenedor pequeño (AC-018.2)
 - [ ] 4.5 Densidad y objetivo tactil, US-051 (AC-018.3)
 - [ ] 4.6 Textos del diccionario, US-052 (AC-018.3)
 - [ ] 4.7 Formato regional, US-070 (AC-018.3)

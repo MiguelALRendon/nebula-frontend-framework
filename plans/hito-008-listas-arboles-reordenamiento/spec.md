@@ -11,7 +11,8 @@ El generador de interfaces del ERP necesita mostrar registros y detalles como li
 Detener el hito si alguna de estas precondiciones no se comprueba:
 
 - HITO-001 cerrado: existen `docs/catalog/checklist-validacion-componentes.md` y `docs/catalog/catalogo-subestados.md`, y el checklist esta aprobado por Gestion de proyecto (AC-066.2). Comprobar con `ls docs/catalog/`.
-- HITO-002 cerrado: existen el diccionario inyectable de textos (US-052), el mecanismo de densidad comodo/compacto con objetivo tactil de 24 px (US-051), los tres formatos regionales (US-070) y la iconografia sobre `@lucide/vue` (US-060).
+- HITO-002 cerrado: existen el diccionario inyectable de textos (US-052), el mecanismo de densidad comodo/compacto con objetivo tactil de 24 px (US-051), los tres formatos regionales (US-070) la iconografia sobre `@lucide/vue` (US-060), la tabla de estados (`resolveStatus`) y el cargador de `.vue` para cucumber (paso 1.0).
+- HITO-006 cerrado: existe `NebulaFormField` (NebulaTreeSelect lo compone). Comprobar con `grep -n "NebulaFormField" packages/ui/src/index.ts`.
 - HITO-003 cerrado: happy-dom y `@vue/test-utils` instalados en `packages/ui`, Histoire 1.0.0-beta.2, `@playwright/test`, `@axe-core/playwright`, Stryker apuntando tambien a `src/components/**`, concurrencia configurada. Comprobar con `grep -n "happy-dom" packages/ui/vitest.config.ts` (hoy `vitest.config.ts:9` usa jsdom, por lo que esto es lo que HITO-003 debe haber cambiado).
 
 ## Comportamiento esperado
@@ -59,5 +60,5 @@ Escritura de derecha a izquierda (RTL), motor del generador, backend, autenticac
 
 - US-021 depende de US-020: NebulaTreeSelect compone NebulaTree (requerimientos.md:554).
 - NebulaTransfer compone NebulaList y NebulaListItem de US-019 (decision del design.md; supuesto — verificar).
-- NebulaSortableList compone NebulaListItem de US-019 y NebulaEmptyState de US-022 (mismo increment 4, orden de pasos 4.1 antes de 4.3).
+- NebulaSortableList compone NebulaListItem de US-019 y NebulaEmptyState de US-022 (mismo increment 4, orden de pasos 4.1 antes de 4.2).
 - Orden fijo: US-019, US-020, US-021, US-022, QA Increment.

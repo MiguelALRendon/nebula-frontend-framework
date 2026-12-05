@@ -3,6 +3,7 @@
 > Derivadas de plan.md. Una linea por paso, con su AC.
 
 ## Increment 1 — US-019
+- [ ] 1.0 Comprobar precondiciones y anotar la base de check:changed (AC-019.4)
 - [ ] 1.1 Crear NebulaListItem.vue (AC-019.2)
 - [ ] 1.2 Crear NebulaList.vue con seleccion, divisores y estados (AC-019.1)
 - [ ] 1.3 Crear NebulaDescriptionList.vue de 1 a 3 columnas (AC-019.3)
@@ -74,6 +75,7 @@
 - [ ] 4.17 doc-check con docs-rewrite (AC-022.4)
 
 ## Increment 5 — QA Increment
+- [ ] 5.0 check:changed, visual, a11y, browsers, density, perf y grep de estilos sobre los 8 componentes (todos los AC)
 - [ ] 5.1 Ejecutar bossdream-core:qa-increment y qa-run en modo costoso (todos los AC)
 - [ ] 5.2 Pruebas simultaneas dentro de cada ejecutor, con casos serializados y motivo (todos los AC)
 - [ ] 5.3 Flujos multi-componente con flow-test-gen (AC-020.1, AC-021.1, AC-021.2, AC-022.2)

@@ -1,10 +1,10 @@
 # Tareas — HITO-009 Carcasa de aplicación
 
-> Derivadas de plan.md: una linea por paso, con su AC.
+> Derivadas de plan.md: una linea por paso, con su AC. Cada increment cierra con las convenciones K1 a K7 de plan.md (compuertas K5: check:changed, test:visual, test:a11y, test:browsers, density, perf, grep C12).
 
 ## Increment 1 — NebulaSidebar (US-024)
 - [ ] 1.1 Precondiciones HITO-001/002/003 cerradas, checklist aprobado (AC-066.2)
-- [ ] 1.2 shell/nav.ts: tipos, NAV_MAX_DEPTH, filterNav, containsId (AC-024.1)
+- [ ] 1.2 utils/shell/nav.ts: tipos, NAV_MAX_DEPTH, filterNav, containsId (AC-024.1)
 - [ ] 1.3 NebulaSidebarNode.vue interno recursivo a tres niveles (AC-024.1)
 - [ ] 1.4 NebulaSidebar.vue: grupos, busqueda, v-model (AC-024.1)
 - [ ] 1.5 Modo colapsado con menu aplanado (AC-024.1, AC-024.2)
@@ -37,9 +37,9 @@
 - [ ] 2.14 doc-check ARCHITECTURE.md (AC-025.2)
 
 ## Increment 3 — NebulaTabStrip (US-026)
-- [ ] 3.1 shell/tabs.ts: funciones puras de pestañas (AC-026.1)
+- [ ] 3.1 utils/shell/tabs.ts: funciones puras de pestañas (AC-026.1)
 - [ ] 3.2 NebulaTabStrip.vue: tablist, grupos ligados a la madre (AC-026.1)
-- [ ] 3.3 Indicador liquido con movimiento reducido (AC-026.1)
+- [ ] 3.3 utils/useLiquidIndicator.ts con movimiento reducido (AC-026.1)
 - [ ] 3.4 Teclado y menus de pestaña (AC-026.1)
 - [ ] 3.5 US-051 densidad y 24 px (AC-026.2)
 - [ ] 3.6 US-052 textos y plural (AC-026.2)
@@ -55,11 +55,11 @@
 
 ## Increment 4 — NebulaAppContainer (US-027)
 - [ ] 4.1 Precondiciones: increments 1 a 3 cerrados (AC-027.1)
-- [ ] 4.2 shell/context.ts y las tres piezas leen el contexto (AC-027.3)
+- [ ] 4.2 utils/shell/context.ts y las tres piezas leen y actuan sobre el contexto (AC-027.3)
 - [ ] 4.3 NebulaAppContainer.vue: cuadricula y piezas por defecto (AC-027.1)
 - [ ] 4.4 Slots #title y modulos con region main (AC-027.2)
 - [ ] 4.5 Preconfigurado: v-model, seleccion abre pestaña (AC-027.3)
-- [ ] 4.6 Version movil con panel y Esc (AC-027.4)
+- [ ] 4.6 Version movil con NebulaShellDrawer, Esc y contraido en tableta (AC-027.4)
 - [ ] 4.7 Token de capa para el panel movil (AC-027.4, AC-027.5)
 - [ ] 4.8 US-051 densidad y 24 px (AC-027.5)
 - [ ] 4.9 US-052 textos (AC-027.5)
@@ -77,5 +77,5 @@
 - [ ] 5.1 bossdream-core:qa-increment y qa-run en modo costoso (AC-024.1 a AC-027.5)
 - [ ] 5.2 flow-test-gen de flujos multi-componente (AC-027.1, AC-027.3, AC-027.4, AC-026.1)
 - [ ] 5.3 Pruebas simultaneas obligatorias dentro de cada ejecutor (todos los AC)
-- [ ] 5.4 Casos serializados con motivo: openMenu singleton, capturas de CI, matchMedia (todos los AC)
+- [ ] 5.4 Casos serializados con motivo: openMenu/matchMedia en un mismo proceso, peso, capturas de CI (todos los AC)
 - [ ] 5.5 Tabla paralelo / serial / motivo con tiempos en el Reporte de Desarrollo (todos los AC)
