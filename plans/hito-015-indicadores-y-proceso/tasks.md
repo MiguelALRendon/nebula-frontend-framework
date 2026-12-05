@@ -93,3 +93,4 @@
 - [ ] 5.3 Declarar los casos serializados con motivo escrito (AC-043.1 a AC-046.4)
 - [ ] 5.4 flow-test-gen del flujo de registro con estado y de Diff mas comentarios (AC-044.1, AC-044.2, AC-045.1, AC-045.2, AC-046.1)
 - [ ] 5.5 Reporte de Desarrollo con la tabla paralelo, serial, motivo y tiempos (AC-043.1 a AC-046.4)
+- [ ] 5.6 Cierre: casillas, commit con plans/ y bossdream_projects/ sin push y .active-plan a hito-016-layout-impresion-documento (AC-043.1 a AC-046.4)
