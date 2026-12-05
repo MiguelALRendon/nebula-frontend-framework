@@ -22,8 +22,8 @@ Los paquetes `@nebula/tokens` y `@nebula/ui` no se pueden publicar hoy: el repos
 
 ## Dependencias de hitos previos (precondiciones comprobables; detener si no se cumplen)
 
-- HITO-001, HITO-002, HITO-003 cerrados (US-066 checklist aprobado, iconos migrados, umbrales y entorno de pruebas). Comprobable: existen `docs/catalog/checklist-validacion-componentes.md` y `docs/catalog/catalogo-subestados.md`; `packages/ui/vitest.config.ts` usa `happy-dom`; existe `docs/adr/0019-*.md`.
-- HITO-019 cerrado: sin él los nombres de la API pública cambiarían después de publicar (un renombrado es cambio mayor, entendimiento.md §9 «Versionado semántico»). Comprobable: `grep -n "export" packages/ui/src/index.ts` no muestra exportaciones `N[A-Z]` sin prefijo `Nebula`.
+- HITO-001 a HITO-019 cerrados (se publican los componentes entregados, entendimiento.md:157). En particular HITO-001, 002 y 003 (US-066 checklist aprobado, iconos migrados, umbrales y entorno de pruebas) y HITO-016 (entradas múltiples). Comprobable: existen `docs/catalog/checklist-validacion-componentes.md` y `docs/catalog/catalogo-subestados.md`; `packages/ui/vitest.config.ts` usa `happy-dom`; existe `docs/adr/0019-*.md`.
+- HITO-019 cerrado: sin él los nombres de la API pública cambiarían después de publicar (un renombrado es cambio mayor, entendimiento.md §9 «Versionado semántico»). Comprobable: `grep -nE "\bN[A-Z][A-Za-z]*\b" packages/ui/src/index.ts` no devuelve resultados.
 - Dependencias de la biblia: US-058 depende de US-056 y US-066 (`requerimientos.md:1366`); US-068 depende de US-058 (`:1586`).
 - Dependencia interna: el Increment 2 (guías) va después del Increment 1; las guías mencionan `npm install` de la versión publicada.
 
