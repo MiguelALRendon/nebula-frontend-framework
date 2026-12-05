@@ -31,13 +31,14 @@ Detener el hito si alguna precondicion no se cumple (cada una se comprueba en el
 
 | Hito | Precondicion comprobable |
 |---|---|
-| HITO-001 | Existen `docs/catalog/checklist-validacion-componentes.md` y `docs/catalog/catalogo-subestados.md`, y el checklist esta aprobado por Gestion de proyecto (AC-066.2). |
-| HITO-002 | Existen el diccionario inyectable de textos (US-052), el formato regional (US-070) y la migracion a `@lucide/vue` (US-060); `grep -n "lucide" packages/ui/package.json` lo muestra. |
-| HITO-003 | happy-dom y `@vue/test-utils` instalados y `packages/ui/vitest.config.ts` con `environment: 'happy-dom'` (hoy es jsdom, vitest.config.ts:9); Histoire 1.0.0-beta.2, `@playwright/test`, `@axe-core/playwright`, Stryker con `src/components/**`, umbrales y workflow de CI de capturas. |
-| HITO-007 | Existe `packages/ui/src/components/NebulaTable.vue` exportado desde `packages/ui/src/index.ts` (US-015). Hoy NO existe: es supuesto — verificar. |
-| HITO-009 | Existe el modelo de nodos de navegacion de la barra lateral (US-024) del que la paleta toma los modulos. Supuesto — verificar. |
-| HITO-013 | Existe el servicio de capas (ADR 0026) y el registro de atajos (HotkeysHelp) del que la paleta y el tablero toman z-index y atajo. Supuesto — verificar. |
-| HITO-014 | Existe la configuracion de entradas multiples de `packages/ui/vite.config.ts` (TD-25) para medir el presupuesto por punto de entrada. Supuesto — verificar. |
+| HITO-001 | Existen `docs/catalog/checklist-validacion-componentes.md` y `docs/catalog/catalogo-subestados.md`, el checklist esta aprobado por Gestion de proyecto (AC-066.2) y `tsx` carga los steps `.ts` (`grep -n tsx package.json cucumber.js`). |
+| HITO-002 | Existen `useI18n`, `useRegion`/`formatNumber`/`formatMoney`/`formatDate`, `data-density`, `--tap`, `.n-num`, `@lucide/vue` (`grep -n "@lucide/vue" packages/ui/package.json`) y el cargador `.vue` `tests/support/vue-sfc.cjs`. |
+| HITO-003 | happy-dom y `@vue/test-utils`; Histoire con `__sandbox.html`; `packages/ui/e2e/{matrix,a11y}.ts`; scripts `perf`, `check:changed`, `test:visual`, `test:a11y`, `test:browsers`, `test:fps`; `scripts/check-vue-styles.mjs`; Stryker con `src/components/**`. |
+| HITO-004 | `NebulaNumberInput` exportado desde `packages/ui/src/index.ts` (lo compone NebulaEditableLineGrid). |
+| HITO-007 | `NebulaTable.vue` exportado con `TableColumn` y `TableSort`, y `packages/ui/src/utils/table.ts`. |
+| HITO-009 | Tipos `NavItem` y `NavGroup` en `packages/ui/src/utils/shell/` (US-024), de los que la paleta toma los modulos. |
+| HITO-013 | `packages/ui/src/utils/{layers,useFocusTrap,hotkeys}.ts` (`useLayer`, `useFocusTrap`, `registerHotkey`) y ADR 0026 aprobado. |
+| HITO-016 | Entradas multiples publicadas: `packages/ui/lib-entries.ts` y `packages/ui/tests/entries.test.ts` (TD-25); este hito solo agrega las suyas (pasos 1.15 y 2.16). |
 
 Dependencias internas: el increment 1 (US-063) no depende del 2; el 2 (US-064) no depende del 1. El QA Increment (3) depende de ambos.
 
