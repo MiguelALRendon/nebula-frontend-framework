@@ -28,9 +28,9 @@ Publicar es una acción externa irreversible: la primera versión requiere aprob
 1. `LICENSE` (raíz) con copia en `packages/tokens/` y `packages/ui/`: texto MIT.
 2. `packages/tokens/package.json` y `packages/ui/package.json`: `license`, `repository` (url exacta del remoto), `publishConfig.access: "public"`, `homepage`, `keywords`; comprobar `files`.
 3. `packages/tokens/README.md`, `packages/ui/README.md`: instalación (`npm install @nebula/ui @nebula/tokens vue`), importación de CSS y uso mínimo.
-4. `package.json` (raíz): `@changesets/cli` en devDependencies y scripts `changeset`, `version-packages`, `release`.
+4. `package.json` (raíz): `@changesets/cli@^2` en devDependencies y scripts `changeset`, `version-packages`, `release`.
 5. `.changeset/config.json` (+ `.changeset/README.md` generado): `access: "public"`, `baseBranch: "main"`, `ignore: ["@nebula/demo"]`.
-6. `.github/workflows/release.yml`: jobs `verify` (incluye `test:a11y`), `version` y `publish` (entorno con revisores y comprobación de la firma de lector de pantalla, AC-055.1), `changesets/action`, autenticación OIDC o token.
+6. `.github/workflows/release.yml`: jobs `verify` (incluye `test:a11y`), `version` y `publish` (entorno con revisores y comprobación de la firma de lector de pantalla, AC-055.1), `changesets/action@v1` (commit y título `chore: version packages`), autenticación OIDC o token.
 7. `.github/workflows/quality-gate.yml`: añadir verificación de Changeset en pull request (omitida en `changeset-release/main`), commit convencional (`commitlint.config.mjs`), build, BDD y mutación.
 8. Guías (Increment 2): nuevas y existentes en `docs/to-skills/` y `docs/human-explanations/`; rutas en el plan.md. Referencias de capturas y registros de validación según el paso 1.11b.
 9. `docs/ARCHITECTURE.md`: enlace a las guías.
