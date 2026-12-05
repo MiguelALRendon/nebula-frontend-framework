@@ -15,6 +15,10 @@ Cinco componentes nuevos, todos con nombre `Nebula*` desde el inicio (archivo `p
 - Las versiones `frappe-gantt` 1.2.2, `@tiptap/vue-3` 3.35.1 (con `@tiptap/starter-kit` 3.35.1 y `@tiptap/pm` 3.35.1) y `@vue-flow/core` 1.48.2 existen en npm con licencia MIT (consultado con `npm view`, 2026-12-02). `@tiptap/starter-kit` 3.35.1 incluye `extension-link` y `extension-underline` entre sus dependencias.
 - La biblia no fija nombres de props, formas de datos ni umbrales; todo lo propuesto abajo es `supuesto — verificar` y se lista en «Preguntas abiertas».
 
+## Ensayo en copia (2026-12-04, Vue 3.5.46, Vite 8.4.0, happy-dom 21)
+
+Las tres bibliotecas instalan, construyen en modo lib con `import()` diferido (CSS dentro de `dist/style.css`) y montan en happy-dom. Peso gzip aproximado del codigo diferido, sin `vue`: frappe-gantt 13,1 kB JS / 1,8 kB CSS; Tiptap (vue-3 + starter-kit + pm) 135,8 kB JS (supera 100 kB); @vue-flow/core 48,2 kB JS / 0,8 kB CSS. Ajustes necesarios (detalle en pasos 1.5, 2.5 y 2.7): CSS de frappe-gantt no exportado y sin tipos; frappe-gantt muta las tareas, inserta nombres como HTML y anima con SMIL; Tiptap reemite en `setContent`; Vue Flow trae teclado propio y su cargador exige tipo de retorno.
+
 ## Decisiones (opcion elegida vs descartadas)
 
 | Decision | Elegida | Descartadas + por que | ADR |

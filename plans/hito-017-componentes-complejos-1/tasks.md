@@ -59,3 +59,4 @@
 - [ ] 3.2 Pruebas de flujo con bossdream-core:flow-test-gen para los cuatro flujos multi-componente (AC-061.2, AC-061.4, AC-062.1, AC-062.2)
 - [ ] 3.3 Pruebas simultaneas dentro de cada ejecutor, serializando solo con motivo escrito (AC-061.1 a AC-062.4)
 - [ ] 3.4 Reporte de Desarrollo con la tabla paralelo / serial / motivo y tiempos (AC-061.1 a AC-062.4)
+- [ ] 3.5 Cierre: casillas, commit con plans/ y bossdream_projects/ sin push y .active-plan a hito-018-componentes-complejos-2 (AC-061.1 a AC-062.4)
