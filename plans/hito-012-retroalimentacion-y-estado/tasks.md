@@ -92,3 +92,4 @@
 - [ ] 6.3 Flujos multi-componente con bossdream-core:flow-test-gen (AC-031.1, AC-031.2, AC-032.2, AC-034.1)
 - [ ] 6.4 Lista de casos serializados con motivo (todos los AC)
 - [ ] 6.5 Reporte de Desarrollo con tabla paralelo / serial / motivo y tiempos (todos los AC)
+- [ ] 6.6 Cierre: casillas, commit con plans/ y bossdream_projects/ sin push y .active-plan a hito-013-superposiciones-y-flotantes (todos los AC)
