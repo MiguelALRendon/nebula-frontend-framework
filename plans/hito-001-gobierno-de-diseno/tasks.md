@@ -3,7 +3,7 @@
 > Derivadas de plan.md. Una linea por paso con su AC. (P) = puerta humana: queda pendiente de aprobacion de Gestion de proyecto.
 
 ## Increment 1 — Checklist obligatorio (US-066)
-- [ ] 1.0 Instalar tsx y ajustar cucumber.js para cargar steps .ts — habilita AC-066.1 a AC-066.5
+- [ ] 1.0 Instalar tsx, ajustar cucumber.js (steps .ts) y excluir coverage del theme-check en bossdream.json — habilita AC-066.1 a AC-066.5
 - [ ] 1.1 Crear docs/catalog/checklist-validacion-componentes.md con estructura y estado propuesto — AC-066.1
 - [ ] 1.2 Tabla de criterios CL-01 a CL-18 y CL-21 a CL-25 con metrica y fuente — AC-066.1
 - [ ] 1.3 Reglas de visibilidad CL-19 NebulaPagination y CL-20 NebulaCounterBadge (supuesto — verificar) — AC-066.5
@@ -42,4 +42,4 @@
 - [ ] 4.2 Pruebas simultaneas con casos paralelo/serial y motivo — todos los AC tipo E
 - [ ] 4.3 Tabla paralelo / serial / motivo con tiempos en el Reporte de Desarrollo — todos los AC tipo E
 - [ ] 4.4 Declarar flow-test-gen no aplica — sin AC
-- [ ] 4.5 Cierre, presentacion a Gestion de proyecto y commit sin push — AC-066.2, AC-067.2, AC-059.2 (P)
+- [ ] 4.5 Cierre, presentacion a Gestion de proyecto, commit sin push (incluye plans/ y bossdream_projects/) y .active-plan a HITO-002 — AC-066.2, AC-067.2, AC-059.2 (P)

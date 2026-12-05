@@ -4,7 +4,7 @@
 
 ## Contexto
 
-Fija las reglas con las que se acepta cualquier componente: checklist obligatorio (US-066), catálogo de sub-estados (US-067) y gobierno por ADR (US-059). No toca `packages/` ni `apps/`; solo ajusta el runner BDD en la raíz (plan, paso 1.0).
+Fija las reglas con las que se acepta cualquier componente: checklist obligatorio (US-066), catálogo de sub-estados (US-067) y gobierno por ADR (US-059). No toca `packages/` ni `apps/`; solo ajusta en la raíz el runner BDD y la exclusión de cobertura del `theme-check` (plan, paso 1.0).
 
 ## Documentos y modo Diátaxis (docs/README.md:5-10: un solo modo por archivo)
 
@@ -27,6 +27,7 @@ Todos se enlazan desde `docs/ARCHITECTURE.md` (sección «Decisiones», línea 4
 | Contradiccion cinco tonos / 44 px vs biblia (cuatro tonos, 24 px) | Decision del usuario (`notas.md:6`, 2026-12-02): la biblia manda. ADR 0019 nuevo reemplaza ADR 0006 y lo de 44 px; fuentes: biblia US-051 AC-051.2 y AC-051.4 (`requerimientos.md:1198-1215`) y `notas.md`. ADR 0004 se cita solo por el mecanismo `--density` (superado en 44 px; lo reemplaza el ADR 0019) | Editar ADR aceptados en sitio (reescribe historia); ignorar (entendimiento §12 lo declara riesgo, `entendimiento.md:146`) | 0019 |
 | Orden de increments | US-066, US-067, US-059 | Orden numerico (US-059 depende de US-066, `requerimientos.md:1389`) | no aplica |
 | Carga de steps `.ts` | `tsx` como dependencia de desarrollo raíz con `requireModule` en `cucumber.js` (probado 2026-12-04) | Tipado nativo de Node (el Node instalado, 22.22.1, no lo trae: `process.features.typescript=false`); steps en `.js` (los 20 planes prevén `.ts`) | no aplica |
+| `theme-check` falla sobre `packages/ui/coverage/` | `style.vendorExempt: ["packages/*/coverage/*"]` en `bossdream.json` (probado 2026-12-04: pasa con la carpeta presente y sigue detectando un color quemado en `packages/ui/src`) | Borrar la carpeta antes de cada corrida (el propio pipeline la regenera y el Stop hook y `test-checks` no la borran); editar `style-check.ps1` (script del plugin) | no aplica |
 | Pruebas de estado de aprobación | Comprueban coherencia estado/firma | Exigir `propuesto` fijo (la suite fallaría en cuanto Gestión de proyecto apruebe) | no aplica |
 | Cierre del hito | «propuesto, pendiente de aprobacion»; AC tipo P pendientes de puerta | Marcar aprobado por el asistente (prohibido: AC-059.2, AC-066.2, AC-067.2) | no aplica |
 
@@ -65,7 +66,7 @@ No aplica: HITO-001 no crea componentes. Los requisitos comunes entran al checkl
 8. ¿Se acepta `tsx` como dependencia de desarrollo para ejecutar los steps `.ts`? Recomendación: sí; la alternativa es instalar un Node con tipado nativo en cada máquina y CI. (supuesto — verificar)
 9. Sub-estados que otros hitos consumen y la biblia no nombra: guardando, guardado (HITO-006), en-cola, subiendo (HITO-005), en-linea, ocupado, desconectado (HITO-012). Recomendación: incluirlos en el catálogo propuesto con los tonos del plan (desconectado en error; si se ve como no fallo, pasarlo a advertencia). HITO-005 y HITO-006 reutilizan completado/fallido donde dicen done/saved/error. (supuesto — verificar)
 10. `docs/TECH_DEBT.md` asigna a HITO-001 TD-05, TD-11, TD-14, TD-15 y TD-26 y este hito no toca código. Recomendación: reasignar TD-05, TD-11 y TD-14 a HITO-002, TD-15 a HITO-019 y TD-26 a HITO-009, y que cada uno lo recoja en su plan. (supuesto — verificar)
-11. `theme-check` analiza `packages/ui/coverage/` y falla tras correr las pruebas. Este hito lo esquiva borrando la carpeta. Recomendación: excluir `coverage` en el chequeo (HITO-003). (supuesto — verificar)
+11. Resuelta (ensayo en copia, 2026-12-04): `theme-check` analizaba `packages/ui/coverage/` y fallaba en la segunda corrida del pipeline. El paso 1.0 la excluye con `style.vendorExempt` en `bossdream.json`; ver tabla «Decisiones».
 
 ## Prueba simultanea
 
