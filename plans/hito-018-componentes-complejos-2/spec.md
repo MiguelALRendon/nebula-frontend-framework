@@ -35,6 +35,7 @@ Detener el hito si alguna precondicion no se cumple (cada una se comprueba en el
 | HITO-002 | Existen `useI18n`, `useRegion`/`formatNumber`/`formatMoney`/`formatDate`, `data-density`, `--tap`, `.n-num`, `@lucide/vue` (`grep -n "@lucide/vue" packages/ui/package.json`) y el cargador `.vue` `tests/support/vue-sfc.cjs`. |
 | HITO-003 | happy-dom y `@vue/test-utils`; Histoire con `__sandbox.html`; `packages/ui/e2e/{matrix,a11y}.ts`; scripts `perf`, `check:changed`, `test:visual`, `test:a11y`, `test:browsers`, `test:fps`; `scripts/check-vue-styles.mjs`; Stryker con `src/components/**`. |
 | HITO-004 | `NebulaNumberInput` exportado desde `packages/ui/src/index.ts` (lo compone NebulaEditableLineGrid). |
+| HITO-006 | `NSelect` acepta `id`, `describedBy` e `invalid` (paso 3.2; etiqueta externa en NebulaEditableLineGrid). |
 | HITO-007 | `NebulaTable.vue` exportado con `TableColumn` y `TableSort`, y `packages/ui/src/utils/table.ts`. |
 | HITO-009 | Tipos `NavItem` y `NavGroup` en `packages/ui/src/utils/shell/` (US-024), de los que la paleta toma los modulos. |
 | HITO-013 | `packages/ui/src/utils/{layers,useFocusTrap,hotkeys}.ts` (`useLayer`, `useFocusTrap`, `registerHotkey`) y ADR 0026 aprobado. |

@@ -39,6 +39,7 @@ Fuentes: requerimientos.md:1198-1215 (US-051), 1222 (US-052), 1244-1265 (US-053)
 - Objetivo tactil de 24x24 px CSS: fuente biblia US-051 AC-051.2 (requerimientos.md:1198-1215; AC-051.4 dice que 44 px no se exige) y biblia/notas.md:6. El ADR 0004 se cita solo para el mecanismo `--density`; su cifra de 44 px esta superada y la reemplaza el ADR 0019 de HITO-001.
 - Estados de negocio sobre cuatro tonos (biblia y notas.md; ADR 0006 superado por ADR 0019). Este hito no define estados de negocio propios; si un widget o columna los muestra, usa el catalogo `docs/catalog/catalogo-subestados.md` (HITO-001).
 - Sin comentarios en el codigo (.claude/rules/comentarios.md).
+- Reglas de implementacion y pruebas: plan.md «Convenciones comunes» (C1 a C4). El arrastre del tablero usa listeners de puntero en `window` solo mientras dura (patron de HITO-008 4.3).
 - Checklist US-066: `docs/catalog/checklist-validacion-componentes.md`; resultado en `docs/catalog/registro-validacion/<componente>.md`. Supuesto — verificar: HITO-001 cerrado y checklist aprobado (AC-066.2); si no, detener.
 
 ## Contratos consumidos (nombres exactos)

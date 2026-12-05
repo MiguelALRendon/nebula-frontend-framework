@@ -3,7 +3,7 @@
 > Derivadas de plan.md. Una linea por paso.
 
 ## Increment 1 — US-063
-- [ ] 1.1 Comprobar precondiciones de HITO-001, 002, 003, 004, 007 y 016 (NebulaTable, checklist, contratos) y detener si faltan (AC-063.4)
+- [ ] 1.1 Comprobar precondiciones de HITO-001, 002, 003, 004, 006, 007 y 016 (NebulaTable, checklist, contratos) y detener si faltan (AC-063.4)
 - [ ] 1.2 Crear packages/ui/src/components/NebulaVirtualTable.vue con su API de props, eventos y slots (AC-063.1)
 - [ ] 1.3 Calcular la ventana de filas virtualizada de NebulaVirtualTable para 10 000 filas (AC-063.1)
 - [ ] 1.4 Agregar roles ARIA de rejilla y navegacion por teclado a NebulaVirtualTable (AC-063.1, AC-063.4)
@@ -33,7 +33,7 @@
 - [ ] 2.4 Crear utils/gridLayout.ts y arrastrar y redimensionar con ajuste a rejilla (AC-064.1)
 - [ ] 2.5 Confirmar o cancelar la disposicion con un solo gesto y restaurar la copia al cancelar (AC-064.1)
 - [ ] 2.6 Alternativa al arrastre por teclado y por botones de un solo puntero, con anuncio aria-live (AC-064.1, AC-064.3)
-- [ ] 2.7 Verificar que el tablero no registra listeners globales ni altera la carcasa (AC-064.1)
+- [ ] 2.7 Verificar que el tablero solo registra listeners de puntero en window durante el arrastre y no altera la carcasa (AC-064.1)
 - [ ] 2.8 Crear packages/ui/src/components/NebulaCommandPalette.vue con modules, actions y hotkey (AC-064.2)
 - [ ] 2.9 Crear utils/commandSearch.ts que solo busca en modulos y acciones y nunca en registros (AC-064.2)
 - [ ] 2.10 Superficie de vidrio, atajo, escala desde lastPointer, cierre y retorno de foco en la paleta (AC-064.2)
@@ -57,3 +57,4 @@
 - [ ] 3.3 Ejecutar en simultaneo dentro de cada ejecutor todas las pruebas paralelizables (AC-063.1 a AC-064.3)
 - [ ] 3.4 Declarar los casos serializados con motivo escrito (lastPointer, atajos, referencias de captura, peso y fps) (AC-064.2)
 - [ ] 3.5 Incluir la tabla paralelo / serial / motivo con tiempos en el Reporte de Desarrollo (AC-063.1 a AC-064.3)
+- [ ] 3.6 Cierre: marcar casillas, commit con plans/ y bossdream_projects/ sin push y apuntar .claude/.active-plan a hito-019-actualizacion-26-existentes (AC-063.1 a AC-064.3)
