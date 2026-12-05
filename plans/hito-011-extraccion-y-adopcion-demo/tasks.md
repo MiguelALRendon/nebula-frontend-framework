@@ -42,3 +42,4 @@
 - [ ] 3.2 Flujo abrir proyecto, editar, guardar y cerrar con bossdream-core:flow-test-gen (AC-069.1, AC-069.3)
 - [ ] 3.3 Pruebas simultaneas dentro de cada ejecutor y casos serializados con motivo (AC-050.2, AC-069.1)
 - [ ] 3.4 Tabla paralelo / serial / motivo con tiempos en el Reporte de Desarrollo (AC-050.1, AC-050.2, AC-069.1, AC-069.2, AC-069.3)
+- [ ] 3.5 Cierre: marcar casillas, commit sin push con plans/ y bossdream_projects/, y apuntar .claude/.active-plan a hito-012-retroalimentacion-y-estado (AC-050.1, AC-069.1)
