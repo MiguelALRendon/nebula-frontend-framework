@@ -93,3 +93,4 @@
 - [ ] 5.2 Flujos multi-componente con bossdream-core:flow-test-gen (todos los AC)
 - [ ] 5.3 Pruebas simultaneas dentro de cada ejecutor, con serializados justificados (criterio de pruebas del hito)
 - [ ] 5.4 Tabla paralelo / serial / motivo con tiempos en el Reporte de Desarrollo (criterio de pruebas del hito)
+- [ ] 5.5 Cierre: gates en verde, casillas marcadas, commit con plans/ y bossdream_projects/ sin push y .active-plan a hito-008 (todos los AC)
