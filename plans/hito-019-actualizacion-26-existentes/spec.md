@@ -10,10 +10,10 @@ Los 26 son: 21 componentes por renombrar (NButton, NIcon, NLoader, NBadge, NAvat
 
 ## Dependencias de hitos previos
 
-HITO-001, HITO-002, HITO-003 — detener si no estan cerrados. Precondiciones comprobables:
+HITO-001 a HITO-018 — detener si no estan cerrados (este hito consume la infraestructura de 001-003, `useFloating`/`useDismiss` de HITO-013, `chartScale.ts`/`chartPalette.ts` de HITO-014, `NebulaStat` de HITO-015 y `NebulaKbd` de HITO-016). Precondiciones comprobables:
 
 - HITO-001: existen `docs/catalog/checklist-validacion-componentes.md` y `docs/catalog/catalogo-subestados.md`, y el checklist esta aprobado (AC-066.2). Supuesto — verificar: si no esta aprobado, detener.
-- HITO-002: existen el token de densidad y el diccionario inyectable (US-051, US-052, US-053) y `docs/adr/0020-*` (Lucide). Supuesto — verificar los nombres exactos de token y de claves del diccionario.
+- HITO-002: existe lo publicado en la seccion «API publica que exporta este hito» de `plans/hito-002-requisitos-comunes/design.md` (densidad, `useI18n`, `formatDate`/`formatNumber`/`formatMoney`, `resolveStatus`, clase `.n-num`), `docs/adr/0020-*` (Lucide), `tsx` en `cucumber.js` y el cargador `tests/support/vue-sfc.cjs`.
 - HITO-003: `packages/ui/vitest.config.ts` usa `happy-dom` (hoy `:9` usa `jsdom`), estan instalados `@vue/test-utils`, Histoire 1.0.0-beta.2, `@playwright/test`, `@axe-core/playwright`, Stryker con `mutate` que incluye `packages/ui/src/components/**` (hoy `stryker-config.json:4-7` solo cubre stores y utils) y los umbrales 80/60.
 - HITO-004 a HITO-018: sus componentes nuevos ya existen como `Nebula*`; este hito corrige cualquier importacion de nombres `N*` o sin prefijo que hayan dejado.
 
