@@ -127,6 +127,7 @@ US-054 (catalogo y capturas), US-055 (a11y) y US-057 (presupuesto) aplican a las
 - Estilos solo con variables CSS de `@nebula/tokens`; DESIGN.md es fuente de verdad visual y no se modifica (CLAUDE.md). Los px fijos citados arriba (TD-05) se sustituyen por tokens.
 - Cada componente se valida contra `docs/catalog/checklist-validacion-componentes.md` y su resultado se registra en `docs/catalog/registro-validacion/<componente>.md`. Supuesto — verificar: HITO-001 cerrado y checklist aprobado (AC-066.2); si no, detener.
 - Sin comentarios nuevos y quitando los existentes que la regla `.claude/rules/comentarios.md` prohibe (TD-30: `NModal.vue:6,35`, `NLoader.vue:2-3`, `NebulaProvider.vue:6-7`, `NButton.vue:12`).
+- Reglas comprobadas en ensayo (`biblia/notas.md`): en `.vue`, sin `defineModel`/`defineExpose`, `defineEmits` con tipos y asignado a una constante (hoy no lo cumplen NSwitch, NCheckbox y NSegmented: pasos 1.17-1.19), `useI18n()` en el nivel superior; Stryker usa el ignorer `vue-macros` de HITO-002.
 
 ## Pipeline por increment
 
