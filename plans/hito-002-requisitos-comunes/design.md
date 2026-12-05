@@ -66,7 +66,7 @@ export function setLocale(locale: NebulaLocale): void
 export function extendDictionary(locale: NebulaLocale, entries: Dictionary): void
 ```
 
-- `useI18n()` devuelve la instancia inyectada con `NEBULA_I18N` si la aplicacion la proporciono; si no (o fuera de `setup`), la instancia global, que es la que cambian `setLocale` y `NebulaProvider`.
+- `useI18n()` devuelve la instancia inyectada con `NEBULA_I18N` si la aplicacion la proporciono; si no (o fuera de `setup`), la instancia global, que es la que cambian `setLocale` y `NebulaProvider`. Se comprueba con `hasInjectionContext()`; los componentes la obtienen en el nivel superior de `setup`.
 - `t` busca en el idioma activo, despues en `es` y, si no existe, devuelve la clave. `{param}` se interpola; un parametro ausente deja `{param}`. Un idioma desconocido cae a `es`. `extendDictionary` es global y reactivo. No hay motor de plurales: claves separadas (`...One`, `...Many`). Claves `nebula.<componente>.<texto>`; estados `nebula.status.<id>`.
 
 ### Formato regional — `packages/ui/src/utils/region.ts` (US-070)
@@ -92,7 +92,7 @@ export function getNumberSeparators(regionId?: string): { decimal: string; group
 | `ca` | en-CA | CAD | 0 | `(###) ###-####` | `A#A #A#` |
 
 - Valores de `firstDayOfWeek` y mascaras (`#` digito, `A` letra): supuesto — verificar (pregunta abierta 3). `mx` conserva el lunes que usa hoy `NDatePicker`.
-- `useRegion` y `setRegion` con id desconocido caen a `mx` y avisan una sola vez por id con `console.warn`. `registerRegion` lanza `Error` si falta `id`, `locale`, `currency` o `firstDayOfWeek`, si `locale` o `currency` no son validos para `Intl`, o si el `id` ya existe. `loadRegions` acepta el texto JSON o el arreglo ya importado; es atomico: si una entrada falla no registra ninguna.
+- `useRegion` y `setRegion` con id desconocido caen a `mx` y avisan una sola vez por id con `console.warn`. `registerRegion` lanza `Error` si falta `id`, `locale`, `currency` o `firstDayOfWeek`, si `locale` o `currency` no son validos, o si el `id` ya existe. Validez: `locale` es invalido si `Intl.DateTimeFormat.supportedLocalesOf(locale)` lanza o devuelve vacio; `currency` si no esta en `Intl.supportedValuesOf('currency')` (los constructores de `Intl` aceptan `ZZZ` y `zz-ZZ` sin error; ensayo 2026-12-04). `loadRegions` acepta el texto JSON o el arreglo ya importado; es atomico: si una entrada falla no registra ninguna.
 - Regla de etiqueta `Intl` en `formatDate`: sin partes textuales (sin `month` `long|short|narrow`, sin `weekday`, sin `dateStyle` `long|full|medium`) usa `region.locale`; con partes textuales usa `region.locale` si su idioma coincide con `lang` (por defecto, el idioma global) y `${lang}-${pais de region.locale}` si no. Asi el idioma gobierna las palabras y la region el orden numerico. Una cadena `YYYY-MM-DD` se interpreta a mediodia local; una fecha invalida devuelve cadena vacia.
 - `formatNumber` y `formatMoney` usan `region.locale`; `formatMoney` usa `region.currency`. Con `style: 'percent'` el valor es fraccion (0.5 es 50 %), como en `Intl`. Tamanos en bytes: `style: 'unit'` de `Intl`.
 
@@ -124,6 +124,7 @@ export function registerStatuses(table: StatusTable): void
 - Valores de compacto (alturas, espaciados, fila) no estan en la biblia: son supuesto — verificar y se calibran segun ADR 0016.
 - Catalogo de sub-estados puede no estar aprobado (AC-067.1 a 067.3): se declara en spec.
 - Entorno de pruebas: jsdom hoy; happy-dom llega en HITO-003 (supuesto — verificar que las pruebas escritas aqui no usan APIs exclusivas de jsdom).
+- Ensayo en copia (2026-12-04): `tsx/cjs` + `tests/support/vue-sfc.cjs` montan `NIcon`, `NDatePicker`, `NObjectPicker` y `NebulaProvider` en cucumber; `@lucide/vue` 1.86.0 pasa typecheck, `build:lib` y build de la demo en dist; Stryker solo muta los `.vue` con el ignorer del plan, paso 1.0(e). Devdependencias nuevas en la raiz: `@happy-dom/global-registrator`, `happy-dom` (^21), `esbuild`, `@stryker-mutator/api`.
 - Comentarios: ninguno en el codigo (`.claude/rules/comentarios.md`, hook `comment-check`). DESIGN.md no se modifica (CLAUDE.md).
 
 ## Preguntas abiertas para el usuario

@@ -45,6 +45,7 @@ Fuente de los AC: `bossdream_projects/sistema-diseno-nebula/biblia/requerimiento
 
 - [ ] Directiva del usuario (prueba de multitesting simultaneo): en el QA Increment, todas las pruebas que puedan probarse en simultaneo se prueban en simultaneo. Con `qa.mode = costoso` (decision del usuario: ningun componente sin probar) `qa-run` orquesta los casos obligatorios uno por uno, asi que el paralelismo se exige dentro de cada ejecutor: Vitest con archivos en paralelo, Playwright con varios workers (accesibilidad y regresion visual en la misma tanda de navegador) y Stryker con concurrencia. Lo que comparte estado o depende de orden se serializa con motivo escrito. El reporte declara que corrio en paralelo, que en serie y por que, con tiempos.
 - [ ] Cobertura 80 % y mutacion 60 % sobre todo el codigo nuevo o modificado (sin exencion de presentacion/UI; `bossdream.json > testing`, ADR 0012).
+- [ ] Cierre: commit en `feature/sistema-diseno-nebula` sin push que incluye `plans/` y `bossdream_projects/`, y `.claude/.active-plan` apuntando a `hito-003-calidad-verificable` (`biblia/notas.md`).
 
 ## Fuera de alcance
 

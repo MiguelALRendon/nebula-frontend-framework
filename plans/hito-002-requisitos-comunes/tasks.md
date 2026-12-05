@@ -3,7 +3,7 @@
 > Derivadas de plan.md. Una linea por paso, con su AC.
 
 ## Increment 1 — US-051
-- [ ] 1.0 comprobar cargador tsx y `# language: es`, y crear el cargador de `.vue` para cucumber (`tests/support/vue-sfc.cjs`) (todos los AC)
+- [ ] 1.0 cargadores: tsx, `.vue` para cucumber (`tests/support/vue-sfc.cjs`) e ignorer de macros Vue para Stryker (todos los AC)
 - [ ] 1.1 tokens.css: `--h-row` y bloque `[data-density='compact']` (AC-051.1)
 - [ ] 1.2 tokens.css:45 `--tap` a 24 px (AC-051.2, AC-051.4)
 - [ ] 1.3 stores/density.ts (AC-051.1)
@@ -74,4 +74,4 @@
 - [ ] 6.3 pruebas simultaneas con serializados justificados (todos los AC)
 - [ ] 6.4 tabla paralelo / serial / motivo con tiempos (todos los AC)
 - [ ] 6.5 registro de validacion de NDatePicker y NObjectPicker (AC-051.2, 052.1, 070.1)
-- [ ] 6.6 cierre y commit sin push (todos los AC)
+- [ ] 6.6 cierre, commit sin push con `plans/` y `bossdream_projects/`, y `.claude/.active-plan` a HITO-003 (todos los AC)
