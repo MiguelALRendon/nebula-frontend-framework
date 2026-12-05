@@ -83,3 +83,7 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 - Se desacopló de la demo: `NAvatar`/`NAvatarStack`/`NObjectPicker` reciben `name` y `hue` (no ids de usuarios ficticios); el tema vive en `theme` (con `storageKey`); `NDatePicker` acepta `today`; los servicios flotantes se montan con `NebulaProvider`.
 - Validado: `vue-tsc` en ambos paquetes y la demo compila contra el paquete construido (`NEBULA_DIST=1`).
 - Fuera de la librería (siguen en la demo): carcasa de aplicación (sidebar, pestañas, barra superior), tabla de proyectos, constructor de consultas, formularios.
+
+## Ambigüedades de gobierno
+
+- Ambigüedad: `DESIGN.md:53` (44 px en móvil) y `DESIGN.md:101` (cinco tonos) contradicen la biblia (24×24 px CSS y cuatro tonos). Resuelta por el ADR 0019, aprobado por Gestión de proyecto el 2026-12-05 y aplicado a `DESIGN.md`.

@@ -22,7 +22,7 @@ Un término canónico por concepto. La evidencia apunta al código o, cuando el 
 | **Flotante** | *overlay* | Superficie que se superpone al contenido y usa vidrio: menú, tooltip, notificación, selector, barra flotante. El modal es un flotante de nivel 4. | `.glass` en `base.css`; `GlassMenu`, `ToastHost`, `TooltipHost`, `NModal` |
 | **Vidrio** | *glassmorphism* | Tratamiento incoloro con desenfoque, borde luminoso y sombra ambiental; solo para flotantes. | `--glass-bg`, `--glass-blur`, `--glass-edge` |
 | **Elevado / hundido** | «relieve» / «inset» | Estado neumórfico de un control interactivo: elevado en reposo, hundido al pulsar o al conservar contenido. | `--elev-1`, `--elev-2`, `--inset`, `--inset-deep` |
-| **Tono** | «color de estado» | Uno de cinco valores semánticos: éxito, información, advertencia, error, neutro. | `NBadge` (`tone`) |
+| **Tono** | «color de estado» | Uno de cuatro valores semánticos para estados de negocio: éxito, información, advertencia, error (ADR 0019). | `DESIGN.md` §3.4; [catálogo de sub-estados](catalogo-subestados.md) |
 | **Isotipo** | «logo animado», «loader» | Símbolo de gotas SVG que se fusionan y separan; sirve de indicador de carga. | `NLoader` |
 | **Selector de objetos** | *lookup* | Campo que abre una ventana flotante con una lista buscable para elegir registros. | `NObjectPicker` |
 | **Menú contextual** | «menú de clic derecho» | Menú de vidrio que se abre con clic derecho sobre una zona. | `vCtx`, `openMenu` |

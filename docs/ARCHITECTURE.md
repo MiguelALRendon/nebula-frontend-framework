@@ -50,6 +50,12 @@ Principios de diseño de la arquitectura:
 
 Las decisiones significativas viven como ADRs en @docs/adr/. Ver el índice en @docs/adr/README.md. La constitución del proyecto está en @docs/constitution.md.
 
+Validación de componentes: [checklist](catalog/checklist-validacion-componentes.md) y [plantilla](catalog/registro-validacion/_plantilla.md).
+
+Estados de negocio: [catálogo de sub-estados](catalog/catalogo-subestados.md).
+
+Gobierno de diseño: [concepto](concepts/gobierno-de-diseno-por-adr.md), [procedimiento](to-skills/proponer-cambio-de-diseno-con-adr.md) y [ADR 0019](adr/0019-cuatro-tonos-y-objetivo-tactil-24px.md).
+
 ## Estado y deuda conocida
 
 - Cobertura de pruebas y mutación bajas (línea base); ver ADR 0012.

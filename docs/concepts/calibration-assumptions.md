@@ -15,7 +15,7 @@ Decisiones de implementación que `DESIGN.md` no fijaba o que se resolvieron de 
 
 ## Resueltas por decisión del responsable (ADR)
 
-- Modo compacto, cifras tabulares, estados sobre cinco tonos e iconografía: ADR 0004 a 0007.
+- Modo compacto, cifras tabulares, estados de negocio sobre cuatro tonos e iconografía: ADR 0004, 0005, 0007 y 0019 (que reemplaza al 0006).
 - Calibración inicial de tonos, tipografía, sombras, blur, curvas y puntos de quiebre: ADR 0016.
 
 ## Supuestos vigentes de la implementación

@@ -50,7 +50,7 @@ Se utilizarán familias distintas para encabezados, interfaz y datos técnicos.
 - Los encabezados tendrán presencia y jerarquía clara.
 - El texto de interfaz debe permanecer totalmente legible; no aplicar tratamientos futuristas que reduzcan claridad.
 - Las cifras en tablas, totales e indicadores usan números tabulares y se alinean a la derecha; los negativos llevan signo explícito y el color nunca es el único canal (ADR 0005).
-- **Densidad.** La densidad predeterminada es cómoda. Existe un modo compacto, activado por el token `--density`, que reduce alturas de control, espaciados y filas de tabla. Los objetivos táctiles en móvil conservan un mínimo de 44 px (ADR 0004).
+- **Densidad.** La densidad predeterminada es cómoda. Existe un modo compacto, activado por el token `--density`, que reduce alturas de control, espaciados y filas de tabla. Todo objetivo táctil mide al menos 24×24 px CSS, salvo la excepción por espaciado de WCAG 2.2, criterio 2.5.8 (ADR 0019).
 - No usar Sora indiscriminadamente en controles densos: Onest es la familia funcional de la aplicación.
 - La familia monoespaciada queda pendiente de selección; no asumir una fuente concreta.
 
@@ -98,7 +98,7 @@ Reglas:
 - Las alertas pueden utilizar fondos suavemente tintados y gradientes leves que les den personalidad sin reducir legibilidad.
 - El glassmorphism puede reforzar visualmente el tono del estado en contenedores flotantes.
 - Los gráficos administran sus propias paletas desde código y no quedan restringidos a la paleta semántica global.
-- Los estados de negocio de una aplicación se asignan a uno de los cinco tonos (éxito, información, advertencia, error, neutro) y se distinguen por icono y texto. El sistema no añade colores de estado (ADR 0006).
+- Los estados de negocio de una aplicación se asignan a uno de los cuatro tonos (éxito, información, advertencia, error) y se distinguen por icono y texto. El sistema no añade colores de estado (ADR 0019).
 - Los colores exactos de cada estado quedan pendientes de calibración y pruebas de contraste.
 
 ### 3.5 Tema oscuro
@@ -517,7 +517,7 @@ Una pantalla cumple este sistema cuando:
 
 ## Historial de enmiendas
 
-Todas aprobadas por el responsable del proyecto el 2026-11-28 mediante ADR (gobierno: ADR 0001).
+Todas aprobadas por el responsable del proyecto mediante ADR (gobierno: ADR 0001).
 
 | Fecha | ADR | Sección | Cambio |
 |---|---|---|---|
@@ -527,3 +527,4 @@ Todas aprobadas por el responsable del proyecto el 2026-11-28 mediante ADR (gobi
 | 2026-11-28 | 0007 | §7.1 | Lucide base, AnimateIcons opcional |
 | 2026-11-28 | 0017 | §9.5 | Widgets reorganizables en modo de edición |
 | 2026-11-28 | 0018 | §9.2 | Paleta de comandos de navegación y acciones |
+| 2026-12-05 | 0019 | §2.1 y §3.4 | Cuatro tonos de estado y objetivo táctil de 24 px |

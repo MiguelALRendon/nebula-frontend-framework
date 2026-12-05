@@ -29,11 +29,11 @@ Paquetes publicados en npm público bajo licencia **MIT**:
 
 ## Decisiones de diseño que amplían `DESIGN.md`
 
-Estas decisiones se formalizaron en ADR y ya están enmendadas en `DESIGN.md` (2026-11-28):
+Estas decisiones se formalizaron en ADR y ya están enmendadas en `DESIGN.md` (2026-11-28; los cuatro tonos, el 2026-12-05 con el ADR 0019):
 
 - **Densidad:** además de la densidad cómoda (predeterminada), existe un modo **compacto** controlado por un token (`--density`) que reduce alturas y espaciados en tablas y formularios.
 - **Cifras:** importes, cantidades y porcentajes usan números **tabulares** (`font-variant-numeric: tabular-nums`) y se alinean a la derecha en tablas. Enmienda a §2.1.
-- **Estados de negocio:** cualquier estado se asigna a uno de los cinco tonos existentes (éxito, información, advertencia, error, neutro) y se distingue por icono y texto. La librería no añade colores; cada aplicación define su mapeo.
+- **Estados de negocio:** cualquier estado se asigna a uno de cuatro tonos (éxito, información, advertencia, error) y se distingue por icono y texto. La librería no añade colores; cada aplicación define su mapeo.
 - **Iconografía:** Lucide es el registro base (trazo 2.5 px). AnimateIcons se integra de forma opcional mediante `registerIcons()` donde aporte animación significativa. La librería no depende de ninguno de forma dura. Matiza §7.1.
 - **Excepciones aprobadas a `DESIGN.md`:** widgets reorganizables solo en un modo de edición explícito dentro de un panel de control (ADR 0017, §9.5) y paleta de comandos limitada a navegación y acciones, sin buscar registros (ADR 0018, §9.2).
 

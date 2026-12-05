@@ -1,19 +1,19 @@
 # Registro de decisiones de arquitectura (ADR)
 
-Formato MADR. Los ADR `accepted` son inmutables: un cambio se registra con un ADR nuevo que los sustituye (`superseded-by`). Los `proposed` requieren aprobación del responsable; hoy no hay ninguno.
+Formato MADR. Los ADR `accepted` son inmutables: un cambio se registra con un ADR nuevo que los sustituye (`superseded-by`). Los `proposed` requieren aprobación del responsable.
 
 | ADR | Decisión | Estado | Enmienda a DESIGN.md |
 |---|---|---|---|
 | [0001](0001-design-md-fuente-de-verdad.md) | DESIGN.md es la fuente de verdad y cambia solo por ADR | accepted | — |
 | [0002](0002-alcance-del-repositorio.md) | Este repo es solo el sistema de diseño; el generador vive aparte | accepted | — |
 | [0003](0003-monorepo-paquetes-licencia-npm.md) | Monorepo, `@nebula/tokens` y `@nebula/ui`, MIT, npm público | accepted | — |
-| [0004](0004-modo-de-densidad-compacto.md) | Modo de densidad compacto | accepted | aplicada |
+| [0004](0004-modo-de-densidad-compacto.md) | Modo de densidad compacto | accepted (44 px reemplazado por 0019) | aplicada |
 | [0005](0005-cifras-tabulares.md) | Cifras tabulares y alineadas a la derecha | accepted | aplicada |
-| [0006](0006-estados-de-negocio-sobre-cinco-tonos.md) | Estados de negocio sobre cinco tonos | accepted | aplicada |
+| [0006](0006-estados-de-negocio-sobre-cinco-tonos.md) | Estados de negocio sobre cinco tonos | superseded-by 0019 | aplicada |
 | [0007](0007-iconografia-lucide-base-animateicons-opcional.md) | Lucide base, AnimateIcons opcional | accepted | aplicada |
 | [0008](0008-internacionalizacion-inyectable.md) | i18n inyectable, español por defecto | accepted | — |
 | [0009](0009-api-publica-y-versionado-semantico.md) | API pública y versionado semántico | accepted | — |
-| [0010](0010-accesibilidad-wcag-22-aa.md) | Accesibilidad WCAG 2.2 AA | accepted | — |
+| [0010](0010-accesibilidad-wcag-22-aa.md) | Accesibilidad WCAG 2.2 AA | accepted (44 px reemplazado por 0019) | — |
 | [0011](0011-navegadores-evergreen.md) | Navegadores evergreen modernos | accepted | — |
 | [0012](0012-umbrales-de-calidad-y-pipeline.md) | Umbrales de calidad y pipeline | accepted | — |
 | [0013](0013-catalogo-histoire-y-regresion-visual.md) | Histoire y capturas visuales | accepted | — |
@@ -22,5 +22,6 @@ Formato MADR. Los ADR `accepted` son inmutables: un cambio se registra con un AD
 | [0016](0016-calibracion-de-valores-pendientes.md) | Calibración de valores pendientes (§17) | accepted | — |
 | [0017](0017-tablero-de-widgets-arrastrables.md) | Widgets arrastrables en modo de edición | accepted | aplicada |
 | [0018](0018-paleta-de-comandos.md) | Paleta de comandos de navegación y acciones | accepted | aplicada |
+| [0019](0019-cuatro-tonos-y-objetivo-tactil-24px.md) | Cuatro tonos de estado y objetivo táctil de 24 px | accepted | aplicada |
 
 Plantilla: [0000-template.md](0000-template.md).
