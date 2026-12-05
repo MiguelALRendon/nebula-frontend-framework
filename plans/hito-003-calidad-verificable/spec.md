@@ -23,6 +23,8 @@ Los 26 componentes existentes y los 112 nuevos no tienen hoy ningun mecanismo au
 ## Dependencias de hitos previos
 
 - HITO-001 cerrado: checklist en `docs/catalog/checklist-validacion-componentes.md` aprobado (US-066, AC-066.2). Detener si no esta cerrado. US-054 depende de US-066 (requerimientos.md:1276).
+- De HITO-001 se usan tambien el cargador `tsx` de cucumber y la exclusion de `coverage/` en `theme-check` (su paso 1.0).
+- Precondicion humana de la matriz webkit: librerias del sistema instaladas con `sudo` (plan 2.5).
 - HITO-002 no es precondicion tecnica de este hito (US-055, US-056 y US-057 no declaran dependencias: requerimientos.md:1297, 1320 y 1343); `NButton` importa `NIcon` (packages/ui/src/components/NButton.vue:3), asi que la migracion a `@lucide/vue` de HITO-002 toca al piloto: si HITO-002 ya cerro, las historias y capturas se generan despues de esa migracion (supuesto — verificar el orden de ejecucion real).
 - El Increment 2 si necesita el atributo `data-density` de HITO-002 (AC-054.3: sin el, las capturas compactas son identicas a las comodas); detener si no existe.
 - HITO-002 difiere a este hito la verificacion de AC-051.3 en la matriz de navegadores (plan de HITO-002, paso 1.7): se cubre sobre el piloto (plan 2.13).

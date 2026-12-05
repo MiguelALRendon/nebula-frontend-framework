@@ -3,10 +3,10 @@
 > Derivadas de plan.md. Una linea por paso.
 
 ## Increment 1 — US-056 Umbrales de cobertura y mutacion
-- [ ] 1.1 happy-dom, setupFiles, fileParallelism, include/exclude y json-summary en packages/ui/vitest.config.ts (AC-056.1)
+- [ ] 1.1 happy-dom, setupFiles, fileParallelism, include/exclude y json-summary en packages/ui/vitest.config.ts; coverage y .stryker-tmp fuera de theme-check (AC-056.1)
 - [ ] 1.2 Quitar jsdom de packages/ui/package.json y regenerar package-lock.json (AC-056.1)
 - [ ] 1.3 Verificar que ninguna exencion de bossdream.json cubre .vue (AC-056.1)
-- [ ] 1.4 Ampliar `mutate` (excluyendo historias) y fijar `concurrency` en stryker-config.json, `break` en 0 (AC-056.1, AC-056.2)
+- [ ] 1.4 Ampliar `mutate` (excluyendo historias, conservando icons, plugin.ts, plugins e ignorer de macros) y fijar `concurrency` en stryker-config.json, `break` en 0 (AC-056.1, AC-056.2)
 - [ ] 1.5 utils/quality/thresholds.ts y scripts/check-changed-thresholds.mjs: cobertura 80 % solo en archivos cambiados (AC-056.1, AC-056.2)
 - [ ] 1.6 Mutacion 60 % por archivo cambiado desde el reporte JSON de Stryker (AC-056.1, AC-056.2)
 - [ ] 1.7 scripts/baseline-report.mjs y docs/catalog/baseline-calidad.md (AC-056.2, AC-056.3)

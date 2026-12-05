@@ -16,7 +16,7 @@ Infraestructura de calidad que todo hito posterior consume. No hay componentes n
 | «Codigo nuevo o modificado» | Script `scripts/check-changed-thresholds.mjs`: archivos cambiados contra `main` (git diff), cobertura por archivo desde `coverage-summary.json` de Vitest, mutacion por archivo desde el reporte JSON de Stryker con una config temporal | Umbral global (bloquearia con 13 %/17 %); `break` de Stryker activo (ADR 0012 lo difiere; ademas la CLI 10.1.1 no expone thresholds) | ADR 0012; stryker-config.json |
 | Activacion del `break` de Stryker | Queda en 0 en el archivo; el umbral de 60 % se aplica solo al conjunto cambiado | Activarlo ya | ADR 0012 |
 | Auditoria automatica de a11y | `@axe-core/playwright` sobre las historias de Histoire, mas medicion propia de contraste (axe no tiene regla de contraste no textual y deja `incomplete` los degradados) | Lighthouse (mide paginas, no componentes); pa11y | https://github.com/dequelabs/axe-core/blob/develop/doc/API.md |
-| Logica de las compuertas | Pura en `packages/ui/src/utils/quality/*.ts` (entra en cobertura y mutacion); los `.mjs` de `scripts/` la importan con extension `.ts` | Logica dentro de `scripts/` (quedaria sin umbral) | Node 22.22.1; vitest.config.ts:11 |
+| Logica de las compuertas | Pura en `packages/ui/src/utils/quality/*.ts` (entra en cobertura y mutacion); los `.mjs` de `scripts/` la importan con extension `.ts` tras `register()` de `tsx/esm/api` (el Node instalado no trae soporte TypeScript) | Logica dentro de `scripts/` (quedaria sin umbral) | ensayo en copia 2026-12-04; vitest.config.ts:11 |
 | Medicion de peso | Script propio con `vite build` por entrada y gzip de Node (`zlib`) | bundlesize/size-limit: dependencia nueva sin necesidad | ADR 0014:21-24 (reglas de peso y carga diferida) |
 | Mutacion de componentes | Stryker vitest-runner 10.1.1 (ya en package.json) ampliando `mutate` a `src/components/**/*.vue` | Modo navegador | ADR 0012 |
 
@@ -38,7 +38,7 @@ Este hito no entrega componentes; la tabla cubre el piloto `NButton` y fija el c
 
 ## Contratos que exporta este hito
 
-- Estilos en `.vue`: `scripts/check-vue-styles.mjs --base <ref>` y etapa `theme-check-vue` de `pipeline.json` (paso 1.13); los demas planes pueden usarla en lugar de un grep propio.
+- Estilos en `.vue`: `scripts/check-vue-styles.mjs --base <ref>` (`--base` por defecto `HEAD`; al cerrar un hito ya commiteado por partes, pasar el commit de cierre anterior) y etapa `theme-check-vue` de `pipeline.json` (paso 1.13); los demas planes pueden usarla en lugar de un grep propio.
 
 Fuente unica para los hitos 004-020. Todos los comandos se corren desde la raiz con `-w @nebula/ui`.
 
@@ -72,6 +72,10 @@ Scripts de `packages/ui/package.json`:
 | `test:fps` | `playwright test --project=chromium --grep @fps --workers=1` |
 | `perf` | `node ../../scripts/measure-entry-weight.mjs`; `-- <Nombre> ...` limita las entradas |
 
+Mutacion: `--mutate` por CLI usa `vitest.related`; si ningun test importa los archivos pasados, Stryker sale con 1. `plugins`/`ignorers` (`tests/support/stryker-vue-macros.mjs`) se conservan en toda edicion de `stryker-config.json`.
+
+Histoire: `setupFile: { browser: 'histoire.setup.ts' }`; los `*.story.vue` de `packages/ui/e2e/fixtures/` tambien entran al catalogo (asi se prueban las fixtures).
+
 URL: base `http://localhost:6006`. La historia declara `<Story id="<nombre en minusculas>">` (p. ej. `nbutton`, `nebulatable`) y cada `<Variant id="<storyId>-<estado>">`. Para pruebas: `/__sandbox.html?storyId=<storyId>&variantId=<variantId>` sobre `story:build` + `story:preview` (lo levanta `webServer` de Playwright). El contenido de cada variante va dentro de `data-testid="story-root"`. La ruta `/story/<id>` es la interfaz del catalogo, no el destino de las pruebas.
 
 Peso: `perf-entries.json` = `{ "<Nombre>": "<ruta .vue o .ts relativa a packages/ui>" }`. `perf-budget.json` = `{ "base": {"js":60,"css":10}, "tope": {"js":100,"css":15}, "entradas": { "<Nombre>": {"js":n,"css":n,"motivo":"..."} } }`; una entrada ausente usa la base; kB = 1000 bytes gzip; exit 1 supera limite o falta motivo, exit 2 supera tope. Chunks de `import()` se reportan aparte y no tienen presupuesto en este hito.
@@ -91,6 +95,8 @@ Entradas multiples publicadas (`packages/ui/vite.config.ts`): no las crea este h
 9. supuesto — verificar: Edge se da por cubierto con el motor Chromium y Safari con WebKit de Playwright. Recomendacion: aceptarlo.
 10. supuesto — verificar: pares lector/navegador NVDA + Firefox y VoiceOver + Safari. Recomendacion: aceptar el par disponible para el usuario y registrar cual se uso.
 11. supuesto — verificar: WCAG 1.4.11 no exige contraste del borde decorativo de un boton con texto; se mide icono y anillo de foco. Si «controles >= 3:1» (AC-055.2) incluye el contorno neumorfico, hay conflicto con DESIGN.md. Recomendacion: medir solo lo necesario para identificar el control y prevalece la legibilidad (AC-055.4).
+12. supuesto — verificar: `npm audit` tras instalar Histoire 1.0.0-beta.2 reporta hallazgos altos y criticos en su arbol (`histoire`, `cross-spawn`, `tar`, `zod`, `@modelcontextprotocol/server`). Recomendacion: aceptarlo por ser solo dependencia de desarrollo, sin `audit fix --force`, y revisarlo antes de HITO-020.
+13. La matriz webkit (2.13) necesita librerias del sistema que solo la persona puede instalar con `sudo` (paso 2.5).
 
 ## Prueba simultanea
 
