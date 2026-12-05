@@ -45,10 +45,10 @@ HITO-001, HITO-002, HITO-003 — detener si no estan cerrados. Precondiciones co
 - HITO-001 cerrado y checklist aprobado (AC-066.2): existen `docs/catalog/checklist-validacion-componentes.md` y `docs/catalog/catalogo-subestados.md`, y el ADR 0019 (cuatro tonos y 24 px) esta aprobado. Comprobacion: `ls docs/catalog/ docs/adr/0019-*`.
 - HITO-002 cerrado: existe el diccionario inyectable de textos (US-052) y el formato regional (US-070), y los iconos usan @lucide/vue (ADR 0020). Comprobacion: `grep -rn "registerIcons" packages/ui/src/icons/index.ts` y `grep -n "lucide" packages/ui/package.json`.
 - HITO-003 cerrado: `packages/ui/vitest.config.ts` usa `environment: 'happy-dom'` (hoy usa jsdom en la linea 9), estan instalados @vue/test-utils, Histoire 1.0.0-beta.2, @playwright/test y @axe-core/playwright, existe `stryker-config.json` y el workflow de CI de capturas. Comprobacion: `grep -n "environment" packages/ui/vitest.config.ts` y `ls stryker-config.json`.
-- HITO-009 cerrado: NebulaTabStrip y NebulaTopbar existen. Este hito no depende de ellos funcionalmente, pero HITO-009 puede haber creado `useLiquidIndicator` (ver paso 1.2).
+- HITO-009 cerrado: NebulaTabStrip, NebulaTopbar y `utils/useLiquidIndicator.ts` existen; NebulaTabs reutiliza el composable (paso 1.2).
 
 ## Dependencias internas entre increments
 
 - Increment 1 (US-023) antes del 3: NebulaPageHeader (AC-029.1, «las migas») consume NebulaBreadcrumb.
-- Increment 2 (US-028): NebulaSplitButton compone NButton (nombre actual, se renombra en HITO-019) y el menu de NebulaDropdown; ambos componen el servicio `stores/menu.ts`. No depende del increment 1.
+- Increment 2 (US-028): NebulaSplitButton compone NButton (nombre actual, se renombra en HITO-019) y el menu de NebulaDropdown; ambos componen el servicio `stores/menu.ts` mediante `utils/useAnchoredMenu.ts`, que se crea en el increment 1 (paso 1.6, migas en movil).
 - Increment 4 (QA) al final.

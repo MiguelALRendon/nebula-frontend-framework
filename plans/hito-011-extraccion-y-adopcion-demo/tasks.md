@@ -14,6 +14,7 @@
 - [ ] 1.9 Escribir hito-011-us-050.feature y sus steps (AC-050.1, AC-050.2)
 - [ ] 1.10 Verificar el empaquetado con npm run build:lib y grep en dist (AC-050.1)
 - [ ] 1.11 doc-check de docs/ARCHITECTURE.md (AC-050.1)
+- [ ] 1.12 Decision sobre las migas del Topbar: coexisten con NebulaBreadcrumb, anotada en DEMO-NOTES.md (AC-050.2)
 
 ## Increment 2 — Adopcion de los componentes por la demo (US-069)
 - [ ] 2.1 Linea base: typecheck, build:lib, build NEBULA_DIST=1 y escenarios 2.14 antes de tocar (AC-069.1)
@@ -29,10 +30,12 @@
 - [ ] 2.11 Verificar que adaptadores, vistas, datos y estado siguen en la demo (AC-069.3)
 - [ ] 2.12 Matriz de capturas claro/oscuro x comodo/compacto x movimiento reducido en la demo (AC-069.2)
 - [ ] 2.13 Accesibilidad de la demo: axe, contraste, teclado y arbol de accesibilidad (AC-069.2)
-- [ ] 2.14 Verificacion funcional con Playwright: cuatro escenarios contra la linea base (AC-069.1, AC-069.2, AC-069.3)
+- [ ] 2.14 Verificacion funcional con Playwright: siete escenarios contra la linea base (AC-069.1, AC-069.2, AC-069.3)
 - [ ] 2.15 Typecheck, build:lib y NEBULA_DIST=1 npm run build -w @nebula/demo (AC-069.2)
 - [ ] 2.16 Decision documentada sobre pruebas unitarias de apps/demo (AC-069.3)
 - [ ] 2.17 doc-check de docs/ARCHITECTURE.md (AC-069.1)
+- [ ] 2.18 Retirar body overflow hidden de base.css (TD-26), despues de 2.7 y antes de 2.12 (AC-069.2)
+- [ ] 2.19 Estilos de los .vue de la demo modificados o creados en verde con theme-check-vue, antes del pipeline (AC-069.2)
 
 ## Increment 3 — QA Increment con pruebas simultaneas
 - [ ] 3.1 Ejecutar bossdream-core:qa-increment con qa-run en modo costoso (AC-050.1, AC-050.2, AC-069.1, AC-069.2, AC-069.3)

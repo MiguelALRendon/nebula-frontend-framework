@@ -14,7 +14,7 @@ Estado verificado del repositorio al redactar (2026-12-02):
 
 Detener la implementacion si alguna no esta cerrada:
 - HITO-001, HITO-002, HITO-003: checklist `docs/catalog/checklist-validacion-componentes.md` aprobado (AC-066.2), diccionario inyectable y densidad (HITO-002), happy-dom + @vue/test-utils, Histoire 1.0.0-beta.2, @playwright/test, @axe-core/playwright y Stryker sobre `src/components/**` (HITO-003). Comprobable: `grep -n "happy-dom" packages/ui/vitest.config.ts`.
-- HITO-006 (US-012 NebulaForm), HITO-007 (US-015 NebulaTable), HITO-009 (US-024 a US-027). Comprobable: `grep -nE "Nebula(Form|Table|Sidebar|Topbar|TabStrip|AppContainer)\b" packages/ui/src/index.ts` devuelve 6 lineas.
+- HITO-006 (US-012 NebulaForm), HITO-007 (US-015 NebulaTable), HITO-009 (US-024 a US-027). Comprobable: `grep -cE "export \{ default as Nebula(Form|FormSection|FormField|Table|Pagination|Sidebar|Topbar|TabStrip|AppContainer) \}" packages/ui/src/index.ts` devuelve 9.
 
 Dependencias por historia (biblia):
 - US-050: US-015; US-024; US-025; US-026; US-027.
@@ -33,7 +33,7 @@ Dependencias por historia (biblia):
 - [ ] AC-069.2 (US-069): La demo usa los nuevos componentes con sus nombres reales, sin alias.
 - [ ] AC-069.3 (US-069): Los adaptadores de datos ficticios, las vistas, los datos de ejemplo y el estado propio de la demo se quedan en la demo y no se convierten en componentes.
 
-Interpretacion de AC-069.1 (supuesto — verificar con el usuario): «copia local del formulario» es el marcado `<form>` + `NCard` de `ProjectFormView.vue`, que se reemplaza por NebulaForm; la vista `ProjectFormView.vue` se conserva (AC-069.3: las vistas se quedan).
+Interpretacion de AC-069.1 (supuesto — verificar con el usuario): «copia local del formulario» es el marcado `<form>` + `NCard` de `ProjectFormView.vue`, que se reemplaza por NebulaForm y NebulaFormSection (las `NCard` quedan como superficie); la vista `ProjectFormView.vue` se conserva (AC-069.3: las vistas se quedan). Los `<form>` en linea de `ActivityView.vue` y `ProjectDetailView.vue` y la matriz `<table>` de `KitView.vue` quedan fuera.
 
 ## Criterio de pruebas del hito
 
@@ -42,4 +42,4 @@ Interpretacion de AC-069.1 (supuesto — verificar con el usuario): «copia loca
 
 ## Fuera de alcance
 
-Crear o modificar los componentes (los entregan HITO-006/007/009; si falta algo se reabre ese hito), renombrar los 25 componentes existentes (HITO-019: la demo sigue importando `NButton`, `NField`, etc. con su nombre actual), RTL, motor del generador, backend, autenticacion y logica de negocio (EPIC-001). Cualquier US de otro hito.
+Crear o modificar los componentes (los entregan HITO-006/007/009; si falta algo se reabre ese hito; incluye no migrar las migas de NebulaTopbar a NebulaBreadcrumb, plan 1.12), adoptar `NebulaStat` (nace en HITO-015) u otros componentes de hitos posteriores, renombrar los 25 componentes existentes (HITO-019: la demo sigue importando `NButton`, `NField`, etc. con su nombre actual), RTL, motor del generador, backend, autenticacion y logica de negocio (EPIC-001). Cualquier US de otro hito.

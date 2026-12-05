@@ -15,14 +15,16 @@ Los existentes que este hito usa conservan su nombre actual hasta HITO-019: NBut
 | Menu de NebulaDropdown y NebulaSplitButton | COMPONER: ambos llaman a `openMenu(items, x, y, { align, title })` de `stores/menu.ts:8` con la esquina inferior del boton disparador (`getBoundingClientRect`) y reutilizan `GlassMenu.vue` (ya implementa teclado ArrowUp/Down/Enter/Escape/Tab, retorno de foco via `menu.returnFocus` y limite de viewport, GlassMenu.vue:26-31 teclado y :11-22 posicion con limite de viewport). `MenuItem` se reexporta como tipo del Dropdown. | Segundo sistema de menus propio (descartado: duplica `stores/menu.ts` y `GlassMenu.vue`). Sustituir GlassMenu (descartado: lo usan `vCtx` y la demo; la sustitucion por el servicio de capas es HITO-013). | sin ADR |
 | Limite del singleton | COEXISTIR: `menu` es un unico objeto reactivo (stores/menu.ts:6), asi que solo un menu esta abierto a la vez; abrir otro reemplaza al primero. Es el comportamiento esperado de un menu desplegable; se prueba y se documenta. | Un store por instancia (descartado: Teleport unico en GlassMenu, mas peso y sin necesidad en la biblia). | sin ADR |
 | Anclaje | `openMenu` recibe coordenadas fijas; NebulaDropdown calcula x,y al abrir y CIERRA el menu con `closeMenu()` ante `scroll` y `resize` de la ventana (supuesto — verificar: la biblia dice «anclado» sin exigir seguimiento continuo). | Reposicionar en vivo (descartado: exige cambiar GlassMenu, que HITO-013 integra al servicio de capas). | sin ADR |
-| Indicador liquido | Nueva utilidad `packages/ui/src/utils/useLiquidIndicator.ts` extraida del patron de TabStrip.vue:29-49 (paga TD-28), usada por NebulaTabs. | Copiar el codigo de TabStrip dentro de NebulaTabs (descartado: TD-28 senala la duplicacion). | sin ADR |
+| Indicador liquido | Reutilizar `packages/ui/src/utils/useLiquidIndicator.ts`, creado por HITO-009 (paso 3.3) a partir de TabStrip.vue:29-49 (TD-28). | Crear otro o copiar TabStrip (descartado: TD-28 senala la duplicacion). | sin ADR |
+| Anclaje compartido y GlassMenu | `utils/useAnchoredMenu.ts` (propiedad del menu, retorno de foco, segundo clic, cierre en scroll/resize) para Breadcrumb, Dropdown y SplitButton; en GlassMenu solo `aria-label` traducido, foco DOM en el item activo y literales a tokens (plan 1.6). HITO-013 debe conservar ambos comportamientos. | Repetir la logica en tres componentes; dejar GlassMenu sin anunciar el item activo (no pasa US-055). | sin ADR |
+| Migas | `items` solo ancestros (criterio de `crumbs` de HITO-009); `current` opcional para uso suelto; PageHeader no lo pasa. El Topbar no se toca. | Incluir la pagina actual en `items` (la duplica con el `h1`). | sin ADR |
 | Colapso de migas en movil | `useMedia(BP.mobile)` (useMedia.ts:3-4, movil ≤ 720 px, calibrado en DEMO-NOTES.md). En movil se muestran el primer y el ultimo elemento y un boton «…» que abre la ruta completa con `openMenu`. | Ocultar la ruta (descartado: pierde la informacion que AC-023.2 pide conservar). | sin ADR |
 | Seguimiento de secciones | NebulaAnchorNav usa `IntersectionObserver` sobre los ids de las secciones; en happy-dom se sustituye por un doble de prueba (supuesto — verificar: happy-dom no implementa IntersectionObserver). | Escuchar `scroll` con calculos de `getBoundingClientRect` (descartado: mas costoso y peor rendimiento, US-057). | sin ADR |
-| Estado de PageHeader | Slot `status` mas prop `status` con `{ tone, label, icon }`; el tono es uno de los cuatro (AC-053.2) y el sub-estado sale de `docs/catalog/catalogo-subestados.md` (HITO-001). | Colores propios del componente (descartado: AC-053.3 «la libreria no añade colores»). | ADR 0019 (propuesto, HITO-001) |
+| Estado de PageHeader | Slot `status` mas prop `status` con `{ id, label? }`: `id` es un sub-estado del catalogo (32, HITO-001) resuelto con `resolveStatus` (HITO-002); tono, icono y texto salen de ahi (AC-053.2). | Colores propios del componente (descartado: AC-053.3 «la libreria no añade colores»). | ADR 0019 (propuesto, HITO-001) |
 
 ## Estados y tonos
 
-Aplican solo a NebulaSteps y NebulaPageHeader. NebulaSteps: completado = exito, actual = informacion, con error = error; «pendiente» no es un estado de negocio y se muestra neutro sin tono (supuesto — verificar). Cada uno se distingue por icono y texto ademas del color (AC-053.3, req.md:1259). Fuente de cuatro tonos: biblia US-053 (req.md:1258) y `biblia/notas.md`; el ADR 0006 (cinco tonos) esta superado por el ADR 0019 de HITO-001.
+Aplican solo a NebulaSteps y NebulaPageHeader. NebulaSteps: sub-estados `completado` (exito), `en-proceso` (informacion) y `fallido` (error) via `resolveStatus`; «pendiente» no es un estado de negocio y se muestra neutro sin tono (supuesto — verificar). Cada uno se distingue por icono y texto ademas del color (AC-053.3, req.md:1259). Fuente de cuatro tonos: biblia US-053 (req.md:1258) y `biblia/notas.md`; el ADR 0006 (cinco tonos) esta superado por el ADR 0019 de HITO-001.
 
 ## Requisitos comunes por componente (US-051 a US-057, US-060, US-070)
 
@@ -52,7 +54,7 @@ La densidad de la lista del menu (items de GlassMenu) la pagan los existentes en
 
 ## Pruebas
 
-- Componentes: `packages/ui/tests/<Componente>.test.ts`, happy-dom + @vue/test-utils, todo el componente.
+- Componentes: `packages/ui/tests/<Componente>.test.ts`, happy-dom + @vue/test-utils, todo el componente. Layout, alturas, foco visible y reglas CSS van en `packages/ui/e2e/<Nombre>.{visual,a11y,browsers,density}.spec.ts`. Contratos heredados K1 a K6 en plan.md.
 - Gherkin: `tests/features/hito-010-us-023.feature`, `hito-010-us-028.feature`, `hito-010-us-029.feature`, con steps en `tests/steps/hito-010-us-0NN.steps.ts` (cucumber.js:1 toma `tests/features/**/*.feature` y `tests/steps/**/*.ts`).
 - Verificacion funcional en navegador: Playwright via Histoire (HITO-003); la etapa e2e de `pipeline.json` esta deshabilitada.
 
@@ -66,9 +68,11 @@ Casos que se esperan serializados: las pruebas de NebulaDropdown y NebulaSplitBu
 
 1. (supuesto — verificar) ¿El menu desplegable debe seguir al boton cuando la pagina hace scroll, o basta con cerrarse? El plan asume cerrarse (la biblia solo dice «anclado»).
 2. (supuesto — verificar) ¿«Pendiente» en NebulaSteps es un estado neutro sin tono, o debe mapearse a uno de los cuatro tonos?
-3. (supuesto — verificar) Nombres de props y eventos de los nueve componentes: la biblia no los fija; el plan propone v-model:active (Tabs), `items` (Breadcrumb, Dropdown, AnchorNav), `steps` y `current` (Steps), `v-model` de ids abiertos (Accordion), `actions` (PageHeader).
+3. (supuesto — verificar) Nombres de props y eventos de los nueve componentes: la biblia no los fija; el plan propone v-model:active (Tabs), `items` (Breadcrumb, Dropdown, AnchorNav), `current` y `navigate` (Breadcrumb), `steps` y `current` (Steps), `v-model` de ids abiertos (Accordion), slot `actions`, `status {id,label?}` y `headingLevel` (PageHeader). Recomendacion: aceptarlos.
 4. (supuesto — verificar) ¿NebulaAccordion admite varias secciones abiertas a la vez (`multiple`) o solo una? El plan asume una sola por defecto y `multiple` opcional.
 5. (supuesto — verificar) Punto de colapso de migas: se usa el movil ≤ 720 px de `BP.mobile`; ¿es el correcto para el generador?
 6. (supuesto — verificar) ¿NebulaLink debe integrarse con vue-router (`RouterLink`) o solo renderiza `<a href>`? El plan asume solo `<a>` con slot de reemplazo para que el generador inyecte su router.
 7. (supuesto — verificar) Objetivo de peso por punto de entrada de cada componente: se asume la base de AC-057.2 (60 kB JS y 10 kB CSS gzip).
-8. (supuesto — verificar) ¿Las migas de NebulaTopbar (US-025, HITO-009) deben pasar a usar NebulaBreadcrumb? Si HITO-009 creo migas propias, este hito las deja coexistir y la migracion se asigna a HITO-011.
+8. (supuesto — verificar) ¿Las migas de NebulaTopbar (US-025, HITO-009) deben pasar a usar NebulaBreadcrumb? HITO-009 crea `crumbs: string[]` propias; recomendacion: coexistir y evaluar la migracion en HITO-011.
+9. (supuesto — verificar) Sub-estados de NebulaSteps: se recomienda `completado`, `en-proceso` y `fallido`.
+10. (supuesto — verificar) Un PageHeader dentro de la carcasa de HITO-009 duplicaria el `h1` del Topbar; se recomienda `headingLevel: 2` en ese caso.

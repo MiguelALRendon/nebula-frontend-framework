@@ -4,11 +4,11 @@
 
 ## Increment 1 — US-023
 - [ ] 1.1 Verificar precondiciones de HITO-001, HITO-002 y HITO-003 (spec Dependencias)
-- [ ] 1.2 Crear `utils/useLiquidIndicator.ts` y su prueba (TD-28) (AC-023.1)
+- [ ] 1.2 Reutilizar `utils/useLiquidIndicator.ts` de HITO-009 (TD-28) (AC-023.1)
 - [ ] 1.3 Crear `NebulaTabs.vue`: tablist, pestañas e indicador (AC-023.1)
 - [ ] 1.4 NebulaTabs: paneles, teclado y movimiento reducido (AC-023.1)
 - [ ] 1.5 Crear `NebulaBreadcrumb.vue`: ruta con `aria-current` (AC-023.2)
-- [ ] 1.6 NebulaBreadcrumb: colapso en movil con menu de intermedios (AC-023.2)
+- [ ] 1.6 NebulaBreadcrumb: colapso en movil, `utils/useAnchoredMenu.ts` y ajustes de GlassMenu (AC-023.2)
 - [ ] 1.7 Crear `NebulaSteps.vue`: lista de pasos y `current` (AC-023.3)
 - [ ] 1.8 NebulaSteps: estados completado, actual y con error (AC-023.3)
 - [ ] 1.9 Crear `NebulaAccordion.vue`: secciones y `v-model` (AC-023.4)
@@ -23,7 +23,7 @@
 - [ ] 1.18 Exportar los cuatro componentes desde `index.ts` (AC-023.5)
 - [ ] 1.19 US-066 checklist y registro de validacion de los cuatro (AC-023.5)
 - [ ] 1.20 Gherkin `hito-010-us-023.feature` y steps (AC-023.1 a AC-023.4)
-- [ ] 1.21 Pruebas unitarias de los cuatro componentes y del composable (AC-023.1 a AC-023.5)
+- [ ] 1.21 Pruebas unitarias de los cuatro componentes y compuertas `check:changed` y `theme-check-vue` (AC-023.1 a AC-023.5)
 - [ ] 1.22 doc-check con docs-rewrite y changeset (AC-023.5)
 
 ## Increment 2 — US-028
