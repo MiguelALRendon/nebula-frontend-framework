@@ -1,66 +1,68 @@
 # Tareas — HITO-006 Formularios y validación
 
-> Derivadas de plan.md. Una linea por paso, con su AC.
-
+> Derivadas de plan.md. Una linea por paso, con su AC; el detalle y la verificacion estan en plan.md.
 
 ## Increment 1: Campo, sección y campo de solo lectura (US-013)
-- [ ] 1.1 Crear `packages/ui/src/components/NebulaFormField.vue` con slot y props de etiqueta, ayuda, error y obligatorio [AC-013.1]
-- [ ] 1.2 Crear `packages/ui/src/components/NebulaFormSection.vue` [AC-013.2]
-- [ ] 1.3 Crear `packages/ui/src/components/NebulaReadonlyField.vue` [AC-013.3, AC-053.1]
-- [ ] 1.4 US-051 densidad y 24 px en NebulaFormField, NebulaFormSection, NebulaReadonlyField [AC-051.1, AC-051.2]
-- [ ] 1.5 US-052 textos [AC-052.1, AC-052.2]
-- [ ] 1.6 US-053 cifras [AC-053.1]
-- [ ] 1.7 US-055 accesibilidad [AC-055.1]
-- [ ] 1.8 US-055 contraste [AC-055.2]
-- [ ] 1.9 US-060 iconos [AC-060.1, AC-060.3]
-- [ ] 1.10 US-054 catalogo y capturas [AC-054.1]
-- [ ] 1.11 US-057 presupuesto [AC-057.1]
-- [ ] 1.12 US-070 formato regional [AC-070.1, AC-070.2]
-- [ ] 1.13 Exportar
-- [ ] 1.14 Checklist US-066 [AC-066.2, AC-066.3]
-- [ ] 1.15 Gherkin
-- [ ] 1.16 Pruebas unitarias con `bossdream-core:test-gen`
-- [ ] 1.17 doc-check
+- [ ] 1.0 Comprobar el cargador `tsx` y habilitar la carga de SFC `.vue` en cucumber (`tests/support/vue-sfc.cjs`) si ningun hito previo la dejo [AC-013.4]
+- [ ] 1.1 Crear `packages/ui/src/components/NebulaFormField.vue` con slot `{ id, describedBy, invalid }` y props de etiqueta, ayuda, error y obligatorio [AC-013.1]
+- [ ] 1.2 Crear `packages/ui/src/components/NebulaFormSection.vue` con encabezado, una a tres columnas y descripcion oculta por defecto [AC-013.2]
+- [ ] 1.3 Crear `packages/ui/src/components/NebulaReadonlyField.vue` con `dl/dt/dd`, texto de valor vacio y formato de numeros y fechas [AC-013.3, AC-053.1]
+- [ ] 1.4 Aplicar los tokens de densidad a los tres componentes y verificar en navegador comodo, compacto y objetivos de 24x24 px [AC-051.1, AC-051.2, AC-013.4]
+- [ ] 1.5 Anadir las claves es/en de NebulaFormField y NebulaReadonlyField y leerlas con `useI18n().t` [AC-052.1, AC-052.2]
+- [ ] 1.6 Verificar cifras tabulares a la derecha en el valor numerico de NebulaReadonlyField [AC-053.1]
+- [ ] 1.7 Auditar accesibilidad de los tres componentes con axe, teclado, movimiento reducido y lector de pantalla [AC-055.1, AC-055.3]
+- [ ] 1.8 Medir contraste de texto, icono y foco en las 8 combinaciones de la matriz [AC-055.2, AC-055.4]
+- [ ] 1.9 Pintar el icono de error con `NIcon` y probar que funciona sin AnimateIcons [AC-060.1, AC-060.3]
+- [ ] 1.10 Crear las historias y las specs visuales con `buildMatrix()` de los tres componentes [AC-054.1, AC-054.2, AC-054.3]
+- [ ] 1.11 Crear las specs de navegadores y medir el peso por punto de entrada de los tres componentes [AC-051.3, AC-057.1, AC-057.2, AC-057.3, AC-057.4]
+- [ ] 1.12 Probar el formato regional MX, US y CA en NebulaReadonlyField [AC-070.1, AC-070.2]
+- [ ] 1.13 Exportar los tres componentes y sus tipos desde `packages/ui/src/index.ts` [AC-013.1, AC-013.2, AC-013.3]
+- [ ] 1.14 Recorrer CL-01 a CL-25 y registrar el resultado de los tres componentes en `docs/catalog/registro-validacion/` [AC-066.2, AC-066.3, AC-013.4]
+- [ ] 1.15 Escribir `tests/features/hito-006-us-013.feature` (en espanol, adversarial primero, un `@happy`) y sus steps [AC-013.1, AC-013.2, AC-013.3]
+- [ ] 1.16 Escribir las pruebas unitarias de los tres componentes y pasar `check:changed` 80/60 [AC-056.1, AC-013.4]
+- [ ] 1.17 Documentar los tres componentes en `docs/catalog/ui-components.md` [AC-013.4]
 
 ## Increment 2: Acciones del formulario y autoguardado (US-014)
-- [ ] 2.1 Crear `packages/ui/src/components/NebulaFormActions.vue` [AC-014.1]
-- [ ] 2.2 Crear `packages/ui/src/components/NebulaAutosaveIndicator.vue` [AC-014.2]
-- [ ] 2.3 Asignar tono y sub-estado [AC-053.2]
-- [ ] 2.4 AC-014.3 prueba de no-persistencia [AC-014.3]
-- [ ] 2.5 US-051 densidad y 24 px en NebulaFormActions y NebulaAutosaveIndicator [AC-051.2]
-- [ ] 2.6 US-052 textos [AC-052.1]
-- [ ] 2.7 US-053 cifras [AC-053.1]
-- [ ] 2.8 US-055 accesibilidad [AC-055.1]
-- [ ] 2.9 US-060 iconos [AC-060.2]
-- [ ] 2.10 US-070 formato regional
-- [ ] 2.11 US-054 y US-057
-- [ ] 2.12 Exportar NebulaFormActions, NebulaAutosaveIndicator y el tipo `AutosaveStatus` desde `packages/ui/src/index.ts` [AC-014.4]
-- [ ] 2.13 Checklist US-066 (supuesto — verificar [AC-066.3]
+- [ ] 2.1 Crear `packages/ui/src/components/NebulaFormActions.vue` con barra fija, Guardar, Cancelar, aviso de cambios y token `--z-form-actions` [AC-014.1]
+- [ ] 2.2 Crear `packages/ui/src/components/NebulaAutosaveIndicator.vue` con estados, evento `retry`, prop `enabled` y tipo `AutosaveStatus` [AC-014.2, AC-014.3]
+- [ ] 2.3 Mapear saving, saved y error a los sub-estados `guardando`, `guardado` y `fallido` con `resolveStatus` [AC-053.2, AC-053.3, AC-014.2]
+- [ ] 2.4 Probar que NebulaAutosaveIndicator no usa red ni almacenamiento ni importa servicios [AC-014.3]
+- [ ] 2.5 Aplicar densidad y verificar objetivos de 24x24 px en NebulaFormActions y NebulaAutosaveIndicator [AC-051.1, AC-051.2]
+- [ ] 2.6 Anadir las claves es/en de acciones y autoguardado [AC-052.1]
+- [ ] 2.7 Aplicar cifras tabulares a la hora del ultimo guardado [AC-053.1]
+- [ ] 2.8 Auditar accesibilidad: regiones vivas, teclado, foco no tapado, contraste y lector de pantalla [AC-055.1, AC-055.2, AC-055.3, AC-055.4]
+- [ ] 2.9 Usar los iconos del catalogo de sub-estados y probar con y sin `registerIcons` [AC-060.1, AC-060.2, AC-060.3]
+- [ ] 2.10 Formatear la hora del ultimo guardado y probar MX, US y CA [AC-070.1, AC-070.2]
+- [ ] 2.11 Crear historias, specs visuales y de navegadores y medir el peso de ambos componentes [AC-054.1, AC-054.2, AC-054.3, AC-051.3, AC-057.1, AC-057.2, AC-057.3]
+- [ ] 2.12 Exportar NebulaFormActions, NebulaAutosaveIndicator y el tipo `AutosaveStatus` desde `packages/ui/src/index.ts` [AC-014.1, AC-014.2]
+- [ ] 2.13 Recorrer CL-01 a CL-25 y registrar el resultado de ambos componentes [AC-066.3, AC-014.4]
 - [ ] 2.14 Escribir `tests/features/hito-006-us-014.feature` y sus steps con casos adversariales y un solo `@happy` [AC-014.1, AC-014.2, AC-014.3]
-- [ ] 2.15 Pruebas unitarias con `bossdream-core:test-gen`
-- [ ] 2.16 doc-check con `bossdream-core:docs-rewrite`
+- [ ] 2.15 Escribir las pruebas unitarias de ambos componentes y pasar `check:changed` 80/60 [AC-056.1, AC-014.4]
+- [ ] 2.16 Documentar ambos componentes y el token nuevo en `docs/catalog/` [AC-014.4]
 
 ## Increment 3: Formulario declarativo (US-012)
-- [ ] 3.1 Definir los tipos del esquema en `packages/ui/src/components/NebulaForm.types.ts`
-- [ ] 3.2 Crear `packages/ui/src/components/NebulaForm.vue` [AC-012.1]
-- [ ] 3.3 Reglas de validacion por campo (supuesto — verificar, pregunta 1) [AC-012.1]
-- [ ] 3.4 Saneo (supuesto — verificar, pregunta 2) [AC-012.2]
-- [ ] 3.5 Integrar NebulaFormActions opcional (`showActions`)
-- [ ] 3.6 US-051 densidad y 24 px [AC-051.1]
-- [ ] 3.7 US-052 textos [AC-052.2]
-- [ ] 3.8 US-053 cifras [AC-053.1]
-- [ ] 3.9 US-055 accesibilidad [AC-055.1]
-- [ ] 3.10 US-054 y US-057 [AC-057.4]
-- [ ] 3.11 US-070 formato regional
-- [ ] 3.12 Exportar NebulaForm y los tipos `FormSchema`, `FormSectionDef`, `FormFieldDef` desde `packages/ui/src/index.ts` [AC-012.3]
-- [ ] 3.13 Checklist US-066 (supuesto — verificar [AC-066.3]
-- [ ] 3.14 Escribir `tests/features/hito-006-us-012.feature` y sus steps con casos adversariales y un solo `@happy` [AC-012.1, AC-012.2]
-- [ ] 3.15 Pruebas unitarias con `bossdream-core:test-gen`
-- [ ] 3.16 doc-check con `bossdream-core:docs-rewrite`
+- [ ] 3.1 Definir los tipos del esquema en `packages/ui/src/components/NebulaForm.types.ts` [AC-012.1]
+- [ ] 3.2 Anadir las props opcionales `id`, `describedBy` e `invalid` a NField, NSelect y NDatePicker [AC-012.1, AC-055.3]
+- [ ] 3.3 Implementar reglas, visibilidad, conversion numerica y comparacion de modelos en `packages/ui/src/utils/form.ts` [AC-012.1]
+- [ ] 3.4 Implementar `sanitizeValue` en `packages/ui/src/utils/sanitize.ts` [AC-012.2]
+- [ ] 3.5 Crear `packages/ui/src/components/NebulaForm.vue` con secciones, columnas, controles, solo lectura y slot por defecto [AC-012.1]
+- [ ] 3.6 Implementar el flujo de valores: saneo al salir del campo y al enviar, validacion, foco y envio [AC-012.1, AC-012.2]
+- [ ] 3.7 Integrar NebulaFormActions con `showActions`, estado `dirty`, cancelar y `markPristine()` [AC-012.1]
+- [ ] 3.8 Verificar densidad, columnas a 360 y 1280 px y objetivos de 24x24 px [AC-051.1, AC-051.2]
+- [ ] 3.9 Anadir las claves es/en de mensajes de reglas y valores booleanos [AC-052.1, AC-052.2]
+- [ ] 3.10 Aplicar cifras tabulares a la derecha en campos numericos [AC-053.1]
+- [ ] 3.11 Implementar el resumen de errores y auditar accesibilidad, contraste y teclado [AC-055.1, AC-055.2, AC-055.3, AC-055.4]
+- [ ] 3.12 Crear historia, specs visual y de navegadores y medir el peso de NebulaForm [AC-054.1, AC-054.2, AC-054.3, AC-051.3, AC-057.1, AC-057.2, AC-057.3, AC-057.4]
+- [ ] 3.13 Probar el formato regional MX, US y CA en fechas y numeros del formulario [AC-070.1]
+- [ ] 3.14 Exportar NebulaForm y sus tipos desde `packages/ui/src/index.ts` [AC-012.1]
+- [ ] 3.15 Recorrer CL-01 a CL-25 y registrar el resultado de NebulaForm [AC-066.3, AC-012.3]
+- [ ] 3.16 Escribir `tests/features/hito-006-us-012.feature` y sus steps con casos adversariales y un solo `@happy` [AC-012.1, AC-012.2]
+- [ ] 3.17 Escribir las pruebas unitarias de NebulaForm, utilidades y controles modificados y pasar `check:changed` 80/60 [AC-056.1, AC-012.3]
+- [ ] 3.18 Documentar esquema, reglas, saneo, `markPristine()` y props nuevas en `docs/catalog/ui-components.md` [AC-012.3]
 
 ## Increment 4 (ultimo): QA Increment
-- [ ] 4.1 Ejecutar la skill `bossdream-core:qa-increment`
-- [ ] 4.2 Flujo multi-componente
-- [ ] 4.3 PRUEBAS SIMULTANEAS OBLIGATORIAS
-- [ ] 4.4 Casos que se esperan en serie, con motivo escrito
-- [ ] 4.5 Incluir en el Reporte de Desarrollo la tabla «paralelo / serial / motivo» con tiempos de cada tanda
+- [ ] 4.1 Ejecutar la skill `bossdream-core:qa-increment` con `qa-run` en modo costoso [AC-012.3, AC-013.4, AC-014.4]
+- [ ] 4.2 Generar las pruebas de flujo entre NebulaForm, sus acciones y el indicador de autoguardado con `bossdream-core:flow-test-gen` [AC-012.1, AC-014.1, AC-014.3]
+- [ ] 4.3 Ejecutar en simultaneo todas las pruebas paralelizables dentro de cada ejecutor [directiva del usuario]
+- [ ] 4.4 Declarar los casos que corren en serie con su motivo escrito [directiva del usuario]
+- [ ] 4.5 Incluir en el Reporte de Desarrollo la tabla «paralelo / serial / motivo» con tiempos de cada tanda [directiva del usuario]

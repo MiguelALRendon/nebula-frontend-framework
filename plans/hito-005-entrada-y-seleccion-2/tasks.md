@@ -122,3 +122,4 @@
 - [ ] 6.2 PRUEBAS SIMULTANEAS OBLIGATORIAS (QA)
 - [ ] 6.3 Pruebas de flujo (flujos multi-componente) (QA)
 - [ ] 6.4 Reporte de Desarrollo (QA)
+- [ ] 6.5 Cierre y commit (QA)

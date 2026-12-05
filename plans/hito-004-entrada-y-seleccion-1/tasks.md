@@ -6,8 +6,9 @@
 
 - [ ] 0.1 Comprobar HITO-001 y HITO-002 cerrados y checklist aprobado — AC-066.2, dependencia
 - [ ] 0.2 Comprobar HITO-003 cerrado (happy-dom, Playwright, axe, Stryker en components, presupuesto) — dependencia
-- [ ] 0.3 Confirmar con el usuario las preguntas abiertas 1 a 10 de design.md — supuestos
+- [ ] 0.3 Presentar las preguntas abiertas de design.md (sin respuesta se aplica la recomendacion) — supuestos
 - [ ] 0.4 Confirmar rama feature/sistema-diseno-nebula — decision de rama
+- [ ] 0.5 Cargador de .vue para los steps de cucumber (tests/support/vue-sfc.cjs) — dependencia de los AC con Gherkin
 
 ## Increment 1: US-001 Elección única y grupos de casillas
 
@@ -22,7 +23,7 @@
 - [ ] 1.9 Iconos (C7) — AC-001.3 (US-060)
 - [ ] 1.10 Accesibilidad (C5) — AC-001.3 (US-055)
 - [ ] 1.11 Exportar y presupuesto de peso (C6) — AC-001.3 (US-057)
-- [ ] 1.12 Catalogo y capturas (C4) — AC-001.3 (US-054)
+- [ ] 1.12 Catalogo, capturas y navegadores (C4) — AC-001.3 (US-054, AC-051.3)
 - [ ] 1.13 Pruebas unitarias — AC-001.1, AC-001.2, AC-001.3
 - [ ] 1.14 Gherkin — AC-001.1, AC-001.2, AC-001.3
 - [ ] 1.15 Checklist US-066 y registro — AC-001.3
@@ -40,7 +41,7 @@
 - [ ] 2.7 Cifras tabulares y formato regional (C3, C8) — AC-002.3 (US-053, US-070)
 - [ ] 2.8 Accesibilidad (C5) — AC-002.3 (US-055)
 - [ ] 2.9 Exportar y presupuesto (C6) — AC-002.3 (US-057)
-- [ ] 2.10 Catalogo y capturas (C4) — AC-002.3 (US-054)
+- [ ] 2.10 Catalogo, capturas y navegadores (C4) — AC-002.3 (US-054, AC-051.3)
 - [ ] 2.11 Pruebas unitarias — AC-002.1, AC-002.2, AC-002.3
 - [ ] 2.12 Gherkin — AC-002.1, AC-002.2, AC-002.3
 - [ ] 2.13 Checklist US-066 y registro — AC-002.3
@@ -60,7 +61,7 @@
 - [ ] 3.9 Iconos plus y minus (C7) — AC-003.4 (US-060)
 - [ ] 3.10 Accesibilidad (C5) — AC-003.4 (US-055)
 - [ ] 3.11 Exportar y presupuesto (C6) — AC-003.4 (US-057)
-- [ ] 3.12 Catalogo y capturas (C4) — AC-003.4 (US-054)
+- [ ] 3.12 Catalogo, capturas y navegadores (C4) — AC-003.4 (US-054, AC-051.3)
 - [ ] 3.13 Pruebas unitarias — AC-003.1, AC-003.2, AC-003.3, AC-003.4
 - [ ] 3.14 Gherkin — AC-003.1, AC-003.2, AC-003.3, AC-003.4
 - [ ] 3.15 Checklist US-066 y registros — AC-003.4
@@ -81,7 +82,7 @@
 - [ ] 4.10 Cuatro tonos del indicador con icono y texto — AC-004.4 (US-053)
 - [ ] 4.11 Accesibilidad (C5) — AC-004.4 (US-055)
 - [ ] 4.12 Exportar y presupuesto (C6) — AC-004.4 (US-057)
-- [ ] 4.13 Catalogo y capturas (C4) — AC-004.4 (US-054)
+- [ ] 4.13 Catalogo, capturas y navegadores (C4) — AC-004.4 (US-054, AC-051.3)
 - [ ] 4.14 Pruebas unitarias — AC-004.1, AC-004.2, AC-004.3, AC-004.4
 - [ ] 4.15 Gherkin — AC-004.1, AC-004.2, AC-004.3, AC-004.4
 - [ ] 4.16 Checklist US-066 y registros — AC-004.4
@@ -101,7 +102,7 @@
 - [ ] 5.9 Iconos (C7) — AC-005.3 (US-060)
 - [ ] 5.10 Accesibilidad (C5) — AC-005.3 (US-055)
 - [ ] 5.11 Exportar y presupuesto (C6) — AC-005.3 (US-057)
-- [ ] 5.12 Catalogo y capturas (C4) — AC-005.3 (US-054)
+- [ ] 5.12 Catalogo, capturas y navegadores (C4) — AC-005.3 (US-054, AC-051.3)
 - [ ] 5.13 Pruebas unitarias — AC-005.1, AC-005.2, AC-005.3
 - [ ] 5.14 Gherkin — AC-005.1, AC-005.2, AC-005.3
 - [ ] 5.15 Checklist US-066 y registros — AC-005.3
@@ -120,10 +121,10 @@
 - [ ] 6.8 Textos y formato regional (C2, C8) — AC-006.5 (US-052, US-070)
 - [ ] 6.9 Cifras tabulares (C3) — AC-006.5 (US-053)
 - [ ] 6.10 Iconos (C7) — AC-006.5 (US-060)
-- [ ] 6.11 Capa provisional de las superficies — AC-006.5 (US-055)
+- [ ] 6.11 Capa provisional compartida pickerLayer.ts y token --z-popover (antes de 6.3) — AC-006.5 (US-055)
 - [ ] 6.12 Accesibilidad (C5) — AC-006.5 (US-055)
 - [ ] 6.13 Exportar y presupuesto (C6) — AC-006.5 (US-057)
-- [ ] 6.14 Catalogo y capturas (C4) — AC-006.5 (US-054)
+- [ ] 6.14 Catalogo, capturas, navegadores y movil (C4) — AC-006.5 (US-054, AC-051.3)
 - [ ] 6.15 Pruebas unitarias — AC-006.1, AC-006.2, AC-006.3, AC-006.4, AC-006.5
 - [ ] 6.16 Gherkin — AC-006.1, AC-006.2, AC-006.3, AC-006.4, AC-006.5
 - [ ] 6.17 Checklist US-066 y registros — AC-006.5

@@ -6,12 +6,12 @@
 
 El generador de interfaces del ERP necesita componer formularios completos a partir de una configuracion, sin armarlos pantalla por pantalla. Hoy solo existe `NField` (control con etiqueta, ayuda y error integrados, `packages/ui/src/components/NField.vue:7-27`) y la demo arma cada formulario a mano (`apps/demo/src/views/ProjectFormView.vue:75-86`). Faltan la envoltura de campo, la seccion, el campo de solo lectura, la barra de acciones, el indicador de autoguardado y el formulario declarativo que los compone.
 
-## Dependencias de hitos previos (detener si no estan cerrados)
+## Dependencias de hitos previos (detener si no estan implementados)
 
-- HITO-001 cerrado: checklist `docs/catalog/checklist-validacion-componentes.md` y catalogo `docs/catalog/catalogo-subestados.md` existen y estan aprobados (AC-066.2, AC-067). Comprobable: ambos archivos existen y el ADR 0019 tiene status `accepted`.
-- HITO-002 cerrado: diccionario de textos inyectable con es/en (US-052), modo de densidad cómodo/compacto con minimo tactil de 24 px (US-051), formato regional (US-070) y registro Lucide (US-060). Comprobable: sus pruebas en `packages/ui/tests/` pasan.
-- HITO-003 cerrado: happy-dom y `@vue/test-utils` instalados, Histoire 1.0.0-beta.2, `@playwright/test`, `@axe-core/playwright`, Stryker apuntando a `src/components/**`, umbrales 80 %/60 %, concurrencia configurada y workflow de CI de capturas. Comprobable: `packages/ui/vitest.config.ts` ya no usa `environment: 'jsdom'` (hoy lo usa en la linea 9) y existe el script de Histoire.
-- Supuesto — verificar: HITO-004 y HITO-005 (controles de entrada y seleccion) estan cerrados; NebulaForm los usa si existen y, si no, usa `NField`, `NSelect`, `NCheckbox`, `NSwitch`, `NDatePicker` (exports actuales de `packages/ui/src/index.ts`).
+- HITO-001: existen `docs/catalog/checklist-validacion-componentes.md` y `docs/catalog/catalogo-subestados.md`. Su aprobacion humana (AC-066.2, AC-067.2, ADR 0019) puede seguir pendiente: supuesto — verificar (`design.md`, pregunta 8); mientras tanto ningun componente se declara aceptado.
+- HITO-002: diccionario es/en (US-052), densidad cómoda/compacta con minimo tactil de 24 px (US-051), formato regional (US-070), estados (US-053) y registro Lucide (US-060). Comprobable: existen `packages/ui/src/utils/{i18n,region,status}.ts` y `npm test -w @nebula/ui` pasa.
+- HITO-003: happy-dom y `@vue/test-utils`, Histoire, `@playwright/test`, `@axe-core/playwright`, Stryker sobre `src/components/**`, `check:changed` (80/60) y `perf`. Comprobable: `packages/ui/vitest.config.ts` ya no usa `environment: 'jsdom'` (hoy en la linea 9) y existe el script `story:build`.
+- HITO-004 y HITO-005 no son requisito: NebulaForm usa `NField`, `NSelect`, `NCheckbox`, `NSwitch`, `NDatePicker` (exports actuales de `packages/ui/src/index.ts`).
 
 ## Dependencias internas entre increments
 
