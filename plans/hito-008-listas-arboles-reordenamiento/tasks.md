@@ -75,8 +75,9 @@
 - [ ] 4.17 doc-check con docs-rewrite (AC-022.4)
 
 ## Increment 5 — QA Increment
-- [ ] 5.0 check:changed, visual, a11y, browsers, density, perf y grep de estilos sobre los 8 componentes (todos los AC)
+- [ ] 5.0 check:changed, visual, a11y, browsers, density, perf y check-vue-styles sobre los 8 componentes (todos los AC)
 - [ ] 5.1 Ejecutar bossdream-core:qa-increment y qa-run en modo costoso (todos los AC)
 - [ ] 5.2 Pruebas simultaneas dentro de cada ejecutor, con casos serializados y motivo (todos los AC)
 - [ ] 5.3 Flujos multi-componente con flow-test-gen (AC-020.1, AC-021.1, AC-021.2, AC-022.2)
 - [ ] 5.4 Reporte de Desarrollo con la tabla paralelo / serial / motivo y tiempos (todos los AC)
+- [ ] 5.5 Cierre: marcar casillas, commit con plans/ y bossdream_projects/ sin push y apuntar .claude/.active-plan a hito-009-carcasa-de-aplicacion (todos los AC)

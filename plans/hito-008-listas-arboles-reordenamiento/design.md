@@ -72,7 +72,7 @@ Leyenda: A = aplica, N = no aplica con motivo. «US-051» = densidad comodo/comp
 
 ## Pipeline por increment (alineado con pipeline.json)
 
-`npm run typecheck` (build), theme-check, gherkin (`tests/features/hito-008-us-0NN.feature`, steps en `tests/steps/hito-008-us-0NN.steps.ts`, `cucumber.js:1`), `npm test -w @nebula/ui` (unit), `npx cucumber-js` (bdd) y `npx stryker run stryker-config.json` (mutation). La etapa e2e esta deshabilitada: aparte se corren `check:changed`, `test:visual`, `test:a11y`, `test:browsers`, specs `density`, `perf` y el grep de estilos (`theme-check` no lee `.vue`); ver plan.md «Convenciones de los pasos».
+`npm run typecheck` (build), theme-check, gherkin (`tests/features/hito-008-us-0NN.feature`, steps en `tests/steps/hito-008-us-0NN.steps.ts`, `cucumber.js:1`), `npm test -w @nebula/ui` (unit), `npx cucumber-js` (bdd) y `npx stryker run stryker-config.json` (mutation). La etapa e2e esta deshabilitada: aparte se corren `check:changed`, `test:visual`, `test:a11y`, `test:browsers`, specs `density`, `perf` y `scripts/check-vue-styles.mjs --base <commit de 1.0>` (`theme-check` no lee `.vue`); ver plan.md «Convenciones de los pasos».
 
 ## Prueba simultanea
 
