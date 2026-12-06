@@ -20,7 +20,7 @@ Fuente: `packages/tokens/css/tokens.css`. Los **nombres** son API pública (ADR 
 | Superficies y texto | `--bg`, `--surface`, `--card`, `--card-sunken`, `--text`, `--text-2`, `--text-3`, `--text-on-primary`, `--divider`, `--focus` | |
 | Semánticos | `--success-*`, `--info-*`, `--warning-*`, `--error-*` con sufijos `-bg`, `-fg`, `-ic`, `-em` | Fondo, texto, icono, énfasis. |
 | Tipografía | `--font-display`, `--font-ui`, `--font-mono`, `--fs-xs` … `--fs-3xl`, `--lh-tight`, `--lh-ui` | |
-| Geometría | `--r-card`, `--r-lg`, `--r-md`, `--r-sm`, `--r-pill`, `--tap` | `--tap` es el objetivo táctil mínimo: 24px en ambas densidades. |
+| Geometría | `--r-card`, `--r-lg`, `--r-md`, `--r-sm`, `--r-pill`, `--tap`, `--focus-w`, `--focus-off`, `--z-popover`, `--ring-control` | `--tap` es el objetivo táctil mínimo: 24px en ambas densidades. `--focus-w` y `--focus-off` son el grosor y la separación del anillo de foco; `--z-popover` es la capa provisional de los selectores; `--ring-control` es un contorno interior de 2 px con el color del elemento (`currentColor`) que da 3:1 a riel, perilla y control de radio. |
 | Densidad | `--density`, `--h-control`, `--h-control-sm`, `--h-control-lg`, `--h-row` | Cambian con `data-density`; ver abajo. `--density` es informativo y no se usa en cálculos. |
 | Espaciado | `--sp-1` … `--sp-9` | `--sp-2` a `--sp-6` cambian con `data-density`. |
 | Profundidad | `--elev-1`, `--elev-2`, `--elev-2-hover`, `--inset`, `--inset-deep`, `--card-shadow`, `--float-shadow`, `--modal-shadow`, `--hl`, `--sh`, `--sh-def` | Luz diagonal desde arriba a la izquierda. |

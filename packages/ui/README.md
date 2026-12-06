@@ -28,12 +28,16 @@ createApp(App).use(NebulaUI, { theme: { storageKey: 'mi-app' } }).mount('#app')
 |---|---|
 | Acciones | `NButton` (círculo / cápsula / icono+texto × filled / bordered), `FloatingBar` |
 | Formulario | `NField`, `NSelect`, `NDatePicker`, `NObjectPicker`, `NSwitch`, `NCheckbox`, `NSegmented` |
+| Entrada y selección | `NebulaRadio`, `NebulaRadioGroup`, `NebulaCheckboxGroup`, `NebulaSlider`, `NebulaRangeSlider`, `NebulaNumberInput`, `NebulaCurrencyInput`, `NebulaPercentInput`, `NebulaMaskedInput`, `NebulaPasswordInput`, `NebulaSearchInput`, `NebulaTextarea`, `NebulaTimePicker`, `NebulaDateTimePicker`, `NebulaDateRangePicker`, `NebulaMonthPicker` |
 | Superficies | `NCard` (1–3 columnas), `NModal` (escala desde el clic; `floating` = arrastrable/redimensionable) |
 | Indicadores | `NBadge`, `NProgress`, `NAvatar`, `NAvatarStack`, `NSkeleton`, `NLoader` (isotipo), `NIcon` |
 | Flotantes | `GlassMenu`, `ToastHost`, `TooltipHost` (incluidos en `NebulaProvider`) |
 | Gráficas | `AreaChart`, `BarChart`, `DonutChart`, `Sparkline` |
 | Servicios | `notify`, `openMenu`, `theme`, `toggleTheme`, `initTheme`, `registerIcons`, `useMedia` |
 | Directivas | `v-tooltip="'texto'"`, `v-ctx="() => ({ title, items })"` (clic derecho) |
+
+## Capas de los selectores
+Los selectores de hora, fecha y periodo comparten una capa provisional (`utils/pickerLayer.ts`, token `--z-popover`). HITO-013 la integra al servicio de capas (ADR 0026).
 
 ## Iconos
 Registro basado en Lucide (trazo 2.5). Se amplía con `registerIcons({ nombre: Componente })`; `NIcon` acepta cualquier nombre registrado.

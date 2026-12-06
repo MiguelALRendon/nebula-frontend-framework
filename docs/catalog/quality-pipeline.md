@@ -5,7 +5,7 @@ type: reference
 status: current
 source: code
 last_verified: 2026-12-05
-symbols: [pipeline.json, bossdream.json, stryker-config.json, cucumber.js, vitest.config.ts, scripts/check-changed-thresholds.mjs, scripts/check-vue-styles.mjs, scripts/baseline-report.mjs, packages/ui/playwright.config.ts, packages/ui/histoire.config.ts]
+symbols: [pipeline.json, bossdream.json, stryker-config.json, cucumber.js, vitest.config.ts, scripts/check-changed-thresholds.mjs, scripts/mutation-changed.mjs, scripts/check-vue-styles.mjs, scripts/baseline-report.mjs, packages/ui/playwright.config.ts, packages/ui/histoire.config.ts]
 related: [adr-0012, adr-0013]
 ---
 
@@ -21,12 +21,14 @@ Definido en `pipeline.json` y ejecutado por `.claude/bossdream-hooks/pipeline.ps
 | `theme-check-vue` | activa | `node scripts/check-vue-styles.mjs`: colores, radios y sombras quemados en los `.vue` nuevos o modificados respecto a `--base` (por defecto `HEAD`) |
 | `gherkin` | activa | validación de escenarios `.feature` |
 | `unit` | activa | `npm test -w @nebula/ui` (Vitest, happy-dom, cobertura v8 sobre `packages/ui/src`) |
-| `mutation` | activa | `npx stryker run stryker-config.json` sobre `stores`, `utils`, `icons`, `plugin.ts`, `components/**/*.vue` y `charts/**/*.vue` (sin `*.story.vue`); `break` sigue en 0 |
+| `mutation` | activa | `node scripts/mutation-changed.mjs` (`npm run mutation:changed`): mide solo los archivos de `packages/ui/src` nuevos o modificados respecto a `--base` (por defecto `HEAD`, vía `scripts/lib/git-changes.mjs`) y falla si alguno baja del 60 %; sin archivos cambiados sale con 0 sin correr Stryker. `--files=a,b` fija la lista a mano |
+| `mutation-full` | CI (aviso) | `npx stryker run stryker-config.json` sobre `stores`, `utils`, `icons`, `plugin.ts`, `components/**/*.vue` y `charts/**/*.vue` (sin `*.story.vue`); `break` sigue en 0; lo corre el job `mutation` de `quality-gate.yml` |
 | `bdd` | CI | `npx cucumber-js` (`cucumber.js`: `tests/features/**/*.feature`) |
 | `e2e` | desactivada | `npx playwright test` sin filtro; no se usa. Las pruebas de navegador corren con los scripts `test:visual`, `test:a11y` y `test:browsers` (workflow `visual-baseline.yml`); ver [catálogo visual](catalogo-visual.md) |
 | `perf` | activa | `npm run perf -w @nebula/ui`: peso gzip por punto de entrada contra `perf-budget.json` |
+| `interaction` (fuera de `pipeline.json`) | CI | `npm run test:interaction -w @nebula/ui`: chromium con `@tabout`, `@layer`, `@drag`, `@autosize` y `@density` (Tab que cierra las superficies, capas, arrastre de deslizadores, autoajuste y objetivos táctiles); job `interaction` de `quality-gate.yml` |
 | `fps` | CI | `npm run test:fps -w @nebula/ui -- --workers=1`: fluidez de `NButton` en chromium (job `performance` de `quality-gate.yml`) |
-| `check:changed` (fuera de `pipeline.json`) | CI en `pull_request` | umbral 80 % cobertura / 60 % mutación sobre los archivos cambiados; lo corre el job `pipeline` de `quality-gate.yml` (~11 min) y no forma parte del pipeline local, que solo ejecuta `unit` y `mutation` sobre todo el alcance sin umbral de `break` |
+| `check:changed` (fuera de `pipeline.json`) | CI en `pull_request` | umbral 80 % cobertura / 60 % mutación sobre los archivos cambiados; lo corre el job `pipeline` de `quality-gate.yml` (~11 min) y no forma parte del pipeline local, que ejecuta `unit` y `mutation` (solo archivos cambiados, umbral 60 %) |
 | `arch`, `integration`, `docdrift` | desactivadas | sin configurar |
 
 ## Línea base
@@ -70,7 +72,9 @@ Definido en `pipeline.json` y ejecutado por `.claude/bossdream-hooks/pipeline.ps
 ## Comandos útiles
 
 - `npm test -w @nebula/ui`: pruebas con cobertura.
-- `npx stryker run stryker-config.json`: mutación (Stryker no detecta `stryker-config.json` por sí solo).
+- `npx stryker run stryker-config.json`: mutación completa de todos los componentes (CI; Stryker no detecta `stryker-config.json` por sí solo).
+- `npm run mutation:changed`: mutación solo de lo cambiado respecto a HEAD, con umbral 60 %.
+- `npm run test:interaction -w @nebula/ui`: specs de interacción en chromium.
 - `npm run check:changed -w @nebula/ui -- --base <ref>`: umbral 80 % / 60 % sobre archivos cambiados.
 - `npm run baseline -w @nebula/ui`: regenera la línea base por componente.
 - `node scripts/check-vue-styles.mjs --base <ref>`: estilos quemados en `.vue`.

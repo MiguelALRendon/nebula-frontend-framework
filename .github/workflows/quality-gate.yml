@@ -46,3 +46,31 @@ jobs:
         working-directory: packages/ui
       - name: Fluidez (un solo worker)
         run: npm run test:fps -w @nebula/ui -- --workers=1
+
+  interaction:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+      - name: Install
+        run: npm ci
+      - name: Browsers
+        run: npx playwright install --with-deps chromium
+        working-directory: packages/ui
+      - name: Interaccion (Tab, capas, arrastre, autoajuste y densidad)
+        run: npm run test:interaction -w @nebula/ui
+
+  mutation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+      - name: Install
+        run: npm ci
+      - name: Mutacion completa de todos los componentes
+        run: npx stryker run stryker-config.json

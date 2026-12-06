@@ -40,6 +40,10 @@
   --r-sm: 14px;
   --r-pill: 999px;
   --tap: 24px;
+  --focus-w: 2.5px;
+  --focus-off: 3px;
+  --z-popover: 950;
+  --ring-control: inset 0 0 0 2px currentColor;
 
   /* ---------- Espaciado ---------- */
   --sp-1: 4px;

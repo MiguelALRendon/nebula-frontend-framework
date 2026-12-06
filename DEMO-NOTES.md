@@ -149,3 +149,18 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 - Las fixtures con fallos intencionales (`e2e/fixtures/*.story.vue`) entran al catálogo de Histoire y se publicarían con él.
 - La demo (Catálogo visual) no tiene la fila `danger` de los botones.
 - `vueStyles.ts` acepta `border-radius: 50%` (círculo) aunque la exención «porcentajes» de `bossdream.json` es más amplia; cualquier otro porcentaje no cero se marca.
+
+## Deuda de la auditoría SOLID y smoker (HITO-004)
+
+- El chrome de campo (etiqueta, contenedor hundido, anillo de foco, mensaje) se repite en 11 componentes; falta extraer `FieldShell` y un `PickerField` para los cuatro selectores.
+- `clamp` existe en `slider.ts` y en `useNumericField.ts`; conviene unificar `slider.ts` y un módulo numérico común.
+- `calendar.ts` mezcla fechas, meses, horas y rangos; conviene partirlo.
+- `NDatePicker`, `NSelect` y `GlassMenu` siguen con su propia capa; falta migrarlos a `usePickerLayer` (HITO-013 la integra al servicio de capas).
+- `NebulaMaskedInput` no admite registrar máscaras nuevas (`registerMask` extensible).
+- El símbolo `%` de `NebulaPercentInput` no varía por región.
+- `NebulaNumberInput` no responde a `PageUp` ni `PageDown`.
+- `NebulaTimePicker` muestra siempre 24 horas (`hourCycle: 'h23'`), también en la región de Estados Unidos.
+- El favicon de la demo responde 404.
+- La demo no usa ningún componente nuevo de HITO-004.
+
+- Pendiente ajeno a HITO-004: en la demo, el nombre accesible de un porcentaje se anuncia sin redondear.

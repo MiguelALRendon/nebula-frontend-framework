@@ -1,1 +1,19 @@
-{ "NButton": "src/components/NButton.vue" }
+{
+  "NButton": "src/components/NButton.vue",
+  "NebulaRadio": "src/components/NebulaRadio.vue",
+  "NebulaRadioGroup": "src/components/NebulaRadioGroup.vue",
+  "NebulaCheckboxGroup": "src/components/NebulaCheckboxGroup.vue",
+  "NebulaSlider": "src/components/NebulaSlider.vue",
+  "NebulaRangeSlider": "src/components/NebulaRangeSlider.vue",
+  "NebulaNumberInput": "src/components/NebulaNumberInput.vue",
+  "NebulaCurrencyInput": "src/components/NebulaCurrencyInput.vue",
+  "NebulaPercentInput": "src/components/NebulaPercentInput.vue",
+  "NebulaMaskedInput": "src/components/NebulaMaskedInput.vue",
+  "NebulaPasswordInput": "src/components/NebulaPasswordInput.vue",
+  "NebulaSearchInput": "src/components/NebulaSearchInput.vue",
+  "NebulaTextarea": "src/components/NebulaTextarea.vue",
+  "NebulaTimePicker": "src/components/NebulaTimePicker.vue",
+  "NebulaDateTimePicker": "src/components/NebulaDateTimePicker.vue",
+  "NebulaDateRangePicker": "src/components/NebulaDateRangePicker.vue",
+  "NebulaMonthPicker": "src/components/NebulaMonthPicker.vue"
+}

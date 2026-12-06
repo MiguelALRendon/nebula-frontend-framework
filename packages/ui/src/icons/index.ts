@@ -8,7 +8,7 @@ import {
   TrendingDown, Zap, CirclePlus, Save, Send, Calendar, Briefcase, Pin, Lock, Keyboard, Languages,
   FilePenLine, Loader, CalendarClock, CircleDashed, ListOrdered, Upload, BadgeCheck, CheckCheck, CircleCheckBig,
   PackageCheck, GitCompare, Wifi, ClockAlert, CircleDotDashed, Pause, CirclePause, CircleMinus, Ban, OctagonAlert,
-  CircleAlert, FileX, WifiOff,
+  CircleAlert, FileX, WifiOff, EyeOff,
 } from '@lucide/vue'
 import type { Component } from 'vue'
 
@@ -31,7 +31,7 @@ const baseIcons = {
   'circle-check-big': CircleCheckBig, 'package-check': PackageCheck, 'git-compare': GitCompare, wifi: Wifi,
   'clock-alert': ClockAlert, 'circle-dot-dashed': CircleDotDashed, pause: Pause, 'circle-pause': CirclePause,
   'circle-minus': CircleMinus, ban: Ban, 'octagon-alert': OctagonAlert, 'circle-alert': CircleAlert, 'file-x': FileX,
-  'wifi-off': WifiOff,
+  'wifi-off': WifiOff, 'eye-off': EyeOff,
 } as const
 
 export type IconName = keyof typeof baseIcons

@@ -13,7 +13,7 @@ briefcase:Briefcase pinned:Pin lock:Lock keyboard:Keyboard lang:Languages file-p
 calendar-clock:CalendarClock circle-dashed:CircleDashed list-ordered:ListOrdered upload:Upload badge-check:BadgeCheck
 check-check:CheckCheck circle-check-big:CircleCheckBig package-check:PackageCheck git-compare:GitCompare wifi:Wifi
 clock-alert:ClockAlert circle-dot-dashed:CircleDotDashed pause:Pause circle-pause:CirclePause circle-minus:CircleMinus
-ban:Ban octagon-alert:OctagonAlert circle-alert:CircleAlert file-x:FileX wifi-off:WifiOff
+ban:Ban octagon-alert:OctagonAlert circle-alert:CircleAlert file-x:FileX wifi-off:WifiOff eye-off:EyeOff
 `
 
 export const BUILT_IN_ICONS: [name: string, glyph: string][] = table.trim().split(/\s+/).map((pair) => pair.split(':') as [string, string])

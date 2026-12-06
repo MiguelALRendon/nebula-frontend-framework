@@ -10,7 +10,8 @@
     "dev": "npm run dev -w @nebula/demo",
     "build:lib": "npm run build -w @nebula/ui",
     "build": "npm run build:lib && npm run build -w @nebula/demo",
-    "typecheck": "npm run typecheck -w @nebula/ui && npm run typecheck -w @nebula/demo"
+    "typecheck": "npm run typecheck -w @nebula/ui && npm run typecheck -w @nebula/demo",
+    "mutation:changed": "node scripts/mutation-changed.mjs"
   },
   "devDependencies": {
     "@cucumber/cucumber": "^13.3.0",

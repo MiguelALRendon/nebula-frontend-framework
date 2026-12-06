@@ -37,6 +37,22 @@ Generada por `npm run baseline -w @nebula/ui` el 2026-12-06. Umbral exigido al c
 | GlassMenu | `packages/ui/src/components/GlassMenu.vue` | 29.62 % | 0.00 % | 15.38 % | 18.00 % | 0.00 % | pendiente |
 | ToastHost | `packages/ui/src/components/ToastHost.vue` | 80.00 % | 0.00 % | 33.33 % | 66.66 % | sin mutantes validos | pendiente |
 | TooltipHost | `packages/ui/src/components/TooltipHost.vue` | 100.00 % | 0.00 % | 100.00 % | 100.00 % | sin mutantes validos | pendiente |
+| NebulaRadio | `packages/ui/src/components/NebulaRadio.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 93.48 % | pendiente |
+| NebulaRadioGroup | `packages/ui/src/components/NebulaRadioGroup.vue` | 100.00 % | 87.50 % | 100.00 % | 97.29 % | 90.38 % | pendiente |
+| NebulaCheckboxGroup | `packages/ui/src/components/NebulaCheckboxGroup.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente |
+| NebulaSlider | `packages/ui/src/components/NebulaSlider.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 95.16 % | pendiente |
+| NebulaRangeSlider | `packages/ui/src/components/NebulaRangeSlider.vue` | 100.00 % | 97.91 % | 100.00 % | 98.79 % | 88.12 % | pendiente |
+| NebulaNumberInput | `packages/ui/src/components/NebulaNumberInput.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 95.00 % | pendiente |
+| NebulaCurrencyInput | `packages/ui/src/components/NebulaCurrencyInput.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente |
+| NebulaPercentInput | `packages/ui/src/components/NebulaPercentInput.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 89.47 % | pendiente |
+| NebulaMaskedInput | `packages/ui/src/components/NebulaMaskedInput.vue` | 100.00 % | 96.29 % | 100.00 % | 100.00 % | 92.73 % | pendiente |
+| NebulaPasswordInput | `packages/ui/src/components/NebulaPasswordInput.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente |
+| NebulaSearchInput | `packages/ui/src/components/NebulaSearchInput.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 91.94 % | pendiente |
+| NebulaTextarea | `packages/ui/src/components/NebulaTextarea.vue` | 100.00 % | 97.72 % | 100.00 % | 100.00 % | 82.93 % | pendiente |
+| NebulaTimePicker | `packages/ui/src/components/NebulaTimePicker.vue` | 100.00 % | 90.00 % | 100.00 % | 97.43 % | 81.31 % | pendiente |
+| NebulaDateTimePicker | `packages/ui/src/components/NebulaDateTimePicker.vue` | 96.96 % | 93.54 % | 88.23 % | 94.93 % | 82.88 % | pendiente |
+| NebulaDateRangePicker | `packages/ui/src/components/NebulaDateRangePicker.vue` | 96.15 % | 91.30 % | 90.90 % | 95.31 % | 87.50 % | pendiente |
+| NebulaMonthPicker | `packages/ui/src/components/NebulaMonthPicker.vue` | 100.00 % | 91.66 % | 100.00 % | 98.78 % | 91.43 % | pendiente |
 | AreaChart | `packages/ui/src/charts/AreaChart.vue` | 12.50 % | 0.00 % | 0.00 % | 17.50 % | 0.00 % | pendiente |
 | BarChart | `packages/ui/src/charts/BarChart.vue` | 33.33 % | 0.00 % | 0.00 % | 28.57 % | 0.00 % | pendiente |
 | DonutChart | `packages/ui/src/charts/DonutChart.vue` | 20.00 % | 0.00 % | 0.00 % | 8.33 % | 0.00 % | pendiente |

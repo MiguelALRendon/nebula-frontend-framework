@@ -82,9 +82,18 @@
     {
       "id": "mutation",
       "order": 10,
-      "cmd": "npx stryker run stryker-config.json",
+      "cmd": "node scripts/mutation-changed.mjs",
       "tier": "local",
       "blocking": "hard",
+      "requiresTesting": true,
+      "enabled": true
+    },
+    {
+      "id": "mutation-full",
+      "order": 10.1,
+      "cmd": "npx stryker run stryker-config.json",
+      "tier": "ci",
+      "blocking": "soft",
       "requiresTesting": true,
       "enabled": true
     },

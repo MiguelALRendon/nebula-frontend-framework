@@ -1,0 +1,84 @@
+import { expect, type Locator, type Page } from '@playwright/test'
+import { applyCombo, buildMatrix } from './matrix'
+
+export type Gesture = 'none' | 'hover' | 'press' | 'focus' | 'click'
+
+export const MIN_TOUCH_PX = 24
+export const MOBILE_WIDTH = 360
+export const REDUCED_MS = 0.01
+export const sandboxUrl = (storyId: string, variantId: string): string => `/__sandbox.html?storyId=${storyId}&variantId=${variantId}`
+
+export async function openVariant(page: Page, storyId: string, variantId: string): Promise<Locator> {
+  await page.goto(sandboxUrl(storyId, variantId))
+  const root = page.getByTestId('story-root')
+  await expect(root).toBeVisible()
+  return root
+}
+
+export async function perform(page: Page, root: Locator, target: string, gesture: Gesture): Promise<void> {
+  if (gesture === 'none') return
+  if (gesture === 'focus') {
+    await page.keyboard.press('Tab')
+    return
+  }
+  if (gesture === 'click') {
+    await root.locator(target).first().click()
+    return
+  }
+  await root.locator(target).first().hover()
+  if (gesture === 'press') await page.mouse.down()
+}
+
+export function collectErrors(page: Page): string[] {
+  const errors: string[] = []
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text())
+  })
+  page.on('pageerror', (error) => errors.push(error.message))
+  return errors
+}
+
+export async function sizesOf(locator: Locator): Promise<{ width: number; height: number }[]> {
+  return locator.evaluateAll((elements) =>
+    elements.map((element) => {
+      const rect = element.getBoundingClientRect()
+      return { width: rect.width, height: rect.height }
+    }),
+  )
+}
+
+export function densityCombos() {
+  return buildMatrix().filter((combo) => combo.theme === 'light' && combo.motion === 'normal')
+}
+
+export async function longestTransitionMs(locator: Locator): Promise<number> {
+  return locator.first().evaluate((element) => {
+    const durations = getComputedStyle(element).transitionDuration.split(',').map((value) => {
+      const text = value.trim()
+      return text.endsWith('ms') ? parseFloat(text) : parseFloat(text) * 1000
+    })
+    return Math.max(...durations)
+  })
+}
+
+export { applyCombo, buildMatrix }
+
+export async function dialogFor(field: Locator): Promise<Locator> {
+  await expect(field).toHaveAttribute('aria-controls', /\S+/)
+  const id = (await field.getAttribute('aria-controls'))!
+  return field.page().locator(`[id="${id}"]`)
+}
+
+export async function settled(locator: Locator): Promise<void> {
+  await expect(locator).toBeVisible()
+  let previous = ''
+  await expect
+    .poll(async () => {
+      const box = await locator.boundingBox()
+      const current = JSON.stringify(box)
+      const stable = current === previous
+      previous = current
+      return stable
+    })
+    .toBe(true)
+}
