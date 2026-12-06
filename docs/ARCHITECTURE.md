@@ -34,7 +34,10 @@ Principios de diseño de la arquitectura:
 | Servicios flotantes | `packages/ui/src/stores/` (`toasts.ts`, `menu.ts`, `theme.ts`) y `components/NebulaProvider.vue` |
 | Directivas | `packages/ui/src/utils/tooltip.ts`, `utils/ctx.ts` |
 | Registro de iconos | `packages/ui/src/icons/index.ts` |
-| Pruebas | `packages/ui/tests/` y `packages/ui/vitest.config.ts` |
+| Pruebas (happy-dom, cobertura v8) | `packages/ui/tests/` y `packages/ui/vitest.config.ts` |
+| Compuertas de umbral y estilos en `.vue` | `scripts/check-changed-thresholds.mjs`, `scripts/check-vue-styles.mjs` y la lógica pura en `packages/ui/src/utils/quality/` |
+| Presupuesto de rendimiento | `scripts/measure-entry-weight.mjs`, `packages/ui/perf-entries.json`, `perf-budget.json`, `perf-heavy.json`, `vite.perf.config.ts`, `e2e/NButton.perf.spec.ts` y la lógica pura `utils/quality/budget.ts` |
+| Catálogo y regresión visual | `packages/ui/histoire.config.ts`, `histoire.setup.ts`, `src/**/*.story.vue`, `packages/ui/e2e/` y `playwright.config.ts`; guía en [catálogo visual](catalog/catalogo-visual.md) |
 | Cómo se usa la librería en una aplicación | `apps/demo/src/main.ts` y `apps/demo/src/App.vue` |
 | Carcasa de la demo (pestañas, sidebar) | `apps/demo/src/components/layout/` y `apps/demo/src/stores/workspace.ts` |
 | Pipeline de calidad | `pipeline.json`, `bossdream.json`, `stryker-config.json`, `cucumber.js` |
@@ -45,6 +48,10 @@ Principios de diseño de la arquitectura:
 - `npm run build:lib` genera `packages/ui/dist` (`nebula-ui.js`, `style.css`, declaraciones `.d.ts`).
 - `NEBULA_DIST=1 npm run build -w @nebula/demo` compila la demo contra el paquete construido para validar el empaquetado.
 - `npm run typecheck` ejecuta `vue-tsc` en la librería y en la demo.
+- `npm test -w @nebula/ui` corre Vitest en happy-dom con cobertura sobre `packages/ui/src`.
+- `npm run story:dev -w @nebula/ui` sirve el catálogo de Histoire en `http://localhost:6006`; `story:build` lo compila.
+- `npm run test:visual -w @nebula/ui` compara capturas de las historias (48 por componente) y `npm run test:browsers -w @nebula/ui` abre cada variante en chromium, firefox y webkit.
+- `npm run check:changed -w @nebula/ui -- --base <ref>` evalúa 80 % de cobertura y 60 % de mutación solo sobre los archivos cambiados respecto a `<ref>` (por defecto `main`).
 
 ## Decisiones
 
@@ -52,12 +59,14 @@ Las decisiones significativas viven como ADRs en @docs/adr/. Ver el índice en @
 
 Validación de componentes: [checklist](catalog/checklist-validacion-componentes.md) y [plantilla](catalog/registro-validacion/_plantilla.md).
 
+Catálogo visual: [guía](catalog/catalogo-visual.md); registro de validación del piloto: [NButton](catalog/registro-validacion/NButton.md).
+
 Estados de negocio: [catálogo de sub-estados](catalog/catalogo-subestados.md).
 
 Gobierno de diseño: [concepto](concepts/gobierno-de-diseno-por-adr.md), [procedimiento](to-skills/proponer-cambio-de-diseno-con-adr.md) y [ADR 0019](adr/0019-cuatro-tonos-y-objetivo-tactil-24px.md).
 
 ## Estado y deuda conocida
 
-- Cobertura de pruebas y mutación bajas (línea base); ver ADR 0012.
+- Cobertura de pruebas y mutación bajas (línea base en `docs/catalog/baseline-calidad.md`); el umbral de 80 % y 60 % se exige sobre el código nuevo o modificado con `npm run check:changed -w @nebula/ui`; ver ADR 0012.
 - Sin auditoría formal de accesibilidad; ver ADR 0010.
 - Los patrones de alto nivel (tabla, formulario, carcasa) viven hoy en `apps/demo` y deben extraerse a `@nebula/ui` como componentes genéricos (ADR 0002).

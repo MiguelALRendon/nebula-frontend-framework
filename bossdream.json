@@ -56,7 +56,7 @@
   "style": {
     "enabled": true,
     "themeSource": "packages/tokens/css",
-    "vendorExempt": ["packages/*/coverage/*"],
+    "vendorExempt": ["packages/*/coverage/*", ".stryker-tmp/*"],
     "exemptions": [
       "0",
       "porcentajes",

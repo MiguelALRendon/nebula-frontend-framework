@@ -6,8 +6,15 @@ export default defineConfig({
   root: fileURLToPath(new URL('.', import.meta.url)),
   plugins: [vue()],
   test: {
-    environment: 'jsdom',
+    environment: 'happy-dom',
+    fileParallelism: true,
     include: ['tests/**/*.test.ts'],
-    coverage: { provider: 'v8', reporter: ['text', 'html'], include: ['src/stores/**/*.ts', 'src/utils/**/*.ts', 'src/icons/**/*.ts', 'src/plugin.ts', 'src/components/**/*.vue'] },
+    setupFiles: ['tests/setup.ts'],
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'html', 'json-summary'],
+      include: ['src/**/*.{ts,vue}'],
+      exclude: ['src/**/*.story.vue', 'src/**/*.d.ts', 'src/index.ts'],
+    },
   },
 })

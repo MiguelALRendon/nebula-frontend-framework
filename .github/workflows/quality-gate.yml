@@ -9,6 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22.x'
@@ -16,5 +18,31 @@ jobs:
         run: npm ci
       - name: Build (type-check)
         run: npm run typecheck
+      - name: BDD
+        run: npx cucumber-js
       - name: Test
+        if: github.event_name != 'pull_request'
         run: npm test -w @nebula/ui
+      - name: Estilos en .vue
+        if: github.event_name == 'pull_request'
+        run: node scripts/check-vue-styles.mjs --base origin/main
+      - name: Umbral sobre codigo cambiado (incluye las pruebas)
+        if: github.event_name == 'pull_request'
+        run: npm run check:changed -w @nebula/ui -- --base origin/main
+
+  performance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+      - name: Install
+        run: npm ci
+      - name: Peso por punto de entrada
+        run: npm run perf -w @nebula/ui
+      - name: Browsers
+        run: npx playwright install --with-deps chromium
+        working-directory: packages/ui
+      - name: Fluidez (un solo worker)
+        run: npm run test:fps -w @nebula/ui -- --workers=1

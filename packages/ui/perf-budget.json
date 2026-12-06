@@ -1,0 +1,5 @@
+{
+  "base": { "js": 60, "css": 10 },
+  "tope": { "js": 100, "css": 15 },
+  "entradas": {}
+}

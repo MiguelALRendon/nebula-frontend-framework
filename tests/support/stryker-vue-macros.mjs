@@ -1,6 +1,6 @@
 import { declareValuePlugin, PluginKind } from '@stryker-mutator/api/plugin'
 
-const macros = ['withDefaults', 'defineProps']
+const macros = ['withDefaults', 'defineProps', 'defineEmits', 'defineExpose', 'defineSlots', 'defineModel', 'defineOptions']
 const isMacro = (node) => node?.type === 'CallExpression' && macros.includes(node.callee.name)
 
 export const strykerPlugins = [

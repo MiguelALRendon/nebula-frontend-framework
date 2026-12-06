@@ -7,6 +7,8 @@
 | Fecha | |
 | Veredicto | |
 
+Auditoria WCAG 2.2 AA: pendiente
+
 ## Resultado por criterio
 
 Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comando o una captura. Los criterios están en el [checklist](../checklist-validacion-componentes.md).

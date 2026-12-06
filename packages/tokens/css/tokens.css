@@ -153,6 +153,12 @@
 
   /* Rellenos del botón filled */
   --filled-bg: linear-gradient(145deg, var(--p-300), var(--p-400));
+  --filled-danger-bg: linear-gradient(145deg, hsl(var(--error-h) 68% 38%), var(--error-fg));
+  --text-on-danger: #ffffff;
+  --link-strong: var(--s-800);
+  --danger-text: var(--error-fg);
+  --ring-primary: inset 0 0 0 1.5px var(--primary-lo);
+  --ring-error: inset 0 0 0 1.5px var(--error-em);
   --filled-shadow: -5px -5px 12px var(--hl), 6px 6px 14px hsl(var(--hue) 22% 52% / 0.5),
     -1px -1px 2px var(--hl), 1.5px 1.5px 3px hsl(var(--hue) 25% 40% / 0.4);
   --filled-shadow-hover: -8px -8px 18px var(--hl), 9px 9px 20px hsl(var(--hue) 22% 52% / 0.55),
@@ -231,6 +237,12 @@
   --modal-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 0 44px 100px -20px rgba(0, 0, 0, 0.8);
 
   --filled-bg: linear-gradient(145deg, var(--p-300), var(--p-500));
+  --filled-danger-bg: linear-gradient(145deg, var(--error-ic), var(--error-em));
+  --text-on-danger: var(--text-on-primary);
+  --link-strong: var(--link);
+  --danger-text: var(--error-ic);
+  --ring-primary: inset 0 0 0 1.5px var(--primary-lo);
+  --ring-error: inset 0 0 0 1.5px var(--error-em);
   --filled-shadow: -5px -5px 12px rgba(255, 255, 255, 0.05), 6px 6px 16px rgba(0, 0, 0, 0.6),
     0 0 18px hsl(var(--hue) 55% 55% / 0.18), 1.5px 1.5px 3px rgba(0, 0, 0, 0.5);
   --filled-shadow-hover: -8px -8px 18px rgba(255, 255, 255, 0.07), 9px 9px 20px rgba(0, 0, 0, 0.65),

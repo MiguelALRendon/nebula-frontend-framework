@@ -24,17 +24,31 @@
   "scripts": {
     "build": "vite build && vue-tsc -p tsconfig.build.json",
     "typecheck": "vue-tsc --noEmit",
-    "test": "vitest run --coverage"
+    "test": "vitest run --coverage",
+    "check:changed": "node ../../scripts/check-changed-thresholds.mjs",
+    "baseline": "node ../../scripts/baseline-report.mjs",
+    "perf": "node ../../scripts/measure-entry-weight.mjs",
+    "test:fps": "playwright test --project=chromium --grep @fps --workers=1",
+    "story:dev": "histoire dev",
+    "story:build": "histoire build",
+    "story:preview": "histoire preview",
+    "test:visual": "playwright test --project=chromium --grep @visual",
+    "test:a11y": "playwright test --project=chromium --grep @a11y",
+    "test:browsers": "playwright test --grep @browsers"
   },
   "peerDependencies": {
     "@nebula/tokens": "^0.1.0",
-    "vue": "^3.5.0"
+    "vue": ">=3.5.26"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@histoire/plugin-vue": "1.0.0-beta.2",
+    "@playwright/test": "~1.65.2",
     "@vitejs/plugin-vue": "^6.0.11",
     "@vitest/coverage-v8": "^5.1.2",
     "@vue/test-utils": "^2.6.0",
-    "jsdom": "^31.0.1",
+    "happy-dom": "^21.0.4",
+    "histoire": "1.0.0-beta.2",
     "typescript": "^6.0.3",
     "vite": "^8.3.8",
     "vitest": "^5.1.2",

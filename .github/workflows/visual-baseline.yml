@@ -1,0 +1,62 @@
+name: visual-baseline
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    branches: [feature/sistema-diseno-nebula]
+    paths:
+      - 'packages/ui/src/**'
+      - 'packages/ui/e2e/**'
+      - 'packages/tokens/**'
+
+jobs:
+  verify:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+      - name: Install
+        run: npm ci
+      - name: Browsers
+        run: npx playwright install --with-deps chromium firefox webkit
+        working-directory: packages/ui
+      - name: Detect visual references
+        id: refs
+        run: |
+          if [ -d packages/ui/e2e/__screenshots__ ] && [ -n "$(find packages/ui/e2e/__screenshots__ -type f -name '*.png' -print -quit)" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "::warning title=Regresion visual omitida::No existen referencias en packages/ui/e2e/__screenshots__; se omite test:visual. Ejecuta el workflow manual (workflow_dispatch), descarga el artefacto visual-references y commitealo."
+          fi
+      - name: Visual
+        if: steps.refs.outputs.exists == 'true'
+        run: npm run test:visual -w @nebula/ui
+      - name: Accessibility
+        run: npm run test:a11y -w @nebula/ui
+      - name: Browsers matrix
+        run: npm run test:browsers -w @nebula/ui
+
+  update-baseline:
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+      - name: Install
+        run: npm ci
+      - name: Browsers
+        run: npx playwright install --with-deps chromium
+        working-directory: packages/ui
+      - name: Generate references
+        run: npm run test:visual -w @nebula/ui -- --update-snapshots=all
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-references
+          path: packages/ui/e2e/__screenshots__/
+          if-no-files-found: error

@@ -5,7 +5,10 @@
     "packages/ui/src/stores/**/*.ts",
     "packages/ui/src/utils/**/*.ts",
     "packages/ui/src/icons/**/*.ts",
-    "packages/ui/src/plugin.ts"
+    "packages/ui/src/plugin.ts",
+    "packages/ui/src/components/**/*.vue",
+    "packages/ui/src/charts/**/*.vue",
+    "!packages/ui/src/**/*.story.vue"
   ],
   "reporters": [
     "clear-text",
@@ -24,5 +27,8 @@
     "@stryker-mutator/vitest-runner",
     "./tests/support/stryker-vue-macros.mjs"
   ],
-  "ignorers": ["vue-macros"]
+  "ignorers": [
+    "vue-macros"
+  ],
+  "concurrency": 4
 }

@@ -112,6 +112,11 @@ describe('objetivo táctil del chip', () => {
 describe('almacén de densidad', () => {
   const load = () => import('../src/stores/density')
   const attribute = () => document.documentElement.dataset.density
+  const stubStorage = (methods: { getItem?: (key: string) => string | null; setItem?: (key: string, value: string) => void }) => {
+    const storage = { getItem: vi.fn(methods.getItem ?? (() => null)), setItem: vi.fn(methods.setItem ?? (() => undefined)) }
+    vi.stubGlobal('localStorage', storage)
+    return storage
+  }
 
   beforeEach(() => {
     vi.resetModules()
@@ -209,8 +214,8 @@ describe('almacén de densidad', () => {
 
   it('varios cambios en el mismo tick dejan solo el último', async () => {
     const { density, initDensity } = await load()
+    const { setItem: write } = stubStorage({})
     initDensity()
-    const write = vi.spyOn(Storage.prototype, 'setItem')
     density.mode = 'compact'
     density.mode = 'comfortable'
     density.mode = 'compact'
@@ -231,7 +236,7 @@ describe('almacén de densidad', () => {
   })
 
   it('si leer el almacenamiento lanza, usa la opción', async () => {
-    const read = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('SecurityError') })
+    const { getItem: read } = stubStorage({ getItem: () => { throw new Error('SecurityError') } })
     const { density, initDensity } = await load()
     expect(() => initDensity({ mode: 'compact' })).not.toThrow()
     expect(read).toHaveBeenCalledWith('nebula-density')
@@ -240,7 +245,7 @@ describe('almacén de densidad', () => {
   })
 
   it('si guardar lanza, sigue aplicando los cambios sin errores de Vue', async () => {
-    const write = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('QuotaExceededError') })
+    const { setItem: write } = stubStorage({ setItem: () => { throw new Error('QuotaExceededError') } })
     const warn = vi.spyOn(console, 'warn')
     const error = vi.spyOn(console, 'error')
     const { density, initDensity } = await load()

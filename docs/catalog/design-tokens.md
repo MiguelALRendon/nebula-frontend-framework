@@ -25,6 +25,7 @@ Fuente: `packages/tokens/css/tokens.css`. Los **nombres** son API pública (ADR 
 | Espaciado | `--sp-1` … `--sp-9` | `--sp-2` a `--sp-6` cambian con `data-density`. |
 | Profundidad | `--elev-1`, `--elev-2`, `--elev-2-hover`, `--inset`, `--inset-deep`, `--card-shadow`, `--float-shadow`, `--modal-shadow`, `--hl`, `--sh`, `--sh-def` | Luz diagonal desde arriba a la izquierda. |
 | Botón relleno | `--filled-bg`, `--filled-shadow`, `--filled-shadow-hover`, `--filled-inset` | |
+| Botón peligro y anillos | `--filled-danger-bg`, `--text-on-danger`, `--link-strong`, `--danger-text`, `--ring-primary`, `--ring-error` | Texto >= 4,5:1 en claro y oscuro (HITO-003, US-055) |
 | Vidrio | `--glass-bg`, `--glass-bg-strong`, `--glass-blur`, `--glass-edge`, `--glass-hover`, `--scrim` | |
 | Selección | `--selected-bg`, `--selected-glow`, `--primary-tint` | |
 | Ambiente | `--aurora-1`, `--aurora-2`, `--aurora-3` | Fondo ambiental. |

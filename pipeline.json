@@ -24,6 +24,13 @@
       "requiresStyle": true
     },
     {
+      "id": "theme-check-vue",
+      "order": 3.5,
+      "cmd": "node scripts/check-vue-styles.mjs",
+      "tier": "local",
+      "blocking": "hard"
+    },
+    {
       "id": "gherkin",
       "order": 4,
       "internal": "gherkin-check",
@@ -80,6 +87,20 @@
       "blocking": "hard",
       "requiresTesting": true,
       "enabled": true
+    },
+    {
+      "id": "perf",
+      "order": 10.5,
+      "cmd": "npm run perf -w @nebula/ui",
+      "tier": "local",
+      "blocking": "hard"
+    },
+    {
+      "id": "fps",
+      "order": 10.6,
+      "cmd": "npm run test:fps -w @nebula/ui -- --workers=1",
+      "tier": "ci",
+      "blocking": "hard"
     },
     {
       "id": "docdrift",

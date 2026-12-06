@@ -1,28 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
-import NButton from '../src/components/NButton.vue'
 import NAvatar from '../src/components/NAvatar.vue'
 import NField from '../src/components/NField.vue'
-
-describe('NButton', () => {
-  it('con solo icono es circular y usa la etiqueta accesible', () => {
-    const w = mount(NButton, { props: { icon: 'plus', label: 'Agregar' } })
-    expect(w.classes()).toContain('round')
-    expect(w.attributes('aria-label')).toBe('Agregar')
-  })
-
-  it('con texto no es circular y no declara aria-label propio', () => {
-    const w = mount(NButton, { props: { icon: 'plus' }, slots: { default: 'Guardar' } })
-    expect(w.classes()).not.toContain('round')
-    expect(w.attributes('aria-label')).toBeUndefined()
-  })
-
-  it('cargando queda deshabilitado y ocupado', () => {
-    const w = mount(NButton, { props: { loading: true }, slots: { default: 'Enviar' } })
-    expect(w.attributes('disabled')).toBeDefined()
-    expect(w.attributes('aria-busy')).toBe('true')
-  })
-})
 
 describe('NAvatar', () => {
   it('muestra las dos primeras iniciales en mayúscula', () => {

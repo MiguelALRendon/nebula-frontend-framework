@@ -1,0 +1,4 @@
+{
+  "HeavyEstatica": "e2e/fixtures/heavy/static-entry.ts",
+  "HeavyDiferida": "e2e/fixtures/heavy/dynamic-entry.ts"
+}

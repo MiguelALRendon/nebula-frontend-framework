@@ -128,3 +128,24 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 
 - `DESIGN.md` pide que las cifras de indicadores sean tabulares y se alineen a la derecha; es ambiguo si aplica a la cifra destacada de las tarjetas de Inicio, cuya composición (icono, rótulo, cifra) está alineada a la izquierda. Se aplican cifras tabulares y la alineación no se cambia.
 - Entre 1101 y 1199 px la tarjeta de «Ingreso recurrente» no admite el importe al tamaño del título de página; la cifra se reduce para no salirse.
+
+## Pendientes de calidad (HITO-003, increment 2)
+
+- WebKit no arranca por librerías del sistema ausentes; la persona debe ejecutar `sudo npx playwright install-deps webkit`. Hasta entonces AC-051.3 queda pendiente para WebKit (paso 2.13) y el flujo de CI (paso 2.8) solo está verificado en parte.
+- La historia de NButton no define el filtro `#nebula-goo` de `NLoader`: el estado cargando se captura sin ese efecto.
+- La enmienda del ADR 0013 por Histoire sigue pendiente.
+
+## Decisiones a revisar (HITO-003, increment 3)
+
+- Para cumplir contraste, el piloto NButton usa tokens nuevos (`--filled-danger-bg`, `--text-on-danger`, `--link-strong`, `--danger-text`, `--ring-primary`, `--ring-error`). En oscuro, el botón de peligro relleno cambia el texto a `--text-on-primary` y su degradado va de `--error-ic` a `--error-em`. `DESIGN.md` no fija esos colores: requiere revisión de Gestión de proyecto.
+- Las referencias locales de capturas quedaron desactualizadas por ese cambio de color; se regeneran con `test:visual -- --update-snapshots`.
+- WebKit sin verificar en accesibilidad por falta de librerías del sistema.
+
+## Pendientes de la auditoría SOLID y smoker (HITO-003)
+
+- `forceState` sigue como prop de la API pública de `NButton`; solo lo usan las historias y las capturas.
+- Duplicación sin refactorizar: `parseFlags` entre `thresholds.ts` y `budget.ts`, las constantes `ESTADOS` y la construcción de URL repetidas en los specs de `e2e/`, y `e2e/a11y.ts` mezcla auditoría axe y medición de contraste (conviene partirlo).
+- `budget.ts` mezcla nombres en español (`evaluarPresupuesto`, `entradas`, `tope`, `motivo`) e inglés (`detectHeavy`, `splitChunks`); se mantienen por los contratos del plan.
+- Las fixtures con fallos intencionales (`e2e/fixtures/*.story.vue`) entran al catálogo de Histoire y se publicarían con él.
+- La demo (Catálogo visual) no tiene la fila `danger` de los botones.
+- `vueStyles.ts` acepta `border-radius: 50%` (círculo) aunque la exención «porcentajes» de `bossdream.json` es más amplia; cualquier otro porcentaje no cero se marca.

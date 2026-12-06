@@ -309,13 +309,13 @@ describe('NDatePicker comportamiento', () => {
   })
 
   it.each([
-    [{ left: 100, top: 500, bottom: 700 }, '100px', '78px', 'left bottom'],
-    [{ left: 5000, top: 100, bottom: 140 }, `${1024 - 340}px`, '148px', 'left top'],
-    [{ left: 10, top: 200, bottom: 244 }, '10px', '252px', 'left top'],
-    [{ left: 10, top: 420, bottom: 464 }, '10px', '8px', 'left bottom'],
-    [{ left: 10, top: 300, bottom: 344 }, '10px', '346px', 'left top'],
-    [{ left: 10, top: -300, bottom: -256 }, '10px', '8px', 'left top'],
-    [{ left: 10, top: 900, bottom: 944 }, '10px', '346px', 'left bottom'],
+    [{ left: 100, top: 500, bottom: 700 }, '100px', '78px', 'bottom left'],
+    [{ left: 5000, top: 100, bottom: 140 }, `${1024 - 340}px`, '148px', 'top left'],
+    [{ left: 10, top: 200, bottom: 244 }, '10px', '252px', 'top left'],
+    [{ left: 10, top: 420, bottom: 464 }, '10px', '8px', 'bottom left'],
+    [{ left: 10, top: 300, bottom: 344 }, '10px', '346px', 'top left'],
+    [{ left: 10, top: -300, bottom: -256 }, '10px', '8px', 'top left'],
+    [{ left: 10, top: 900, bottom: 944 }, '10px', '346px', 'bottom left'],
   ])('coloca el calendario dentro del viewport según su altura real %j', async (rect, left, top, origin) => {
     vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(1024)
     vi.spyOn(window, 'innerHeight', 'get').mockReturnValue(768)
@@ -327,8 +327,8 @@ describe('NDatePicker comportamiento', () => {
   })
 
   it.each([
-    ['cabe justo abajo aunque arriba haya más espacio', 1400, { left: 10, top: 926, bottom: 970 }, '978px', 'left top'],
-    ['no cabe abajo y hay el mismo espacio a ambos lados', 768, { left: 10, top: 362, bottom: 406 }, '346px', 'left top'],
+    ['cabe justo abajo aunque arriba haya más espacio', 1400, { left: 10, top: 926, bottom: 970 }, '978px', 'top left'],
+    ['no cabe abajo y hay el mismo espacio a ambos lados', 768, { left: 10, top: 362, bottom: 406 }, '346px', 'top left'],
   ])('cuando %s prefiere colocarse hacia abajo', async (_, height, rect, top, origin) => {
     vi.spyOn(window, 'innerHeight', 'get').mockReturnValue(height)
     const wrapper = render()
