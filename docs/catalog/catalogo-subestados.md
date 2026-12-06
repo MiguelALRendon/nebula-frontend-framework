@@ -13,7 +13,7 @@ Cada estado de negocio se asigna a un sub-estado de este catálogo y este a uno 
 | advertencia | `warning` |
 | error | `error` |
 
-Los nombres de icono son de Lucide y están comprobados contra `lucide-vue-next` instalado (supuesto — verificar contra `@lucide/vue` cuando HITO-002 lo instale).
+Los nombres de icono son de Lucide y están comprobados como exports PascalCase de `@lucide/vue` 1.86.0 instalado (HITO-002).
 
 ## Información
 

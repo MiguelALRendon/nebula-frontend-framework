@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { Then } from "@cucumber/cucumber";
+import * as lucide from "@lucide/vue";
+import { pascalCase } from "../../packages/ui/tests/support/status-catalog";
 
 const root = resolve(__dirname, "../..");
 const read = (path: string) => readFileSync(resolve(root, path), "utf8");
@@ -74,8 +76,11 @@ const checks: Record<string, () => void> = {
     assert.equal(rows.length, 32);
   },
   "iconos instalados": () => {
-    for (const row of catalogRows()) {
-      assert.ok(existsSync(resolve(root, `node_modules/lucide-vue-next/dist/esm/icons/${row[2]}.js`)), row[2]);
+    const glyphs = lucide as unknown as Record<string, unknown>;
+    const rows = catalogRows();
+    assert.equal(rows.length, 32);
+    for (const row of rows) {
+      assert.equal(typeof glyphs[pascalCase(row[2] ?? "")], "function", row[2]);
     }
   },
   "reglas de uso del catálogo": () => {

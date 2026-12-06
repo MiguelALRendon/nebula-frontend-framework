@@ -6,12 +6,14 @@ import NCheckbox from './NCheckbox.vue'
 import NIcon from './NIcon.vue'
 import NAvatar from './NAvatar.vue'
 import type { IconName } from '../icons/index'
+import { useI18n } from '../utils/i18n'
 
 /* Selección de objetos (§10.7): el campo abre una ventana flotante con una lista buscable. */
 export interface PickItem { id: string; title: string; sub?: string; avatar?: { name: string; hue?: number }; meta?: string }
 const props = defineProps<{ modelValue: string[]; items: PickItem[]; label?: string; title: string; icon?: IconName; placeholder?: string; multiple?: boolean; required?: boolean; error?: string }>()
 const emit = defineEmits<{ 'update:modelValue': [v: string[]] }>()
 const id = useId()
+const i18n = useI18n()
 const open = ref(false)
 const q = ref('')
 const draft = ref<string[]>([])
@@ -28,16 +30,16 @@ const remove = (i: string) => emit('update:modelValue', props.modelValue.filter(
     <label v-if="label" :for="id" class="label">{{ label }}<span v-if="required" class="req" aria-hidden="true"> *</span></label>
     <div class="control">
       <div class="chips">
-        <span v-for="c in chosen" :key="c.id" class="chip"><NAvatar v-if="c.avatar" :name="c.avatar.name" :hue="c.avatar.hue" :size="22" />{{ c.title }}<button type="button" :aria-label="`Quitar ${c.title}`" @click="remove(c.id)"><NIcon name="close" :size="12" :stroke="3" /></button></span>
-        <span v-if="!chosen.length" class="ph">{{ placeholder ?? 'Sin selección' }}</span>
+        <span v-for="c in chosen" :key="c.id" class="chip"><NAvatar v-if="c.avatar" :name="c.avatar.name" :hue="c.avatar.hue" :size="22" />{{ c.title }}<button type="button" :aria-label="i18n.t('nebula.objectpicker.remove', { label: c.title })" @click="remove(c.id)"><NIcon name="close" :size="12" :stroke="3" /></button></span>
+        <span v-if="!chosen.length" class="ph">{{ placeholder ?? i18n.t('nebula.objectpicker.none') }}</span>
       </div>
-      <NButton :id="id" type="button" size="sm" variant="bordered" :icon="icon ?? 'search'" :label="`Elegir: ${label ?? title}`" @click="open = true" />
+      <NButton :id="id" type="button" size="sm" variant="bordered" :icon="icon ?? 'search'" :label="i18n.t('nebula.objectpicker.choose', { label: label ?? title })" @click="open = true" />
     </div>
     <p class="msg" :class="{ e: error }" :role="error ? 'alert' : undefined"><template v-if="error"><NIcon name="warning" :size="14" filled />{{ error }}</template></p>
 
     <NModal v-model="open" :title="title" :width="620" floating>
       <div class="pk">
-        <div class="search"><NIcon name="search" :size="18" /><input v-model="q" type="search" placeholder="Buscar…" aria-label="Buscar en la lista" data-autofocus /></div>
+        <div class="search"><NIcon name="search" :size="18" /><input v-model="q" type="search" :placeholder="i18n.t('nebula.objectpicker.search')" :aria-label="i18n.t('nebula.objectpicker.searchLabel')" data-autofocus /></div>
         <ul class="list" role="listbox" :aria-multiselectable="multiple">
           <li v-for="i in shown" :key="i.id" role="option" :aria-selected="draft.includes(i.id)" :class="{ on: draft.includes(i.id) }" @click="tog(i.id)">
             <NCheckbox :model-value="draft.includes(i.id)" :label="i.title" @update:model-value="tog(i.id)" />
@@ -45,11 +47,11 @@ const remove = (i: string) => emit('update:modelValue', props.modelValue.filter(
             <div class="grow"><b>{{ i.title }}</b><small>{{ i.sub }}</small></div>
             <span v-if="i.meta" class="mono meta">{{ i.meta }}</span>
           </li>
-          <li v-if="!shown.length" class="none">Sin coincidencias para «{{ q }}».</li>
+          <li v-if="!shown.length" class="none">{{ i18n.t('nebula.objectpicker.noMatches', { query: q }) }}</li>
         </ul>
-        <p class="faint foot">{{ draft.length }} seleccionado{{ draft.length === 1 ? '' : 's' }} · arrastra la cabecera para mover o la esquina para redimensionar</p>
+        <p class="faint foot">{{ i18n.t(draft.length === 1 ? 'nebula.objectpicker.selectedOne' : 'nebula.objectpicker.selectedMany', { count: draft.length }) }}</p>
       </div>
-      <template #footer><NButton variant="bordered" @click="open = false">Cancelar</NButton><NButton icon="check" @click="apply">Aplicar selección</NButton></template>
+      <template #footer><NButton variant="bordered" @click="open = false">{{ i18n.t('nebula.common.cancel') }}</NButton><NButton icon="check" @click="apply">{{ i18n.t('nebula.objectpicker.apply') }}</NButton></template>
     </NModal>
   </div>
 </template>
@@ -61,7 +63,7 @@ const remove = (i: string) => emit('update:modelValue', props.modelValue.filter(
 .sunk .control { box-shadow: var(--inset); } .err .control { box-shadow: var(--inset), 0 0 0 2px var(--error-em); animation: shake 320ms var(--ease-out); }
 .chips { flex: 1; display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; padding: 4px 0; } .ph { color: var(--text-3); }
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px 3px 4px; border-radius: var(--r-pill); background: var(--primary-tint); font-size: var(--fs-sm); font-weight: 560; animation: pop 360ms var(--ease-spring); } .chip:not(:has(.avatar)) { padding-left: 12px; }
-.chip button { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; color: var(--text-2); } .chip button:hover { background: var(--glass-hover); color: var(--error-ic); }
+.chip button { flex: none; width: var(--tap); height: var(--tap); border-radius: 50%; display: grid; place-items: center; color: var(--text-2); } .chip button:hover { background: var(--glass-hover); color: var(--error-ic); }
 .msg { display: flex; align-items: center; gap: 6px; padding-left: var(--sp-4); font-size: var(--fs-xs); color: var(--error-fg); font-weight: 560; margin-top: -2px; } .msg:empty { display: none; } .msg .n-icon { color: var(--error-ic); }
 .pk { display: flex; flex-direction: column; gap: var(--sp-4); }
 .search { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 var(--sp-4); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--inset); color: var(--text-3); } .search:focus-within { box-shadow: var(--inset), 0 0 0 2px var(--focus); }

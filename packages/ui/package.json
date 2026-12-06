@@ -30,9 +30,6 @@
     "@nebula/tokens": "^0.1.0",
     "vue": "^3.5.0"
   },
-  "dependencies": {
-    "lucide-vue-next": "^1.0.0"
-  },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.11",
     "@vitest/coverage-v8": "^5.1.2",
@@ -43,5 +40,8 @@
     "vitest": "^5.1.2",
     "vue": "^3.5.45",
     "vue-tsc": "^3.3.14"
+  },
+  "dependencies": {
+    "@lucide/vue": "^1.86.0"
   }
 }

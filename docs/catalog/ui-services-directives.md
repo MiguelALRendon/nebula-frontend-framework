@@ -4,8 +4,8 @@ title: Servicios, directivas y utilidades de @nebula/ui
 type: reference
 status: current
 source: code
-last_verified: 2026-11-28
-symbols: [notify, dismiss, openMenu, closeMenu, theme, initTheme, applyTheme, toggleTheme, vTooltip, vCtx, registerIcons, icons, useMedia, BP, lastPointer, NebulaUI]
+last_verified: 2026-12-05
+symbols: [density, initDensity, applyDensity, useI18n, createI18n, setLocale, extendDictionary, NEBULA_I18N, resolveStatus, hasStatus, registerStatuses, regionState, setRegion, useRegion, registerRegion, loadRegions, formatDate, formatNumber, formatMoney, getNumberSeparators, notify, dismiss, openMenu, closeMenu, theme, initTheme, applyTheme, toggleTheme, vTooltip, vCtx, registerIcons, icons, useMedia, BP, lastPointer, NebulaUI]
 related: [ref-ui-components, skill-theme-motion, skill-register-icons, skill-v-ctx]
 ---
 
@@ -15,7 +15,7 @@ Todos se exportan desde `packages/ui/src/index.ts`.
 
 ## Plugin
 
-`NebulaUI` (`app.use(NebulaUI, { theme })`): registra las directivas `v-tooltip` y `v-ctx` e inicializa el tema con `initTheme`.
+`NebulaUI` (`app.use(NebulaUI, { theme, density, locale, region })`): registra las directivas `v-tooltip` y `v-ctx`, e inicializa el tema con `initTheme` y la densidad con `initDensity`. Si recibe `locale`, fija el idioma global con `setLocale`; si recibe `region`, la región activa con `setRegion`.
 
 ## Notificaciones
 
@@ -33,6 +33,100 @@ Todos se exportan desde `packages/ui/src/index.ts`.
 - `theme.mode` (`light`\|`dark`), `theme.hue` (matiz del color principal), `theme.motion` (`system`\|`full`\|`reduce`).
 - `initTheme({ storageKey?, mode?, hue?, motion? })`: prioridad *preferencia guardada > opciones > preferencia del sistema*. Guarda con claves `<storageKey>-theme`, `-hue` y `-motion`.
 - `applyTheme(animated?)` escribe `data-theme`, `data-motion` y `--hue` en `<html>`; `toggleTheme()` alterna el modo.
+
+## Densidad
+
+- `density.mode` (`comfortable`\|`compact`); un valor inválido cae a `comfortable`.
+- `initDensity({ storageKey?, mode? })` guarda la preferencia con la clave `<storageKey>-density`; `applyDensity()` escribe `data-density` en `<html>`.
+- `NebulaProvider` acepta la prop `density`; mientras está presente prevalece, y con el plugin instalado queda guardada como preferencia.
+
+## Textos
+
+Servicio de textos de la librería (`packages/ui/src/utils/i18n.ts`), según [ADR 0008](../adr/0008-internacionalizacion-inyectable.md). Comportamiento: [`hito-002-us-052.feature`](../../tests/features/hito-002-us-052.feature).
+
+- `useI18n()`: devuelve la instancia que la aplicación proporcione con `NEBULA_I18N`; si no hay ninguna, o se llama fuera de `setup`, devuelve la global. Un componente la obtiene en el nivel superior de `setup`.
+- `t(clave, parámetros?)`: busca en el idioma activo y después en `es`; una clave desconocida devuelve la propia clave. `{param}` se reemplaza por su valor y un parámetro ausente deja el marcador. No hay motor de plurales: se usan claves separadas (`...One`, `...Many`).
+- `createI18n({ locale?, dictionaries? })`: crea una instancia de idioma fijo cuyos textos propios prevalecen, dentro de cada idioma, sobre los globales. Se entrega con `app.provide(NEBULA_I18N, instancia)`.
+- `setLocale(locale)`: cambia el idioma de la instancia global (`es` por defecto, `en` incluido). Un idioma desconocido cae a `es`.
+- `extendDictionary(locale, entradas)`: añade o sustituye textos para todas las instancias; es reactivo. Ahí aporta el generador los textos de su dominio.
+- `NebulaProvider` acepta la prop `locale`; al estar presente fija el idioma global y sigue sus cambios. No sustituye una instancia proporcionada con `NEBULA_I18N`.
+- Tipos: `NebulaLocale`, `Dictionary`, `TranslateParams`, `NebulaI18n`.
+
+### Claves
+
+Las claves siguen la forma `nebula.<componente>.<texto>`.
+
+| Clave | `es` | `en` |
+|---|---|---|
+| `nebula.datepicker.placeholder` | Elegir fecha | Pick a date |
+| `nebula.datepicker.calendar` | Calendario, {month} | Calendar, {month} |
+| `nebula.datepicker.prevMonth` | Mes anterior | Previous month |
+| `nebula.datepicker.nextMonth` | Mes siguiente | Next month |
+| `nebula.datepicker.weekdays` | D,L,M,X,J,V,S | Su,Mo,Tu,We,Th,Fr,Sa |
+| `nebula.datepicker.today` | Hoy | Today |
+| `nebula.datepicker.clear` | Borrar | Clear |
+| `nebula.objectpicker.none` | Sin selección | No selection |
+| `nebula.objectpicker.remove` | Quitar {label} | Remove {label} |
+| `nebula.objectpicker.choose` | Elegir: {label} | Choose: {label} |
+| `nebula.objectpicker.search` | Buscar… | Search… |
+| `nebula.objectpicker.searchLabel` | Buscar en la lista | Search the list |
+| `nebula.objectpicker.noMatches` | Sin coincidencias para «{query}». | No matches for “{query}”. |
+| `nebula.objectpicker.selectedOne` | {count} seleccionado · arrastra la cabecera para mover o la esquina para redimensionar | {count} selected · drag the header to move or the corner to resize |
+| `nebula.objectpicker.selectedMany` | {count} seleccionados · arrastra la cabecera para mover o la esquina para redimensionar | {count} selected · drag the header to move or the corner to resize |
+| `nebula.objectpicker.apply` | Aplicar selección | Apply selection |
+| `nebula.common.cancel` | Cancelar | Cancel |
+
+`nebula.datepicker.weekdays` es una lista separada por comas cuyo primer elemento es el domingo.
+
+## Estados
+
+Servicio de estados de negocio (`packages/ui/src/utils/status.ts`). La tabla inicial reproduce el [catálogo de sub-estados](catalogo-subestados.md), que fija ids, tono, icono y texto. Comportamiento: [`hito-002-us-053.feature`](../../tests/features/hito-002-us-053.feature).
+
+- `resolveStatus(id)`: devuelve `{ tone, icon, labelKey }`. El id se compara de forma exacta; uno desconocido lanza `Error`, porque no hay tono por defecto.
+- `hasStatus(id)`: consulta previa para degradar sin error.
+- `registerStatuses(tabla)`: añade sub-estados de la aplicación. Lanza `Error` si un tono no es `success`, `info`, `warning` o `error`, o si el id ya existe; en ese caso no registra ninguna entrada. Un sub-estado fuera del catálogo requiere la aprobación que indican sus reglas de uso.
+- `icon` es una clave del registro `icons`; un glifo propio se añade con `registerIcons`.
+- El texto se obtiene con `useI18n().t(labelKey)`; los del catálogo usan las claves `nebula.status.<id>` en `es` y `en`.
+- Los tonos usan los tokens `--success-*`, `--info-*`, `--warning-*` y `--error-*`; el servicio no añade colores. Un estado se pinta con icono y texto además del color.
+- Tipos: `StatusTone`, `StatusDefinition`, `StatusTable`.
+
+## Formato regional
+
+Servicio de formatos por país (`packages/ui/src/utils/region.ts`). La región es un eje independiente del idioma ([ADR 0020](../adr/0020-lucide-vue-y-animateicons-punto-de-extension.md), estado `proposed`). Comportamiento: [`hito-002-us-070.feature`](../../tests/features/hito-002-us-070.feature).
+
+| id | `locale` | `currency` | `firstDayOfWeek` | `phoneMask` | `postalMask` |
+|---|---|---|---|---|---|
+| `mx` (por defecto) | `es-MX` | `MXN` | 1 | `###-###-####` | `#####` |
+| `us` | `en-US` | `USD` | 0 | `(###) ###-####` | `#####` |
+| `ca` | `en-CA` | `CAD` | 0 | `(###) ###-####` | `A#A #A#` |
+
+En las máscaras `#` es un dígito y `A` una letra. La librería expone las máscaras como datos; no valida ni enmascara entradas.
+
+- `regionState.active`: id de la región activa (reactivo). `setRegion(id)` la cambia.
+- `useRegion(id?)`: definición de la región pedida o, sin `id`, de la activa. Es de solo lectura.
+- Un id desconocido en `setRegion` o `useRegion` cae a `mx` y avisa una sola vez por id con `console.warn`.
+- `formatDate(valor, opciones?, contexto?)`: acepta `Date`, marca de tiempo o texto. Un texto `YYYY-MM-DD` se interpreta a mediodía local; una fecha inválida o inexistente (`2026-02-29`) devuelve `''`.
+- `formatNumber(valor, opciones?, contexto?)` y `formatMoney(valor, opciones?, contexto?)`: usan el `locale` de la región; `formatMoney` impone `style: 'currency'` y la moneda de la región. Con `style: 'percent'` el valor es una fracción; los tamaños usan `style: 'unit'`. `NaN` e infinitos se escriben como los escribe `Intl`.
+- `getNumberSeparators(id?)`: `{ decimal, group }` de la región.
+- `contexto` es `{ region?, lang? }`; `lang` es por defecto el idioma global. Un componente con instancia de textos propia pasa su `locale` en `lang`.
+- Etiqueta `Intl` de `formatDate`: sin partes textuales (`month` `long`, `short` o `narrow`, `weekday`, `dateStyle` `long`, `full` o `medium`) se usa el `locale` de la región. Con ellas se usa ese `locale` si su idioma coincide con `lang`, y `<lang>-<país de la región>` si no.
+- `NebulaProvider` acepta la prop `region`; al estar presente fija la región activa y sigue sus cambios. `NDatePicker` acepta `region`, que prevalece sobre la activa y define también el primer día de la semana.
+- Tipos: `RegionalFormat`, `FormatContext`.
+
+### Añadir países: `nebula.regions.json`
+
+La aplicación declara sus regiones en un arreglo JSON de `RegionalFormat` y lo precarga al arrancar con `loadRegions`. Ejemplo en uso: `apps/demo/src/nebula.regions.json`, cargado en `apps/demo/src/main.ts`.
+
+```json
+[
+  { "id": "co", "locale": "es-CO", "currency": "COP", "firstDayOfWeek": 1 }
+]
+```
+
+- `id`, `locale`, `currency` y `firstDayOfWeek` (`0` domingo, `1` lunes) son obligatorios; `phoneMask` y `postalMask`, opcionales. Otros campos se ignoran.
+- `locale` debe estar soportado por `Intl` y `currency` figurar en `Intl.supportedValuesOf('currency')`.
+- `registerRegion(formato)` añade una región; `loadRegions(config)` acepta el texto JSON o el arreglo.
+- Un dato inválido o un `id` repetido (incluidos `mx`, `us` y `ca`) lanza `Error`; el JSON mal formado lanza `SyntaxError`. `loadRegions` es atómico: si una entrada falla no registra ninguna.
 
 ## Directivas
 

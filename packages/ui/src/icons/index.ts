@@ -6,10 +6,12 @@ import {
   Clock, Flag, Paperclip, SlidersHorizontal, Sparkles, LogOut, User, Layers, Minus, ExternalLink, FolderOpen, Columns2,
   Columns3, Square, Rows3, FileChartColumn, Palette, Inbox, Mail, Phone, Globe, MapPin, Wallet, Target, TrendingUp,
   TrendingDown, Zap, CirclePlus, Save, Send, Calendar, Briefcase, Pin, Lock, Keyboard, Languages,
-} from 'lucide-vue-next'
+  FilePenLine, Loader, CalendarClock, CircleDashed, ListOrdered, Upload, BadgeCheck, CheckCheck, CircleCheckBig,
+  PackageCheck, GitCompare, Wifi, ClockAlert, CircleDotDashed, Pause, CirclePause, CircleMinus, Ban, OctagonAlert,
+  CircleAlert, FileX, WifiOff,
+} from '@lucide/vue'
 import type { Component } from 'vue'
 
-/** Registro único de iconografía. Fuente: Lucide (alternativa permitida por DESIGN.md §7.1). */
 const baseIcons = {
   home: House, activity: Activity, calendar: CalendarDays, projects: FolderKanban, tasks: ListChecks, clients: Building2,
   teams: Users, stats: ChartNoAxesColumn, pie: ChartPie, settings: Settings, search: Search, bell: Bell,
@@ -24,10 +26,16 @@ const baseIcons = {
   pin: MapPin, wallet: Wallet, target: Target, trendup: TrendingUp, trenddown: TrendingDown, zap: Zap,
   addcircle: CirclePlus, save: Save, send: Send, date: Calendar, briefcase: Briefcase, pinned: Pin, lock: Lock,
   keyboard: Keyboard, lang: Languages,
+  'file-pen-line': FilePenLine, loader: Loader, 'calendar-clock': CalendarClock, 'circle-dashed': CircleDashed,
+  'list-ordered': ListOrdered, upload: Upload, 'badge-check': BadgeCheck, 'check-check': CheckCheck,
+  'circle-check-big': CircleCheckBig, 'package-check': PackageCheck, 'git-compare': GitCompare, wifi: Wifi,
+  'clock-alert': ClockAlert, 'circle-dot-dashed': CircleDotDashed, pause: Pause, 'circle-pause': CirclePause,
+  'circle-minus': CircleMinus, ban: Ban, 'octagon-alert': OctagonAlert, 'circle-alert': CircleAlert, 'file-x': FileX,
+  'wifi-off': WifiOff,
 } as const
 
 export type IconName = keyof typeof baseIcons
 
 /** Registro de iconos. Se puede ampliar con `registerIcons` (p. ej. AnimateIcons o iconos propios). */
-export const icons: Record<string, Component> = { ...baseIcons }
+export const icons: Record<string, Component> = Object.assign(Object.create(null) as Record<string, Component>, baseIcons)
 export function registerIcons(extra: Record<string, Component>) { Object.assign(icons, extra) }

@@ -23,5 +23,6 @@ Formato MADR. Los ADR `accepted` son inmutables: un cambio se registra con un AD
 | [0017](0017-tablero-de-widgets-arrastrables.md) | Widgets arrastrables en modo de edición | accepted | aplicada |
 | [0018](0018-paleta-de-comandos.md) | Paleta de comandos de navegación y acciones | accepted | aplicada |
 | [0019](0019-cuatro-tonos-y-objetivo-tactil-24px.md) | Cuatro tonos de estado y objetivo táctil de 24 px | accepted | aplicada |
+| [0020](0020-lucide-vue-y-animateicons-punto-de-extension.md) | `@lucide/vue` como registro base y AnimateIcons solo como punto de extensión | proposed | — |
 
 Plantilla: [0000-template.md](0000-template.md).

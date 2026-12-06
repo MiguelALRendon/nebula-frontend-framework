@@ -79,7 +79,7 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 
 ## Empaquetado como librería
 
-- `@nebula/ui` se construye con Vite en modo librería (ESM, `vue` y `lucide-vue-next` externos) y emite `dist/style.css` y tipos `.d.ts` con `vue-tsc`.
+- `@nebula/ui` se construye con Vite en modo librería (ESM, `vue` y `@lucide/vue` externos) y emite `dist/style.css` y tipos `.d.ts` con `vue-tsc`.
 - Se desacopló de la demo: `NAvatar`/`NAvatarStack`/`NObjectPicker` reciben `name` y `hue` (no ids de usuarios ficticios); el tema vive en `theme` (con `storageKey`); `NDatePicker` acepta `today`; los servicios flotantes se montan con `NebulaProvider`.
 - Validado: `vue-tsc` en ambos paquetes y la demo compila contra el paquete construido (`NEBULA_DIST=1`).
 - Fuera de la librería (siguen en la demo): carcasa de aplicación (sidebar, pestañas, barra superior), tabla de proyectos, constructor de consultas, formularios.
@@ -87,3 +87,44 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 ## Ambigüedades de gobierno
 
 - Ambigüedad: `DESIGN.md:53` (44 px en móvil) y `DESIGN.md:101` (cinco tonos) contradicen la biblia (24×24 px CSS y cuatro tonos). Resuelta por el ADR 0019, aprobado por Gestión de proyecto el 2026-12-05 y aplicado a `DESIGN.md`.
+- Ambigüedad: el ADR 0008 dice que el idioma elegido también gobierna el formato de fechas y números; la biblia (US-070) define el formato regional como eje propio con México por defecto. La nota de ejes independientes está en el [ADR 0020](docs/adr/0020-lucide-vue-y-animateicons-punto-de-extension.md), en estado `proposed`, pendiente de aprobación.
+
+## Objetivos táctiles (HITO-002)
+
+- `TasksView.vue`, `button.proj` (18 px de alto): se acepta por la excepción de espaciado de WCAG 2.2, criterio 2.5.8.
+- `TabStrip.vue`, botón de cerrar pestaña (`.x`): mide al menos 24×24 px CSS y está dentro de un elemento `role="tab"` clicable; la lectura estricta del anidamiento queda pendiente de la auditoría de accesibilidad.
+
+## Pendientes de la auditoría visual (HITO-002, increment 1)
+
+- No hay control de densidad en la interfaz de la demo; el parámetro `?density` queda guardado como preferencia.
+- `--h-row` está definido pero ningún componente lo consume: las filas de tabla solo se reducen por el espaciado.
+- Pestañas, chips, filas y buscador del selector de objetos tienen alturas fijas que no cambian en compacto.
+- `NObjectPicker` pierde el foco al cancelar, aplicar o quitar un chip (WCAG 2.4.3).
+- A 375 px y 320 px la tira de pestañas deja pestañas cortadas, con su botón de cerrar sin título visible o fuera de la zona visible.
+- La auditoría con axe no se ejecutó: el servidor de accesibilidad no pudo lanzar su navegador.
+
+## Pendientes de QA (HITO-002, increment 2)
+
+- `NModal` («Cerrar ventana») y otros textos fijos quedan para HITO-019: `NProgress`, `GlassMenu`, `NLoader`, `FloatingBar` y `ToastHost`.
+- El atributo `lang` del documento lo fija la aplicación consumidora; la demo lo deja en `es` aun con `?locale=en` (WCAG 3.1.2).
+- Pérdida de foco: Tab dentro del calendario, y «Cancelar» o «Aplicar» en el selector de objetos.
+- A 320 px el calendario se sale por la izquierda y el selector de objetos tiene desplazamiento horizontal interno.
+- Una búsqueda larga sin espacios desborda la lista del selector de objetos.
+
+## Pendientes de QA (HITO-002, increment 3)
+
+- En las tablas de la demo, `.n-num` aplicado a un `th` no alinea a la derecha: gana el estilo de cabecera de `ProjectsView.vue`.
+- `registerStatuses` acepta un icono aún no registrado, para no imponer orden respecto a `registerIcons`; la aplicación debe registrarlo.
+
+## Pendientes de QA (HITO-002, increment 4)
+
+- `IconName` sigue cerrado a los nombres de fábrica en las props `icon` de varios componentes; un nombre registrado por la aplicación requiere un cast.
+- El ADR 0020 incluye, además de los iconos, la decisión de idioma y región; se aprueba o rechaza en bloque.
+- `packages/ui/package.json` declara `@lucide/vue` como `^1.86.0`; el lock fija 1.86.0.
+- `NIcon` acepta `size` y `stroke` negativos, y `registerIcons` no valida entradas fuera de tipo.
+- Tras cerrar notificaciones con Escape, una capa siguió interceptando el clic en «Menú de perfil» (observado una vez, sin investigar).
+
+## Pendientes de la auditoría visual (HITO-002, increment 5)
+
+- `DESIGN.md` pide que las cifras de indicadores sean tabulares y se alineen a la derecha; es ambiguo si aplica a la cifra destacada de las tarjetas de Inicio, cuya composición (icono, rótulo, cifra) está alineada a la izquierda. Se aplican cifras tabulares y la alineación no se cambia.
+- Entre 1101 y 1199 px la tarjeta de «Ingreso recurrente» no admite el importe al tamaño del título de página; la cifra se reduce para no salirse.

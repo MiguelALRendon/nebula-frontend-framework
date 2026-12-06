@@ -4,8 +4,8 @@ title: Tokens de @nebula/tokens
 type: reference
 status: current
 source: code
-last_verified: 2026-11-28
-symbols: [--hue, --elev-1, --inset, --glass-bg, --r-card]
+last_verified: 2026-12-05
+symbols: [--hue, --elev-1, --inset, --glass-bg, --r-card, --density, data-density, --h-row, --tap, .n-num]
 related: [concept-visual-language, concept-calibration, adr-0016, adr-0009]
 ---
 
@@ -20,8 +20,9 @@ Fuente: `packages/tokens/css/tokens.css`. Los **nombres** son API pública (ADR 
 | Superficies y texto | `--bg`, `--surface`, `--card`, `--card-sunken`, `--text`, `--text-2`, `--text-3`, `--text-on-primary`, `--divider`, `--focus` | |
 | Semánticos | `--success-*`, `--info-*`, `--warning-*`, `--error-*` con sufijos `-bg`, `-fg`, `-ic`, `-em` | Fondo, texto, icono, énfasis. |
 | Tipografía | `--font-display`, `--font-ui`, `--font-mono`, `--fs-xs` … `--fs-3xl`, `--lh-tight`, `--lh-ui` | |
-| Geometría | `--r-card`, `--r-lg`, `--r-md`, `--r-sm`, `--r-pill`, `--h-control`, `--h-control-sm`, `--h-control-lg`, `--tap` | |
-| Espaciado | `--sp-1` … `--sp-9` | |
+| Geometría | `--r-card`, `--r-lg`, `--r-md`, `--r-sm`, `--r-pill`, `--tap` | `--tap` es el objetivo táctil mínimo: 24px en ambas densidades. |
+| Densidad | `--density`, `--h-control`, `--h-control-sm`, `--h-control-lg`, `--h-row` | Cambian con `data-density`; ver abajo. `--density` es informativo y no se usa en cálculos. |
+| Espaciado | `--sp-1` … `--sp-9` | `--sp-2` a `--sp-6` cambian con `data-density`. |
 | Profundidad | `--elev-1`, `--elev-2`, `--elev-2-hover`, `--inset`, `--inset-deep`, `--card-shadow`, `--float-shadow`, `--modal-shadow`, `--hl`, `--sh`, `--sh-def` | Luz diagonal desde arriba a la izquierda. |
 | Botón relleno | `--filled-bg`, `--filled-shadow`, `--filled-shadow-hover`, `--filled-inset` | |
 | Vidrio | `--glass-bg`, `--glass-bg-strong`, `--glass-blur`, `--glass-edge`, `--glass-hover`, `--scrim` | |
@@ -29,8 +30,23 @@ Fuente: `packages/tokens/css/tokens.css`. Los **nombres** son API pública (ADR 
 | Ambiente | `--aurora-1`, `--aurora-2`, `--aurora-3` | Fondo ambiental. |
 | Movimiento | `--dur-fast`, `--dur`, `--dur-organic`, `--dur-ambient`, `--ease-out`, `--ease-spring`, `--ease-soft` | |
 
+## Densidad
+
+El atributo `data-density="comfortable|compact"` se pone en `<html>` o en cualquier contenedor. Sin atributo rige el modo cómodo.
+
+| Token | Cómodo | Compacto |
+|---|---|---|
+| `--h-control` | 44px | 36px |
+| `--h-control-sm` | 36px | 28px |
+| `--h-control-lg` | 52px | 44px |
+| `--h-row` | 52px | 36px |
+| `--sp-2` … `--sp-6` | 8, 12, 16, 20, 24px | 6, 9, 12, 15, 18px |
+
+En la librería, `density`, `initDensity` y `applyDensity`, la opción `density` de `NebulaUI` y la prop `density` de `NebulaProvider` controlan el atributo.
+
 ## Reglas base y clases globales
 
-- `base.css`: `.glass`, `.surface-0`, `.surface-1`, `.surface-2`, `.surface-card`, `.ambient`, `.mono`, `.muted`, `.faint`, `.sr-only`; transición de tema `html.theme-anim`; movimiento reducido por `prefers-reduced-motion` o `data-motion='reduce'`.
+- `base.css`: `.glass`, `.surface-0`, `.surface-1`, `.surface-2`, `.surface-card`, `.ambient`, `.mono`, `.muted`, `.faint`, `.n-num`, `.sr-only`; transición de tema `html.theme-anim`; movimiento reducido por `prefers-reduced-motion` o `data-motion='reduce'`.
+- `.n-num` (`base.css`): cifras tabulares (`font-variant-numeric: tabular-nums`) alineadas a la derecha, para importes, cantidades y porcentajes ([ADR 0005](../adr/0005-cifras-tabulares.md)).
 - `layout.css`: `.page`, `.page-head`, `.grid` con `.s3` … `.s12`, `.stack`, `.inline`, `.kv`, `.list-row`, `.empty-state`.
 - `motion.css`: transiciones Vue `pop`, `fade`, `view`, `slide`; clase `.enter`; animaciones `shimmer`, `draw`, `pop`, `shake` y de aurora.

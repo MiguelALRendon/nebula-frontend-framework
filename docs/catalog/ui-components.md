@@ -26,7 +26,7 @@ Fuente: `packages/ui/src/index.ts` y cada `.vue`. Todos los textos internos est√
 |---|---|---|
 | `NField` | `modelValue`, `label`, `type` (`text`\|`number`\|`email`\|`textarea`\|`search`), `placeholder`, `icon`, `required`, `disabled`, `error`, `success`, `hint`, `suffix`, `rows`, `min`, `max`, `forceState`, `mono` | `update:modelValue`, `focus`, `blur` |
 | `NSelect` | `modelValue`, `options` (`{ value, label, icon?, hint? }`), `label`, `placeholder`, `required`, `error`, `disabled`, `icon`, `hint` | `update:modelValue` |
-| `NDatePicker` | `modelValue` (ISO `YYYY-MM-DD`), `label`, `required`, `error`, `success`, `hint`, `disabled`, `placeholder`, `min`, `today` | `update:modelValue`, `blur` |
+| `NDatePicker` | `modelValue` (ISO `YYYY-MM-DD`), `label`, `required`, `error`, `success`, `hint`, `disabled`, `placeholder`, `min`, `today`, `region` | `update:modelValue`, `blur` |
 | `NObjectPicker` | `modelValue` (ids), `items` (`{ id, title, sub?, avatar?, meta? }`), `title`, `label`, `icon`, `placeholder`, `multiple`, `required`, `error` | `update:modelValue` |
 | `NSwitch` | `modelValue`, `label`, `disabled` | `update:modelValue` |
 | `NCheckbox` | `modelValue`, `label`, `indeterminate` | `update:modelValue` |

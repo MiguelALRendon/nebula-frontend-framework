@@ -102,7 +102,7 @@ function key(e: KeyboardEvent, id: string) {
 .tt { overflow: hidden; text-overflow: ellipsis; }
 .child { padding-left: 14px; position: relative; }
 .child::before { content: ''; width: 8px; height: 8px; border-left: 2px solid var(--primary-lo); border-bottom: 2px solid var(--primary-lo); border-bottom-left-radius: 5px; margin-right: -2px; opacity: 0.7; align-self: flex-start; margin-top: 8px; }
-.x { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; color: var(--text-3); transition: background var(--dur-fast), color var(--dur-fast); }
+.x { flex: none; width: var(--tap); height: var(--tap); border-radius: 50%; display: grid; place-items: center; color: var(--text-3); transition: background var(--dur-fast), color var(--dur-fast); }
 .x:hover { background: var(--glass-hover); color: var(--error-ic); }
 .gt { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: var(--s-600); box-shadow: var(--elev-1); background: var(--surface); transition: transform 360ms var(--ease-spring), box-shadow var(--dur); margin: 0 2px; }
 [data-theme='dark'] .gt { color: var(--p-300); }

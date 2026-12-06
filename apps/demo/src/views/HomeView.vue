@@ -109,7 +109,7 @@ function goFilter(s: string) { projectFilter.value = s; openView('projects') }
 .metric { display: flex; flex-direction: column; gap: var(--sp-4); }
 .ic { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--s-600); background: var(--primary-tint); }
 [data-theme='dark'] .ic { color: var(--p-300); }
-.num { font-family: var(--font-display); font-size: var(--fs-3xl); font-weight: 650; letter-spacing: -0.03em; line-height: 1.1; }
+.num { font-family: var(--font-display); font-size: clamp(var(--fs-xl), 19.5cqi, var(--fs-3xl)); font-variant-numeric: tabular-nums; font-weight: 650; letter-spacing: -0.03em; line-height: 1.1; }
 .foot { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 28px; flex-wrap: wrap; } .foot :deep(.prog) { flex: 1; min-width: 60px; } small { font-size: var(--fs-xs); color: var(--text-3); }
 .pg { width: 110px; display: flex; flex-direction: column; gap: 4px; align-items: flex-end; } .pg :deep(.prog) { width: 100%; }
 .st { gap: var(--sp-3); } .st :deep(.badge) { min-width: 138px; }

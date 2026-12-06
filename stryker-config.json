@@ -3,7 +3,9 @@
   "testRunner": "vitest",
   "mutate": [
     "packages/ui/src/stores/**/*.ts",
-    "packages/ui/src/utils/**/*.ts"
+    "packages/ui/src/utils/**/*.ts",
+    "packages/ui/src/icons/**/*.ts",
+    "packages/ui/src/plugin.ts"
   ],
   "reporters": [
     "clear-text",
@@ -19,6 +21,8 @@
     "configFile": "packages/ui/vitest.config.ts"
   },
   "plugins": [
-    "@stryker-mutator/vitest-runner"
-  ]
+    "@stryker-mutator/vitest-runner",
+    "./tests/support/stryker-vue-macros.mjs"
+  ],
+  "ignorers": ["vue-macros"]
 }

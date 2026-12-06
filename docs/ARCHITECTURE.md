@@ -9,7 +9,7 @@ Nébula es un sistema de diseño para interfaces SaaS empresariales, publicado c
 Tres piezas:
 
 - **`@nebula/tokens`** — tokens (color, tipografía, geometría, profundidad, vidrio, movimiento, espaciado), tema claro y oscuro, reglas base, animaciones compartidas y clases de composición. Es CSS puro.
-- **`@nebula/ui`** — componentes Vue, gráficas SVG, servicios (`notify`, `openMenu`, `theme`) y directivas (`v-tooltip`, `v-ctx`). Se construye con Vite en modo librería (ESM; `vue` y `lucide-vue-next` externos) y emite CSS y tipos.
+- **`@nebula/ui`** — componentes Vue, gráficas SVG, servicios (`notify`, `openMenu`, `theme`) y directivas (`v-tooltip`, `v-ctx`). Se construye con Vite en modo librería (ESM; `vue` y `@lucide/vue` externos) y emite CSS y tipos.
 - **`apps/demo`** — «Nébula», aplicación ficticia que valida el sistema. Contiene la carcasa (sidebar, pestañas, barra superior), vistas y datos de ejemplo. Consume la librería desde el código fuente o desde el paquete construido (`NEBULA_DIST=1`).
 
 Principios de diseño de la arquitectura:

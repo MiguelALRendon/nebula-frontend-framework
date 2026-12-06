@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [vue()],
   build: {
     lib: { entry: fileURLToPath(new URL('./src/index.ts', import.meta.url)), formats: ['es'], fileName: () => 'nebula-ui.js', cssFileName: 'style' },
-    rollupOptions: { external: ['vue', 'lucide-vue-next', /^lucide-vue-next\//] },
+    rollupOptions: { external: ['vue', '@lucide/vue', /^@lucide\/vue\//] },
     cssCodeSplit: false,
     sourcemap: true,
   },

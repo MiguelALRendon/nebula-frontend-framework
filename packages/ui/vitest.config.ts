@@ -8,6 +8,6 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     include: ['tests/**/*.test.ts'],
-    coverage: { provider: 'v8', reporter: ['text', 'html'], include: ['src/stores/**/*.ts', 'src/utils/**/*.ts', 'src/components/**/*.vue'] },
+    coverage: { provider: 'v8', reporter: ['text', 'html'], include: ['src/stores/**/*.ts', 'src/utils/**/*.ts', 'src/icons/**/*.ts', 'src/plugin.ts', 'src/components/**/*.vue'] },
   },
 })

@@ -3,7 +3,7 @@ import { defineAsyncComponent, onBeforeUnmount, onMounted, watch } from 'vue'
 import AppSidebar from '@/components/layout/AppSidebar.vue'
 import AppTopbar from '@/components/layout/AppTopbar.vue'
 import TabStrip from '@/components/layout/TabStrip.vue'
-import { NButton, BP, useMedia, toggleTheme, NebulaProvider } from '@nebula/ui'
+import { NButton, BP, useMedia, toggleTheme, NebulaProvider, type DensityMode, type NebulaLocale } from '@nebula/ui'
 import { ws } from '@/stores/workspace'
 import { ui } from '@/stores/ui'
 import { installAppContextMenu } from '@/utils/appMenu'
@@ -23,6 +23,11 @@ const views: Record<string, any> = {
   prefs: defineAsyncComponent(() => import('@/views/PrefsView.vue')),
   kit: defineAsyncComponent(() => import('@/views/KitView.vue')),
 }
+const requestedDensity = new URLSearchParams(location.search).get('density')
+const densityParam: DensityMode | undefined = requestedDensity === 'comfortable' || requestedDensity === 'compact' ? requestedDensity : undefined
+const requestedLocale = new URLSearchParams(location.search).get('locale')
+const localeParam: NebulaLocale | undefined = requestedLocale === 'es' || requestedLocale === 'en' ? requestedLocale : undefined
+const regionParam = new URLSearchParams(location.search).get('region') ?? undefined
 const mobile = useMedia(BP.mobile)
 const tablet = useMedia(BP.tablet)
 
@@ -37,7 +42,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', keys))
 </script>
 
 <template>
-  <NebulaProvider>
+  <NebulaProvider :density="densityParam" :locale="localeParam" :region="regionParam">
 
   <div class="app" :class="{ mobile }">
     <AppSidebar v-if="!mobile" />
