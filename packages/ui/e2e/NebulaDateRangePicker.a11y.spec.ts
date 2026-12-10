@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { ringSuite } from './suites'
 import { axeSuite } from './suites'
 import { expectContrast, expectDialogClean, expectFieldRing, expectNoTransitions } from './a11y-checks'
 import { applyCombo, buildMatrix, openVariant, dialogFor } from './helpers'
@@ -114,3 +115,4 @@ for (const combo of buildMatrix().filter((item) => item.motion === 'reduce')) {
     await expectNoTransitions(root.locator('button.dr-field'))
   })
 }
+ringSuite('nebuladaterangepicker', [{ variant: 'con-rango', targets: [{ selector: '.dr-field', count: 1 }] }, { variant: 'con-rango', open: 'button.dr-field', targets: [{ selector: '.cg-day.is-edge', count: 2 }, { selector: '.dr-shortcuts button', count: 2 }] }])

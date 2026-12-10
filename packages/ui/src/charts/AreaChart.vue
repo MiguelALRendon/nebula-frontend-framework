@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, useId } from 'vue'
 
-/* Gráfica de área/línea suave en SVG propio; se integra con los tokens del sistema. */
 const props = withDefaults(defineProps<{ labels: string[]; series: { name: string; data: number[]; tone?: 'a' | 'b' }[]; height?: number; unit?: string }>(), { height: 220, unit: '' })
 const id = useId()
 const W = 600, padL = 34, padR = 10, padT = 14, padB = 26
@@ -56,7 +55,7 @@ function move(e: PointerEvent) {
 .chart { position: relative; }
 svg { width: 100%; height: auto; display: block; touch-action: pan-y; }
 .grid { stroke: var(--divider); stroke-width: 1; stroke-dasharray: 3 5; }
-.tick { fill: var(--text-3); font-size: 11px; font-family: var(--font-ui); } .tick.on { fill: var(--text); font-weight: 700; }
+.tick { fill: var(--text-3); font-size: 11px; font-family: var(--font-ui); } .tick.on { fill: var(--text); font-weight: var(--fw-heavy); }
 .line { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s var(--ease-out) forwards; }
 .l0 { stroke: var(--p-500); } .l1 { stroke: var(--s-600); }
 [data-theme='dark'] .l1 { stroke: var(--info-em); }

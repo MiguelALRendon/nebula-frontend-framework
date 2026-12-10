@@ -7,8 +7,6 @@ import GlassMenu from './GlassMenu.vue'
 import ToastHost from './ToastHost.vue'
 import TooltipHost from './TooltipHost.vue'
 
-/* Monta una sola vez los servicios flotantes (menús, notificaciones, tooltips), el filtro «gooey» del isotipo
-   y, opcionalmente, el fondo ambiental. Colócalo una vez en la raíz de la aplicación. */
 const props = withDefaults(defineProps<{ ambient?: boolean; density?: DensityMode; locale?: NebulaLocale; region?: string }>(), { ambient: true })
 
 watchEffect(() => {

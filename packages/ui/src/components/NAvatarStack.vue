@@ -14,5 +14,5 @@ withDefaults(defineProps<{ people: { name: string; hue?: number }[]; max?: numbe
 .avs { display: inline-flex; align-items: center; padding-left: 8px; }
 .avs > * { margin-left: -9px; }
 .avs :deep(.avatar) { outline: 2.5px solid var(--card); }
-.more { display: inline-grid; place-items: center; min-width: var(--s); height: var(--s); border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: 650; background: var(--card-sunken); color: var(--text-2); outline: 2.5px solid var(--card); padding: 0 6px; }
+.more { display: inline-grid; place-items: center; min-width: var(--s); height: var(--s); border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: var(--fw-bold); background: var(--card-sunken); color: var(--text-2); outline: 2.5px solid var(--card); padding: 0 6px; }
 </style>

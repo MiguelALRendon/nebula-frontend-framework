@@ -37,7 +37,7 @@ createApp(App).use(NebulaUI, { theme: { storageKey: 'mi-app' } }).mount('#app')
 | Directivas | `v-tooltip="'texto'"`, `v-ctx="() => ({ title, items })"` (clic derecho) |
 
 ## Capas de los selectores
-Los selectores de hora, fecha y periodo comparten una capa provisional (`utils/pickerLayer.ts`, token `--z-popover`). HITO-013 la integra al servicio de capas (ADR 0026).
+Los selectores de hora, fecha y periodo comparten una capa provisional (`utils/popoverLayer.ts`, token `--z-popover`). HITO-013 la integra al servicio de capas (ADR 0026).
 
 ## Iconos
 Registro basado en Lucide (trazo 2.5). Se amplía con `registerIcons({ nombre: Componente })`; `NIcon` acepta cualquier nombre registrado.

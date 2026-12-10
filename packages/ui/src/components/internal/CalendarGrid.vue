@@ -130,12 +130,12 @@ defineExpose({ focus: () => focusCell(props.focusDay) })
 .cg-month::first-letter { text-transform: uppercase; }
 .cg-grid { display: flex; flex-direction: column; gap: var(--sp-1); }
 .cg-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--sp-1); justify-items: center; }
-.cg-dow { font-size: var(--fs-xs); font-weight: 650; color: var(--text-2); padding: var(--sp-1) 0; }
-.cg-day { width: 100%; max-width: var(--h-control); min-width: var(--tap); min-height: var(--tap); aspect-ratio: 1; border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: 560; color: var(--text); font-variant-numeric: tabular-nums; transition: box-shadow var(--dur), transform 360ms var(--ease-spring), background var(--dur); }
+.cg-dow { font-size: var(--fs-xs); font-weight: var(--fw-bold); color: var(--text-2); padding: var(--sp-1) 0; }
+.cg-day { width: 100%; max-width: var(--h-control); min-width: var(--tap); min-height: var(--tap); aspect-ratio: 1; border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--text); font-variant-numeric: tabular-nums; transition: box-shadow var(--dur), transform var(--dur-spring) var(--ease-spring), background var(--dur); }
 .cg-day:hover:not(.is-off) { box-shadow: var(--elev-1); }
 .cg-day:active:not(.is-off) { box-shadow: var(--inset); }
 .cg-day.is-today { color: var(--link-strong); box-shadow: var(--ring-primary); }
 .cg-day.is-in { background: var(--primary-tint); box-shadow: var(--ring-primary); }
-.cg-day.is-edge { background: var(--filled-bg); color: var(--text-on-primary); box-shadow: var(--filled-shadow); }
+.cg-day.is-edge { background: var(--filled-bg); color: var(--text-on-primary); box-shadow: var(--filled-shadow), var(--ring-primary); }
 .cg-day.is-off { opacity: 0.35; cursor: not-allowed; }
 </style>

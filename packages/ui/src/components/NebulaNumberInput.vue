@@ -86,19 +86,19 @@ const onWheel = (event: WheelEvent): void => editor.onWheel(event, document.acti
 
 <style scoped>
 .ni { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
-.ni-label { padding-left: var(--sp-4); font-size: var(--fs-sm); font-weight: 600; color: var(--text-2); }
-.ni-field { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--h-control); padding: 0 var(--sp-2); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--inset); }
+.ni-label { padding-left: var(--sp-4); font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--text-2); }
+.ni-field { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--h-control); padding: 0 var(--sp-2); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--inset), var(--ring-primary); }
 .ni-field:has(.ni-input:focus-visible) { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
-.ni-input { flex: 1; min-width: 0; height: var(--h-control); padding: 0 var(--sp-2); border: 0; outline: 0; background: transparent; font-size: var(--fs-md); color: var(--text); }
+.ni-input { flex: 1; min-width: 0; height: calc(var(--h-control) - var(--sp-1)); padding: 0 var(--sp-2); border: 0; outline: 0; background: transparent; font-size: var(--fs-md); color: var(--text); }
 .ni-input:disabled { cursor: not-allowed; }
-.ni-btn { flex: none; display: inline-grid; place-items: center; width: calc(var(--h-control) - var(--sp-2)); height: calc(var(--h-control) - var(--sp-2)); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--elev-2); color: var(--text); transition: box-shadow var(--dur), transform 360ms var(--ease-spring); }
-.ni-btn:hover:not(:disabled) { box-shadow: var(--elev-2-hover); }
-.ni-btn:active:not(:disabled) { box-shadow: var(--inset); transform: scale(0.94); }
-.ni-btn:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: var(--elev-1); }
+.ni-btn { flex: none; display: inline-grid; place-items: center; width: calc(var(--h-control) - var(--sp-2)); height: calc(var(--h-control) - var(--sp-2)); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--elev-2), var(--ring-primary); color: var(--text); transition: box-shadow var(--dur), transform var(--dur-spring) var(--ease-spring); }
+.ni-btn:hover:not(:disabled) { box-shadow: var(--elev-2-hover), var(--ring-primary); }
+.ni-btn:active:not(:disabled) { box-shadow: var(--inset), var(--ring-primary); transform: scale(var(--press-scale)); }
+.ni-btn:disabled { opacity: var(--op-disabled); cursor: not-allowed; box-shadow: var(--elev-1), var(--ring-primary); }
 .ni.is-error .ni-field { box-shadow: var(--inset), var(--ring-error); }
 .ni.is-disabled .ni-label { color: var(--text-3); }
-.ni.is-disabled .ni-field { opacity: 0.5; cursor: not-allowed; }
+.ni.is-disabled .ni-field { opacity: var(--op-disabled); cursor: not-allowed; }
 .ni-msg, .ni-hint { display: flex; align-items: center; gap: var(--sp-2); padding-left: var(--sp-4); font-size: var(--fs-xs); color: var(--text-2); }
-.ni-msg { color: var(--error-fg); font-weight: 560; }
+.ni-msg { color: var(--error-fg); font-weight: var(--fw-medium); }
 .ni-msg .n-icon { color: var(--error-ic); }
 </style>

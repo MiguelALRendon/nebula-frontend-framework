@@ -5,7 +5,7 @@ import TimeColumns from './internal/TimeColumns.vue'
 import NIcon from './NIcon.vue'
 import { clampDateTime, isDisabled, pad2, parseIso, snapTimeToStep, splitTime, toIso } from '../utils/calendar'
 import { useI18n } from '../utils/i18n'
-import { usePickerLayer } from '../utils/pickerLayer'
+import { usePopoverLayer } from '../utils/popoverLayer'
 import { formatDate } from '../utils/region'
 
 const props = withDefaults(defineProps<{
@@ -26,7 +26,7 @@ const dialogId = useId()
 const button = ref<HTMLElement | null>(null)
 const pop = ref<HTMLElement | null>(null)
 const grid = ref<{ focus: () => void } | null>(null)
-const layer = usePickerLayer(button, pop, 520)
+const layer = usePopoverLayer(button, pop, 520)
 const view = ref<CalendarView>({ year: 2000, month: 0 })
 const focusDay = ref('2000-01-01')
 const date = ref<string | null>(null)
@@ -156,14 +156,14 @@ function onKeydown(event: KeyboardEvent): void {
 
 <style scoped>
 .dt { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
-.dt-label { padding-left: var(--sp-4); font-size: var(--fs-sm); font-weight: 600; color: var(--text-2); }
-.dt-field { display: flex; align-items: center; gap: var(--sp-2); width: 100%; min-height: var(--h-control); padding: 0 var(--sp-4); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--elev-1); text-align: left; transition: box-shadow var(--dur); }
-.dt-field:hover:not(:disabled) { box-shadow: var(--elev-2); }
-.dt.is-open .dt-field { box-shadow: var(--inset); }
+.dt-label { padding-left: var(--sp-4); font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--text-2); }
+.dt-field { display: flex; align-items: center; gap: var(--sp-2); width: 100%; min-height: var(--h-control); padding: 0 var(--sp-4); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--elev-1), var(--ring-primary); text-align: left; transition: box-shadow var(--dur); }
+.dt-field:hover:not(:disabled) { box-shadow: var(--elev-2), var(--ring-primary); }
+.dt.is-open .dt-field { box-shadow: var(--inset), var(--ring-primary); }
 .dt-lead { flex: none; color: var(--text-2); }
 .dt-value { flex: 1; text-align: left; color: var(--text); }
 .dt-value.is-empty { color: var(--text-2); }
 .dt.is-disabled .dt-label { color: var(--text-3); }
-.dt.is-disabled .dt-field { opacity: 0.5; cursor: not-allowed; }
+.dt.is-disabled .dt-field { opacity: var(--op-disabled); cursor: not-allowed; }
 .dt-pop { position: fixed; z-index: var(--z-popover); display: flex; flex-wrap: wrap; gap: var(--sp-4); overflow-y: auto; padding: var(--sp-4); border-radius: var(--r-card); outline: 0; background: var(--glass-bg-strong); }
 </style>

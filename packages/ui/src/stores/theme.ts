@@ -6,7 +6,6 @@ export type MotionMode = 'system' | 'full' | 'reduce'
 const safe = <T>(fn: () => T, fallback: T): T => { try { return fn() } catch { return fallback } }
 let key = 'nebula'
 
-/** Estado global del tema: modo, color principal (matiz) y movimiento. */
 export const theme = reactive({
   mode: 'light' as ThemeMode,
   hue: 158,
@@ -28,7 +27,6 @@ export function toggleTheme() { theme.mode = theme.mode === 'dark' ? 'light' : '
 
 export interface ThemeOptions { storageKey?: string; mode?: ThemeMode; hue?: number; motion?: MotionMode }
 
-/** Inicializa el tema (preferencias guardadas > opciones > preferencia del sistema) y lo mantiene sincronizado. */
 export function initTheme(opts: ThemeOptions = {}) {
   key = opts.storageKey ?? 'nebula'
   const get = (k: string) => safe(() => localStorage.getItem(`${key}-${k}`), null)

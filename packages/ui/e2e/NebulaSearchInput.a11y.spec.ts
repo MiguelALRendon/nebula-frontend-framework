@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { ringSuite } from './suites'
 import { axeSuite } from './suites'
 import { expectContrast, expectFieldRing, expectNoTransitions } from './a11y-checks'
 import { applyCombo, buildMatrix, openVariant } from './helpers'
@@ -13,7 +14,7 @@ for (const combo of buildMatrix()) {
     const filled = await openVariant(page, ID, `${ID}-con-texto`)
     await applyCombo(page, combo)
     await expectContrast(page, filled.locator('.si-input'), 'texto', 1)
-    await expectContrast(page, filled.locator('.si-clear'), 'icono', 1)
+    await expectContrast(page, filled.locator('.si-clear .n-icon'), 'icono', 1)
     await expectContrast(page, filled.locator('.si-lead'), 'icono', 1)
     const empty = await openVariant(page, ID, `${ID}-vacio`)
     await applyCombo(page, combo)
@@ -70,3 +71,4 @@ for (const combo of buildMatrix().filter((item) => item.motion === 'reduce')) {
     await expectNoTransitions(root.locator('.si-clear'))
   })
 }
+ringSuite('nebulasearchinput', [{ variant: 'con-texto', targets: [{ selector: '.si-field', count: 1 }, { selector: '.si-clear', count: 1 }] }])

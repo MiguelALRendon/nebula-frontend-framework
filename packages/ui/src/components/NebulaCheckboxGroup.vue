@@ -52,13 +52,13 @@ const onToggleAll = (on: boolean): void => emit('update:modelValue', toggleAll(p
 
 <style scoped>
 .cg { border: 0; margin: 0; padding: 0; min-width: 0; }
-.cg-legend { padding: 0; margin-bottom: var(--sp-3); font-size: var(--fs-md); font-weight: 560; color: var(--text); }
+.cg-legend { padding: 0; margin-bottom: var(--sp-3); font-size: var(--fs-md); font-weight: var(--fw-medium); color: var(--text); }
 .cg-items { display: flex; flex-direction: column; gap: var(--sp-2); }
 .cg-row { display: inline-flex; align-items: center; gap: var(--sp-3); min-height: max(var(--tap), calc(var(--h-control) * 0.6)); min-width: var(--tap); cursor: pointer; color: var(--text); }
-.cg-all { font-weight: 560; }
+.cg-all { font-weight: var(--fw-medium); }
 .cg-text { font-size: var(--fs-md); line-height: var(--lh-ui); user-select: none; }
 .cg-row.is-disabled { cursor: not-allowed; }
 .cg-row.is-disabled .cg-text { color: var(--text-3); }
-.cg-row.is-disabled :deep(.cb) { opacity: 0.5; cursor: not-allowed; box-shadow: var(--elev-1); transform: none; }
+.cg-row.is-disabled :deep(.cb) { opacity: var(--op-disabled); cursor: not-allowed; box-shadow: var(--elev-1); transform: none; }
 .cg-count { margin-top: var(--sp-3); font-size: var(--fs-sm); color: var(--text-2); text-align: left; }
 </style>

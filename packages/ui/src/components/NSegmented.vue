@@ -16,7 +16,7 @@ defineEmits<{ 'update:modelValue': [v: any] }>()
 
 <style scoped>
 .seg { display: inline-flex; padding: 4px; gap: 2px; border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--inset); }
-button { min-width: 38px; height: 34px; padding: 0 12px; border-radius: var(--r-pill); display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: var(--fs-sm); font-weight: 600; color: var(--text-2); transition: all 360ms var(--ease-spring); }
+button { min-width: 38px; height: 34px; padding: 0 12px; border-radius: var(--r-pill); display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--text-2); transition: all var(--dur-spring) var(--ease-spring); }
 button:hover { color: var(--text); }
 button.on { background: var(--surface); color: var(--link); box-shadow: var(--elev-1); }
 </style>

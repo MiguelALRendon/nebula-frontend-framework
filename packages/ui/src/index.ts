@@ -1,8 +1,5 @@
-/* @nebula/ui — componentes, servicios y directivas del sistema de diseño Nébula.
-   Los tokens y estilos globales viven en @nebula/tokens. */
 export { NebulaUI } from './plugin'
 
-// Componentes
 export { default as NebulaProvider } from './components/NebulaProvider.vue'
 export { default as NButton } from './components/NButton.vue'
 export { default as NIcon } from './components/NIcon.vue'
@@ -41,14 +38,19 @@ export { default as NebulaTimePicker } from './components/NebulaTimePicker.vue'
 export { default as NebulaDateTimePicker } from './components/NebulaDateTimePicker.vue'
 export { default as NebulaDateRangePicker } from './components/NebulaDateRangePicker.vue'
 export { default as NebulaMonthPicker } from './components/NebulaMonthPicker.vue'
+export { default as NebulaCombobox } from './components/NebulaCombobox.vue'
+export { default as NebulaMultiSelect } from './components/NebulaMultiSelect.vue'
+export { default as NebulaTagInput } from './components/NebulaTagInput.vue'
+export { default as NebulaCascader } from './components/NebulaCascader.vue'
+export { default as NebulaRating } from './components/NebulaRating.vue'
+export { default as NebulaOtpInput } from './components/NebulaOtpInput.vue'
+export { default as NebulaFileUpload } from './components/NebulaFileUpload.vue'
 
-// Gráficas
 export { default as AreaChart } from './charts/AreaChart.vue'
 export { default as BarChart } from './charts/BarChart.vue'
 export { default as DonutChart } from './charts/DonutChart.vue'
 export { default as Sparkline } from './charts/Sparkline.vue'
 
-// Servicios, directivas y utilidades
 export { notify, dismiss, toasts } from './stores/toasts'
 export type { Toast, ToastTone } from './stores/toasts'
 export { openMenu, closeMenu, menu } from './stores/menu'
@@ -75,3 +77,8 @@ export type { PickItem } from './components/NObjectPicker.vue'
 export type { NebulaRadioOption, NebulaCheckboxOption } from './utils/choice'
 export type { NebulaMaskPreset } from './utils/maskPresets'
 export type { NebulaDateRange } from './components/NebulaDateRangePicker.vue'
+export type { ComboboxOption } from './components/NebulaCombobox.vue'
+export type { MultiSelectOption } from './components/NebulaMultiSelect.vue'
+export type { TagRejection } from './components/NebulaTagInput.vue'
+export type { CascaderNode } from './components/NebulaCascader.vue'
+export type { UploadFile, UploadRejection } from './components/NebulaFileUpload.vue'

@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
+import { ringSuite } from './suites'
 import { auditFailures, auditStory, measureContrast } from './a11y'
 import { applyCombo, buildMatrix } from './matrix'
 import { meetsContrast } from '../src/utils/quality/contrast'
@@ -41,6 +42,7 @@ for (const estado of ESTADOS_MEDIDOS) {
     test(`@a11y nbutton-${estado} ${combo.id} contraste`, async ({ page }) => {
       const root = await open(page, 'nbutton', `nbutton-${estado}`)
       await applyCombo(page, combo)
+      await page.evaluate(() => Promise.allSettled(document.getAnimations().filter((animation) => animation instanceof CSSTransition).map((animation) => animation.finished)))
       expectAll(await ratiosOf(page, root.locator('.btn-label'), 'texto'), 'texto', 8)
       if (estado !== 'cargando') expectAll(await ratiosOf(page, root.locator('.btn-icon'), 'icono'), 'icono', 2)
       if (estado === 'foco') expectAll(await ratiosOf(page, root.locator('.btn.f-focus'), 'foco'), 'foco', 10)
@@ -137,3 +139,9 @@ test('@a11y boton sobre blur con transparencia excesiva incumple en claro', asyn
   const ratio = await measureContrast(page, root.locator('.glass-text'), 'texto')
   expect(ratio).toBeLessThan(4.5)
 })
+
+ringSuite('nbutton', [
+  { variant: 'reposo', targets: [{ selector: '.v-bordered:not(.danger)', count: 4 }, { selector: '.v-bordered.danger', count: 1 }, { selector: '.v-filled:not(.danger)', count: 4 }] },
+  { variant: 'presionado', targets: [{ selector: '.v-bordered:not(.danger)', count: 4 }, { selector: '.v-filled:not(.danger)', count: 4 }] },
+  { variant: 'cargando', targets: [{ selector: '.v-filled:not(.danger)', count: 4 }] },
+])

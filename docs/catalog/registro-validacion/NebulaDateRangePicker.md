@@ -5,7 +5,7 @@
 | Componente | NebulaDateRangePicker |
 | Hito | HITO-004 |
 | Fecha | 2026-12-06 |
-| Veredicto | no se acepta todavía: CL-04 queda abierto por el contorno neumórfico (límite declarado); el resto de los criterios verificables cumple; la auditoría con lector de pantalla (AC-055.1) y las referencias de capturas de CI siguen pendientes |
+| Veredicto | cumple los criterios verificables (CL-04 resuelto el 2026-12-07 con `--ring-primary`); la auditoría con lector de pantalla (AC-055.1) y las referencias de capturas de CI siguen pendientes |
 
 Auditoria WCAG 2.2 AA: pendiente
 
@@ -18,7 +18,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-01 | cumple | Solo variables de `@nebula/tokens` | `node scripts/check-vue-styles.mjs --base HEAD` y grep de C12 sin coincidencias |
 | CL-02 | cumple | Alturas desde `--h-control` y `--sp-*` | `packages/ui/e2e/NebulaDateRangePicker.density.spec.ts` mide ambos modos |
 | CL-03 | cumple | Objetivos de al menos 24x24 px (`--tap`) | `packages/ui/e2e/NebulaDateRangePicker.density.spec.ts` |
-| CL-04 | no cumple | Texto, iconos y anillo de foco medidos (cumplen); el contorno neumórfico del campo y de sus botones se define por sombra y queda bajo 3:1 contra el fondo (límite declarado, pendiente de decisión de diseño: `NCheckbox` y los tokens `--inset` y `--elev-*` no se cambian en este hito) | `packages/ui/e2e/NebulaDateRangePicker.a11y.spec.ts` (axe y contraste medido en claro y oscuro) |
+| CL-04 | cumple | Texto 4.5:1, iconos y foco 3:1 medidos; el límite del control y su indicador de estado usan el contorno `--ring-primary` (sombra inset de 1.5 px, `--link` en claro y `--primary-lo` en oscuro) medido contra la superficie exterior: `.cg-day.is-edge` 4.40 claro / 6.67 oscuro; `.dr-field` 4.25 claro / 7.36 oscuro; `.dr-shortcuts button` 4.40 claro / 6.67 oscuro. Antes, solo sombra: a lo sumo 1.58:1 en claro y 1.15:1 en oscuro | `packages/ui/e2e/NebulaDateRangePicker.a11y.spec.ts` (`ringSuite`, `expectControlRings`, claro y oscuro) |
 | CL-05 | cumple | Flechas, Home, End, RePág/AvPág, Enter y Escape; Tab fuera de la superficie la cierra (`focusout`); foco devuelto al campo; diálogo auditado con axe. Comportamiento intencional: Tab desde el último elemento cierra la superficie y devuelve el foco al campo; un segundo Tab avanza al siguiente elemento de la página | `packages/ui/e2e/NebulaDateRangePicker.a11y.spec.ts` (Tab, flechas, Space/Enter y anillo medido) |
 | CL-06 | no aplica | Sin estados de error o éxito: el contrato no los define; el día, rango y mes elegidos se distinguen por relleno y borde además del color | - |
 | CL-07 | cumple | Transiciones de 0,001 ms con movimiento reducido | `packages/ui/e2e/NebulaDateRangePicker.a11y.spec.ts` (movimiento reducido) |
@@ -29,7 +29,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaDateRangePicker.visual.spec.ts` con las 8 combinaciones |
 | CL-13 | cumple | Sin desbordamiento horizontal | `packages/ui/e2e/NebulaDateRangePicker.browsers.spec.ts` a 360 px |
 | CL-14 | cumple | Historias de reposo/vacío, hover, presionado, foco y deshabilitado con gestos reales de Playwright, abierto y con valor elegido y rango parcial; sin estado de carga | Historias y `packages/ui/e2e/NebulaDateRangePicker.visual.spec.ts` |
-| CL-15 | cumple | Umbrales 80 % y 60 % por archivo | Vitest v8: líneas 96.15 %, ramas 91.3 %; Stryker: 87.50 % (y calendar.ts 90.51 %, pickerLayer.ts 89.47 % en sus utilidades) |
+| CL-15 | cumple | Umbrales 80 % y 60 % por archivo | Vitest v8: líneas 96.15 %, ramas 91.3 %; Stryker: 87.50 % (y calendar.ts 90.51 %, popoverLayer.ts 89.47 % en sus utilidades) |
 | CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebula/ui -- NebulaDateRangePicker`: JS 18.43 kB, CSS 1.94 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `packages/ui/e2e/NebulaDateRangePicker.visual.spec.ts` y `NebulaDateRangePicker.story.vue` |
 | CL-18 | cumple | Solo props, slots y eventos; prefijo `Nebula` | `packages/ui/src/index.ts` |

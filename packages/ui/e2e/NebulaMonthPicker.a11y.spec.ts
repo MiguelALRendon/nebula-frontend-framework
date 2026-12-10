@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { ringSuite } from './suites'
 import { axeSuite } from './suites'
 import { expectContrast, expectDialogClean, expectFieldRing, expectNoTransitions } from './a11y-checks'
 import { applyCombo, buildMatrix, openVariant, dialogFor } from './helpers'
@@ -94,3 +95,4 @@ for (const combo of buildMatrix().filter((item) => item.motion === 'reduce')) {
     await expectNoTransitions(root.locator('button.mp-field'))
   })
 }
+ringSuite('nebulamonthpicker', [{ variant: 'con-valor', targets: [{ selector: '.mp-field', count: 1 }] }, { variant: 'con-valor', open: 'button.mp-field', targets: [{ selector: '.mp-month.is-selected', count: 1 }, { selector: '.mp-head button', count: 2 }] }])

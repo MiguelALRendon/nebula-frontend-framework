@@ -5,7 +5,7 @@ type: reference
 status: current
 source: code
 last_verified: 2026-11-28
-symbols: [NebulaRadio, NebulaRadioGroup, NebulaCheckboxGroup, NebulaSlider, NebulaRangeSlider, NebulaNumberInput, NebulaCurrencyInput, NebulaPercentInput, NebulaMaskedInput, NebulaPasswordInput, NebulaSearchInput, NebulaTextarea, NebulaTimePicker, NebulaDateTimePicker, NebulaDateRangePicker, NebulaMonthPicker, NButton, NField, NSelect, NDatePicker, NObjectPicker, NModal, NCard, NBadge, NAvatar, NAvatarStack, NProgress, NSkeleton, NLoader, NIcon, NSwitch, NCheckbox, NSegmented, FloatingBar, NebulaProvider, AreaChart, BarChart, DonutChart, Sparkline]
+symbols: [NebulaRadio, NebulaRadioGroup, NebulaCheckboxGroup, NebulaSlider, NebulaRangeSlider, NebulaNumberInput, NebulaCurrencyInput, NebulaPercentInput, NebulaMaskedInput, NebulaPasswordInput, NebulaSearchInput, NebulaTextarea, NebulaTimePicker, NebulaDateTimePicker, NebulaDateRangePicker, NebulaMonthPicker, NebulaCombobox, NebulaMultiSelect, NebulaTagInput, NebulaCascader, NebulaRating, NebulaOtpInput, NebulaFileUpload, NButton, NField, NSelect, NDatePicker, NObjectPicker, NModal, NCard, NBadge, NAvatar, NAvatarStack, NProgress, NSkeleton, NLoader, NIcon, NSwitch, NCheckbox, NSegmented, FloatingBar, NebulaProvider, AreaChart, BarChart, DonutChart, Sparkline]
 related: [ref-ui-services, ref-design-tokens, adr-0009, skill-use-nebula]
 ---
 
@@ -54,12 +54,39 @@ Componentes nuevos con prefijo `Nebula`; los de arriba conservan su nombre hasta
 | `NebulaDateTimePicker` | `label`, `modelValue` (`YYYY-MM-DDTHH:mm`), `min`, `max`, `minuteStep`, `today`, `region`, `disabled` | `update:modelValue` solo con fecha y hora |
 | `NebulaDateRangePicker` | `label`, `modelValue` (`{ start, end }` ISO o `null`), `min`, `max`, `shortcuts`, `today`, `region`, `disabled` | `update:modelValue`. Atajos «este mes» y «últimos 30 días» |
 | `NebulaMonthPicker` | `label`, `modelValue` (`YYYY-MM`), `min`, `max`, `region`, `disabled` | `update:modelValue` |
+| `NebulaCombobox` | `label`, `modelValue` (`string \| null`), `options` (`{ value, label, hint? }`), `loading`, `error`, `hasMore`, `search` (`true`), `creatable` (`true`), `debounceMs` (250), `minChars` (0), `selectedLabel`, `placeholder`, `hint`, `required`, `disabled` | `update:modelValue`, `search(query)` tras el retardo, `load-more`, `create(texto)`. Solo muestra estados: la aplicación consulta y guarda |
+| `NebulaMultiSelect` | `label`, `modelValue` (`string[]`), `options` (`{ value, label, disabled? }`), `searchable` (`true`), `max`, `placeholder`, `hint`, `error`, `required`, `disabled` | `update:modelValue`. Etiquetas con «quitar»; la lista no se cierra al elegir; búsqueda interna sin mayúsculas ni acentos; con `max` alcanzado las demás opciones quedan `aria-disabled` y se avisa «Máximo alcanzado» |
+| `NebulaTagInput` | `label`, `modelValue` (`string[]`), `validate` (`(tag) => motivo \| null`), `max`, `maxLength`, `allowDuplicates` (`false`), `separators` (`[',', ';', '\n']`), `placeholder`, `hint`, `disabled` | `update:modelValue` (un solo cambio por pegado), `invalid({ tag, reason })` con `too-long`, `duplicate`, `max` o el motivo de `validate` |
+| `NebulaCascader` | `label`, `modelValue` (`string[]`, ruta de raíz a hoja), `options` (`CascaderNode[]`: `{ value, label, children?, disabled? }`), `placeholder`, `error`, `required`, `disabled` | `update:modelValue` solo al elegir una hoja. Una columna por nivel; en móvil pantalla completa con un nivel a la vez y botón «Volver» |
+| `NebulaRating` | `label`, `modelValue` (`number`, se acota a 0..`max`), `max` (5), `mode` (`stars`\|`levels`), `levelLabels`, `readonly`, `disabled`, `clearable` (`true`) | `update:modelValue`. Grupo de radio con tabindex itinerante: flechas, `Home`, `End`, Espacio/Enter y `Delete`/`Backspace` para limpiar; pulsar la elegida la limpia |
+| `NebulaOtpInput` | `label`, `modelValue` (`string`), `length` (6), `inputType` (`numeric`\|`alphanumeric`), `error` (`string` o `true` para el mensaje genérico), `disabled` | `update:modelValue`, `complete(code)` una vez por cada código completo distinto. Avance automático, Backspace retrocede, pegado reparte los caracteres válidos |
+| `NebulaFileUpload` | `files` (`UploadFile[]`: `id`, `name`, `size`, `status` `en-cola`\|`subiendo`\|`completado`\|`fallido`, `progress`, `error`), `accept`, `maxSize` (bytes), `maxFiles`, `multiple`, `dragDrop`, `showList`, `showProgress` (todas `true`), `label`, `disabled` | `select(File[])`, `reject({ file, reason: 'type' \| 'size' \| 'count' })`, `remove(id)`, `retry(id)`, `cancel(id)` |
 
-Las superficies de los cuatro selectores usan `utils/pickerLayer.ts` y el token `--z-popover` hasta que HITO-013 cree el servicio de capas. `CalendarGrid` y `TimeColumns` son internos y no se exportan.
+Las superficies de los selectores, `NebulaCombobox`, `NebulaMultiSelect` y `NebulaCascader` usan `usePopoverLayer` (`utils/popoverLayer.ts`, opciones `takeFocus`, `field` y `fitSide`) y el token `--z-popover` hasta que HITO-013 cree el servicio de capas. `NebulaCombobox`, `NebulaMultiSelect` y `NSelect` comparten la navegación de listbox de `utils/useListbox.ts` (`handleNavKey`, `openList`, `onFieldClick`); las etiquetas de `NebulaMultiSelect` y `NebulaTagInput` salen de `internal/TagChip.vue`; etiqueta, nota, superficie y opciones comparten la hoja `styles/field-listbox.css` (`.n-field-*`, `.n-popover`, `.n-listbox`, `.n-option`). `CalendarGrid` y `TimeColumns` son internos y no se exportan.
 
 Los campos numéricos comparten `utils/useNumericField.ts`; los separadores salen del formato regional (`region` o el activo).
 
 Para más de cinco opciones conviene `NSelect`; el límite no se impone en código.
+
+### NebulaCombobox: cuándo usarlo
+
+- `NSelect`: lista cerrada de pocas opciones, sin texto. `NObjectPicker`: elegir varios en una ventana con filas ricas. `NebulaCombobox`: campo con texto y lista que la aplicación llena según lo escrito.
+- El componente no conoce la fuente de datos: no usa `fetch`, `XMLHttpRequest` ni almacenamiento. Escucha `search`, consulta, y devuelve `options`, `loading`, `error` y `hasMore`; con `hasMore` emite `load-more` a 24 px del final del listado o al llegar con el teclado a la última opción.
+- Las funciones por defecto (`search` y `creatable` en `true`) no tienen efecto visible sin una aplicación que atienda `search` y `create`: sin ella la lista queda con las `options` recibidas y «Crear» solo emite el evento, sin cambiar `modelValue`. Con `search=false` filtra localmente por etiqueta sin distinguir mayúsculas ni acentos y no emite `search`.
+- «Crear «texto»» se ofrece cuando el texto recortado no coincide exactamente con ninguna opción (sin mayúsculas ni acentos); Enter sobre esa fila emite `create` una sola vez y cierra la lista.
+- Si el valor elegido ya no está en `options` se muestra `selectedLabel` o la última etiqueta elegida.
+
+### NebulaMultiSelect, NebulaTagInput y NebulaCascader
+
+- `NebulaMultiSelect` elige varios valores de una lista conocida y los muestra como etiquetas dentro del campo; `NObjectPicker` sigue siendo la opción para elegir en una ventana con filas ricas. Backspace con el cursor al inicio quita la última etiqueta; ← recorre las etiquetas y Supr o Backspace quitan la enfocada.
+- `NebulaTagInput` captura etiquetas libres con Enter o pegando varias separadas por `separators`. Reglas vigentes, en este orden: vacía (se descarta en silencio), `maxLength` (`too-long`), duplicada (`duplicate`, salvo `allowDuplicates`), `max` (`max`) y por último `validate` de la aplicación; un motivo propio que no es clave del diccionario se muestra tal cual. Un pegado sin separadores se inserta como texto.
+- `NebulaCascader` recibe el árbol completo en `options` (sin carga perezosa) y solo emite al elegir una hoja; los nodos intermedios abren el nivel siguiente. Una ruta que no existe o que termina en un nodo intermedio se muestra vacía.
+
+### NebulaRating, NebulaOtpInput y NebulaFileUpload
+
+- `NebulaRating` con `mode="levels"` usa `levelLabels` si su longitud es `max`; si no, muestra «Nivel n» del diccionario. No hay medias estrellas.
+- `NebulaOtpInput` mantiene el código contiguo: enfocar una casilla posterior a la primera vacía lleva el foco a esa vacía. La primera casilla lleva `autocomplete="one-time-code"`.
+- `NebulaFileUpload` solo muestra estados y avisa con eventos: sin una aplicación que envíe y actualice `files`, la zona y la lista no tienen efecto real. `accept` admite extensiones (`.pdf`, sin mayúsculas, por el final del nombre) y MIME (`image/png`, `image/*`); `maxFiles` cuenta los `files` ya listados más la selección; un archivo de 0 bytes se acepta; el tamaño se escribe con `formatNumber` y unidades de base 1024 según la región activa. Los estados salen de `resolveStatus` (`en-cola`, `subiendo`, `completado`, `fallido`). El registro de iconos suma `file`.
 
 ## Superficies
 

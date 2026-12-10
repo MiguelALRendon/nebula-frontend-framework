@@ -68,7 +68,7 @@ function onKeydown(event: KeyboardEvent): void {
 
 <style scoped>
 .ng { border: 0; margin: 0; padding: 0; min-width: 0; }
-.ng-legend { padding: 0; margin-bottom: var(--sp-3); font-size: var(--fs-md); font-weight: 560; color: var(--text); }
+.ng-legend { padding: 0; margin-bottom: var(--sp-3); font-size: var(--fs-md); font-weight: var(--fw-medium); color: var(--text); }
 .ng-items { display: flex; flex-direction: column; gap: var(--sp-2); }
 .ng.is-horizontal .ng-items { flex-direction: row; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); }
 </style>

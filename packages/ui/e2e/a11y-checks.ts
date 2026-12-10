@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Locator, type Page } from '@playwright/test'
 import { measureContrast } from './a11y'
-import { contrastRatio, meetsContrast, parseRgb } from '../src/utils/quality/contrast'
+import { compositeOver, contrastRatio, meetsContrast, parseRgb, type Rgb } from '../src/utils/quality/contrast'
 import { REDUCED_MS } from './helpers'
 
 export type Kind = 'texto' | 'icono' | 'foco'
@@ -71,17 +71,58 @@ export async function expectDialogClean(page: Page, dialog: Locator): Promise<vo
   expect(results.violations.map((violation) => `${violation.id} (${violation.nodes.length})`)).toEqual([])
 }
 
-export async function expectRing(control: Locator, surface: Locator, expectedCount: number): Promise<void> {
-  expect(await control.count()).toBe(expectedCount)
-  const surfaceColor = parseRgb(await surface.evaluate((element) => getComputedStyle(element).backgroundColor))
-  expect(surfaceColor).not.toBeNull()
-  const rings = await control.evaluateAll((elements) => elements.map((element) => ({ color: getComputedStyle(element).color, shadow: getComputedStyle(element).boxShadow })))
-  for (const ring of rings) {
-    const color = parseRgb(ring.color)
-    expect(color, ring.color).not.toBeNull()
-    expect(ring.shadow, 'sin contorno de control').toContain('inset')
-    expect(ring.shadow, 'el contorno no usa el color del control').toContain(ring.color)
-    const ratio = contrastRatio([color!.r, color!.g, color!.b], [surfaceColor!.r, surfaceColor!.g, surfaceColor!.b])
-    expect(ratio, `razon ${ratio.toFixed(2)} (contorno)`).toBeGreaterThanOrEqual(3)
+
+export interface RingMeasure { ring: Rgb; outer: number }
+
+type Layer = [number, number, number, number]
+const toRgba = ([r, g, b, a]: Layer) => ({ r, g, b, a })
+const WHITE: Rgb = [255, 255, 255]
+const flatten = (stack: Layer[]): Rgb => stack.reduceRight<Rgb>((base, top) => compositeOver(toRgba(top), base), WHITE)
+
+export async function measureRings(control: Locator): Promise<RingMeasure[]> {
+  const raw = await control.evaluateAll((elements) => {
+    const canvas = document.createElement('canvas')
+    canvas.width = 1
+    canvas.height = 1
+    const context = canvas.getContext('2d', { willReadFrequently: true })!
+    const rgba = (css: string): [number, number, number, number] => {
+      context.clearRect(0, 0, 1, 1)
+      context.fillStyle = '#000'
+      context.fillStyle = css
+      context.fillRect(0, 0, 1, 1)
+      const [r, g, b, a] = context.getImageData(0, 0, 1, 1).data
+      return [r, g, b, a / 255]
+    }
+    const layers = (start: Element | null): [number, number, number, number][] => {
+      const stack: [number, number, number, number][] = []
+      for (let node = start; node; node = node.parentElement) {
+        const color = rgba(getComputedStyle(node).backgroundColor)
+        if (color[3] > 0) stack.push(color)
+        if (color[3] >= 1) break
+      }
+      return stack
+    }
+    return elements.map((element) => {
+      const style = getComputedStyle(element)
+      const matches = [...style.boxShadow.matchAll(/((?:rgba?|color)\([^)]*\))\s+0px\s+0px\s+0px\s+[\d.]+px\s+inset/g)]
+      return {
+        ring: matches.length > 0 ? rgba(matches[matches.length - 1][1]) : null,
+        outer: layers(element.parentElement),
+      }
+    })
+  })
+  return raw.map((item) => {
+    expect(item.ring, 'el control no tiene contorno inset').not.toBeNull()
+    const ring: Rgb = [item.ring![0], item.ring![1], item.ring![2]]
+    return { ring, outer: contrastRatio(ring, flatten(item.outer)) }
+  })
+}
+
+export async function expectControlRings(control: Locator, expectedCount: number, label: string): Promise<RingMeasure[]> {
+  expect(await control.count(), label).toBe(expectedCount)
+  const measures = await measureRings(control)
+  for (const measure of measures) {
+    expect(measure.outer, `${label}: contorno contra la superficie exterior ${measure.outer.toFixed(2)}`).toBeGreaterThanOrEqual(3)
   }
+  return measures
 }

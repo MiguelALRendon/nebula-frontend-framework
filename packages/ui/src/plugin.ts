@@ -7,7 +7,6 @@ import { setLocale, type NebulaLocale } from './utils/i18n'
 import { setRegion } from './utils/region'
 import './utils/pointer'
 
-/** `app.use(NebulaUI, { theme: { storageKey: 'mi-app' } })` registra las directivas `v-tooltip` y `v-ctx` e inicializa tema y densidad. */
 export const NebulaUI = {
   install(app: App, options: { theme?: ThemeOptions; density?: DensityOptions; locale?: NebulaLocale; region?: string } = {}) {
     app.directive('tooltip', vTooltip).directive('ctx', vCtx)

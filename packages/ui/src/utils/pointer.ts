@@ -1,4 +1,3 @@
-/** Último punto de interacción: de ahí escalan menús y ventanas (DESIGN.md §8.3). */
 export const lastPointer = { x: window.innerWidth / 2, y: window.innerHeight / 2 }
 if (typeof window !== 'undefined') {
   window.addEventListener('pointerdown', (e) => { lastPointer.x = e.clientX; lastPointer.y = e.clientY }, true)

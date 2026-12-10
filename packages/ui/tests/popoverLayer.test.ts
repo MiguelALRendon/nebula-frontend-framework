@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { defineComponent, h, nextTick, ref } from 'vue'
-import { placePopover, usePickerLayer } from '../src/utils/pickerLayer'
+import { placeBeside, placePopover, usePopoverLayer } from '../src/utils/popoverLayer'
 
 const VIEW = { width: 1000, height: 800 }
 
@@ -62,7 +62,7 @@ describe('placePopover', () => {
   })
 })
 
-describe('usePickerLayer', () => {
+describe('usePopoverLayer', () => {
   let cleanup: (() => void) | undefined
   afterEach(() => {
     cleanup?.()
@@ -70,12 +70,12 @@ describe('usePickerLayer', () => {
   })
 
   function host(preferredWidth?: number) {
-    const exposed: { layer?: ReturnType<typeof usePickerLayer> } = {}
+    const exposed: { layer?: ReturnType<typeof usePopoverLayer> } = {}
     const Host = defineComponent({
       setup() {
         const anchor = ref<HTMLElement | null>(null)
         const pop = ref<HTMLElement | null>(null)
-        exposed.layer = usePickerLayer(anchor, pop, preferredWidth)
+        exposed.layer = usePopoverLayer(anchor, pop, preferredWidth)
         return () =>
           h('div', [
             h('button', { ref: anchor, id: 'anchor' }, 'abrir'),
@@ -374,13 +374,13 @@ describe('usePickerLayer', () => {
   })
 
   it('un clic en el contenedor del campo, fuera del ancla, tampoco cierra por clic fuera ni por foco', async () => {
-    const exposed: { layer?: ReturnType<typeof usePickerLayer> } = {}
+    const exposed: { layer?: ReturnType<typeof usePopoverLayer> } = {}
     const Host = defineComponent({
       setup() {
         const anchorRef = ref<HTMLElement | null>(null)
         const popRef = ref<HTMLElement | null>(null)
         const fieldRef = ref<HTMLElement | null>(null)
-        exposed.layer = usePickerLayer(anchorRef, popRef, undefined, fieldRef)
+        exposed.layer = usePopoverLayer(anchorRef, popRef, undefined, { field: fieldRef })
         return () =>
           h('div', [
             h('div', { ref: fieldRef, id: 'box' }, [h('input', { ref: anchorRef, id: 'input' }), h('button', { id: 'toggle' }, 'abrir')]),
@@ -398,5 +398,193 @@ describe('usePickerLayer', () => {
     expect(exposed.layer!.open.value).toBe(true)
     document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }))
     expect(exposed.layer!.open.value).toBe(false)
+  })
+})
+
+describe('usePopoverLayer sin tomar el foco', () => {
+  let cleanup: (() => void) | undefined
+  afterEach(() => {
+    cleanup?.()
+    vi.restoreAllMocks()
+    vi.useRealTimers()
+    document.body.innerHTML = ''
+  })
+
+  function field(width: number | (() => number) = 200) {
+    const exposed: { layer?: ReturnType<typeof usePopoverLayer> } = {}
+    const Host = defineComponent({
+      setup() {
+        const anchor = ref<HTMLElement | null>(null)
+        const pop = ref<HTMLElement | null>(null)
+        exposed.layer = usePopoverLayer(anchor, pop, width, { takeFocus: false })
+        return () =>
+          h('div', [
+            h('div', { ref: anchor, id: 'box' }, [h('input', { id: 'text' }), h('button', { id: 'inner' }, 'x')]),
+            h('button', { id: 'outside' }, 'fuera'),
+            exposed.layer!.open.value ? h('div', { ref: pop, id: 'pop', tabindex: -1 }, [h('button', { id: 'inside' }, 'dentro')]) : null,
+          ])
+      },
+    })
+    const wrapper = mount(Host, { attachTo: document.body })
+    cleanup = () => wrapper.unmount()
+    return exposed.layer!
+  }
+  const out = (relatedTarget: Element | null) => document.getElementById('text')!.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget }))
+
+  it('al abrir no mueve el foco a la superficie', async () => {
+    const layer = field()
+    document.getElementById('text')!.focus()
+    await layer.show()
+    await nextTick()
+    expect(document.activeElement).toBe(document.getElementById('text'))
+  })
+
+  it('el ancho puede ser una función y se acota a la ventana', async () => {
+    const layer = field(() => 150)
+    expect(layer.placement.value.width).toBe(150)
+    await layer.show()
+    await nextTick()
+    expect(layer.placement.value.width).toBe(150)
+    cleanup?.()
+    const wide = field(() => 99999)
+    await wide.show()
+    await nextTick()
+    expect(wide.placement.value.width).toBe(window.innerWidth - 16)
+  })
+
+  it('el foco que sale hacia otro elemento cierra sin devolver el foco', async () => {
+    const layer = field()
+    await layer.show()
+    await nextTick()
+    out(document.getElementById('outside'))
+    expect(layer.open.value).toBe(false)
+  })
+
+  it('el foco que pasa a un hijo del ancla o a la superficie no cierra', async () => {
+    const layer = field()
+    await layer.show()
+    await nextTick()
+    out(document.getElementById('inner'))
+    expect(layer.open.value).toBe(true)
+    out(document.getElementById('inside'))
+    expect(layer.open.value).toBe(true)
+  })
+
+  it('el foco sin destino cierra solo si el foco real salió', async () => {
+    vi.useFakeTimers()
+    const layer = field()
+    await layer.show()
+    await nextTick()
+    document.getElementById('text')!.focus()
+    out(null)
+    vi.advanceTimersByTime(1)
+    expect(layer.open.value).toBe(true)
+    ;(document.activeElement as HTMLElement).blur()
+    out(null)
+    vi.advanceTimersByTime(1)
+    expect(layer.open.value).toBe(false)
+  })
+
+  it('el foco sin destino con el foco en la superficie no cierra', async () => {
+    vi.useFakeTimers()
+    const layer = field()
+    await layer.show()
+    await nextTick()
+    document.getElementById('inside')!.focus()
+    out(null)
+    vi.advanceTimersByTime(1)
+    expect(layer.open.value).toBe(true)
+  })
+
+  it('cerrar retira el escucha de salida del ancla', async () => {
+    const layer = field()
+    await layer.show()
+    await nextTick()
+    const remove = vi.spyOn(document.getElementById('box')!, 'removeEventListener')
+    layer.hide(false)
+    expect(remove.mock.calls.map((call) => call[0])).toContain('focusout')
+    layer.show()
+    await nextTick()
+    out(document.getElementById('outside'))
+    expect(layer.open.value).toBe(false)
+  })
+})
+
+describe('placeBeside', () => {
+  const VIEW = { width: 1000, height: 800 }
+
+  it('con espacio abajo se coloca debajo y su alto máximo es el espacio inferior', () => {
+    const place = placeBeside({ left: 100, top: 100, bottom: 144 }, 300, VIEW)
+    expect(place.flip).toBe(false)
+    expect(place.y).toBe(152)
+    expect(place.maxHeight).toBe(800 - 144 - 16)
+  })
+
+  it('si no cabe abajo y arriba hay más espacio se voltea pegada al campo sin taparlo', () => {
+    const place = placeBeside({ left: 100, top: 600, bottom: 644 }, 400, VIEW)
+    expect(place.flip).toBe(true)
+    expect(place.maxHeight).toBe(584)
+    expect(place.y).toBe(600 - 8 - 400)
+  })
+
+  it('en una ventana baja se queda en el lado con más espacio y el alto se acota', () => {
+    const place = placeBeside({ left: 0, top: 60, bottom: 104 }, 300, { width: 1280, height: 200 })
+    expect(place.flip).toBe(false)
+    expect(place.maxHeight).toBe(80)
+    expect(place.y).toBe(112)
+    expect(place.y + Math.min(300, place.maxHeight)).toBeLessThanOrEqual(200 - 8)
+  })
+
+  it('volteada en una ventana baja termina justo encima del campo', () => {
+    const place = placeBeside({ left: 0, top: 150, bottom: 194 }, 300, { width: 1280, height: 200 })
+    expect(place.flip).toBe(true)
+    expect(place.maxHeight).toBe(134)
+    expect(place.y).toBe(150 - 8 - 134)
+  })
+
+  it('con el mismo espacio arriba y abajo no se voltea', () => {
+    expect(placeBeside({ left: 0, top: 300, bottom: 500 }, 400, VIEW).flip).toBe(false)
+  })
+
+  it('sin espacio en ningún lado garantiza una opción y no se sale de la ventana', () => {
+    const place = placeBeside({ left: 0, top: 0, bottom: 800 }, 100, VIEW)
+    expect(place.maxHeight).toBe(60)
+    expect(place.tight).toBe(true)
+    expect(place.y + 60).toBeLessThanOrEqual(800)
+  })
+
+  it('N1: con el campo de MultiSelect a 1280x200 cabe una opción sin tapar el campo', () => {
+    const place = placeBeside({ left: 0, top: 51.5, bottom: 139.5 }, 300, { width: 1280, height: 200 })
+    expect(place.tight).toBe(true)
+    expect(place.flip).toBe(false)
+    expect(place.y).toBe(139.5)
+    expect(place.maxHeight).toBe(60.5)
+    expect(place.y + place.maxHeight).toBeLessThanOrEqual(200)
+  })
+
+  it('apretado y con más sitio arriba se pega por encima del campo', () => {
+    const place = placeBeside({ left: 0, top: 65, bottom: 160 }, 300, { width: 1280, height: 200 })
+    expect(place.flip).toBe(true)
+    expect(place.maxHeight).toBe(65)
+    expect(place.y).toBe(0)
+  })
+
+  it('cuando no cabe ni una opción a ningún lado se solapa lo mínimo dentro de la ventana', () => {
+    const place = placeBeside({ left: 0, top: 50, bottom: 155 }, 300, { width: 1280, height: 200 })
+    expect(place.maxHeight).toBe(60)
+    expect(place.y).toBeGreaterThanOrEqual(0)
+    expect(place.y + 60).toBeLessThanOrEqual(200)
+  })
+
+  it('con 68 px libres no está apretado y conserva la separación', () => {
+    const place = placeBeside({ left: 0, top: 10, bottom: 116 }, 300, { width: 1280, height: 200 })
+    expect(place.tight).toBe(false)
+    expect(place.maxHeight).toBe(68)
+    expect(place.y).toBe(124)
+  })
+
+  it('no se sale por los lados', () => {
+    expect(placeBeside({ left: 950, top: 10, bottom: 50 }, 10, VIEW, 300).x).toBe(1000 - 300 - 8)
+    expect(placeBeside({ left: -40, top: 10, bottom: 50 }, 10, VIEW, 300).x).toBe(8)
   })
 })

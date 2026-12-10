@@ -1,5 +1,4 @@
 <script setup lang="ts">
-/* Contenedor agrupador (§9.4): tarjeta plana (sombra perimetral, radio uniforme) o contenedor simple. */
 withDefaults(defineProps<{ title?: string; variant?: 'card' | 'simple'; padded?: boolean; columns?: 1 | 2 | 3; flush?: boolean }>(), { variant: 'card', padded: true, columns: 1 })
 </script>
 
@@ -24,7 +23,6 @@ withDefaults(defineProps<{ title?: string; variant?: 'card' | 'simple'; padded?:
 .g-tools { display: flex; align-items: center; gap: var(--sp-2); }
 .g-body { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--sp-5) var(--sp-6); align-items: start; }
 .flush .g-body { display: block; }
-/* Distribución dinámica según el espacio disponible */
 @container (max-width: 720px) { .g-body { grid-template-columns: repeat(min(var(--cols), 2), minmax(0, 1fr)); } }
 @container (max-width: 460px) { .g-body { grid-template-columns: minmax(0, 1fr); } }
 .g-body > :deep(.span-all) { grid-column: 1 / -1; }

@@ -67,18 +67,18 @@ const shown = computed(() => props.showStrength && props.modelValue !== '')
 
 <style scoped>
 .pw { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
-.pw-label { padding-left: var(--sp-4); font-size: var(--fs-sm); font-weight: 600; color: var(--text-2); }
-.pw-field { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--h-control); padding: 0 var(--sp-2) 0 var(--sp-4); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--inset); }
+.pw-label { padding-left: var(--sp-4); font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--text-2); }
+.pw-field { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--h-control); padding: 0 var(--sp-2) 0 var(--sp-4); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--inset), var(--ring-primary); }
 .pw-field:has(.pw-input:focus-visible) { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
-.pw-input { flex: 1; min-width: 0; height: var(--h-control); border: 0; outline: 0; background: transparent; font-size: var(--fs-md); color: var(--text); }
+.pw-input { flex: 1; min-width: 0; height: calc(var(--h-control) - var(--sp-1)); border: 0; outline: 0; background: transparent; font-size: var(--fs-md); color: var(--text); }
 .pw-input:disabled { cursor: not-allowed; }
-.pw-eye { flex: none; display: inline-grid; place-items: center; width: calc(var(--h-control) - var(--sp-2)); height: calc(var(--h-control) - var(--sp-2)); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--elev-2); color: var(--text); transition: box-shadow var(--dur), transform 360ms var(--ease-spring); }
-.pw-eye:hover:not(:disabled) { box-shadow: var(--elev-2-hover); }
-.pw-eye:active:not(:disabled), .pw-eye[aria-pressed='true'] { box-shadow: var(--inset); }
-.pw-eye:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: var(--elev-1); }
+.pw-eye { flex: none; display: inline-grid; place-items: center; width: calc(var(--h-control) - var(--sp-2)); height: calc(var(--h-control) - var(--sp-2)); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--elev-2), var(--ring-primary); color: var(--text); transition: box-shadow var(--dur), transform var(--dur-spring) var(--ease-spring); }
+.pw-eye:hover:not(:disabled) { box-shadow: var(--elev-2-hover), var(--ring-primary); }
+.pw-eye:active:not(:disabled), .pw-eye[aria-pressed='true'] { box-shadow: var(--inset), var(--ring-primary); }
+.pw-eye:disabled { opacity: var(--op-disabled); cursor: not-allowed; box-shadow: var(--elev-1), var(--ring-primary); }
 .pw-info { display: flex; flex-direction: column; gap: var(--sp-2); padding-left: var(--sp-4); }
 .pw-info:empty { display: none; }
-.pw-strength { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-xs); font-weight: 560; }
+.pw-strength { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-xs); font-weight: var(--fw-medium); }
 .pw-bars { display: inline-flex; gap: var(--sp-1); }
 .pw-seg { display: block; width: calc(var(--sp-1) * 6); height: var(--sp-2); border-radius: var(--r-pill); background: var(--card-sunken); box-shadow: var(--inset); }
 .pw-strength.is-error .pw-seg.is-on { background: var(--error-ic); box-shadow: none; }
@@ -95,5 +95,5 @@ const shown = computed(() => props.showStrength && props.modelValue !== '')
 .pw-strength.is-success .pw-icon { color: var(--success-ic); }
 .pw-hint { font-size: var(--fs-xs); color: var(--text-2); }
 .pw.is-disabled .pw-label { color: var(--text-3); }
-.pw.is-disabled .pw-field { opacity: 0.5; cursor: not-allowed; }
+.pw.is-disabled .pw-field { opacity: var(--op-disabled); cursor: not-allowed; }
 </style>

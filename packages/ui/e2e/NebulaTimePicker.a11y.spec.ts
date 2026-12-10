@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { ringSuite } from './suites'
 import { axeSuite } from './suites'
 import { expectContrast, expectDialogClean, expectFieldRing, expectNoTransitions } from './a11y-checks'
 import { applyCombo, buildMatrix, openVariant, dialogFor } from './helpers'
@@ -28,7 +29,7 @@ for (const combo of buildMatrix()) {
     await applyCombo(page, combo)
     await expectContrast(page, root.locator('.tp-label'), 'texto', 1)
     await expectContrast(page, root.locator('.tp-input'), 'texto', 1)
-    await expectContrast(page, root.locator('.tp-open'), 'icono', 1)
+    await expectContrast(page, root.locator('.tp-open .n-icon'), 'icono', 1)
     await root.locator('.tp-input').click()
     await page.keyboard.press('ArrowDown')
     const dialog = (await dialogFor(root.locator('.tp-input')))
@@ -97,3 +98,4 @@ for (const combo of buildMatrix().filter((item) => item.motion === 'reduce')) {
     await expectNoTransitions(root.locator('.tp-open'))
   })
 }
+ringSuite('nebulatimepicker', [{ variant: 'con-valor', targets: [{ selector: '.tp-field', count: 1 }, { selector: '.tp-open', count: 1 }] }, { variant: 'con-valor', open: '.tp-open', targets: [{ selector: ".tc-opt[aria-selected='true']", count: 2 }] }])

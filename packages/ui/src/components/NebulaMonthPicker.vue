@@ -4,7 +4,7 @@ import NButton from './NButton.vue'
 import NIcon from './NIcon.vue'
 import { monthIso, parseMonth } from '../utils/calendar'
 import { useI18n } from '../utils/i18n'
-import { usePickerLayer } from '../utils/pickerLayer'
+import { usePopoverLayer } from '../utils/popoverLayer'
 import { formatDate } from '../utils/region'
 
 const props = withDefaults(defineProps<{
@@ -22,7 +22,7 @@ const id = useId()
 const dialogId = useId()
 const button = ref<HTMLElement | null>(null)
 const pop = ref<HTMLElement | null>(null)
-const layer = usePickerLayer(button, pop, 300)
+const layer = usePopoverLayer(button, pop, 300)
 const year = ref(new Date().getFullYear())
 const focus = ref(0)
 
@@ -164,22 +164,22 @@ function onKeydown(event: KeyboardEvent): void {
 
 <style scoped>
 .mp { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
-.mp-label { padding-left: var(--sp-4); font-size: var(--fs-sm); font-weight: 600; color: var(--text-2); }
-.mp-field { display: flex; align-items: center; gap: var(--sp-2); width: 100%; min-height: var(--h-control); padding: 0 var(--sp-4); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--elev-1); text-align: left; transition: box-shadow var(--dur); }
-.mp-field:hover:not(:disabled) { box-shadow: var(--elev-2); }
-.mp.is-open .mp-field { box-shadow: var(--inset); }
+.mp-label { padding-left: var(--sp-4); font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--text-2); }
+.mp-field { display: flex; align-items: center; gap: var(--sp-2); width: 100%; min-height: var(--h-control); padding: 0 var(--sp-4); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--elev-1), var(--ring-primary); text-align: left; transition: box-shadow var(--dur); }
+.mp-field:hover:not(:disabled) { box-shadow: var(--elev-2), var(--ring-primary); }
+.mp.is-open .mp-field { box-shadow: var(--inset), var(--ring-primary); }
 .mp-lead { flex: none; color: var(--text-2); }
 .mp-value { flex: 1; text-align: left; color: var(--text); }
 .mp-value.is-empty { color: var(--text-2); }
 .mp.is-disabled .mp-label { color: var(--text-3); }
-.mp.is-disabled .mp-field { opacity: 0.5; cursor: not-allowed; }
+.mp.is-disabled .mp-field { opacity: var(--op-disabled); cursor: not-allowed; }
 .mp-pop { position: fixed; z-index: var(--z-popover); overflow-y: auto; padding: var(--sp-4); border-radius: var(--r-card); outline: 0; background: var(--glass-bg-strong); }
 .mp-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--sp-3); }
 .mp-year { font-family: var(--font-display); }
 .mp-grid { display: flex; flex-direction: column; gap: var(--sp-2); }
 .mp-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); }
-.mp-month { min-height: max(var(--tap), var(--h-control-sm)); border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: 560; color: var(--text); transition: box-shadow var(--dur), background var(--dur); }
+.mp-month { min-height: max(var(--tap), var(--h-control-sm)); border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--text); transition: box-shadow var(--dur), background var(--dur); }
 .mp-month:hover:not(.is-off) { box-shadow: var(--elev-1); }
-.mp-month.is-selected { background: var(--filled-bg); color: var(--text-on-primary); box-shadow: var(--filled-shadow); }
+.mp-month.is-selected { background: var(--filled-bg); color: var(--text-on-primary); box-shadow: var(--filled-shadow), var(--ring-primary); }
 .mp-month.is-off { opacity: 0.35; cursor: not-allowed; }
 </style>

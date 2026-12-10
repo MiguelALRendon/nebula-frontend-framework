@@ -100,19 +100,19 @@ onBeforeUnmount(() => observer?.disconnect())
 
 <style scoped>
 .ta { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
-.ta-label { padding-left: var(--sp-4); font-size: var(--fs-sm); font-weight: 600; color: var(--text-2); }
-.ta-field { padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--surface); box-shadow: var(--inset); }
+.ta-label { padding-left: var(--sp-4); font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--text-2); }
+.ta-field { padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--surface); box-shadow: var(--inset), var(--ring-primary); }
 .ta-field:has(.ta-input:focus-visible) { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
 .ta-input { display: block; width: 100%; resize: none; border: 0; outline: 0; background: transparent; font-family: inherit; font-size: var(--fs-md); line-height: var(--lh-ui); color: var(--text); }
 .ta-input:disabled { cursor: not-allowed; }
 .ta-foot { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-3); padding: 0 var(--sp-4); font-size: var(--fs-xs); color: var(--text-2); }
 .ta-msg, .ta-hint { display: flex; align-items: center; gap: var(--sp-2); }
-.ta-msg { color: var(--error-fg); font-weight: 560; }
+.ta-msg { color: var(--error-fg); font-weight: var(--fw-medium); }
 .ta-msg .n-icon { color: var(--error-ic); }
 .ta-count { margin-left: auto; white-space: nowrap; }
-.ta-count.is-warning { color: var(--warning-fg); font-weight: 560; }
-.ta-count.is-error { color: var(--error-fg); font-weight: 560; }
-.ta-limit { display: flex; align-items: center; gap: var(--sp-2); padding: 0 var(--sp-4); font-size: var(--fs-xs); font-weight: 560; }
+.ta-count.is-warning { color: var(--warning-fg); font-weight: var(--fw-medium); }
+.ta-count.is-error { color: var(--error-fg); font-weight: var(--fw-medium); }
+.ta-limit { display: flex; align-items: center; gap: var(--sp-2); padding: 0 var(--sp-4); font-size: var(--fs-xs); font-weight: var(--fw-medium); }
 .ta-limit:empty { display: none; }
 .ta-limit.is-warning { color: var(--warning-fg); }
 .ta-limit.is-warning .n-icon { color: var(--warning-ic); }
@@ -120,5 +120,5 @@ onBeforeUnmount(() => observer?.disconnect())
 .ta-limit.is-error .n-icon { color: var(--error-ic); }
 .ta.is-error .ta-field { box-shadow: var(--inset), var(--ring-error); }
 .ta.is-disabled .ta-label { color: var(--text-3); }
-.ta.is-disabled .ta-field { opacity: 0.5; cursor: not-allowed; }
+.ta.is-disabled .ta-field { opacity: var(--op-disabled); cursor: not-allowed; }
 </style>

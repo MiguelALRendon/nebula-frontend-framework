@@ -64,16 +64,16 @@ const editor = useNumericEditor(
 
 <style scoped>
 .pi { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
-.pi-label { padding-left: var(--sp-4); font-size: var(--fs-sm); font-weight: 600; color: var(--text-2); }
-.pi-field { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--h-control); padding: 0 var(--sp-4); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--inset); }
+.pi-label { padding-left: var(--sp-4); font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--text-2); }
+.pi-field { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--h-control); padding: 0 var(--sp-4); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--inset), var(--ring-primary); }
 .pi-field:has(.pi-input:focus-visible) { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
-.pi-input { flex: 1; min-width: 0; height: var(--h-control); border: 0; outline: 0; background: transparent; font-size: var(--fs-md); color: var(--text); }
+.pi-input { flex: 1; min-width: 0; height: calc(var(--h-control) - var(--sp-1)); border: 0; outline: 0; background: transparent; font-size: var(--fs-md); color: var(--text); }
 .pi-input:disabled { cursor: not-allowed; }
-.pi-suffix { flex: none; font-size: var(--fs-md); font-weight: 600; color: var(--text-2); }
+.pi-suffix { flex: none; font-size: var(--fs-md); font-weight: var(--fw-strong); color: var(--text-2); }
 .pi.is-error .pi-field { box-shadow: var(--inset), var(--ring-error); }
 .pi.is-disabled .pi-label, .pi.is-disabled .pi-suffix { color: var(--text-3); }
-.pi.is-disabled .pi-field { opacity: 0.5; cursor: not-allowed; }
+.pi.is-disabled .pi-field { opacity: var(--op-disabled); cursor: not-allowed; }
 .pi-msg, .pi-hint { display: flex; align-items: center; gap: var(--sp-2); padding-left: var(--sp-4); font-size: var(--fs-xs); color: var(--text-2); }
-.pi-msg { color: var(--error-fg); font-weight: 560; }
+.pi-msg { color: var(--error-fg); font-weight: var(--fw-medium); }
 .pi-msg .n-icon { color: var(--error-ic); }
 </style>

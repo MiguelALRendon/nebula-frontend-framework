@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { matchesText } from '../utils/textFilter'
 import { computed, ref, useId, watch } from 'vue'
 import NModal from './NModal.vue'
 import NButton from './NButton.vue'
@@ -8,7 +9,6 @@ import NAvatar from './NAvatar.vue'
 import type { IconName } from '../icons/index'
 import { useI18n } from '../utils/i18n'
 
-/* Selección de objetos (§10.7): el campo abre una ventana flotante con una lista buscable. */
 export interface PickItem { id: string; title: string; sub?: string; avatar?: { name: string; hue?: number }; meta?: string }
 const props = defineProps<{ modelValue: string[]; items: PickItem[]; label?: string; title: string; icon?: IconName; placeholder?: string; multiple?: boolean; required?: boolean; error?: string }>()
 const emit = defineEmits<{ 'update:modelValue': [v: string[]] }>()
@@ -18,7 +18,7 @@ const open = ref(false)
 const q = ref('')
 const draft = ref<string[]>([])
 watch(open, (o) => { if (o) { draft.value = [...props.modelValue]; q.value = '' } })
-const shown = computed(() => props.items.filter((i) => (i.title + (i.sub ?? '') + i.id).toLowerCase().includes(q.value.toLowerCase())))
+const shown = computed(() => props.items.filter((i) => [i.title, i.sub ?? '', i.id].some((text) => matchesText(text, q.value))))
 const chosen = computed(() => props.items.filter((i) => props.modelValue.includes(i.id)))
 const tog = (i: string) => { if (props.multiple) draft.value = draft.value.includes(i) ? draft.value.filter((x) => x !== i) : [...draft.value, i]; else draft.value = [i] }
 function apply() { emit('update:modelValue', draft.value); open.value = false }
@@ -58,18 +58,18 @@ const remove = (i: string) => emit('update:modelValue', props.modelValue.filter(
 
 <style scoped>
 .field { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
-.label { font-size: var(--fs-sm); font-weight: 600; color: var(--text-2); padding-left: var(--sp-4); } .req { color: var(--error-ic); }
+.label { font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--text-2); padding-left: var(--sp-4); } .req { color: var(--error-ic); }
 .control { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--h-control); padding: 4px 4px 4px var(--sp-4); border-radius: var(--r-md); background: var(--surface); box-shadow: var(--elev-1); transition: box-shadow var(--dur); }
-.sunk .control { box-shadow: var(--inset); } .err .control { box-shadow: var(--inset), 0 0 0 2px var(--error-em); animation: shake 320ms var(--ease-out); }
+.sunk .control { box-shadow: var(--inset); } .err .control { box-shadow: var(--inset), var(--halo-error); animation: shake 320ms var(--ease-out); }
 .chips { flex: 1; display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; padding: 4px 0; } .ph { color: var(--text-3); }
-.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px 3px 4px; border-radius: var(--r-pill); background: var(--primary-tint); font-size: var(--fs-sm); font-weight: 560; animation: pop 360ms var(--ease-spring); } .chip:not(:has(.avatar)) { padding-left: 12px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px 3px 4px; border-radius: var(--r-pill); background: var(--primary-tint); font-size: var(--fs-sm); font-weight: var(--fw-medium); animation: pop var(--dur-spring) var(--ease-spring); } .chip:not(:has(.avatar)) { padding-left: 12px; }
 .chip button { flex: none; width: var(--tap); height: var(--tap); border-radius: 50%; display: grid; place-items: center; color: var(--text-2); } .chip button:hover { background: var(--glass-hover); color: var(--error-ic); }
-.msg { display: flex; align-items: center; gap: 6px; padding-left: var(--sp-4); font-size: var(--fs-xs); color: var(--error-fg); font-weight: 560; margin-top: -2px; } .msg:empty { display: none; } .msg .n-icon { color: var(--error-ic); }
+.msg { display: flex; align-items: center; gap: 6px; padding-left: var(--sp-4); font-size: var(--fs-xs); color: var(--error-fg); font-weight: var(--fw-medium); margin-top: -2px; } .msg:empty { display: none; } .msg .n-icon { color: var(--error-ic); }
 .pk { display: flex; flex-direction: column; gap: var(--sp-4); }
-.search { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 var(--sp-4); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--inset); color: var(--text-3); } .search:focus-within { box-shadow: var(--inset), 0 0 0 2px var(--focus); }
+.search { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 var(--sp-4); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--inset); color: var(--text-3); } .search:focus-within { box-shadow: var(--inset), var(--halo-focus); }
 .search input { flex: 1; border: 0; outline: 0; background: none; color: var(--text); }
 .list { max-height: 340px; overflow: auto; display: flex; flex-direction: column; gap: 2px; padding: 2px; }
-.list li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 20px; cursor: pointer; } .list li:hover { background: var(--glass-hover); }
+.list li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--r-md); cursor: pointer; } .list li:hover { background: var(--glass-hover); }
 .list li.on { background: var(--selected-bg); box-shadow: var(--selected-glow); } .grow { flex: 1; min-width: 0; display: flex; flex-direction: column; } small { color: var(--text-3); font-size: var(--fs-xs); } .meta { font-size: var(--fs-xs); color: var(--text-3); }
 .none { color: var(--text-2); justify-content: center; } .foot { font-size: var(--fs-xs); }
 </style>

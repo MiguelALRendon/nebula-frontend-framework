@@ -57,3 +57,10 @@ Generada por `npm run baseline -w @nebula/ui` el 2026-12-06. Umbral exigido al c
 | BarChart | `packages/ui/src/charts/BarChart.vue` | 33.33 % | 0.00 % | 0.00 % | 28.57 % | 0.00 % | pendiente |
 | DonutChart | `packages/ui/src/charts/DonutChart.vue` | 20.00 % | 0.00 % | 0.00 % | 8.33 % | 0.00 % | pendiente |
 | Sparkline | `packages/ui/src/charts/Sparkline.vue` | 0.00 % | 0.00 % | 0.00 % | 0.00 % | 0.00 % | pendiente |
+| NebulaCombobox | `packages/ui/src/components/NebulaCombobox.vue` | 100.00 % | 99.26 % | 100.00 % | 99.35 % | 86.80 % | pendiente |
+| NebulaMultiSelect | `packages/ui/src/components/NebulaMultiSelect.vue` | 100.00 % | 98.36 % | 100.00 % | 99.15 % | 88.17 % | pendiente |
+| NebulaTagInput | `packages/ui/src/components/NebulaTagInput.vue` | 100.00 % | 98.55 % | 100.00 % | 100.00 % | 92.26 % | pendiente |
+| NebulaCascader | `packages/ui/src/components/NebulaCascader.vue` | 100.00 % | 97.72 % | 100.00 % | 98.40 % | 88.71 % | pendiente |
+| NebulaRating | `packages/ui/src/components/NebulaRating.vue` | 100.00 % | 98.33 % | 100.00 % | 100.00 % | 96.49 % | pendiente |
+| NebulaOtpInput | `packages/ui/src/components/NebulaOtpInput.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 82.12 % | pendiente |
+| NebulaFileUpload | `packages/ui/src/components/NebulaFileUpload.vue` | 100.00 % | 98.46 % | 100.00 % | 100.00 % | 90.10 % | pendiente |

@@ -14,7 +14,7 @@
 .enter { animation: fade-in 320ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 45ms); }
 
 /* Transiciones de Vue: escalado desde el punto de interacción */
-.pop-enter-active { transition: opacity var(--dur) var(--ease-out), transform 360ms var(--ease-spring); }
+.pop-enter-active { transition: opacity var(--dur) var(--ease-out), transform var(--dur-spring) var(--ease-spring); }
 .pop-leave-active { transition: opacity var(--dur-fast) var(--ease-soft), transform var(--dur) var(--ease-soft); }
 .pop-enter-from, .pop-leave-to { opacity: 0; transform: scale(0.82); }
 .fade-enter-active, .fade-leave-active { transition: opacity var(--dur) var(--ease-soft); }

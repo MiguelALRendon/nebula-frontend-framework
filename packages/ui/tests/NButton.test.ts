@@ -158,3 +158,26 @@ describe('NButton variantes y estados', () => {
     expect(render({}, 'Guardar').element.hasAttribute('disabled')).toBe(false)
   })
 })
+
+describe('NButton textos e iconos del registro', () => {
+  it('el nombre del cargador sale del diccionario en español e inglés', async () => {
+    const { createI18n, NEBULA_I18N } = await import('../src/utils/i18n')
+    expect(render({ loading: true }, 'Enviar').findComponent(NLoader).props('label')).toBe('Cargando')
+    const english = mount(NButton, { props: { loading: true }, slots: { default: 'Send' }, global: { provide: { [NEBULA_I18N as symbol]: createI18n({ locale: 'en' }) } } })
+    expect(english.findComponent(NLoader).props('label')).toBe('Loading')
+    expect(english.find('svg.loader').attributes('aria-label')).toBe('Loading')
+  })
+
+  it('sustituir un icono con registerIcons cambia el dibujado y se restaura', async () => {
+    const { icons, registerIcons } = await import('../src/icons')
+    const { defineComponent, h } = await import('vue')
+    const original = icons.plus
+    registerIcons({ plus: defineComponent({ render: () => h('i', { class: 'icono-propio' }) }) })
+    try {
+      expect(render({ icon: 'plus', label: 'Agregar' }).find('.icono-propio').exists()).toBe(true)
+    } finally {
+      registerIcons({ plus: original })
+    }
+    expect(render({ icon: 'plus', label: 'Agregar' }).find('.icono-propio').exists()).toBe(false)
+  })
+})

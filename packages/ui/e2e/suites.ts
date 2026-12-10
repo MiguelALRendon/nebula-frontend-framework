@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { auditFailures, auditStory } from './a11y'
+import { expectControlRings } from './a11y-checks'
 import { applyCombo, collectErrors, densityCombos, dialogFor, MIN_TOUCH_PX, MOBILE_WIDTH, openVariant, sandboxUrl, sizesOf } from './helpers'
 import { buildMatrix } from './matrix'
 
@@ -119,4 +120,32 @@ export function mobileOpenSuite(spec: OpenSpec): void {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
     expect(overflow).toBeLessThanOrEqual(0)
   })
+}
+
+export interface RingCase {
+  variant: string
+  open?: string
+  keys?: string[]
+  targets: { selector: string; count: number }[]
+}
+
+export function ringSuite(storyId: string, cases: RingCase[]): void {
+  for (const combo of buildMatrix().filter((item) => item.density === 'comfortable' && item.motion === 'normal')) {
+    for (const ringCase of cases) {
+      test(`@a11y ${storyId}-${ringCase.variant}${ringCase.open ? " abierto" : ""} contorno de controles y estados de al menos 3:1 ${combo.id}`, async ({ page }) => {
+        const root = await openVariant(page, storyId, `${storyId}-${ringCase.variant}`)
+        await applyCombo(page, combo)
+        if (ringCase.open) {
+          await root.locator(ringCase.open).first().click()
+          for (const key of ringCase.keys ?? []) await page.keyboard.press(key)
+        }
+        await page.evaluate(() => Promise.allSettled(document.getAnimations().filter((animation) => animation instanceof CSSTransition).map((animation) => animation.finished)))
+        const scope = ringCase.open ? page.locator('body') : root
+        for (const target of ringCase.targets) {
+          const measures = await expectControlRings(scope.locator(target.selector), target.count, `${storyId}-${ringCase.variant} ${target.selector} ${combo.theme}`)
+          test.info().annotations.push({ type: 'contorno', description: `${target.selector}|${combo.theme}|${Math.min(...measures.map((measure) => measure.outer)).toFixed(2)}` })
+        }
+      })
+    }
+  }
 }

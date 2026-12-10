@@ -158,7 +158,7 @@ function onKeydown(event: KeyboardEvent, thumb: Thumb): void {
 <style scoped>
 .sl { user-select: none; --sl-thumb: max(var(--tap), calc(var(--h-control) * 0.55)); display: flex; flex-direction: column; gap: var(--sp-2); color: var(--text); }
 .sl-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); }
-.sl-label { font-size: var(--fs-md); font-weight: 560; }
+.sl-label { font-size: var(--fs-md); font-weight: var(--fw-medium); }
 .sl-value { font-size: var(--fs-md); color: var(--text); }
 .sl-track { position: relative; height: var(--sl-thumb); padding: 0 calc(var(--sl-thumb) / 2); touch-action: none; cursor: pointer; }
 .sl.has-labels .sl-track { margin-bottom: var(--sp-7); }
@@ -171,10 +171,10 @@ function onKeydown(event: KeyboardEvent, thumb: Thumb): void {
 .sl-thumb { position: absolute; top: 50%; width: var(--sl-thumb); height: var(--sl-thumb); transform: translate(-50%, -50%); border-radius: var(--r-pill); color: var(--link); background: var(--surface); box-shadow: var(--elev-2), var(--ring-control); cursor: grab; transition: box-shadow var(--dur); }
 .sl-thumb.is-top { z-index: 1; }
 .sl-thumb:hover { box-shadow: var(--elev-2-hover), var(--ring-control); }
-.sl-thumb:focus-visible { box-shadow: 0 0 0 calc(var(--focus-off) + var(--focus-w)) var(--surface), var(--ring-control); outline-color: var(--link-strong); }
+.sl-thumb:focus-visible { box-shadow: 0 0 0 calc(var(--focus-off) + var(--focus-w) + var(--sp-1)) var(--surface), var(--ring-control); outline-color: var(--link-strong); }
 .sl-thumb:active { cursor: grabbing; box-shadow: var(--inset), var(--ring-control); }
 .sl.is-disabled .sl-label, .sl.is-disabled .sl-value, .sl.is-disabled .sl-mark-label { color: var(--text-3); }
-.sl.is-disabled .sl-rail, .sl.is-disabled .sl-thumb, .sl.is-disabled .sl-tick { opacity: 0.5; }
+.sl.is-disabled .sl-rail, .sl.is-disabled .sl-thumb, .sl.is-disabled .sl-tick { opacity: var(--op-disabled); }
 .sl.is-disabled .sl-track, .sl.is-disabled .sl-mark, .sl.is-disabled .sl-thumb { cursor: not-allowed; }
 .sl.is-disabled .sl-thumb { box-shadow: var(--elev-1), var(--ring-control); }
 </style>

@@ -2,7 +2,6 @@ import type { Directive } from 'vue'
 import { openMenu, type MenuItem } from '../stores/menu'
 
 export type CtxSpec = { title?: string; items: MenuItem[] } | MenuItem[]
-/** v-ctx="() => items | { title, items }" — abre el menú de vidrio con clic derecho (o tecla de menú). El elemento más interno gana. */
 export const vCtx: Directive<HTMLElement, () => CtxSpec> = {
   mounted(el, b) {
     ;(el as any)._ctx = b.value

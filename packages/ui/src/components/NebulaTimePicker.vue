@@ -4,7 +4,7 @@ import NIcon from './NIcon.vue'
 import TimeColumns from './internal/TimeColumns.vue'
 import { isTimeDisabled, normalizeTime, pad2, snapTimeToStep, splitTime } from '../utils/calendar'
 import { useI18n } from '../utils/i18n'
-import { usePickerLayer } from '../utils/pickerLayer'
+import { usePopoverLayer } from '../utils/popoverLayer'
 import { formatDate } from '../utils/region'
 
 const props = withDefaults(defineProps<{
@@ -29,7 +29,7 @@ const draft = ref<string | null>(null)
 const hour = ref<number | null>(null)
 const minute = ref<number | null>(null)
 const fieldBox = ref<HTMLElement | null>(null)
-const layer = usePickerLayer(input, pop, 240, fieldBox)
+const layer = usePopoverLayer(input, pop, 240, { field: fieldBox })
 
 const shown = computed(() => {
   const parts = splitTime(props.modelValue)
@@ -157,19 +157,19 @@ function onHour(value: number): void {
 
 <style scoped>
 .tp { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
-.tp-label { padding-left: var(--sp-4); font-size: var(--fs-sm); font-weight: 600; color: var(--text-2); }
-.tp-field { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--h-control); padding: 0 var(--sp-2) 0 var(--sp-4); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--inset); }
+.tp-label { padding-left: var(--sp-4); font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--text-2); }
+.tp-field { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--h-control); padding: 0 var(--sp-2) 0 var(--sp-4); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--inset), var(--ring-primary); }
 .tp-field:has(.tp-input:focus-visible) { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
-.tp-input { flex: 1; min-width: 0; height: var(--h-control); border: 0; outline: 0; background: transparent; font-size: var(--fs-md); color: var(--text); font-variant-numeric: tabular-nums; }
+.tp-input { flex: 1; min-width: 0; height: calc(var(--h-control) - var(--sp-1)); border: 0; outline: 0; background: transparent; font-size: var(--fs-md); color: var(--text); font-variant-numeric: tabular-nums; }
 .tp-input::placeholder { color: var(--text-2); }
 .tp-input:disabled { cursor: not-allowed; }
-.tp-open { flex: none; display: inline-grid; place-items: center; min-width: var(--tap); min-height: var(--tap); width: calc(var(--h-control) - var(--sp-2)); height: calc(var(--h-control) - var(--sp-2)); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--elev-2); color: var(--text); transition: box-shadow var(--dur); }
-.tp-open:hover:not(:disabled) { box-shadow: var(--elev-2-hover); }
-.tp-open:disabled { opacity: 0.5; cursor: not-allowed; }
-.tp-msg { display: flex; align-items: center; gap: var(--sp-2); padding-left: var(--sp-4); font-size: var(--fs-xs); font-weight: 560; color: var(--error-fg); }
+.tp-open { flex: none; display: inline-grid; place-items: center; min-width: var(--tap); min-height: var(--tap); width: calc(var(--h-control) - var(--sp-2)); height: calc(var(--h-control) - var(--sp-2)); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--elev-2), var(--ring-primary); color: var(--text); transition: box-shadow var(--dur); }
+.tp-open:hover:not(:disabled) { box-shadow: var(--elev-2-hover), var(--ring-primary); }
+.tp-open:disabled { opacity: var(--op-disabled); cursor: not-allowed; }
+.tp-msg { display: flex; align-items: center; gap: var(--sp-2); padding-left: var(--sp-4); font-size: var(--fs-xs); font-weight: var(--fw-medium); color: var(--error-fg); }
 .tp-msg .n-icon { color: var(--error-ic); }
 .tp.is-error .tp-field { box-shadow: var(--inset), var(--ring-error); }
 .tp.is-disabled .tp-label { color: var(--text-3); }
-.tp.is-disabled .tp-field { opacity: 0.5; cursor: not-allowed; }
+.tp.is-disabled .tp-field { opacity: var(--op-disabled); cursor: not-allowed; }
 .tp-pop { position: fixed; z-index: var(--z-popover); overflow-y: auto; padding: var(--sp-4); border-radius: var(--r-card); outline: 0; background: var(--glass-bg-strong); }
 </style>

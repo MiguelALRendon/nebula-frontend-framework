@@ -102,8 +102,8 @@ function choose(list: 'hour' | 'minute', value: number): void {
 <style scoped>
 .tc { display: flex; gap: var(--sp-3); }
 .tc-list { display: flex; flex-direction: column; gap: var(--sp-1); max-height: calc(var(--h-row) * 5); overflow-y: auto; padding: var(--sp-1); }
-.tc-opt { min-width: calc(var(--h-control) + var(--sp-2)); min-height: max(var(--tap), var(--h-control-sm)); border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: 560; color: var(--text); font-variant-numeric: tabular-nums; transition: box-shadow var(--dur), background var(--dur); }
+.tc-opt { min-width: calc(var(--h-control) + var(--sp-2)); min-height: max(var(--tap), var(--h-control-sm)); border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--text); font-variant-numeric: tabular-nums; transition: box-shadow var(--dur), background var(--dur); }
 .tc-opt:hover:not([aria-disabled='true']) { box-shadow: var(--elev-1); }
-.tc-opt[aria-selected='true'] { background: var(--filled-bg); color: var(--text-on-primary); box-shadow: var(--filled-shadow); }
+.tc-opt[aria-selected='true'] { background: var(--filled-bg); color: var(--text-on-primary); box-shadow: var(--filled-shadow), var(--ring-primary); }
 .tc-opt[aria-disabled='true'] { opacity: 0.35; cursor: not-allowed; }
 </style>

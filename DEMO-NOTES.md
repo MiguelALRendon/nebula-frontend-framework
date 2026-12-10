@@ -137,7 +137,7 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 
 ## Decisiones a revisar (HITO-003, increment 3)
 
-- Para cumplir contraste, el piloto NButton usa tokens nuevos (`--filled-danger-bg`, `--text-on-danger`, `--link-strong`, `--danger-text`, `--ring-primary`, `--ring-error`). En oscuro, el botón de peligro relleno cambia el texto a `--text-on-primary` y su degradado va de `--error-ic` a `--error-em`. `DESIGN.md` no fija esos colores: requiere revisión de Gestión de proyecto.
+- Para cumplir contraste, el piloto NButton usa tokens nuevos (`--filled-danger-bg`, `--text-on-danger`, `--link-strong`, `--danger-text`, `--ring-primary`, `--ring-error`). En oscuro, el botón de peligro relleno cambia el texto a `--text-on-primary` y su degradado va de `--error-fg` a `--error-ic` (antes de `--error-ic` a `--error-em`, que quedaba en 4.47:1 en Firefox). `DESIGN.md` no fija esos colores: requiere revisión de Gestión de proyecto.
 - Las referencias locales de capturas quedaron desactualizadas por ese cambio de color; se regeneran con `test:visual -- --update-snapshots`.
 - WebKit sin verificar en accesibilidad por falta de librerías del sistema.
 
@@ -155,7 +155,7 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 - El chrome de campo (etiqueta, contenedor hundido, anillo de foco, mensaje) se repite en 11 componentes; falta extraer `FieldShell` y un `PickerField` para los cuatro selectores.
 - `clamp` existe en `slider.ts` y en `useNumericField.ts`; conviene unificar `slider.ts` y un módulo numérico común.
 - `calendar.ts` mezcla fechas, meses, horas y rangos; conviene partirlo.
-- `NDatePicker`, `NSelect` y `GlassMenu` siguen con su propia capa; falta migrarlos a `usePickerLayer` (HITO-013 la integra al servicio de capas).
+- `NDatePicker`, `NSelect` y `GlassMenu` siguen con su propia capa; falta migrarlos a `usePopoverLayer` (HITO-013 la integra al servicio de capas).
 - `NebulaMaskedInput` no admite registrar máscaras nuevas (`registerMask` extensible).
 - El símbolo `%` de `NebulaPercentInput` no varía por región.
 - `NebulaNumberInput` no responde a `PageUp` ni `PageDown`.
@@ -164,3 +164,37 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 - La demo no usa ningún componente nuevo de HITO-004.
 
 - Pendiente ajeno a HITO-004: en la demo, el nombre accesible de un porcentaje se anuncia sin redondear.
+
+## Deuda resuelta: contorno de controles (CL-04, 2026-12-07)
+
+- Los 12 componentes de HITO-004 con CL-04 «no cumple» y NebulaCombobox definían el límite del campo y de sus botones solo con sombra neumórfica: a lo sumo 1.58:1 en claro y 1.15:1 en oscuro contra el fondo (cálculo con los valores de `--sh`, `--sh-def` y `--hl` a opacidad plena).
+- Solución sin bordes estructurales: `--ring-primary` (sombra inset de 1.5 px, permitida por DESIGN.md §10.4 y §6.2) pasa a usar `--link` en claro (antes `--primary-lo`, 2.28:1) y se suma a la sombra de campos, disparadores, botones internos, `NCheckbox`, días y horas elegidos del calendario, meses elegidos y opciones activas. Medido en Chromium: 4.25 a 4.40:1 en claro y 6.67 a 7.36:1 en oscuro contra la superficie exterior (`expectControlRings` en los specs de accesibilidad).
+- `NCheckbox` cambia la marca de `--s-700` (2.44:1 en oscuro) a `--link-strong`, y su radio de 9 px a `calc(var(--r-sm) * 0.65)`.
+- El cambio de `--ring-primary` también afecta a `NButton` con `variant="bordered"` (sube de 2.28:1 a 4.25:1 en claro); el filled principal suma el mismo contorno. Su registro quedó evaluado el 2026-12-07.
+- Firefox: el anillo de foco de `NebulaRadio` usa `--link-strong` y el halo de la perilla de `NebulaSlider` y `NebulaRangeSlider` crece `--sp-1`; en oscuro el degradado del botón de peligro relleno pasa a `--error-fg` → `--error-ic` (texto 6.27:1 como mínimo). La suite `@a11y` completa pasa en Chromium y Firefox.
+
+## Pendientes de la regresión en Firefox (2026-12-07)
+
+- WebKit sigue sin verificarse: faltan librerías del sistema (`sudo npx playwright install-deps webkit`, a cargo de la persona).
+- Las referencias visuales son locales (Chromium y Firefox); las de CI siguen pendientes.
+
+## Ambigüedades de HITO-005
+
+- US-008 (AC-008.2) no define si dos etiquetas que solo difieren en mayúsculas o acentos son duplicadas. `NebulaTagInput` las trata como distintas («Uno» y «uno» se aceptan las dos) hasta que se decida; `maxLength` cuenta grafemas (`Intl.Segmenter`).
+
+## Auditorías smoker y SOLID de HITO-005 (2026-12-08)
+
+- Resuelto: `NebulaCascader` recalcula su superficie al abrir o cerrar un nivel; Escape cierra desde cualquier punto del diálogo; con todos los nodos de un nivel deshabilitados el foco queda en el diálogo.
+- Resuelto: `NebulaCombobox` y `NebulaMultiSelect` aplican `maxHeight` con `placeBeside` (lado con más espacio, sin tapar el campo) y desplazamiento interno de la lista.
+- Resuelto: `usePickerLayer` pasa a `usePopoverLayer` (`popoverLayer.ts`, `field` en `LayerOptions`, `deferCheck` compartido); `useListbox` reúne teclas, apertura y clic del campo, y lo usan también `NSelect` y la búsqueda de `NObjectPicker` (`matchesText`); `TagChip` usa clases estables; hoja compartida `field-listbox.css`.
+- Resuelto: tokens `--fw-soft`, `--fw-medium`, `--fw-strong`, `--fw-bold`, `--fw-heavy`, `--op-disabled`, `--press-scale`, `--dur-spring` y halos `--halo-focus`, `--halo-error`, `--halo-error-strong` y `--halo-success`; sin literales de peso, opacidad deshabilitada, 360 ms ni `scale(0.94)` en `packages/ui/src` ni en `packages/tokens/css`. Sin comentarios en `packages/ui/src` (queda la directiva `/// <reference types="vite/client" />` de `env.d.ts`, que no es comentario sino instrucción del compilador).
+- Al tocar componentes heredados por estos cambios, quedaron con pruebas propias: gráficas, `GlassMenu` (que además ya retira su escucha de clic fuera al desmontarse), `NModal`, `TooltipHost`, `vTooltip`, `vCtx`, `lastPointer`, `theme`, `useMedia`, `NAvatarStack`, `NBadge`, `NCard`, `NField`, `NLoader`, `NSegmented`, `NSwitch` y `NSelect`.
+- `applyCombo` de los specs espera a que terminen las transiciones del cambio de tema: en Firefox se medían colores a medio camino.
+
+## Segunda ronda de auditorías de HITO-005 (2026-12-09)
+
+- Resuelto en `NebulaOtpInput`: Tab sale del grupo (el foco solo se reubica con clic), el autorrelleno sustituye el código, `complete` vuelve a emitirse tras quedar incompleto y pegar conserva el resto.
+- Resuelto: el foco entra en `GlassMenu`; `NSelect` sin opciones no falla y Tab no deja el foco en el documento; `NebulaCascader` vuelve con ← desde un nivel deshabilitado; `NebulaRating` apaga las estrellas al limpiar.
+- Resuelto en `NebulaFileUpload`: textos largos sin espacios se parten, el foco pasa a la fila vecina al quitar o cancelar y los valores no numéricos se muestran como cero. Sus reglas viven en `utils/fileRules.ts` y el tamaño en `formatSize` (`utils/region.ts`).
+- `NProgress` pasa a relleno sólido con contorno `--ring-primary` (tonos `-ic`), y `NebulaFileUpload` lo reutiliza. Afecta a las barras de la demo.
+- Las listas flotantes garantizan alto para una opción. Con menos de 68 px libres pasan a modo ajustado (sin separación y relleno vertical `--sp-1`, 60 px): a 1280x200 `NebulaMultiSelect` con etiquetas (campo de 51.5 a 139.5 px, 60.5 px libres debajo) ya no tapa el campo. Limitación geométrica: si ningún lado tiene 60 px (campo más una opción de 52 px no caben en la ventana), la lista cubre la parte del campo que falte.

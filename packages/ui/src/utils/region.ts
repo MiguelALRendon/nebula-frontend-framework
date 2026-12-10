@@ -93,6 +93,19 @@ export function formatNumber(value: number, options?: Intl.NumberFormatOptions, 
   return new Intl.NumberFormat(useRegion(context.region).locale, options).format(value)
 }
 
+const SIZE_UNITS = ['byte', 'kilobyte', 'megabyte', 'gigabyte'] as const
+const SIZE_STEP = 1024
+
+export function formatSize(bytes: number, context: FormatContext = {}): string {
+  let value = Number.isFinite(bytes) ? Math.max(0, bytes) : 0
+  let unit = 0
+  while (value >= SIZE_STEP && unit < SIZE_UNITS.length - 1) {
+    value /= SIZE_STEP
+    unit += 1
+  }
+  return formatNumber(value, { style: 'unit', unit: SIZE_UNITS[unit], maximumFractionDigits: 1 }, context)
+}
+
 export function formatMoney(value: number, options?: Intl.NumberFormatOptions, context: FormatContext = {}): string {
   const { locale, currency } = useRegion(context.region)
   return new Intl.NumberFormat(locale, { ...options, style: 'currency', currency }).format(value)

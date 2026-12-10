@@ -5,7 +5,6 @@ import NButton from './NButton.vue'
 import { useI18n } from '../utils/i18n'
 import { formatDate, useRegion } from '../utils/region'
 
-/* Campo de fecha con calendario propio (vidrio nivel 3). Valor ISO `YYYY-MM-DD`. */
 const props = defineProps<{ modelValue?: string; label?: string; required?: boolean; error?: string; success?: string; hint?: string; disabled?: boolean; placeholder?: string; min?: string; today?: string; region?: string }>()
 const emit = defineEmits<{ 'update:modelValue': [v: string]; blur: [] }>()
 
@@ -109,20 +108,20 @@ onBeforeUnmount(unlisten)
 
 <style scoped>
 .field { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
-.label { font-size: var(--fs-sm); font-weight: 600; color: var(--text-2); padding-left: var(--sp-4); } .req { color: var(--error-ic); }
+.label { font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--text-2); padding-left: var(--sp-4); } .req { color: var(--error-ic); }
 .control { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--h-control); padding: 0 var(--sp-4); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--elev-1); text-align: left; width: 100%; transition: box-shadow 150ms var(--ease-out); }
-.control:hover:not(:disabled) { box-shadow: var(--elev-2); } .sunk .control { box-shadow: var(--inset); } .control[aria-expanded='true'] { box-shadow: var(--inset), 0 0 0 2px var(--focus); }
-.err .control { box-shadow: var(--inset), 0 0 0 2px var(--error-em); animation: shake 320ms var(--ease-out); } .ok .control { box-shadow: var(--inset), 0 0 0 2px var(--success-em); }
+.control:hover:not(:disabled) { box-shadow: var(--elev-2); } .sunk .control { box-shadow: var(--inset); } .control[aria-expanded='true'] { box-shadow: var(--inset), var(--halo-focus); }
+.err .control { box-shadow: var(--inset), var(--halo-error); animation: shake 320ms var(--ease-out); } .ok .control { box-shadow: var(--inset), var(--halo-success); }
 .val { flex: 1; } .ph { color: var(--text-3); } .lead { color: var(--text-3); } .se { color: var(--error-ic); } .ss { color: var(--success-ic); }
 .msg { display: flex; align-items: center; gap: 6px; padding-left: var(--sp-4); font-size: var(--fs-xs); color: var(--text-3); margin-top: -2px; } .msg:empty { display: none; }
-.msg.e { color: var(--error-fg); font-weight: 560; } .msg.e .n-icon { color: var(--error-ic); } .msg.s { color: var(--success-fg); font-weight: 560; } .msg.s .n-icon { color: var(--success-ic); }
+.msg.e { color: var(--error-fg); font-weight: var(--fw-medium); } .msg.e .n-icon { color: var(--error-ic); } .msg.s { color: var(--success-fg); font-weight: var(--fw-medium); } .msg.s .n-icon { color: var(--success-ic); }
 .cal { position: fixed; z-index: 950; overflow-y: auto; padding: var(--sp-4); border-radius: var(--r-card); outline: 0; background: var(--glass-bg-strong); }
 header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--sp-3); } .ml { font-family: var(--font-display); } .ml::first-letter { text-transform: uppercase; }
 .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; justify-items: center; }
-.dow { font-size: var(--fs-xs); font-weight: 650; color: var(--text-3); padding: 6px 0; }
-.d { width: 100%; max-width: 38px; min-width: var(--tap); aspect-ratio: 1; border-radius: 50%; font-weight: 560; font-size: var(--fs-sm); transition: box-shadow var(--dur), transform 360ms var(--ease-spring), background var(--dur); }
+.dow { font-size: var(--fs-xs); font-weight: var(--fw-bold); color: var(--text-3); padding: 6px 0; }
+.d { width: 100%; max-width: 38px; min-width: var(--tap); aspect-ratio: 1; border-radius: 50%; font-weight: var(--fw-medium); font-size: var(--fs-sm); transition: box-shadow var(--dur), transform var(--dur-spring) var(--ease-spring), background var(--dur); }
 .d.foc, .d:hover { box-shadow: var(--elev-1); transform: translateY(-1px); } .d:active { box-shadow: var(--inset); transform: none; }
-.d.today { color: var(--link); box-shadow: inset 0 0 0 1.5px var(--primary-lo); } .d.sel { background: var(--filled-bg); color: var(--text-on-primary); box-shadow: var(--filled-shadow); }
+.d.today { color: var(--link); box-shadow: var(--ring-primary); } .d.sel { background: var(--filled-bg); color: var(--text-on-primary); box-shadow: var(--filled-shadow); }
 .d.foc { outline: 2.5px solid var(--focus); outline-offset: 1px; }
 .d.off { opacity: 0.35; cursor: not-allowed; }
 footer { display: flex; justify-content: space-between; margin-top: var(--sp-4); }

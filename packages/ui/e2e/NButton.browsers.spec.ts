@@ -32,3 +32,13 @@ for (const estado of ESTADOS) {
     })
   }
 }
+
+test('@browsers nbutton-reposo cabe en 360px sin desbordar', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 })
+  await page.goto('/__sandbox.html?storyId=nbutton&variantId=nbutton-reposo')
+  await expect(page.getByTestId('story-root')).toBeVisible()
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+  expect(overflow).toBeLessThanOrEqual(0)
+  const boxes = await page.locator('.btn').evaluateAll((elements) => elements.map((element) => element.getBoundingClientRect().right))
+  for (const right of boxes) expect(right).toBeLessThanOrEqual(361)
+})

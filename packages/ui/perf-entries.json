@@ -15,5 +15,12 @@
   "NebulaTimePicker": "src/components/NebulaTimePicker.vue",
   "NebulaDateTimePicker": "src/components/NebulaDateTimePicker.vue",
   "NebulaDateRangePicker": "src/components/NebulaDateRangePicker.vue",
-  "NebulaMonthPicker": "src/components/NebulaMonthPicker.vue"
+  "NebulaMonthPicker": "src/components/NebulaMonthPicker.vue",
+  "NebulaCombobox": "src/components/NebulaCombobox.vue",
+  "NebulaMultiSelect": "src/components/NebulaMultiSelect.vue",
+  "NebulaTagInput": "src/components/NebulaTagInput.vue",
+  "NebulaCascader": "src/components/NebulaCascader.vue",
+  "NebulaRating": "src/components/NebulaRating.vue",
+  "NebulaOtpInput": "src/components/NebulaOtpInput.vue",
+  "NebulaFileUpload": "src/components/NebulaFileUpload.vue"
 }

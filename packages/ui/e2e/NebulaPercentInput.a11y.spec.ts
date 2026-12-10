@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { ringSuite } from './suites'
 import { axeSuite } from './suites'
 import { expectContrast, expectFieldRing, expectNoTransitions } from './a11y-checks'
 import { applyCombo, buildMatrix, openVariant } from './helpers'
@@ -77,3 +78,4 @@ for (const combo of buildMatrix().filter((item) => item.motion === 'reduce')) {
     await expectNoTransitions(root.locator('.pi-field, .pi-input'))
   })
 }
+ringSuite('nebulapercentinput', [{ variant: 'reposo', targets: [{ selector: '.pi-field', count: 1 }] }])

@@ -61,15 +61,15 @@ const editor = useNumericEditor(
 
 <style scoped>
 .ci { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
-.ci-label { padding-left: var(--sp-4); font-size: var(--fs-sm); font-weight: 600; color: var(--text-2); }
-.ci-field { display: flex; align-items: center; min-height: var(--h-control); padding: 0 var(--sp-4); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--inset); }
+.ci-label { padding-left: var(--sp-4); font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--text-2); }
+.ci-field { display: flex; align-items: center; min-height: var(--h-control); padding: 0 var(--sp-4); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--inset), var(--ring-primary); }
 .ci-field:has(.ci-input:focus-visible) { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
-.ci-input { flex: 1; min-width: 0; height: var(--h-control); border: 0; outline: 0; background: transparent; font-size: var(--fs-md); color: var(--text); }
+.ci-input { flex: 1; min-width: 0; height: calc(var(--h-control) - var(--sp-1)); border: 0; outline: 0; background: transparent; font-size: var(--fs-md); color: var(--text); }
 .ci-input:disabled { cursor: not-allowed; }
 .ci.is-error .ci-field { box-shadow: var(--inset), var(--ring-error); }
 .ci.is-disabled .ci-label { color: var(--text-3); }
-.ci.is-disabled .ci-field { opacity: 0.5; cursor: not-allowed; }
+.ci.is-disabled .ci-field { opacity: var(--op-disabled); cursor: not-allowed; }
 .ci-msg, .ci-hint { display: flex; align-items: center; gap: var(--sp-2); padding-left: var(--sp-4); font-size: var(--fs-xs); color: var(--text-2); }
-.ci-msg { color: var(--error-fg); font-weight: 560; }
+.ci-msg { color: var(--error-fg); font-weight: var(--fw-medium); }
 .ci-msg .n-icon { color: var(--error-ic); }
 </style>

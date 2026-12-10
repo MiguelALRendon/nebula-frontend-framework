@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { axeSuite } from './suites'
-import { expectContrast, expectFillContrast, expectRing, expectFocusRing, expectNoTransitions } from './a11y-checks'
+import { expectContrast, expectFillContrast, expectControlRings, expectFocusRing, expectNoTransitions } from './a11y-checks'
 import { applyCombo, buildMatrix, openVariant } from './helpers'
 
 const ID = 'nebulaslider'
@@ -91,8 +91,8 @@ for (const combo of buildMatrix()) {
   test(`@a11y ${ID} el contorno de los controles se distingue del fondo con 3:1 ${combo.id}`, async ({ page }) => {
     const root = await openVariant(page, ID, `${ID}-reposo`)
     await applyCombo(page, combo)
-    await expectRing(root.locator('.sl-rail'), root, 1)
-    await expectRing(root.locator('.sl-thumb'), root, 1)
+    await expectControlRings(root.locator('.sl-rail'), 1, `nebulaslider riel ${combo.id}`)
+    await expectControlRings(root.locator('.sl-thumb'), 1, `nebulaslider perilla ${combo.id}`)
     await expectFillContrast(root.locator('.sl-fill'), root, 1)
   })
 }

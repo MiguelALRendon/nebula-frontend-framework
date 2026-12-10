@@ -200,3 +200,16 @@ describe('NObjectPicker búsqueda', () => {
     expect(wrapper.find('.none').exists()).toBe(false)
   })
 })
+
+describe('NObjectPicker búsqueda con matchesText', () => {
+  it('busca sin distinguir mayúsculas ni acentos en título, subtítulo e identificador', async () => {
+    const wrapper = render({ items: [{ id: 'x1', title: 'Álvaro', sub: 'Ingeniería' }, { id: 'zz', title: 'Beta' }] })
+    await open(wrapper)
+    await search(wrapper).setValue('ALVARO')
+    expect(listed(wrapper)).toEqual(['Álvaro'])
+    await search(wrapper).setValue('ingenieria')
+    expect(listed(wrapper)).toEqual(['Álvaro'])
+    await search(wrapper).setValue('zz')
+    expect(listed(wrapper)).toEqual(['Beta'])
+  })
+})

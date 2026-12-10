@@ -27,7 +27,7 @@ const hov = ref<number | null>(null)
 .seg { fill: none; stroke-width: 15; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 70px 70px; transition: opacity var(--dur), stroke-width 300ms var(--ease-spring); animation: seg-in 1s var(--ease-out) both; cursor: pointer; }
 .seg:hover { stroke-width: 18; } .dim { opacity: 0.35; }
 @keyframes seg-in { from { stroke-dasharray: 0 400; opacity: 0; } }
-.big { font-family: var(--font-display); font-weight: 650; font-size: 24px; fill: var(--text); } .sub { font-size: 9px; fill: var(--text-3); }
+.big { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 24px; fill: var(--text); } .sub { font-size: 9px; fill: var(--text-3); }
 .leg { display: flex; flex-direction: column; gap: 10px; font-size: var(--fs-sm); min-width: 140px; }
 .leg li { display: flex; align-items: center; gap: 8px; } .leg span { flex: 1; color: var(--text-2); } i { width: 10px; height: 10px; border-radius: 50%; }
 </style>

@@ -14,7 +14,6 @@ const open = (el: HTMLElement, text: string) => {
 }
 const close = () => { window.clearTimeout(timer); tip.show = false }
 
-/** v-tooltip="'Texto'" — vidrio nivel 3, también al enfocar con teclado. */
 export const vTooltip: Directive<HTMLElement, string> = {
   mounted(el, b) {
     ;(el as any)._tip = b.value

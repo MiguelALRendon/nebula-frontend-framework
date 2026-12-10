@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { ringSuite } from './suites'
 import { axeSuite } from './suites'
 import { expectContrast, expectFieldRing } from './a11y-checks'
 import { applyCombo, buildMatrix, openVariant } from './helpers'
@@ -74,3 +75,4 @@ test(`@a11y ${ID} el nombre accesible es la etiqueta`, async ({ page }) => {
   const root = await openVariant(page, ID, `${ID}-vacio`)
   await expect(root.locator('.ta-input')).toHaveAccessibleName('Notas')
 })
+ringSuite('nebulatextarea', [{ variant: 'con-texto', targets: [{ selector: '.ta-field', count: 1 }] }])

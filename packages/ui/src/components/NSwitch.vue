@@ -16,5 +16,5 @@ defineEmits<{ 'update:modelValue': [v: boolean] }>()
 .sw:active .knob { width: 32px; }
 .on .knob { transform: translateX(24px); background: var(--filled-bg); }
 .on:active .knob { transform: translateX(18px); }
-.sw:disabled { opacity: 0.5; cursor: not-allowed; }
+.sw:disabled { opacity: var(--op-disabled); cursor: not-allowed; }
 </style>

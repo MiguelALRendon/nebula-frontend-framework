@@ -4,7 +4,7 @@ import { icons, type IconName } from '../icons/index'
 
 const props = withDefaults(defineProps<{ name: IconName | (string & {}); size?: number; stroke?: number; filled?: boolean }>(), {
   size: 20,
-  stroke: 2.5, // DESIGN.md §7.2
+  stroke: 2.5,
   filled: false,
 })
 const comp = computed(() => icons[props.name])
@@ -22,6 +22,6 @@ const comp = computed(() => icons[props.name])
 </template>
 
 <style>
-.n-icon { flex: none; transition: fill var(--dur) var(--ease-soft), transform 360ms var(--ease-spring); fill: transparent; }
+.n-icon { flex: none; transition: fill var(--dur) var(--ease-soft), transform var(--dur-spring) var(--ease-spring); fill: transparent; }
 .n-icon.is-filled { fill: color-mix(in srgb, currentColor 24%, transparent); }
 </style>

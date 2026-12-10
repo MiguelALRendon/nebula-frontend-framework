@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { ringSuite } from './suites'
 import { axeSuite } from './suites'
 import { expectContrast, expectFieldRing, expectFillContrast, expectNoTransitions } from './a11y-checks'
 import { applyCombo, buildMatrix, openVariant } from './helpers'
@@ -16,7 +17,7 @@ for (const combo of buildMatrix()) {
     await expectContrast(page, root.locator('.pw-label'), 'texto', 1)
     await expectContrast(page, root.locator('.pw-hint'), 'texto', 1)
     await expectContrast(page, root.locator('.pw-input'), 'texto', 1)
-    await expectContrast(page, root.locator('.pw-eye'), 'icono', 1)
+    await expectContrast(page, root.locator('.pw-eye .n-icon'), 'icono', 1)
   })
 
   for (const nivel of NIVELES) {
@@ -78,3 +79,4 @@ for (const combo of buildMatrix().filter((item) => item.motion === 'reduce')) {
     await expectNoTransitions(root.locator('.pw-eye'))
   })
 }
+ringSuite('nebulapasswordinput', [{ variant: 'oculta', targets: [{ selector: '.pw-field', count: 1 }, { selector: '.pw-eye', count: 1 }] }, { variant: 'visible', targets: [{ selector: '.pw-eye', count: 1 }] }])

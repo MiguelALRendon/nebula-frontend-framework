@@ -429,3 +429,21 @@ describe('API pública', () => {
     expect(names.map((name) => library[name] === region[name])).toEqual(names.map(() => true))
   })
 })
+
+describe('formatSize', () => {
+  it.each([[0, 'byte', 0], [1023, 'byte', 1023], [1024, 'kilobyte', 1], [1536, 'kilobyte', 1.5], [1048576, 'megabyte', 1], [1073741824, 'gigabyte', 1], [1099511627776, 'gigabyte', 1024]])('%s bytes se escriben en %s', async (bytes, unit, value) => {
+    const { formatNumber, formatSize } = await import('../src/utils/region')
+    expect(formatSize(bytes)).toBe(formatNumber(value, { style: 'unit', unit, maximumFractionDigits: 1 }))
+  })
+
+  it.each([Number.NaN, Number.POSITIVE_INFINITY, -10])('%s se trata como cero', async (bytes) => {
+    const { formatSize } = await import('../src/utils/region')
+    expect(formatSize(bytes)).toBe(formatSize(0))
+  })
+
+  it('respeta la región pedida', async () => {
+    const { formatSize, registerRegion } = await import('../src/utils/region')
+    registerRegion({ id: 'es-test', locale: 'es-ES', currency: 'EUR', firstDayOfWeek: 1 })
+    expect(formatSize(1572864, { region: 'es-test' })).toBe('1,5 MB')
+  })
+})

@@ -8,7 +8,7 @@ import {
   TrendingDown, Zap, CirclePlus, Save, Send, Calendar, Briefcase, Pin, Lock, Keyboard, Languages,
   FilePenLine, Loader, CalendarClock, CircleDashed, ListOrdered, Upload, BadgeCheck, CheckCheck, CircleCheckBig,
   PackageCheck, GitCompare, Wifi, ClockAlert, CircleDotDashed, Pause, CirclePause, CircleMinus, Ban, OctagonAlert,
-  CircleAlert, FileX, WifiOff, EyeOff,
+  CircleAlert, FileX, WifiOff, EyeOff, File as FileIcon,
 } from '@lucide/vue'
 import type { Component } from 'vue'
 
@@ -31,11 +31,10 @@ const baseIcons = {
   'circle-check-big': CircleCheckBig, 'package-check': PackageCheck, 'git-compare': GitCompare, wifi: Wifi,
   'clock-alert': ClockAlert, 'circle-dot-dashed': CircleDotDashed, pause: Pause, 'circle-pause': CirclePause,
   'circle-minus': CircleMinus, ban: Ban, 'octagon-alert': OctagonAlert, 'circle-alert': CircleAlert, 'file-x': FileX,
-  'wifi-off': WifiOff, 'eye-off': EyeOff,
+  'wifi-off': WifiOff, 'eye-off': EyeOff, file: FileIcon,
 } as const
 
 export type IconName = keyof typeof baseIcons
 
-/** Registro de iconos. Se puede ampliar con `registerIcons` (p. ej. AnimateIcons o iconos propios). */
 export const icons: Record<string, Component> = Object.assign(Object.create(null) as Record<string, Component>, baseIcons)
 export function registerIcons(extra: Record<string, Component>) { Object.assign(icons, extra) }

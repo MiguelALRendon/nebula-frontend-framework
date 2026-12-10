@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, ref, watch } from 'vue'
+import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { menu, closeMenu, type MenuItem } from '../stores/menu'
 import NIcon from './NIcon.vue'
 
@@ -18,17 +18,21 @@ watch(() => menu.open, async (o) => {
   x = Math.max(12, Math.min(x, window.innerWidth - r.width - 12))
   if (y + r.height > window.innerHeight - 12) y = Math.max(12, Math.min(y - r.height, window.innerHeight - r.height - 12))
   style.value = { left: x + 'px', top: y + 'px', transformOrigin: `${menu.x - x}px ${menu.y - y}px` }
-  idx.value = -1; el.value!.focus()
+  idx.value = -1
+  await nextTick()
+  el.value?.focus()
   document.addEventListener('pointerdown', away, true)
 })
+onBeforeUnmount(() => document.removeEventListener('pointerdown', away, true))
 function away(e: Event) { if (!el.value?.contains(e.target as Node)) closeMenu() }
-function run(it: MenuItem) { if (it.disabled || it.divider) return; closeMenu(); it.action?.(); }
+function dismiss() { closeMenu(); menu.returnFocus?.focus?.() }
+function run(it: MenuItem) { if (it.disabled || it.divider) return; dismiss(); it.action?.() }
 function key(e: KeyboardEvent) {
   const en = enabled(); const pos = en.indexOf(idx.value)
   if (e.key === 'ArrowDown') { idx.value = en[(pos + 1) % en.length]; e.preventDefault() }
   else if (e.key === 'ArrowUp') { idx.value = en[(pos - 1 + en.length) % en.length]; e.preventDefault() }
   else if (e.key === 'Enter' && idx.value >= 0) { run(menu.items[idx.value]); e.preventDefault() }
-  else if (e.key === 'Escape' || e.key === 'Tab') { closeMenu(); menu.returnFocus?.focus?.(); e.preventDefault() }
+  else if (e.key === 'Escape' || e.key === 'Tab') { dismiss(); e.preventDefault() }
 }
 </script>
 
@@ -53,11 +57,11 @@ function key(e: KeyboardEvent) {
 
 <style scoped>
 .gmenu { position: fixed; z-index: 1000; min-width: 220px; max-width: 300px; padding: var(--sp-2); border-radius: var(--r-md); outline: 0; max-height: calc(100vh - 24px); overflow-y: auto; }
-.mt { padding: 8px 14px 6px; font-size: var(--fs-xs); font-weight: 650; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.06em; max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mi { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 14px; border-radius: 16px; font-size: var(--fs-md); text-align: left; color: var(--text); transition: background var(--dur-fast); }
+.mt { padding: 8px 14px 6px; font-size: var(--fs-xs); font-weight: var(--fw-bold); color: var(--text-3); text-transform: uppercase; letter-spacing: 0.06em; max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mi { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 14px; border-radius: var(--r-sm); font-size: var(--fs-md); text-align: left; color: var(--text); transition: background var(--dur-fast); }
 .mi .n-icon { color: var(--text-2); }
 .mi.act, .mi:hover:not(:disabled) { background: var(--glass-hover); }
-.mi:active:not(:disabled) { background: var(--glass-hover); box-shadow: inset 2px 2px 5px rgba(0,0,0,0.08); }
+.mi:active:not(:disabled) { background: var(--glass-hover); box-shadow: var(--inset); }
 .mi.danger, .mi.danger .n-icon { color: var(--error-ic); }
 .mi:disabled { opacity: 0.45; cursor: not-allowed; }
 .l { flex: 1; }

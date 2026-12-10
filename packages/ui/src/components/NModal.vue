@@ -3,7 +3,6 @@ import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { lastPointer } from '../utils/pointer'
 import NButton from './NButton.vue'
 
-/* Nivel 4. Escala desde el punto de interacción; el fondo se desenfoca (§10.10). */
 const props = withDefaults(defineProps<{ modelValue: boolean; title: string; width?: number; floating?: boolean }>(), { width: 560 })
 const emit = defineEmits<{ 'update:modelValue': [v: boolean] }>()
 const dlg = ref<HTMLElement>()
@@ -32,7 +31,6 @@ function onKey(e: KeyboardEvent) {
   if (e.shiftKey && document.activeElement === first) { last.focus(); e.preventDefault() }
   else if (!e.shiftKey && document.activeElement === last) { first.focus(); e.preventDefault() }
 }
-// Ventana flotante: arrastrable por su cabecera (§9.5)
 function drag(e: PointerEvent) {
   if (!props.floating || (e.target as HTMLElement).closest('button')) return
   const sx = e.clientX - offset.value.x, sy = e.clientY - offset.value.y

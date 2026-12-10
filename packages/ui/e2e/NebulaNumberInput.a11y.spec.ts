@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { ringSuite } from './suites'
 import { axeSuite } from './suites'
 import { expectContrast, expectFieldRing, expectNoTransitions } from './a11y-checks'
 import { applyCombo, buildMatrix, openVariant } from './helpers'
@@ -15,7 +16,7 @@ for (const combo of buildMatrix()) {
     await expectContrast(page, root.locator('.ni-label'), 'texto', 1)
     await expectContrast(page, root.locator('.ni-hint'), 'texto', 1)
     await expectContrast(page, root.locator('.ni-input'), 'texto', 1)
-    await expectContrast(page, root.locator('.ni-btn'), 'icono', 2)
+    await expectContrast(page, root.locator('.ni-btn .n-icon'), 'icono', 2)
   })
 
   test(`@a11y ${ID} contraste del aviso de error ${combo.id}`, async ({ page }) => {
@@ -86,3 +87,4 @@ for (const combo of buildMatrix().filter((item) => item.motion === 'reduce')) {
     await expectNoTransitions(root.locator('.ni-btn'))
   })
 }
+ringSuite('nebulanumberinput', [{ variant: 'reposo', targets: [{ selector: '.ni-field', count: 1 }, { selector: '.ni-btn', count: 2 }] }])

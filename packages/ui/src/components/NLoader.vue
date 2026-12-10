@@ -1,6 +1,4 @@
 <script setup lang="ts">
-/* Isotipo de Nébula: gotas que se separan y se fusionan (DESIGN.md §7.4).
-   El filtro gooey (#nebula-goo) está definido una sola vez en App.vue. */
 withDefaults(defineProps<{ size?: number; mode?: 'loading' | 'static' | 'hover'; label?: string }>(), { size: 48, mode: 'loading', label: 'Cargando' })
 </script>
 
@@ -21,7 +19,6 @@ withDefaults(defineProps<{ size?: number; mode?: 'loading' | 'static' | 'hover';
 .d.b, .d.c { fill: var(--s-600); }
 [data-theme='dark'] .d.b, [data-theme='dark'] .d.c { fill: var(--p-300); }
 .d.main { transform-origin: 24px 26px; }
-/* reposo: gotas casi tocándose */
 .m-static .a { transform: translate(5px, 6px); }
 .m-static .b { transform: translate(-6px, 5px); }
 .m-static .c { transform: translate(0, -6px); }
@@ -29,7 +26,6 @@ withDefaults(defineProps<{ size?: number; mode?: 'loading' | 'static' | 'hover';
 :global(.brand:hover) .m-hover .a, :global(.brand:focus-visible) .m-hover .a { transform: translate(-2px, -2px); }
 :global(.brand:hover) .m-hover .b, :global(.brand:focus-visible) .m-hover .b { transform: translate(3px, -3px); }
 :global(.brand:hover) .m-hover .c { transform: translate(2px, 5px); }
-/* carga: separación y fusión continua */
 .m-loading .main { animation: breathe 2.2s ease-in-out infinite; }
 .m-loading .a { animation: sep-a 2.2s ease-in-out infinite; }
 .m-loading .b { animation: sep-b 2.2s ease-in-out infinite 0.25s; }
