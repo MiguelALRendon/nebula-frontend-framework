@@ -2,14 +2,23 @@
 import NIcon from '../NIcon.vue'
 
 withDefaults(
-  defineProps<{ label: string; removeLabel: string; disabled?: boolean; as?: 'li' | 'span'; tinted?: boolean; iconSize?: number; iconStroke?: number }>(),
+  defineProps<{
+    label: string
+    removeLabel: string
+    disabled?: boolean
+    as?: 'li' | 'span'
+    tinted?: boolean
+    variant?: 'filter'
+    iconSize?: number
+    iconStroke?: number
+  }>(),
   { as: 'li', iconSize: 14, iconStroke: undefined },
 )
 const emit = defineEmits<{ remove: []; keydown: [event: KeyboardEvent] }>()
 </script>
 
 <template>
-  <component :is="as" class="tag-chip" :class="{ 'is-disabled': disabled, 'is-tinted': tinted }">
+  <component :is="as" class="tag-chip" :class="{ 'is-disabled': disabled, 'is-tinted': tinted, 'is-filter': variant === 'filter' }">
     <slot
       ><span class="tag-chip-text">{{ label }}</span></slot
     >
@@ -97,5 +106,32 @@ const emit = defineEmits<{ remove: []; keydown: [event: KeyboardEvent] }>()
   background: var(--glass-hover);
   color: var(--error-ic);
   box-shadow: none;
+}
+.tag-chip.is-filter {
+  gap: var(--sp-2);
+  max-width: 100%;
+  padding: var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-3);
+  color: var(--text);
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+  font-size: var(--fs-sm);
+}
+.tag-chip.is-filter .tag-chip-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: inherit;
+}
+.tag-chip.is-filter .tag-chip-remove {
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  background: var(--surface);
+  box-shadow: var(--elev-1), var(--ring-primary);
+}
+.tag-chip.is-filter .tag-chip-remove:hover:not(:disabled) {
+  box-shadow: var(--elev-2), var(--ring-primary);
+}
+.tag-chip.is-filter .tag-chip-remove:active:not(:disabled) {
+  box-shadow: var(--inset), var(--ring-primary);
 }
 </style>

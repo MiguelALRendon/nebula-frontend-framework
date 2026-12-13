@@ -184,3 +184,17 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 
 - Resuelto: el anillo global de `base.css` usa `:where(:focus-visible)`, así que el `outline: 0` de cada campo gana con cualquier orden de carga; un `NField` con estado de éxito muestra además el foco (`--halo-success-strong`). Lo cubre `apps/demo/e2e/focus.spec.ts`.
 - Decisión del responsable: en local el e2e corre solo en Chromium y sin mutación; la mutación, Firefox y WebKit van en CI (enmienda del ADR 0012).
+
+## Decisiones de HITO-007 (2026-12-13)
+
+- `DESIGN.md` §10.5 y §11 no fijan paginación, acciones masivas ni grupos lógicos; este hito los toma de US-015 a US-018 sin modificar `DESIGN.md`.
+- Decisión del responsable: `NebulaTable` ordena localmente y además emite el orden; la prop `manual-sort` apaga el orden local.
+- Decisión del responsable: los totales los aporta la aplicación (prop `totals`, por clave de columna); la tabla no suma.
+- Decisión del responsable: el selector de columnas usa botones subir y bajar más arrastre.
+- Decisión del responsable: la paginación se oculta con menos de 5 filas y la selección se conserva al cambiar de página.
+- Decisión del responsable: el constructor de consultas admite 4 niveles y pasa a modo angosto bajo 480 px; un valor vacío no bloquea «Aplicar».
+- Decisión del responsable, operadores: texto `contains|eq|neq`; número `eq|neq|gte|lte`; enumeración `eq|neq`; fecha `eq|before|after`.
+- Resuelto: la opción elegida de `NSegmented` daba 4.24:1 en claro; usa `--link-strong`.
+- Resuelto: el disparador de `NDatePicker` incluye la fecha elegida en su nombre accesible (axe `label-content-name-mismatch`), igual que `NSelect`.
+- Pendiente de revisión manual: `aria-modal` del panel de `NebulaQueryBuilder` puede ocultar al lector de pantalla los desplegables teletransportados.
+- Resuelto: el panel de `NebulaQueryBuilder` toma su capa de la pila de modales (`--z-modal` más su nivel), así que dentro de `NebulaDialog` queda delante; `--z-query-panel` se retira.

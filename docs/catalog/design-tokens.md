@@ -27,7 +27,7 @@ Fuente: `packages/tokens/css/tokens.css`. Los **nombres** son API pública (ADR 
 | Botón relleno | `--filled-bg`, `--filled-shadow`, `--filled-shadow-hover`, `--filled-inset` | |
 | Botón peligro y anillos | `--filled-danger-bg`, `--text-on-danger`, `--link-strong`, `--danger-text`, `--ring-primary`, `--ring-error` | Texto >= 4,5:1 en claro y oscuro (HITO-003, US-055) |
 | Contorno de controles | `--ring-primary` (sombra inset de 1.5 px: `--link` en claro, `--primary-lo` en oscuro) | Límite de campos, disparadores, botones internos, casillas y estados elegidos o activos >= 3:1 contra la superficie exterior: 4,25 a 4,40 en claro y 6,67 a 7,36 en oscuro (CL-04, 2026-12-07) |
-| Vidrio | `--glass-bg`, `--glass-bg-strong`, `--glass-blur`, `--glass-edge`, `--glass-hover`, `--scrim` | |
+| Vidrio | `--glass-bg`, `--glass-bg-strong`, `--glass-blur`, `--glass-edge`, `--glass-hover`, `--scrim`, `--scrim-blur` | |
 | Selección | `--selected-bg`, `--selected-glow`, `--primary-tint` | |
 | Ambiente | `--aurora-1`, `--aurora-2`, `--aurora-3` | Fondo ambiental. |
 | Opacidad de estado | `--op-disabled`, `--op-disabled-cell`, `--op-disabled-item`, `--op-disabled-control`, `--op-disabled-input` | Deshabilitado general, celdas de calendario y horas, opción de menú, campo de selección y campo de texto. |

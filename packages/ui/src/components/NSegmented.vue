@@ -1,12 +1,17 @@
 <script setup lang="ts">
 import NIcon from './NIcon.vue'
 import type { IconName } from '../icons/index'
-defineProps<{ modelValue: string | number; options: { value: string | number; label: string; icon?: IconName; textLabel?: string }[]; label: string }>()
+defineProps<{
+  modelValue: string | number
+  options: { value: string | number; label: string; icon?: IconName; textLabel?: string }[]
+  label: string
+  variant?: 'bordered'
+}>()
 defineEmits<{ 'update:modelValue': [v: any] }>()
 </script>
 
 <template>
-  <div class="seg" role="radiogroup" :aria-label="label">
+  <div class="seg" :class="variant" role="radiogroup" :aria-label="label">
     <button
       v-for="o in options"
       :key="o.value"
@@ -32,6 +37,9 @@ defineEmits<{ 'update:modelValue': [v: any] }>()
   background: var(--surface);
   box-shadow: var(--inset);
 }
+.seg.bordered {
+  box-shadow: var(--inset), var(--ring-primary);
+}
 button {
   min-width: 38px;
   height: 34px;
@@ -51,7 +59,7 @@ button:hover {
 }
 button.on {
   background: var(--surface);
-  color: var(--link);
+  color: var(--link-strong);
   box-shadow: var(--elev-1);
 }
 </style>

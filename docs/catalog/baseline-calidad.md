@@ -11,7 +11,7 @@ related: [adr-0012]
 
 # Linea base de calidad de los componentes
 
-Generada por `npm run baseline -w @nebula/ui` el 2026-12-13. Umbral exigido al cierre de la epica: 80 % de cobertura y 60 % de mutacion (AC-056.3). Las filas de HITO-006 se añadieron a mano con la cobertura medida en local; su mutación se mide en CI.
+Generada por `npm run baseline -w @nebula/ui` el 2026-12-13. Umbral exigido al cierre de la epica: 80 % de cobertura y 60 % de mutacion (AC-056.3). Las filas de HITO-006 y HITO-007 se añadieron a mano con la cobertura medida en local; su mutación se mide en CI.
 
 | Componente | Archivo | lines | branches | functions | statements | Mutacion | Auditoria WCAG 2.2 AA |
 |---|---|---|---|---|---|---|---|
@@ -67,6 +67,12 @@ Generada por `npm run baseline -w @nebula/ui` el 2026-12-13. Umbral exigido al c
 | NebulaFormActions | `packages/ui/src/components/NebulaFormActions.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
 | NebulaAutosaveIndicator | `packages/ui/src/components/NebulaAutosaveIndicator.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
 | NebulaForm | `packages/ui/src/components/NebulaForm.vue` | 100.00 % | 98.59 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaTable | `packages/ui/src/components/NebulaTable.vue` | 100.00 % | 99.06 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaPagination | `packages/ui/src/components/NebulaPagination.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaTableToolbar | `packages/ui/src/components/NebulaTableToolbar.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaColumnChooser | `packages/ui/src/components/NebulaColumnChooser.vue` | 100.00 % | 92.85 % | 100.00 % | 97.82 % | pendiente de CI | pendiente |
+| NebulaFilterChips | `packages/ui/src/components/NebulaFilterChips.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaQueryBuilder | `packages/ui/src/components/NebulaQueryBuilder.vue` | 100.00 % | 96.29 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
 | AreaChart | `packages/ui/src/charts/AreaChart.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 83.02 % | pendiente |
 | BarChart | `packages/ui/src/charts/BarChart.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 75.00 % | pendiente |
 | DonutChart | `packages/ui/src/charts/DonutChart.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente |

@@ -5,7 +5,7 @@ type: reference
 status: current
 source: code
 last_verified: 2026-12-13
-symbols: [NebulaForm, FormSchema, NebulaFormActions, NebulaAutosaveIndicator, AutosaveStatus, NebulaFormField, NebulaFormSection, NebulaReadonlyField, NebulaRadio, NebulaRadioGroup, NebulaCheckboxGroup, NebulaSlider, NebulaRangeSlider, NebulaNumberInput, NebulaCurrencyInput, NebulaPercentInput, NebulaMaskedInput, NebulaPasswordInput, NebulaSearchInput, NebulaTextarea, NebulaTimePicker, NebulaDateTimePicker, NebulaDateRangePicker, NebulaMonthPicker, NebulaCombobox, NebulaMultiSelect, NebulaTagInput, NebulaCascader, NebulaRating, NebulaOtpInput, NebulaFileUpload, NButton, NField, NSelect, NDatePicker, NObjectPicker, NebulaDialog, NebulaFloatingWindow, NCard, NBadge, NAvatar, NAvatarStack, NProgress, NSkeleton, NLoader, NIcon, NSwitch, NCheckbox, NSegmented, FloatingBar, NebulaProvider, AreaChart, BarChart, DonutChart, Sparkline]
+symbols: [NebulaTable, TableColumn, TableSort, NebulaPagination, NebulaTableToolbar, QuickFilter, BulkAction, NebulaColumnChooser, ColumnChoice, ColumnSelection, NebulaFilterChips, FilterChip, NebulaQueryBuilder, QueryField, QueryCondition, QueryGroup, NebulaForm, FormSchema, NebulaFormActions, NebulaAutosaveIndicator, AutosaveStatus, NebulaFormField, NebulaFormSection, NebulaReadonlyField, NebulaRadio, NebulaRadioGroup, NebulaCheckboxGroup, NebulaSlider, NebulaRangeSlider, NebulaNumberInput, NebulaCurrencyInput, NebulaPercentInput, NebulaMaskedInput, NebulaPasswordInput, NebulaSearchInput, NebulaTextarea, NebulaTimePicker, NebulaDateTimePicker, NebulaDateRangePicker, NebulaMonthPicker, NebulaCombobox, NebulaMultiSelect, NebulaTagInput, NebulaCascader, NebulaRating, NebulaOtpInput, NebulaFileUpload, NButton, NField, NSelect, NDatePicker, NObjectPicker, NebulaDialog, NebulaFloatingWindow, NCard, NBadge, NAvatar, NAvatarStack, NProgress, NSkeleton, NLoader, NIcon, NSwitch, NCheckbox, NSegmented, FloatingBar, NebulaProvider, AreaChart, BarChart, DonutChart, Sparkline]
 related: [ref-ui-services, ref-design-tokens, adr-0009, skill-use-nebula]
 ---
 
@@ -30,7 +30,7 @@ Fuente: `packages/ui/src/index.ts` y cada `.vue`. Todos los textos internos est�
 | `NObjectPicker` | `modelValue` (ids), `items` (`{ id, title, sub?, avatar?, meta? }`), `title`, `label`, `icon`, `placeholder`, `multiple`, `required`, `error`, `filter` (`(item, query) => boolean`) | `update:modelValue`. Slots `item` (`item`, `selected`) y `chip` (`item`) |
 | `NSwitch` | `modelValue`, `label`, `disabled` | `update:modelValue` |
 | `NCheckbox` | `modelValue`, `label`, `indeterminate` | `update:modelValue` |
-| `NSegmented` | `modelValue`, `options` (`{ value, label, icon?, textLabel? }`), `label` | `update:modelValue` |
+| `NSegmented` | `modelValue`, `options` (`{ value, label, icon?, textLabel? }`), `label`, `variant` (`bordered`) | `update:modelValue` |
 
 ## Entrada y selección (prefijo `Nebula`)
 
@@ -129,6 +129,30 @@ Saneo: en cadenas quita caracteres de control (salvo salto de línea y tabulaci�
 `showActions` añade `NebulaFormActions`: Guardar envía el formulario, Cancelar restaura la copia inicial. La copia inicial se toma al montar; la aplicación llama al método expuesto `markPristine()` después de guardar o cargar datos (tras `await nextTick()` si acaba de reasignar `modelValue`). `markPristine()` también limpia los errores y el resumen. Los cambios se comparan ya normalizados, y un valor ausente equivale a `null`, `""` o `false`.
 
 `readonly` muestra cada campo como `NebulaReadonlyField` y no tiene acciones ni envío. Tipos exportados: `NebulaFormProps`, `FormSchema`, `FormSectionDef`, `FormFieldDef`, `FormRules`, `FormControl`, `FormModel` y `FormError`.
+
+## Tablas
+
+| Componente | Props | Eventos | Slots |
+|---|---|---|---|
+| `NebulaTable` | `columns` (`TableColumn[]`), `rows`, `rowKey`, `ariaLabel`, `sort` (`TableSort`), `manualSort`, `selectable`, `selected`, `expandable`, `expanded`, `totals`, `stickyHeader`, `maxHeight` (`24rem`), `loading`, `region` | `update:sort`, `update:selected`, `update:expanded`, `row-click`, `row-contextmenu` | `cell-<key>` (`row`, `value`), `header-<key>` (`column`), `row-actions` (`row`), `expanded` (`row`), `empty` |
+| `NebulaPagination` | `total`, `page` (1), `pageSize` (5), `pageSizeOptions` (5, 8, 12), `jump`, `region` | `update:page`, `update:pageSize` | - |
+| `NebulaTableToolbar` | `search`, `quickFilters` (`QuickFilter[]`), `activeFilters`, `bulkActions` (`BulkAction[]`), `selectedCount`, `density`, `region` | `update:search`, `search`, `update:activeFilters`, `update:density`, `bulk-action` | - |
+| `NebulaColumnChooser` | `columns` (`ColumnChoice[]`) | `update:columns`, `change` (`ColumnSelection`), `reset` | - |
+| `NebulaFilterChips` | `filters` (`FilterChip[]`) | `remove`, `clear` | - |
+| `NebulaQueryBuilder` | `modelValue` (`QueryGroup`), `fields` (`QueryField[]`), `maxDepth` (4), `region` | `update:modelValue` | - |
+
+- `sort`, `selected` y `expanded` admiten `v-model`; sin enlazar, la tabla conserva su propio estado.
+- La tabla ordena las filas recibidas y además emite `update:sort`; `manual-sort` apaga el orden local.
+- `totals` es un objeto por clave de columna que aporta la aplicación; la tabla no suma. `format` debe tolerar `row` ausente porque también da formato a los totales.
+- La casilla de cabecera alterna solo las filas recibidas y conserva la selección de otras páginas.
+- A 720 px o menos se presenta como tarjetas, con un desplegable para ordenar; `sticky-header` no aplica en ese modo.
+
+- `NebulaPagination`: `page` y `page-size` admiten `v-model`. Con menos de 5 filas solo muestra el total. Si el total baja emite la última página válida; con total 0 no toca la página. Cambiar el tamaño vuelve a la página 1. Un `pageSize` ajeno a `pageSizeOptions` se añade a la lista.
+- `NebulaTable`: `rowKey` debe existir y ser único; las filas sin él o repetidas usan un identificador por posición en `selected` y `expanded`, y se avisa en consola.
+- `NebulaTableToolbar`: `search`, `active-filters` y `density` admiten `v-model`. No cambia la densidad global: la aplicación decide. Las acciones masivas aparecen con `selectedCount` mayor que 0.
+- `NebulaColumnChooser`: `columns` va en el orden actual y admite `v-model`; se reordena con los botones subir y bajar o arrastrando el asa (Escape cancela). `locked` y la última visible no se pueden ocultar. No persiste nada: `reset` pide a la aplicación restaurar su valor inicial.
+- `NebulaFilterChips`: `value` llega ya formateado; «Limpiar todo» aparece con dos o más filtros.
+- `NebulaQueryBuilder`: admite `v-model` y nunca muta el árbol recibido; la raíz es el nivel 1. Operadores: texto `contains`, `eq`, `neq`; número `eq`, `neq`, `gte`, `lte`; enumeración `eq`, `neq`; fecha `eq`, `before`, `after` (valor ISO). Cambiar de campo reinicia operador y valor. A 720 px o menos (pantalla completa) o con un contenedor de menos de 480 px (ventana) muestra un resumen y edita un borrador en un panel: solo «Aplicar» emite, y un valor vacío no lo bloquea.
 
 ## Superficies
 

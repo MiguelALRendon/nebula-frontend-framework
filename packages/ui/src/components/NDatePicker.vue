@@ -167,7 +167,7 @@ onBeforeUnmount(unlisten)
       :disabled="disabled"
       aria-haspopup="dialog"
       :aria-expanded="open"
-      :aria-labelledby="label ? `${controlId}-l` : undefined"
+      :aria-labelledby="label ? `${controlId}-l ${controlId}-v` : undefined"
       :aria-describedby="describedBy"
       :aria-invalid="!!error || invalid || undefined"
       @click="open ? hide() : show()"
@@ -175,7 +175,7 @@ onBeforeUnmount(unlisten)
       @blur="leaveTrigger"
     >
       <NIcon name="date" :size="18" class="lead" />
-      <span class="val" :class="{ ph: !shown }">{{ shown ?? placeholder ?? i18n.t('nebula.datepicker.placeholder') }}</span>
+      <span :id="`${controlId}-v`" class="val" :class="{ ph: !shown }">{{ shown ?? placeholder ?? i18n.t('nebula.datepicker.placeholder') }}</span>
       <NIcon v-if="error || invalid" name="error" :size="18" class="se" filled /><NIcon v-else-if="success" name="success" :size="18" class="ss" filled />
     </button>
     <template #after>

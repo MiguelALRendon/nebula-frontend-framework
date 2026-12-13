@@ -531,7 +531,7 @@ describe('NDatePicker comportamiento', () => {
   it('con etiqueta obligatoria la asocia al disparador', () => {
     const wrapper = render({ label: 'Entrega', required: true })
     const label = wrapper.find('label')
-    expect(trigger(wrapper).attributes('aria-labelledby')).toBe(label.attributes('id'))
+    expect(trigger(wrapper).attributes('aria-labelledby')).toBe(`${label.attributes('id')} ${trigger(wrapper).find('.val').attributes('id')}`)
     expect(label.find('.req').exists()).toBe(true)
   })
 

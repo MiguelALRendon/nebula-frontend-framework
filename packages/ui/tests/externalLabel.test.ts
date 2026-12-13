@@ -61,7 +61,7 @@ describe('ids derivados', () => {
 
   it('NSelect deriva del id externo la etiqueta propia y las opciones', async () => {
     const wrapper = render(NSelect, { id: 'dos', label: 'Letra', options: OPTIONS })
-    expect(wrapper.find('button').attributes('aria-labelledby')).toBe('dos-l')
+    expect(wrapper.find('button').attributes('aria-labelledby')).toBe('dos-l dos-v')
     await wrapper.find('button').trigger('click')
     await nextTick()
     expect(document.body.querySelector('[role=option]')!.id).toBe('dos-opt-0')
@@ -69,7 +69,7 @@ describe('ids derivados', () => {
 
   it('NDatePicker deriva del id externo su etiqueta y marca el icono de error', () => {
     const wrapper = render(NDatePicker, { id: 'tres', label: 'Fecha', invalid: true, success: 'ok' })
-    expect(wrapper.find('button').attributes('aria-labelledby')).toBe('tres-l')
+    expect(wrapper.find('button').attributes('aria-labelledby')).toBe('tres-l tres-v')
     expect(wrapper.find('.se').exists()).toBe(true)
     expect(wrapper.classes()).not.toContain('ok')
   })

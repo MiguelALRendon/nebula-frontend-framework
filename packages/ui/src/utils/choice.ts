@@ -47,9 +47,13 @@ export function resolveTabStop(entries: RadioEntry[], selected: ChoiceValue | un
   return (chosen ?? enabled[0])?.value
 }
 
-export function toggleValue(model: ChoiceValue[], value: ChoiceValue, on: boolean): ChoiceValue[] {
+export function toggleValue<T extends ChoiceValue>(model: T[], value: T, on: boolean): T[] {
   const rest = model.filter((item) => item !== value)
   return on ? [...rest, value] : rest
+}
+
+export function toggle<T extends ChoiceValue>(model: T[], value: T): T[] {
+  return toggleValue(model, value, !model.includes(value))
 }
 
 export interface AllState {
@@ -68,7 +72,7 @@ export function allState(model: ChoiceValue[], options: NebulaCheckboxOption[], 
   return { enabled, checked, mixed: count > 0 && !checked, count }
 }
 
-export function toggleAll(model: ChoiceValue[], state: AllState, on: boolean): ChoiceValue[] {
+export function toggleAll(model: ChoiceValue[], state: Pick<AllState, 'enabled'>, on: boolean): ChoiceValue[] {
   const rest = model.filter((value) => !state.enabled.includes(value))
   return on ? [...rest, ...state.enabled] : rest
 }

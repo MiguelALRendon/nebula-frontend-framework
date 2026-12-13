@@ -203,6 +203,9 @@ describe('NSelect teclado, capa y presentación', () => {
   it('muestra el valor elegido, su icono, el error con alerta o la ayuda', () => {
     const w = select({ modelValue: 'a', options: [{ value: 'a', label: 'Alfa', icon: 'star' }], error: 'Falta', required: true, icon: 'search' })
     expect(w.find('.val').text()).toBe('Alfa')
+    const [labelId, valueId] = w.find('button').attributes('aria-labelledby')!.split(' ')
+    expect(w.find(`#${labelId}`).text()).toContain('Letra')
+    expect(w.find(`#${valueId}`).text()).toBe('Alfa')
     expect(w.find('.n-field-note').attributes('role')).toBe('alert')
     expect(w.find('.n-field-note').text()).toBe('Falta')
     expect(w.find('.req').exists()).toBe(true)

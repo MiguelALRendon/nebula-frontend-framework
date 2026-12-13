@@ -45,6 +45,7 @@
   --op-disabled-input: 0.6;
   --press-scale: 0.94;
   --hover-scale: 1.08;
+  --scrim-blur: 10px;
   --z-dropdown: 700;
   --z-bar: 800;
   --z-form-actions: 800;

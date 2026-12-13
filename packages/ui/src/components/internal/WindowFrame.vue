@@ -64,8 +64,8 @@ const { level } = useModalFocus(() => props.modelValue, dlg, close)
   position: fixed;
   inset: 0;
   background: var(--scrim);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(var(--scrim-blur));
+  -webkit-backdrop-filter: blur(var(--scrim-blur));
 }
 .layer {
   position: fixed;

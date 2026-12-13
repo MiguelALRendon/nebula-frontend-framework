@@ -124,14 +124,14 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', away, true))
       :disabled="disabled"
       aria-haspopup="listbox"
       :aria-expanded="open"
-      :aria-labelledby="label ? `${controlId}-l` : undefined"
+      :aria-labelledby="label ? `${controlId}-l ${controlId}-v` : undefined"
       :aria-describedby="describedBy"
       :aria-invalid="invalid || undefined"
       @click="open ? hide() : show()"
       @keydown="handleNavKey"
     >
       <NIcon v-if="icon" :name="icon" :size="18" class="lead" />
-      <span class="val" :class="{ ph: !current }">
+      <span :id="`${controlId}-v`" class="val" :class="{ ph: !current }">
         <NIcon v-if="current?.icon" :name="current.icon" :size="17" />{{ current?.label ?? placeholder ?? i18n.t('nebula.select.placeholder') }}
       </span>
       <NIcon name="down" :size="18" class="chev" :class="{ flip: open }" />

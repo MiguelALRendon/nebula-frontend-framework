@@ -30,5 +30,11 @@
   "NebulaReadonlyField": "src/components/NebulaReadonlyField.vue",
   "NebulaFormActions": "src/components/NebulaFormActions.vue",
   "NebulaAutosaveIndicator": "src/components/NebulaAutosaveIndicator.vue",
-  "NebulaForm": "src/components/NebulaForm.vue"
+  "NebulaForm": "src/components/NebulaForm.vue",
+  "NebulaTable": "src/components/NebulaTable.vue",
+  "NebulaPagination": "src/components/NebulaPagination.vue",
+  "NebulaTableToolbar": "src/components/NebulaTableToolbar.vue",
+  "NebulaColumnChooser": "src/components/NebulaColumnChooser.vue",
+  "NebulaFilterChips": "src/components/NebulaFilterChips.vue",
+  "NebulaQueryBuilder": "src/components/NebulaQueryBuilder.vue"
 }
