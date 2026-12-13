@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Locator, type Page } from '@playwright/test'
-import { measureContrast } from './contrast-measure'
+import { measureCircleRing, measureContrast } from './contrast-measure'
 import { compositeOver, contrastRatio, meetsContrast, parseRgb, type Rgb } from '../src/utils/quality/contrast'
 import { REDUCED_MS } from './helpers'
 
@@ -24,6 +24,12 @@ export async function expectFocusRing(page: Page, focused: Locator): Promise<voi
   expect(outline.style).toBe('solid')
   expect(outline.width).toBeGreaterThanOrEqual(2)
   expect(meetsContrast(await measureContrast(page, focused, 'foco'), 'foco')).toBe(true)
+}
+
+export async function expectCircleFocusRing(page: Page, focused: Locator): Promise<void> {
+  await expect(focused).toBeFocused()
+  await expect(focused).toHaveCSS('outline-style', 'solid')
+  expect(meetsContrast(await measureCircleRing(page, focused), 'foco')).toBe(true)
 }
 
 export async function expectNoTransitions(locators: Locator): Promise<void> {

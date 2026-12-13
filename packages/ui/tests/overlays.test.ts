@@ -595,7 +595,9 @@ describe('directivas sin escuchas huérfanas', () => {
 
   it('v-ctx deja de abrir el menú al desmontar', () => {
     const open = vi.fn()
-    const host = mount(defineComponent({ template: '<div v-ctx="() => []">x</div>' }), { global: { directives: { ctx: createCtxDirective(open) } } })
+    const host = mount(defineComponent({ template: '<div v-ctx="() => [{ label: 1 }]">x</div>' }), {
+      global: { directives: { ctx: createCtxDirective(open) } },
+    })
     const element = host.element as HTMLElement
     element.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true }))
     host.unmount()

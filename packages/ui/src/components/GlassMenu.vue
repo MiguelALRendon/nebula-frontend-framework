@@ -158,6 +158,8 @@ function key(e: KeyboardEvent) {
 }
 .l {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 kbd {
   font-family: var(--font-mono);

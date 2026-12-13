@@ -11,7 +11,7 @@ related: [adr-0012]
 
 # Linea base de calidad de los componentes
 
-Generada por `npm run baseline -w @nebula/ui` el 2026-12-13. Umbral exigido al cierre de la epica: 80 % de cobertura y 60 % de mutacion (AC-056.3). Las filas de HITO-006, HITO-007 y HITO-008 se añadieron a mano con la cobertura medida en local; su mutación se mide en CI.
+Generada por `npm run baseline -w @nebula/ui` el 2026-12-13. Umbral exigido al cierre de la epica: 80 % de cobertura y 60 % de mutacion (AC-056.3). Las filas de HITO-006, HITO-007, HITO-008 y HITO-009 se añadieron a mano con la cobertura medida en local; su mutación se mide en CI.
 
 | Componente | Archivo | lines | branches | functions | statements | Mutacion | Auditoria WCAG 2.2 AA |
 |---|---|---|---|---|---|---|---|
@@ -81,6 +81,10 @@ Generada por `npm run baseline -w @nebula/ui` el 2026-12-13. Umbral exigido al c
 | NebulaTransfer | `packages/ui/src/components/NebulaTransfer.vue` | 100.00 % | 96.29 % | 100.00 % | 98.97 % | pendiente de CI | pendiente |
 | NebulaEmptyState | `packages/ui/src/components/NebulaEmptyState.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
 | NebulaSortableList | `packages/ui/src/components/NebulaSortableList.vue` | 100.00 % | 97.18 % | 100.00 % | 99.30 % | pendiente de CI | pendiente |
+| NebulaSidebar | `packages/ui/src/components/NebulaSidebar.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaTopbar | `packages/ui/src/components/NebulaTopbar.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaTabStrip | `packages/ui/src/components/NebulaTabStrip.vue` | 98.37 % | 93.84 % | 95.45 % | 97.26 % | pendiente de CI | pendiente |
+| NebulaAppContainer | `packages/ui/src/components/NebulaAppContainer.vue` | 100.00 % | 97.14 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
 | AreaChart | `packages/ui/src/charts/AreaChart.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 83.02 % | pendiente |
 | BarChart | `packages/ui/src/charts/BarChart.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 75.00 % | pendiente |
 | DonutChart | `packages/ui/src/charts/DonutChart.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente |

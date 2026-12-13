@@ -108,3 +108,49 @@ export async function measureContrast(page: Page, locator: Locator, kind: Contra
     await unfreeze(page)
   }
 }
+
+async function pathColors(page: Page, png: Buffer, ring: { pad: number; radius: number; offset: number; width: number }): Promise<Rgb[]> {
+  return page.evaluate(
+    async ({ data, pad, radius, offset, width }) => {
+      const image = new Image()
+      image.src = `data:image/png;base64,${data}`
+      await image.decode()
+      const canvas = document.createElement('canvas')
+      canvas.width = image.width
+      canvas.height = image.height
+      const context = canvas.getContext('2d', { willReadFrequently: true })!
+      context.drawImage(image, 0, 0)
+      const colors: [number, number, number][] = []
+      for (let degrees = 0; degrees < 360; degrees += 1) {
+        for (let depth = offset + 0.5; depth <= offset + width - 0.5; depth += 0.5) {
+          const x = Math.floor(pad + radius + (radius + depth) * Math.cos((degrees * Math.PI) / 180))
+          const y = Math.floor(pad + radius + (radius + depth) * Math.sin((degrees * Math.PI) / 180))
+          const [r, g, b] = context.getImageData(x, y, 1, 1).data
+          colors.push([r, g, b])
+        }
+      }
+      return colors
+    },
+    { data: png.toString('base64'), ...ring },
+  )
+}
+
+export async function measureCircleRing(page: Page, locator: Locator): Promise<number> {
+  const ring = await locator.evaluate((element) => {
+    const style = getComputedStyle(element)
+    const { x, y, width, height } = element.getBoundingClientRect()
+    return { x, y, size: width, height, color: style.outlineColor, offset: parseFloat(style.outlineOffset), width: parseFloat(style.outlineWidth) }
+  })
+  if (ring.size !== ring.height) throw new Error('Solo se miden anillos de controles circulares.')
+  const foreground = parseRgb(ring.color)
+  if (!foreground) throw new Error(`Color no medible: ${ring.color}`)
+  const pad = Math.max(0, Math.ceil(ring.offset + ring.width)) + 1
+  await freeze(page)
+  try {
+    const clip = { x: ring.x - pad, y: ring.y - pad, width: ring.size + pad * 2, height: ring.size + pad * 2 }
+    const png = await page.screenshot({ clip, scale: 'css' })
+    return worstContrast(foreground, await pathColors(page, png, { pad, radius: ring.size / 2, offset: ring.offset, width: ring.width }))
+  } finally {
+    await unfreeze(page)
+  }
+}

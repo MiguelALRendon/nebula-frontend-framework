@@ -85,6 +85,10 @@
   cursor: not-allowed;
   box-shadow: var(--elev-1), var(--ring-primary);
 }
+.n-field .n-field-action:focus-visible {
+  outline-offset: calc(-1 * var(--focus-w));
+  box-shadow: none;
+}
 .n-field-note {
   display: flex;
   align-items: center;

@@ -5,7 +5,7 @@ type: reference
 status: current
 source: code
 last_verified: 2026-12-13
-symbols: [NebulaList, ListItemData, NebulaListItem, NebulaDescriptionList, DescriptionItem, NebulaTree, TreeNode, NebulaTreeSelect, NebulaTransfer, TransferItem, NebulaEmptyState, NebulaSortableList, SortItem, NebulaTable, TableColumn, TableSort, NebulaPagination, NebulaTableToolbar, QuickFilter, BulkAction, NebulaColumnChooser, ColumnChoice, ColumnSelection, NebulaFilterChips, FilterChip, NebulaQueryBuilder, QueryField, QueryCondition, QueryGroup, NebulaForm, FormSchema, NebulaFormActions, NebulaAutosaveIndicator, AutosaveStatus, NebulaFormField, NebulaFormSection, NebulaReadonlyField, NebulaRadio, NebulaRadioGroup, NebulaCheckboxGroup, NebulaSlider, NebulaRangeSlider, NebulaNumberInput, NebulaCurrencyInput, NebulaPercentInput, NebulaMaskedInput, NebulaPasswordInput, NebulaSearchInput, NebulaTextarea, NebulaTimePicker, NebulaDateTimePicker, NebulaDateRangePicker, NebulaMonthPicker, NebulaCombobox, NebulaMultiSelect, NebulaTagInput, NebulaCascader, NebulaRating, NebulaOtpInput, NebulaFileUpload, NButton, NField, NSelect, NDatePicker, NObjectPicker, NebulaDialog, NebulaFloatingWindow, NCard, NBadge, NAvatar, NAvatarStack, NProgress, NSkeleton, NLoader, NIcon, NSwitch, NCheckbox, NSegmented, FloatingBar, NebulaProvider, AreaChart, BarChart, DonutChart, Sparkline]
+symbols: [NebulaSidebar, NavGroup, NavItem, NAV_MAX_DEPTH, NebulaTopbar, ShellCrumb, NebulaTabStrip, ShellTab, CollapsedGroups, NebulaAppContainer, NebulaShell, useShell, NEBULA_SHELL, NebulaList, ListItemData, NebulaListItem, NebulaDescriptionList, DescriptionItem, NebulaTree, TreeNode, NebulaTreeSelect, NebulaTransfer, TransferItem, NebulaEmptyState, NebulaSortableList, SortItem, NebulaTable, TableColumn, TableSort, NebulaPagination, NebulaTableToolbar, QuickFilter, BulkAction, NebulaColumnChooser, ColumnChoice, ColumnSelection, NebulaFilterChips, FilterChip, NebulaQueryBuilder, QueryField, QueryCondition, QueryGroup, NebulaForm, FormSchema, NebulaFormActions, NebulaAutosaveIndicator, AutosaveStatus, NebulaFormField, NebulaFormSection, NebulaReadonlyField, NebulaRadio, NebulaRadioGroup, NebulaCheckboxGroup, NebulaSlider, NebulaRangeSlider, NebulaNumberInput, NebulaCurrencyInput, NebulaPercentInput, NebulaMaskedInput, NebulaPasswordInput, NebulaSearchInput, NebulaTextarea, NebulaTimePicker, NebulaDateTimePicker, NebulaDateRangePicker, NebulaMonthPicker, NebulaCombobox, NebulaMultiSelect, NebulaTagInput, NebulaCascader, NebulaRating, NebulaOtpInput, NebulaFileUpload, NButton, NField, NSelect, NDatePicker, NObjectPicker, NebulaDialog, NebulaFloatingWindow, NCard, NBadge, NAvatar, NAvatarStack, NProgress, NSkeleton, NLoader, NIcon, NSwitch, NCheckbox, NSegmented, FloatingBar, NebulaProvider, AreaChart, BarChart, DonutChart, Sparkline]
 related: [ref-ui-services, ref-design-tokens, adr-0009, skill-use-nebula]
 ---
 
@@ -48,7 +48,7 @@ Componentes nuevos con prefijo `Nebula`; los de arriba conservan su nombre hasta
 | `NebulaPercentInput` | `label`, `modelValue` (unidades de porcentaje), `min` (0), `max` (100), `step` (1), `precision`, `region`, `disabled`, `error`, `hint` | `update:modelValue`. Sufijo `%` fuera del texto editable |
 | `NebulaMaskedInput` | `label`, `mask` (`phone`\|`rfc`\|`clabe`\|patrón propio: `#` dígito, `A` letra, `*` alfanumérico, `\\` literal; o un nombre dado de alta con `registerMask`), `modelValue` (con máscara aplicada), `region`, `disabled`, `hint` | `update:modelValue`, `validate({ valid, reason })` al salir (`incomplete`, `format`, `checkDigit`); `phone` usa la máscara del formato regional |
 | `NebulaPasswordInput` | `label`, `modelValue`, `showStrength` (`true`), `autocomplete`, `disabled`, `hint` | `update:modelValue`. Ojo para mostrar u ocultar e indicador de fortaleza de 5 niveles con icono, texto y tono |
-| `NebulaSearchInput` | `label`, `modelValue`, `placeholder`, `debounce` (300 ms), `shortcut` (`/`), `disabled` | `update:modelValue` (inmediato), `search` (tras el retardo o con Enter), `clear` |
+| `NebulaSearchInput` | `label`, `modelValue`, `placeholder`, `debounce` (300 ms), `shortcut` (`/`), `disabled`, `id`, `inputAttrs` (atributos del campo), `hint` (texto de la tecla, sin registrar atajo) | `update:modelValue` (inmediato), `search` (tras el retardo o con Enter), `submit` (solo con Enter), `clear` |
 | `NebulaTextarea` | `label`, `modelValue`, `maxlength`, `showCounter`, `autosize`, `minRows`, `maxRows`, `disabled`, `error`, `hint` | `update:modelValue`. Recorta al límite, contador con aviso al 90 % y al 100 % |
 | `NebulaTimePicker` | `label`, `modelValue` (`HH:mm`), `minuteStep`, `min`, `max`, `region`, `disabled` | `update:modelValue`. Escribir `1430` se normaliza; el ciclo de 12 o 24 horas sale de la región (`us` y `ca` en 12, `mx` en 24) y en 12 horas se admite `2:30 p. m.`; listas de horas y minutos con teclado |
 | `NebulaDateTimePicker` | `label`, `modelValue` (`YYYY-MM-DDTHH:mm`), `min`, `max`, `minuteStep`, `today`, `region`, `disabled` | `update:modelValue` solo con fecha y hora |
@@ -175,6 +175,20 @@ Saneo: en cadenas quita caracteres de control (salvo salto de línea y tabulaci�
 - Ids repetidos: `NebulaTree` y `NebulaTransfer` muestran solo la primera aparición y `NebulaSortableList` conserva todas las filas; los tres avisan en consola.
 - Dentro de un diálogo, el primer Escape cierra o cancela lo interno (panel, arrastre o elemento tomado) y el diálogo sigue abierto.
 
+## Carcasa
+
+| Componente | Props | Eventos / slots |
+|---|---|---|
+| `NebulaSidebar` | `groups` (`{ label, items }[]`; cada ítem `{ id, label, icon?, children?, disabled?, navigable? }`), `activeId`, `floating`, `collapsed`, `search` | `select(item)`, `update:collapsed`, `update:search`. Slot `brand` (`{ collapsed }`) |
+| `NebulaTopbar` | `crumbs` (`{ id?, label, href? }[]`, solo ancestros), `title`, `mobile`, `searchId`, `shortcutHint`, `search`, `searchPlaceholder` (por defecto, el del diccionario) | `update:search`, `menu-click`, `search-submit(query)`, `crumb-click(crumb, index, event)`. Slots `title`, `actions`, `user`, `search-results` (`{ query }`) |
+| `NebulaTabStrip` | `tabs` (`{ id, title, icon?, parent?, closable? }[]`), `active`, `collapsedGroups` (`Record<string, boolean>`) | `update:tabs`, `update:active`, `update:collapsedGroups`, `close(id)`, `close-others(id)`, `close-right(id)` |
+| `NebulaAppContainer` | `nav`, `resolveTab(item)`, `activeNavId`, `tabs`, `active`, `collapsedGroups`, `sidebarCollapsed` | `navigate(item)`, `crumb-click(crumb, index, event)`, `update:tabs`, `update:active`, `update:collapsedGroups`, `update:sidebarCollapsed`. Slots por defecto (`{ tabs, active }`), `title`, `sidebar`, `topbar`, `tabs` |
+
+- `NebulaSidebar` pinta hasta `NAV_MAX_DEPTH` (3) niveles y avisa en consola de lo que queda fuera. `navigable` vale `true` en las hojas y `false` en los agrupadores; un agrupador navegable emite `select` y se expande con su botón aparte. La búsqueda ignora mayúsculas y acentos. Contraída muestra iconos y abre la rama en un menú; `floating` ignora `collapsed`. No registra atajos globales.
+- `NebulaTopbar` usa un `h1` con `title` salvo que se pase el slot. El buscador es un `NebulaSearchInput`. El panel de resultados aparece con texto y el foco dentro del buscador; el primer Escape lo cierra sin borrar y el siguiente limpia. `mobile` muestra el botón de menú y oculta las migas. Con `searchId` se distinguen dos barras en la misma página.
+- `NebulaTabStrip` cierra con el botón, el clic central, Supr o el menú de pestaña (clic derecho, Shift+F10 o tecla de menú); `closable: false` impide cerrarla. Las flechas, Inicio y Fin activan. Cerrar una madre cierra sus detalles, también los `closable: false`. Al cerrar la activa sin madre ni anterior se activa la siguiente. Con ids repetidos pinta la primera, avisa en consola y cerrar quita solo esa. Por debajo de 30 rem de ancho muestra solo la activa.
+- `NebulaAppContainer` conecta las tres piezas por `provide`/`inject` (`useShell()` devuelve `undefined` fuera de él); una prop explícita en una pieza gana al contexto. No monta `NebulaProvider`. En móvil la barra lateral pasa a un panel modal y en tableta arranca contraída. La miga de la lista madre lleva su `id` y al pulsarla activa esa pestaña. Una pieza con una prop explícita no escribe ese valor en la carcasa. `resolveTab` que devuelve `null` no abre pestaña.
+
 ## Superficies
 
 | Componente | Props | Slots |
@@ -215,4 +229,3 @@ Nombres del registro de iconos: los de base son alias cortos en minúsculas seg�
 ## Estado
 
 - Cobertura por pruebas: parcial (`NButton`, `NAvatar`, `NField`); ver @docs/catalog/quality-pipeline.md.
-- Aún no existen: tabla, árbol, carcasa, modo compacto, i18n (ADR 0002, 0004, 0008).

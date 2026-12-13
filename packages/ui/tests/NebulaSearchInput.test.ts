@@ -258,4 +258,19 @@ describe('NebulaSearchInput en inglés', () => {
     await w.setProps({ modelValue: 'a' })
     expect(w.find('.si-clear').attributes('aria-label')).toBe('Clear search')
   })
+
+  it('reenvía id y atributos de combobox al campo y avisa el envío sin composición', async () => {
+    const view = mount(NebulaSearchInput, {
+      props: { label: 'Buscar', id: 'mi-campo', inputAttrs: { role: 'combobox', 'aria-expanded': false }, hint: 'Ctrl K', shortcut: '' },
+    })
+    const field = view.find('input')
+    expect(field.attributes('id')).toBe('mi-campo')
+    expect(field.attributes('role')).toBe('combobox')
+    expect(field.attributes('aria-expanded')).toBe('false')
+    expect(view.find('kbd').text()).toBe('Ctrl K')
+    await field.trigger('keydown', { key: 'Enter', isComposing: true })
+    await field.trigger('keydown', { key: 'Enter' })
+    expect(view.emitted('submit')).toEqual([['']])
+    view.unmount()
+  })
 })

@@ -10,10 +10,11 @@ export function createCtxDirective(open: MenuStore['openMenu']): Directive<HTMLE
       const listener = (event: MouseEvent) => {
         const target = event.target as HTMLElement
         if (target.closest('input,textarea,[contenteditable]')) return
-        event.preventDefault()
-        event.stopPropagation()
         const spec = bound.get(el)!.spec()
         const items = Array.isArray(spec) ? spec : spec.items
+        if (!items.length) return
+        event.preventDefault()
+        event.stopPropagation()
         const rect = el.getBoundingClientRect()
         open(items, event.clientX || rect.left + 24, event.clientY || rect.bottom, { title: Array.isArray(spec) ? '' : spec.title })
       }

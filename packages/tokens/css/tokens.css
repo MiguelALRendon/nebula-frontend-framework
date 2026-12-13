@@ -55,6 +55,15 @@
   --z-popover: 1200;
   --z-toast: 1300;
   --z-tooltip: 1400;
+  --shell-sidebar-w: 288px;
+  --shell-sidebar-collapsed-w: 88px;
+  --shell-search-w: 340px;
+  --shell-search-w-focus: 420px;
+  --shell-search-min: 200px;
+  --shell-title-min: 200px;
+  --shell-tab-max: 240px;
+  --shell-drawer-w: 340px;
+  --shell-line: 1px;
   --window-min-w: 360px;
   --window-min-h: 320px;
   --window-w-sm: 460px;

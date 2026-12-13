@@ -136,7 +136,7 @@ La aplicación declara sus regiones en un arreglo JSON de `RegionalFormat` y lo 
 ## Directivas
 
 - `v-tooltip="'texto'"`: tooltip de vidrio al pasar el cursor o enfocar con teclado.
-- `v-ctx="() => ({ title, items })"` (o directamente un arreglo de `MenuItem`): abre el menú con clic derecho. El elemento más interno gana y los campos de texto conservan su menú nativo.
+- `v-ctx="() => ({ title, items })"` (o directamente un arreglo de `MenuItem`): abre el menú con clic derecho. Si no hay opciones no abre nada y el clic derecho sigue hacia el elemento exterior. El elemento más interno con opciones gana y los campos de texto conservan su menú nativo.
 
 ## Iconos
 

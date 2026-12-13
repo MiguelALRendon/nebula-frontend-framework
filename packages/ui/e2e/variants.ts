@@ -71,4 +71,8 @@ export const VARIANTS = {
   NebulaTransfer: ['basica', 'con-seleccion', 'hover', 'foco', 'deshabilitado', 'vacio'],
   NebulaEmptyState: ['vacia', 'sin-resultados', 'error'],
   NebulaSortableList: ['reposo', 'hover', 'foco', 'arrastrando', 'tomado', 'vacio', 'deshabilitado', 'ampliado'],
+  NebulaSidebar: ['default', 'colapsado', 'busqueda', 'sin-resultados', 'flotante', 'hover', 'foco', 'deshabilitado'],
+  NebulaTopbar: ['default', 'resultados', 'acciones', 'movil', 'hover', 'foco'],
+  NebulaTabStrip: ['una', 'grupo', 'colapsado', 'desbordado', 'hover', 'foco'],
+  NebulaAppContainer: ['default', 'colapsado', 'movil', 'panel'],
 } as const

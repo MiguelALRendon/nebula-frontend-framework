@@ -212,3 +212,22 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 - Interpretación conservadora (US-022): el arrastre de `NebulaSortableList` reutiliza `utils/useReorderDrag` (previsualiza el orden y emite al soltar); «Reordenar lista» no aparece en un contenedor ancho de escritorio, donde basta el desplazamiento; Enter equivale a Espacio en el asa y salir con Tab cancela.
 - Decisión del responsable: aprobadas las interpretaciones conservadoras anteriores.
 - Ids repetidos: `NebulaTree` y `NebulaTransfer` muestran solo la primera aparición; `NebulaSortableList` conserva todos, porque descartarlos perdería datos al reordenar. Los tres avisan en consola.
+
+## Decisiones de HITO-009 (2026-12-13)
+
+- Decisión del responsable: las migas de `NebulaTopbar` son enlaces navegables y la aplicación decide el destino (`href` de cada miga o evento `crumb-click`).
+- Decisión del responsable: las pestañas declaran `closable`; sustituye a la prop `pinned` del plan (se aplica en el increment de `NebulaTabStrip`).
+- Decisión del responsable: un cuarto nivel de la barra lateral no se pinta y deja aviso en consola.
+- Decisión del responsable: aprobado el resto de «Preguntas abiertas» del diseño con su recomendación: `provide`/`inject` con piezas utilizables sueltas, nombres del contrato mínimo, `NavNode` interno, tokens `--z-drawer*`, elegir un ítem abre la pestaña con `resolveTab` como escape, sin atajo global en la librería, barra contraída en `BP.tablet`, botones del `tablist` fuera del árbol accesible y `overflow: hidden` de `base.css` sin tocar. Capturas de referencia y lector de pantalla quedan pendientes.
+- Decisión del responsable: las capas de los paneles encajan en la escala existente de `tokens.css` (`--z-drawer`), no en los 850/851 del plan.
+- Forma de las migas: `{ label, href? }`. Sin `href` el enlace apunta a `#`, cancela la navegación y solo avisa.
+- Interpretación conservadora: un elemento deshabilitado de `NebulaSidebar` ni se elige ni se expande. `NebulaTree` sí expande sus nodos deshabilitados.
+- Decisión del responsable: `NebulaTopbar` admite `searchPlaceholder` para el texto de ejemplo del buscador; sin la prop sale del diccionario.
+- El anillo de foco de los botones internos de campo (`.n-field-action`: contraseña, número, hora, búsqueda, combobox y árbol) va por dentro del botón (`styles/field-shell.css`): por fuera se montaba sobre el contorno del campo (mínimo 1.63:1 en claro y 2.30:1 en oscuro).
+- `ShellTab.closable` vale `true` si no se declara. Cerrar una madre cierra sus detalles aunque alguno declare `closable: false`; «cerrar las demás» y «cerrar las de la derecha» sí los conservan.
+- Decisión del responsable: al cerrar la pestaña activa sin madre ni anterior se activa la siguiente.
+- Decisión del responsable: cerrar una madre cierra también sus hijas `closable: false`.
+- Decisión del responsable: un elemento deshabilitado de la barra lateral no se despliega.
+- `NebulaAppContainer` reemite `crumb-click` para que la aplicación decida el destino sin sustituir la barra superior.
+- `NebulaTabStrip` no declara `aria-controls`: no es dueña de ningún panel.
+- El panel móvil usa `--z-drawer`; HITO-013 lo migra al servicio de capas.

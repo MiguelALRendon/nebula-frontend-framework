@@ -32,6 +32,7 @@ Principios de diseño de la arquitectura:
 | API pública de la librería | `packages/ui/src/index.ts` |
 | Un componente (por ejemplo, el botón) | `packages/ui/src/components/NButton.vue` |
 | Servicios flotantes | `packages/ui/src/stores/` (`toasts.ts`, `menu.ts`, `theme.ts`) y `components/NebulaProvider.vue` |
+| Carcasa de la librería | `packages/ui/src/components/NebulaAppContainer.vue` (compone `NebulaSidebar`, `NebulaTopbar` y `NebulaTabStrip`), el contexto `utils/shell/context.ts` y la lógica pura `utils/shell/` |
 | Directivas | `packages/ui/src/utils/tooltip.ts`, `utils/ctx.ts` |
 | Registro de iconos | `packages/ui/src/icons/index.ts` |
 | Pruebas (happy-dom, cobertura v8) | `packages/ui/tests/` y `packages/ui/vitest.config.ts` |
@@ -69,4 +70,4 @@ Gobierno de diseño: [concepto](concepts/gobierno-de-diseno-por-adr.md), [proced
 
 - Cobertura de pruebas y mutación bajas (línea base en `docs/catalog/baseline-calidad.md`); el umbral de 80 % y 60 % se exige sobre el código nuevo o modificado con `npm run check:changed -w @nebula/ui` (cobertura en local; la mutación, con `--mutation`, en CI); ver ADR 0012.
 - Sin auditoría formal de accesibilidad; ver ADR 0010.
-- Los patrones de alto nivel (tabla, formulario, carcasa) viven hoy en `apps/demo` y deben extraerse a `@nebula/ui` como componentes genéricos (ADR 0002).
+- La demo aún no adopta la tabla, el formulario ni la carcasa de la librería; la adopción es de HITO-011 (ADR 0002).

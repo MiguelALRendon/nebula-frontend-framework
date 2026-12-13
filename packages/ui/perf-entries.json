@@ -44,5 +44,9 @@
   "NebulaTreeSelect": "src/components/NebulaTreeSelect.vue",
   "NebulaTransfer": "src/components/NebulaTransfer.vue",
   "NebulaEmptyState": "src/components/NebulaEmptyState.vue",
-  "NebulaSortableList": "src/components/NebulaSortableList.vue"
+  "NebulaSortableList": "src/components/NebulaSortableList.vue",
+  "NebulaSidebar": "src/components/NebulaSidebar.vue",
+  "NebulaTopbar": "src/components/NebulaTopbar.vue",
+  "NebulaTabStrip": "src/components/NebulaTabStrip.vue",
+  "NebulaAppContainer": "src/components/NebulaAppContainer.vue"
 }
