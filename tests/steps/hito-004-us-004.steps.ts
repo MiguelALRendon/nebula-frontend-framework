@@ -32,7 +32,7 @@ function build(world: MaskWorld, component: NonNullable<MaskWorld["component"]>,
 }
 
 const input = (world: MaskWorld) => world.control!.find("input");
-const validations = (world: MaskWorld) => world.control!.findComponent(NebulaMaskedInput as never).emitted("validate")?.map((args) => args[0]);
+const validations = (world: MaskWorld) => (world.control!.emitted("validate") ?? world.control!.findComponent(NebulaMaskedInput as never).emitted("validate"))?.map((args) => (args as unknown[])[0]);
 
 async function typeIn(world: MaskWorld, text: string) {
   const element = input(world).element as HTMLInputElement;

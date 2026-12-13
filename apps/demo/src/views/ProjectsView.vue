@@ -1,17 +1,16 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref, watch } from 'vue'
-import { NButton, NBadge, NCard, NField, NSelect, NCheckbox, NProgress, NIcon, NModal, NSegmented, NSkeleton, FloatingBar, openMenu, type MenuItem, notify, vTooltip } from '@nebula/ui'
+import { NButton, NBadge, NCard, NField, NSelect, NCheckbox, NProgress, NIcon, NebulaDialog, NSegmented, NSkeleton, FloatingBar, openMenu, type MenuItem, notify, vTooltip } from '@nebula/ui'
 import UserAvatarStack from '@/components/UserAvatarStack.vue'
 import { projects, clients, statusMeta, clientById, type Project, type ProjectStatus } from '@/data/mock'
-import { openProject, newProject, editProject } from '@/stores/workspace'
+import { openProject, newProject, editProject } from '@/stores/projectTabs'
 import { projectFilter } from '@/stores/filters'
-import { fmtShort, fmtMoney, daysUntil } from '@/utils/format'
+import { fmtShort, fmtMoney, daysUntil, fmtPercent } from '@/utils/format'
 
 const loading = ref(true)
 onMounted(() => window.setTimeout(() => (loading.value = false), 650))
 
 const perPage = ref('8'); const page = ref(1)
-/* Búsqueda, filtros y consulta visual */
 const q = ref('')
 const statusSel = ref<ProjectStatus[]>([])
 watch(projectFilter, (f) => { statusSel.value = f ? [f as ProjectStatus] : []; page.value = 1 }, { immediate: true })
@@ -34,17 +33,16 @@ const opsFor = (f: string) => f in enumFields ? [{ value: 'eq', label: 'es' }, {
 function addCond() { conds.value.push({ id: ++cid, field: 'status', op: 'eq', value: 'riesgo' }) }
 function changeField(c: Cond, f: string) { c.field = f; c.op = opsFor(f)[0].value; c.value = f in enumFields ? enumFields[f][0].value : '50' }
 const test = (p: Project, c: Cond) => {
-  const v = (p as any)[c.field]; const t = c.value
+  const v = p[c.field as keyof Project]; const t = c.value
   if (c.op === 'eq') return String(v) === t; if (c.op === 'neq') return String(v) !== t
   if (t === '') return true
   return c.op === 'gte' ? Number(v) >= Number(t) : Number(v) <= Number(t)
 }
 
-/* Orden */
 const sortKey = ref<string>('due'); const sortDir = ref<1 | -1>(1)
 const sortOptions = [{ value: 'name', label: 'Nombre' }, { value: 'client', label: 'Cliente' }, { value: 'status', label: 'Estado' }, { value: 'progress', label: 'Progreso' }, { value: 'due', label: 'Fecha límite' }, { value: 'budget', label: 'Presupuesto' }]
 function sortBy(k: string) { if (sortKey.value === k) sortDir.value = sortDir.value === 1 ? -1 : 1; else { sortKey.value = k; sortDir.value = 1 } }
-const val = (p: Project, k: string) => k === 'client' ? clientById(p.client).name : k === 'status' ? Object.keys(statusMeta).indexOf(p.status) : (p as any)[k]
+const val = (p: Project, k: string) => k === 'client' ? clientById(p.client).name : k === 'status' ? Object.keys(statusMeta).indexOf(p.status) : p[k as keyof Project]
 
 const archived = reactive(new Set<string>())
 const filtered = computed(() => {
@@ -59,14 +57,12 @@ const pages = computed(() => Math.max(1, Math.ceil(filtered.value.length / Numbe
 const rows = computed(() => filtered.value.slice((page.value - 1) * Number(perPage.value), page.value * Number(perPage.value)))
 watch([q, statusSel, perPage, conds, logic], () => (page.value = 1), { deep: true })
 
-/* Selección múltiple */
 const sel = reactive(new Set<string>())
 const allOn = computed(() => rows.value.length > 0 && rows.value.every((r) => sel.has(r.id)))
 const someOn = computed(() => rows.value.some((r) => sel.has(r.id)))
 const toggleAll = () => { const on = allOn.value; rows.value.forEach((r) => (on ? sel.delete(r.id) : sel.add(r.id))) }
 const toggle = (id: string) => (sel.has(id) ? sel.delete(id) : sel.add(id))
 
-/* Acciones */
 const confirmDel = ref(false); const pendingDel = ref<string[]>([])
 function askDelete(ids: string[]) { pendingDel.value = ids; confirmDel.value = true }
 function doDelete() {
@@ -138,7 +134,7 @@ function exportSel() { notify('success', 'Exportación lista', `${sel.size} proy
           <thead>
             <tr>
               <th class="c-sel"><NCheckbox :model-value="allOn" :indeterminate="someOn && !allOn" label="Seleccionar todos los de esta página" @update:model-value="toggleAll" /></th>
-              <th v-for="h in [['name', 'Proyecto'], ['client', 'Cliente'], ['status', 'Estado'], ['', 'Responsables'], ['progress', 'Progreso'], ['due', 'Vence']]" :key="h[1]" :aria-sort="sortKey === h[0] ? (sortDir === 1 ? 'ascending' : 'descending') : undefined">
+              <th v-for="h in [['name', 'Proyecto'], ['client', 'Cliente'], ['status', 'Estado'], ['', 'Responsables'], ['progress', 'Progreso'], ['due', 'Vence']]" :key="h[1]" :class="{ 'n-num': h[0] === 'progress' }" :aria-sort="sortKey === h[0] ? (sortDir === 1 ? 'ascending' : 'descending') : undefined">
                 <span class="th"><button v-if="h[0]" class="hb" @click="sortBy(h[0])">{{ h[1] }}<NIcon v-if="sortKey === h[0]" :name="sortDir === 1 ? 'up' : 'arrowdown'" :size="13" :stroke="3" /></button><template v-else>{{ h[1] }}</template>
                   <button v-if="h[0] === 'status'" class="hf" :class="{ on: statusSel.length }" aria-label="Filtrar columna Estado" v-tooltip="'Filtrar estado'" @click="colFilter"><NIcon name="filter" :size="14" :filled="!!statusSel.length" /></button></span>
               </th>
@@ -153,7 +149,7 @@ function exportSel() { notify('success', 'Exportación lista', `${sel.size} proy
               <td data-label="Cliente">{{ clientById(p.client).name }}</td>
               <td data-label="Estado"><NBadge :tone="statusMeta[p.status].tone" :icon="statusMeta[p.status].icon">{{ statusMeta[p.status].label }}</NBadge></td>
               <td data-label="Responsables"><UserAvatarStack :ids="p.owners" :size="30" /></td>
-              <td data-label="Progreso" class="c-prog"><div class="pgc"><NProgress :value="p.progress" :tone="p.status === 'riesgo' ? 'warning' : p.status === 'bloqueado' ? 'error' : p.status === 'completado' ? 'success' : 'primary'" /><span class="mono">{{ p.progress }}%</span></div></td>
+              <td data-label="Progreso" class="c-prog n-num"><div class="pgc"><NProgress :value="p.progress" :tone="p.status === 'riesgo' ? 'warning' : p.status === 'bloqueado' ? 'error' : p.status === 'completado' ? 'success' : 'primary'" /><span class="mono">{{ fmtPercent(p.progress) }}</span></div></td>
               <td data-label="Vence" :class="{ late: p.status !== 'completado' && daysUntil(p.due) < 14 }">{{ fmtShort(p.due) }}<small v-if="p.status !== 'completado' && daysUntil(p.due) < 14" class="faint"> · {{ daysUntil(p.due) }} d</small></td>
               <td class="c-act" @click.stop><NButton icon="more" variant="bordered" size="sm" :label="`Acciones de ${p.name}`" @click="rowMenu($event, p)" /></td>
             </tr>
@@ -178,55 +174,55 @@ function exportSel() { notify('success', 'Exportación lista', `${sel.size} proy
       <NButton size="sm" variant="bordered" icon="close" label="Limpiar selección" @click="sel.clear()" />
     </FloatingBar>
 
-    <NModal v-model="confirmDel" title="¿Eliminar proyectos?" :width="460">
+    <NebulaDialog v-model="confirmDel" title="¿Eliminar proyectos?" size="sm">
       <p class="muted">Se eliminarán <b>{{ pendingDel.length }}</b> proyecto(s) y sus tareas asociadas. Esta acción no se puede deshacer.</p>
       <template #footer><NButton variant="bordered" @click="confirmDel = false">Cancelar</NButton><NButton danger icon="trash" data-autofocus @click="doDelete">Eliminar</NButton></template>
-    </NModal>
+    </NebulaDialog>
   </div>
 </template>
 
 <style scoped>
 .toolbar { display: flex; gap: var(--sp-3); align-items: center; flex-wrap: wrap; }
-.search { display: flex; align-items: center; gap: 10px; height: 48px; flex: 1 1 280px; min-width: 220px; padding: 0 var(--sp-4); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--inset); color: var(--text-3); }
-.search:focus-within { box-shadow: var(--inset), 0 0 0 2px var(--focus); color: var(--link); }
+.search { display: flex; align-items: center; gap: 10px; height: var(--h-control); flex: 1 1 280px; min-width: 220px; padding: 0 var(--sp-4); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--inset); color: var(--text-3); }
+.search:focus-within { box-shadow: var(--inset), var(--halo-focus); color: var(--link); }
 .search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--text); } .search input::placeholder { color: var(--text-3); }
 .chips { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
-.chip { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: 560; color: var(--text-2); background: var(--surface); box-shadow: var(--elev-1); transition: box-shadow var(--dur), transform 360ms var(--ease-spring), color var(--dur); }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: var(--h-control-sm); min-height: var(--tap); padding: 0 14px; border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--text-2); background: var(--surface); box-shadow: var(--elev-1); transition: box-shadow var(--dur), transform var(--dur-spring) var(--ease-spring), color var(--dur); }
 .chip:hover { box-shadow: var(--elev-2); transform: translateY(-1px); } .chip:active { box-shadow: var(--inset); transform: none; }
 .chip.on { box-shadow: var(--inset); color: var(--s-700); background: var(--primary-tint); } [data-theme='dark'] .chip.on { color: var(--p-300); }
 .sortbox { display: flex; gap: var(--sp-2); align-items: center; width: 220px; } .sortbox > :first-child { flex: 1; }
-.cnt { margin-left: 8px; min-width: 22px; height: 22px; border-radius: 11px; display: inline-grid; place-items: center; font-size: 12px; background: var(--primary-tint); }
+.cnt { margin-left: 8px; min-width: 22px; height: 22px; border-radius: var(--r-pill); display: inline-grid; place-items: center; font-size: 12px; background: var(--primary-tint); }
 .cond { display: grid; grid-template-columns: 1.1fr 1fr 1.2fr auto; gap: var(--sp-3); align-items: start; }
 .small { font-size: var(--fs-sm); }
 .qb-enter-active { transition: all 520ms var(--ease-spring); } .qb-leave-active { transition: all 200ms var(--ease-soft); } .qb-enter-from, .qb-leave-to { opacity: 0; transform: translateY(-12px) scale(0.98); }
 
 .tablewrap { overflow-x: auto; padding: 0 var(--sp-4); }
 .tbl { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 920px; }
-th { text-align: left; font-size: var(--fs-xs); font-weight: 650; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-3); padding: var(--sp-3) var(--sp-3); white-space: nowrap; }
+th { text-align: left; font-size: var(--fs-xs); font-weight: var(--fw-bold); text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-3); padding: var(--sp-3) var(--sp-3); white-space: nowrap; }
 .th { display: inline-flex; align-items: center; gap: 4px; } .hb { display: inline-flex; align-items: center; gap: 4px; text-transform: inherit; letter-spacing: inherit; font-weight: inherit; color: inherit; padding: 6px 8px; margin: -6px -8px; border-radius: var(--r-pill); } .hb:hover { color: var(--text); background: var(--glass-hover); }
 .hf { width: 26px; height: 26px; border-radius: 50%; display: inline-grid; place-items: center; color: var(--text-3); } .hf:hover { box-shadow: var(--elev-1); color: var(--text); } .hf.on { color: var(--link); box-shadow: var(--inset); }
-td { padding: var(--sp-3) var(--sp-3); vertical-align: middle; border-top: 1px solid var(--divider); font-size: var(--fs-md); transition: background var(--dur); }
+th.n-num, td.n-num { text-align: right; }
+td { height: var(--h-row); padding: var(--sp-1) var(--sp-3); vertical-align: middle; border-top: 1px solid var(--divider); font-size: var(--fs-md); transition: background var(--dur); }
 tbody tr { cursor: pointer; } tbody tr:first-child td { border-top-color: transparent; }
-tbody tr > td:first-child { border-radius: 22px 0 0 22px; } tbody tr > td:last-child { border-radius: 0 22px 22px 0; }
+tbody tr > td:first-child { border-radius: var(--r-md) 0 0 var(--r-md); } tbody tr > td:last-child { border-radius: 0 var(--r-md) var(--r-md) 0; }
 tbody tr:hover td { background: var(--glass-hover); border-top-color: transparent; } tbody tr:hover + tr td { border-top-color: transparent; }
-tbody tr:focus-visible { outline: none; } tbody tr:focus-visible td { background: var(--glass-hover); } tbody tr:focus-visible td:first-child { box-shadow: inset 3px 0 0 var(--focus); }
+tbody tr:focus-visible { outline: none; } tbody tr:focus-visible td { background: var(--glass-hover); } tbody tr:focus-visible td:first-child { box-shadow: var(--row-focus-mark); }
 tbody tr.selected td { background: var(--selected-bg); border-top-color: transparent; } tbody tr.selected td:first-child { box-shadow: var(--selected-glow); } tbody tr.selected + tr td { border-top-color: transparent; }
 .c-sel { width: 52px; } .c-act { width: 64px; text-align: right; }
 .c-name { min-width: 210px; } .nm { display: flex; flex-direction: column; gap: 2px; } .nm .mono { font-size: var(--fs-xs); }
 .c-prog { min-width: 150px; } .pgc { display: flex; align-items: center; gap: 10px; } .pgc :deep(.prog) { flex: 1; } .pgc .mono { font-size: var(--fs-xs); width: 38px; text-align: right; color: var(--text-2); }
-.late { color: var(--warning-fg); font-weight: 560; } td { white-space: nowrap; } td.c-name, td[data-label='Cliente'] { white-space: normal; }
+.late { color: var(--warning-fg); font-weight: var(--fw-medium); } td { white-space: nowrap; } td.c-name, td[data-label='Cliente'] { white-space: normal; }
 .pager { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); padding: var(--sp-4) var(--sp-6) var(--sp-5); flex-wrap: wrap; }
 .pp { width: 176px; }
-.rows-enter-active { transition: all 380ms var(--ease-out); } .rows-leave-active { transition: all 160ms var(--ease-soft); } .rows-enter-from, .rows-leave-to { opacity: 0; transform: translateY(8px); }
+.rows-enter-active { transition: all var(--dur-lift) var(--ease-out); } .rows-leave-active { transition: all 160ms var(--ease-soft); } .rows-enter-from, .rows-leave-to { opacity: 0; transform: translateY(8px); }
 
-/* Móvil: cada fila se convierte en una tarjeta legible con todas las acciones */
 @media (max-width: 720px) {
   .cond { grid-template-columns: 1fr; }
   .tablewrap { overflow: visible; padding: 0 var(--sp-3) 0; } .tbl { min-width: 0; } .tbl thead { display: none; }
   .tbl, .tbl tbody { display: block; }
-  tbody tr { display: grid; grid-template-columns: 34px 1fr auto; gap: 6px 10px; padding: var(--sp-4) var(--sp-2); border-top: 1px solid var(--divider); border-radius: 22px; align-items: center; }
+  tbody tr { display: grid; grid-template-columns: 34px 1fr auto; gap: 6px 10px; padding: var(--sp-4) var(--sp-2); border-top: 1px solid var(--divider); border-radius: var(--r-md); align-items: center; }
   tbody tr:first-child { border-top-color: transparent; } tbody tr.selected { background: var(--selected-bg); } tbody tr:hover td, tbody tr.selected td { background: none; box-shadow: none !important; }
-  td { display: contents; border: 0 !important; padding: 0; }
+  td { display: contents; height: auto; border: 0 !important; padding: 0; }
   td[data-label] > * , td[data-label] { grid-column: 2 / 4; }
   .c-sel { grid-column: 1; grid-row: 1; width: auto; display: block; padding: 0; } td.c-sel > * { grid-column: auto; }
   td.c-act { display: block; grid-column: 3; grid-row: 1; } td.c-act > * { grid-column: auto; }

@@ -34,7 +34,8 @@ function build(world: NumericWorld, component: Component, props: Record<string, 
 }
 
 const input = (world: NumericWorld) => world.control!.find("input");
-const emittedValues = (world: NumericWorld) => world.control!.findComponent(component(world)).emitted("update:modelValue")?.map((args) => args[0]);
+const emittedValues = (world: NumericWorld) =>
+  (world.control!.emitted("update:modelValue") ?? world.control!.findComponent(component(world)).emitted("update:modelValue"))?.map((args) => (args as unknown[])[0]);
 const component = (world: NumericWorld): Component =>
   [NebulaNumberInput, NebulaCurrencyInput, NebulaPercentInput].find((candidate) => world.control!.findComponent(candidate as never).exists()) as Component;
 

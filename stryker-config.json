@@ -18,7 +18,7 @@
   "thresholds": {
     "high": 80,
     "low": 60,
-    "break": 0
+    "break": 60
   },
   "vitest": {
     "configFile": "packages/ui/vitest.config.ts"

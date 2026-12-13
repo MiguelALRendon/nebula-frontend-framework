@@ -3,8 +3,9 @@ import { ref } from 'vue'
 import { createI18n } from '../src/utils/i18n'
 import { registerRegion } from '../src/utils/region'
 import {
-  clampNumber, currencyDigits, currencySymbol, parseNumber, rangeMessageKey, roundTo, stepNumber, stepOf, useNumericEditor, useNumericField, type NumericSpec, type NumericUi,
+  currencyDigits, currencySymbol, parseNumber, rangeMessageKey, roundTo, stepNumber, stepOf, useNumericEditor, useNumericField, type NumericSpec, type NumericUi,
 } from '../src/utils/useNumericField'
+import { clamp } from '../src/utils/number'
 
 try {
   registerRegion({ id: 'test-de', locale: 'de-DE', currency: 'EUR', firstDayOfWeek: 1 })
@@ -80,7 +81,7 @@ describe('parseNumber válidos', () => {
   })
 })
 
-describe('clampNumber, roundTo, snapNumber y stepOf', () => {
+describe('clamp, roundTo, snapNumber y stepOf', () => {
   it.each([
     [5, 0, 10, 5],
     [-1, 0, 10, 0],
@@ -94,7 +95,7 @@ describe('clampNumber, roundTo, snapNumber y stepOf', () => {
     [5, 8, 3, 8],
     [20, 8, 3, 8],
   ])('recortar %s entre %s y %s da %s', (value, min, max, expected) => {
-    expect(clampNumber(value, min, max)).toBe(expected)
+    expect(clamp(value, min, max)).toBe(expected)
   })
 
   it('redondear respeta los decimales y quita el -0', () => {

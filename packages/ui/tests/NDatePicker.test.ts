@@ -202,15 +202,36 @@ describe('NDatePicker comportamiento', () => {
     expect(document.activeElement).toBe(trigger(wrapper).element)
   })
 
-  it('Tab cierra sin robar el foco ni bloquear la tecla', async () => {
+  it('Tab se queda dentro del calendario en los dos sentidos y no lo cierra', async () => {
     const wrapper = render()
     await open(wrapper)
-    const event = new KeyboardEvent('keydown', { key: 'Tab', cancelable: true, bubbles: true })
-    dialog(wrapper).element.dispatchEvent(event)
+    const panel = dialog(wrapper).element as HTMLElement
+    const buttons = [...panel.querySelectorAll<HTMLButtonElement>('button')].filter((button) => button.tabIndex >= 0)
+    const tab = async (shiftKey = false) => {
+      const event = new KeyboardEvent('keydown', { key: 'Tab', shiftKey, cancelable: true, bubbles: true })
+      ;(document.activeElement as HTMLElement).dispatchEvent(event)
+      await nextTick()
+      return event.defaultPrevented
+    }
+    expect(await tab()).toBe(true)
+    expect(document.activeElement).toBe(buttons[0])
+    expect(await tab(true)).toBe(true)
+    expect(document.activeElement).toBe(buttons.at(-1))
+    expect(await tab()).toBe(true)
+    expect(document.activeElement).toBe(buttons[0])
+    expect(await tab()).toBe(false)
+    expect(dialog(wrapper).exists()).toBe(true)
+  })
+
+  it('Enter sobre un botón de la cabecera no elige el día enfocado', async () => {
+    const wrapper = render()
+    await open(wrapper)
+    const header = dialog(wrapper).find('header button')
+    const event = new KeyboardEvent('keydown', { key: 'Enter', cancelable: true, bubbles: true })
+    header.element.dispatchEvent(event)
     await nextTick()
-    expect(dialog(wrapper).exists()).toBe(false)
     expect(event.defaultPrevented).toBe(false)
-    expect(document.activeElement).not.toBe(trigger(wrapper).element)
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
   })
 
   it.each([['ArrowLeft', true], ['a', false], ['Shift', false]])('la tecla %s bloquea el comportamiento nativo: %s', async (key, prevented) => {
@@ -445,12 +466,12 @@ describe('NDatePicker comportamiento', () => {
 
   it.each([
     [{ error: 'Falta', success: 'Bien', hint: 'Ayuda' }, 'Falta', 'alert'],
-    [{ success: 'Bien', hint: 'Ayuda' }, 'Bien', undefined],
+    [{ success: 'Bien', hint: 'Ayuda' }, 'Bien', 'status'],
     [{ hint: 'Ayuda' }, 'Ayuda', undefined],
   ])('con %j muestra un solo mensaje por prioridad', (props, message, role) => {
     const wrapper = render(props)
-    expect(wrapper.find('.msg').text()).toBe(message)
-    expect(wrapper.find('.msg').attributes('role')).toBe(role)
+    expect(wrapper.find('.n-field-note').text()).toBe(message)
+    expect(wrapper.find('.n-field-note').attributes('role')).toBe(role)
   })
 
   it('con etiqueta obligatoria la asocia al disparador', () => {
@@ -588,5 +609,18 @@ describe('NDatePicker formato regional', () => {
       date.toLocaleDateString('es-MX', { month: 'long', year: 'numeric' }),
       date.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }),
     ])
+  })
+})
+
+describe('NDatePicker foco tras un día deshabilitado', () => {
+  it('el clic deja el foco en el calendario y Escape sigue cerrando', async () => {
+    const wrapper = render({ min: '2026-03-15' })
+    await open(wrapper)
+    const blocked = day(wrapper, 10).element as HTMLButtonElement
+    blocked.focus()
+    await day(wrapper, 10).trigger('click')
+    expect(document.activeElement).toBe(dialog(wrapper).element)
+    await press(wrapper, 'PageDown', 'Escape')
+    expect(dialog(wrapper).exists()).toBe(false)
   })
 })

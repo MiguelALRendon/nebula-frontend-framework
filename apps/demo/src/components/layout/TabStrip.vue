@@ -3,7 +3,6 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { NIcon, NButton, openMenu, vTooltip } from '@nebula/ui'
 import { ws, activate, closeTab, toggleGroup, childrenOf, visibleTabs, closeOthers, closeRight } from '@/stores/workspace'
 
-/* Pestañas con indicador líquido. Los detalles forman un grupo ligado a su lista madre (§9.3). */
 const roots = computed(() => ws.tabs.filter((t) => !t.parent))
 const strip = ref<HTMLElement>()
 const vis = computed(() => visibleTabs())
@@ -43,7 +42,6 @@ let ro: ResizeObserver
 onMounted(() => { measure(); ro = new ResizeObserver(measure); ro.observe(strip.value!); document.fonts?.ready.then(measure) })
 onBeforeUnmount(() => ro?.disconnect())
 
-// El borde delantero avanza primero; el trasero lo sigue (efecto líquido)
 const liquidStyle = computed(() => {
   const fwd = ws.order >= 0
   return { transform: `translateX(${ind.value.left}px)`, width: ind.value.width + 'px', opacity: ind.value.ready ? 1 : 0,
@@ -59,7 +57,7 @@ function key(e: KeyboardEvent, id: string) {
 
 <template>
   <div class="tabs-wrap">
-    <NButton icon="left" variant="bordered" size="sm" label="Pestaña anterior" :disabled="idx <= 0" @click="step(-1)" />
+    <NButton class="nav" icon="left" variant="bordered" size="sm" label="Pestaña anterior" :disabled="idx <= 0" @click="step(-1)" />
     <div ref="strip" class="strip" role="tablist" aria-label="Pestañas del espacio de trabajo" @wheel="wheel">
       <span class="liquid" :style="liquidStyle" aria-hidden="true" />
       <div v-for="r in roots" :key="r.id" class="pod" :class="{ grouped: childrenOf(r.id).length }">
@@ -83,7 +81,7 @@ function key(e: KeyboardEvent, id: string) {
         </template>
       </div>
     </div>
-    <NButton icon="right" variant="bordered" size="sm" label="Pestaña siguiente" :disabled="idx >= vis.length - 1" @click="step(1)" />
+    <NButton class="nav" icon="right" variant="bordered" size="sm" label="Pestaña siguiente" :disabled="idx >= vis.length - 1" @click="step(1)" />
     <NButton icon="updown" variant="bordered" size="sm" :label="`Todas las pestañas (${ws.tabs.length})`" v-tooltip="'Todas las pestañas'" @click="allTabs" />
   </div>
 </template>
@@ -96,19 +94,20 @@ function key(e: KeyboardEvent, id: string) {
 .liquid::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--primary-tint); }
 .pod { position: relative; z-index: 1; display: flex; align-items: center; gap: 2px; flex: none; border-radius: var(--r-pill); }
 .pod.grouped { padding: 0 3px 0 0; background: color-mix(in srgb, var(--primary) 14%, transparent); }
-.tab { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 10px 0 16px; border-radius: var(--r-pill); font-weight: 560; font-size: var(--fs-sm); color: var(--text-2); cursor: pointer; white-space: nowrap; user-select: none; transition: color var(--dur); max-width: 240px; }
+.tab { display: flex; align-items: center; gap: 8px; height: var(--h-control-sm); padding: 0 10px 0 16px; border-radius: var(--r-pill); font-weight: var(--fw-medium); font-size: var(--fs-sm); color: var(--text-2); cursor: pointer; white-space: nowrap; user-select: none; transition: color var(--dur); max-width: 240px; }
 .tab:hover { color: var(--text); } .tab.on { color: var(--s-700); } [data-theme='dark'] .tab.on { color: var(--p-300); }
 .tab:focus-visible { outline-offset: -2px; }
 .tt { overflow: hidden; text-overflow: ellipsis; }
 .child { padding-left: 14px; position: relative; }
-.child::before { content: ''; width: 8px; height: 8px; border-left: 2px solid var(--primary-lo); border-bottom: 2px solid var(--primary-lo); border-bottom-left-radius: 5px; margin-right: -2px; opacity: 0.7; align-self: flex-start; margin-top: 8px; }
+.child::before { content: ''; width: 8px; height: 8px; border-left: 2px solid var(--primary-lo); border-bottom: 2px solid var(--primary-lo); border-bottom-left-radius: var(--sp-1); margin-right: -2px; opacity: 0.7; align-self: flex-start; margin-top: 8px; }
 .x { flex: none; width: var(--tap); height: var(--tap); border-radius: 50%; display: grid; place-items: center; color: var(--text-3); transition: background var(--dur-fast), color var(--dur-fast); }
 .x:hover { background: var(--glass-hover); color: var(--error-ic); }
-.gt { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: var(--s-600); box-shadow: var(--elev-1); background: var(--surface); transition: transform 360ms var(--ease-spring), box-shadow var(--dur); margin: 0 2px; }
+.gt { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: var(--s-600); box-shadow: var(--elev-1); background: var(--surface); transition: transform var(--dur-spring) var(--ease-spring), box-shadow var(--dur); margin: 0 2px; }
 [data-theme='dark'] .gt { color: var(--p-300); }
 .gt:hover { box-shadow: var(--elev-2); } .gt:active { box-shadow: var(--inset); transform: scale(0.92); }
-.count { font-size: var(--fs-xs); font-weight: 700; animation: pop 400ms var(--ease-spring); }
+.count { font-size: var(--fs-xs); font-weight: var(--fw-heavy); animation: pop var(--dur-settle) var(--ease-spring); }
 .tabin-enter-active { transition: all 520ms var(--ease-spring); } .tabin-leave-active { transition: all 220ms var(--ease-soft); }
 .tabin-enter-from, .tabin-leave-to { opacity: 0; transform: scale(0.7); max-width: 0; padding-inline: 0; }
 @media (max-width: 720px) { .tab { height: 42px; max-width: 170px; } .x { width: 26px; height: 26px; } }
+@media (max-width: 480px) { .strip .pod:not(:has(.tab.on)), .strip .pod:has(.tab.on) .tab:not(.on) { display: none; } .strip .pod { flex: 1; min-width: 0; } .strip .tab { flex: 1; min-width: 0; max-width: none; justify-content: center; } .tabs-wrap > .nav, .strip .gt, .strip .child::before { display: none; } }
 </style>

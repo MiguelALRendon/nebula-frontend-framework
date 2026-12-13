@@ -162,6 +162,7 @@ const statusOf = (file: UploadFile) => resolveStatus(file.status)
   </div>
 </template>
 
+<style src="../styles/field-shell.css"></style>
 <style src="../styles/field-listbox.css"></style>
 
 <style scoped>

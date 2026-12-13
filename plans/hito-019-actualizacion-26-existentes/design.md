@@ -52,7 +52,7 @@ Contratos de HITO-002 y HITO-003 y artefactos de hitos previos que llevan el nom
 | HITO-006 | Conservar `id`/`describedBy`/`invalid` en NField, NSelect, NDatePicker | Se paga (1.13-1.15, 2.12a, 2.13a, 2.13b) |
 | HITO-006 | TD-10, pagada solo en parte; migracion de NField a NebulaFormField | Parcial: solo `aria-describedby` propio en NSelect/NDatePicker (2.13b). Rechazado unificar el bloque label/control/mensaje: ningun AC lo pide y cambia el DOM y la API; NField coexiste |
 | HITO-013, HITO-005 | TD-09, refactor interno de NSelect/NDatePicker | Se paga (2.12a, 2.13a), supuesto — verificar |
-| HITO-013 | TD-22, separar NModal (HITO-013 no lo separa) | Rechazado: ningun AC lo pide, rompe API y NebulaWindowManager cubre las ventanas flotantes; queda abierta (supuesto — verificar) |
+| HITO-013 | TD-22, separar NModal | Pagada antes del hito (2026-12-12): `NebulaDialog` y `NebulaFloatingWindow` |
 | HITO-013 | TD-12 `|| true` | Se paga (2.17) |
 | HITO-013, HITO-014 | TD-11, breakpoints 720/640 y constantes de graficas | Se paga (2.20a, 2.22a), supuesto — verificar |
 | HITO-003, HITO-001 | TD-15, estilos quemados en `.vue` existentes | Se paga en el increment 1 (1.31a): sin ello `theme-check-vue` falla en cuanto se renombra |
@@ -84,7 +84,7 @@ Contratos de HITO-002 y HITO-003 y artefactos de hitos previos que llevan el nom
 | Orden | Renombrar antes de densidad y cifras; pruebas de humo antes del renombrado (TD-02 pide red de seguridad; TD-04 pide pruebas de humo previas) | Renombrar sin red (el renombrado no tendria deteccion de roturas) | sin ADR |
 | Momento | HITO-019 | Adelantarlo a HITO-002 (obliga a reabrir el orden de hitos confirmado) | sin ADR |
 | NField vs NebulaFormField (HITO-006) | Coexistir: NebulaField sigue como campo de texto; HITO-006 decidio coexistir (design.md de HITO-006) | Fusionar (rompe API en este hito) | sin ADR |
-| NModal vs NebulaDialog/NebulaFloatingWindow (TD-22) | Solo renombrar a NebulaModal; la separacion la decide HITO-013 | Separar aqui (fuera de alcance) | sin ADR |
+| NModal vs NebulaDialog/NebulaFloatingWindow (TD-22) | Resuelta: la separacion se hizo el 2026-12-12; no hay NebulaModal | Renombrar a NebulaModal (descartado) | no |
 | NObjectPicker/NSelect vs componentes de HITO-004/005/008 | Renombrar y coexistir; no sustituir | Sustituir (cambio de API no pedido) | sin ADR |
 
 ## Requisitos comunes por componente

@@ -1,3 +1,4 @@
 import { browsersSuite } from './suites'
+import { VARIANTS } from './variants'
 
-browsersSuite({ storyId: 'nebulatextarea', variants: ['vacio', 'con-texto', 'hover', 'presionado', 'foco', 'limite-cercano', 'limite-alcanzado', 'error', 'deshabilitado', 'maximo-filas', 'sin-autoajuste'] }, '.ta')
+browsersSuite({ storyId: 'nebulatextarea', variants: [...VARIANTS.NebulaTextarea] }, '.ta')

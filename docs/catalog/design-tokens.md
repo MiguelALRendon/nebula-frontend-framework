@@ -19,8 +19,8 @@ Fuente: `packages/tokens/css/tokens.css`. Los **nombres** son API pública (ADR 
 | Color secundario | `--s-600`, `--s-700`, `--s-800` | Versión más oscura del principal; no se configura aparte. |
 | Superficies y texto | `--bg`, `--surface`, `--card`, `--card-sunken`, `--text`, `--text-2`, `--text-3`, `--text-on-primary`, `--divider`, `--focus` | |
 | Semánticos | `--success-*`, `--info-*`, `--warning-*`, `--error-*` con sufijos `-bg`, `-fg`, `-ic`, `-em` | Fondo, texto, icono, énfasis. |
-| Tipografía | `--font-display`, `--font-ui`, `--font-mono`, `--fs-xs` … `--fs-3xl`, `--lh-tight`, `--lh-ui` | |
-| Geometría | `--r-card`, `--r-lg`, `--r-md`, `--r-sm`, `--r-pill`, `--tap`, `--focus-w`, `--focus-off`, `--z-popover`, `--ring-control` | `--tap` es el objetivo táctil mínimo: 24px en ambas densidades. `--focus-w` y `--focus-off` son el grosor y la separación del anillo de foco; `--z-popover` es la capa provisional de los selectores; `--ring-control` es un contorno interior de 2 px con el color del elemento (`currentColor`) que da 3:1 a riel, perilla y control de radio. |
+| Tipografía | `--font-display`, `--font-ui`, `--font-mono`, `--fs-2xs`, `--fs-xs` … `--fs-3xl`, `--lh-tight`, `--lh-ui` | |
+| Geometría | `--r-card`, `--r-lg`, `--r-md`, `--r-sm`, `--r-pill`, `--tap`, `--focus-w`, `--focus-off`, `--z-*`, `--ring-control` | `--tap` es el objetivo táctil mínimo: 24px en ambas densidades. `--focus-w` y `--focus-off` son el grosor y la separación del anillo de foco; la escala de capas es, de abajo arriba, `--z-dropdown`, `--z-bar`, `--z-panel`, `--z-drawer`, `--z-modal`, `--z-popover`, `--z-toast` y `--z-tooltip`; `--ring-control` es un contorno interior de 2 px con el color del elemento (`currentColor`) que da 3:1 a riel, perilla y control de radio. |
 | Densidad | `--density`, `--h-control`, `--h-control-sm`, `--h-control-lg`, `--h-row` | Cambian con `data-density`; ver abajo. `--density` es informativo y no se usa en cálculos. |
 | Espaciado | `--sp-1` … `--sp-9` | `--sp-2` a `--sp-6` cambian con `data-density`. |
 | Profundidad | `--elev-1`, `--elev-2`, `--elev-2-hover`, `--inset`, `--inset-deep`, `--card-shadow`, `--float-shadow`, `--modal-shadow`, `--hl`, `--sh`, `--sh-def` | Luz diagonal desde arriba a la izquierda. |
@@ -30,7 +30,9 @@ Fuente: `packages/tokens/css/tokens.css`. Los **nombres** son API pública (ADR 
 | Vidrio | `--glass-bg`, `--glass-bg-strong`, `--glass-blur`, `--glass-edge`, `--glass-hover`, `--scrim` | |
 | Selección | `--selected-bg`, `--selected-glow`, `--primary-tint` | |
 | Ambiente | `--aurora-1`, `--aurora-2`, `--aurora-3` | Fondo ambiental. |
-| Movimiento | `--dur-fast`, `--dur`, `--dur-organic`, `--dur-ambient`, `--ease-out`, `--ease-spring`, `--ease-soft` | |
+| Opacidad de estado | `--op-disabled`, `--op-disabled-cell`, `--op-disabled-item`, `--op-disabled-control`, `--op-disabled-input` | Deshabilitado general, celdas de calendario y horas, opción de menú, campo de selección y campo de texto. |
+| Ventanas | `--window-min-w`, `--window-min-h`, `--window-w-sm`, `--window-w-md`, `--window-w-lg` | Mínimos de la ventana flotante y anchos (460, 560 y 620 px) de `NebulaDialog` y `NebulaFloatingWindow`. |
+| Movimiento | `--dur-fast`, `--dur`, `--dur-press`, `--dur-shake`, `--dur-spring`, `--dur-lift`, `--dur-settle`, `--dur-swing`, `--dur-pop`, `--dur-organic`, `--dur-ambient`, `--ease-out`, `--ease-spring`, `--ease-soft` | |
 
 ## Densidad
 

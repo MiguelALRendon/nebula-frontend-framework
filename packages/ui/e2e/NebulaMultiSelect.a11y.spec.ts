@@ -2,9 +2,10 @@ import { expect, test, type Locator, type Page } from '@playwright/test'
 import { axeSuite, ringSuite } from './suites'
 import { expectContrast, expectDialogClean, expectFieldRing, expectNoTransitions } from './a11y-checks'
 import { applyCombo, buildMatrix, openVariant } from './helpers'
+import { VARIANTS } from './variants'
 
 const ID = 'nebulamultiselect'
-const CERRADOS = ['vacio', 'hover', 'presionado', 'foco', 'con-etiquetas', 'maximo', 'error', 'deshabilitado']
+const CERRADOS = [...VARIANTS.NebulaMultiSelect]
 const pop = (page: Page) => page.locator('.ms-pop')
 
 async function addAfter(root: Locator): Promise<void> {

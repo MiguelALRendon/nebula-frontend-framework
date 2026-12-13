@@ -1,3 +1,4 @@
 import { browsersSuite } from './suites'
+import { VARIANTS } from './variants'
 
-browsersSuite({ storyId: 'nebularangeslider', variants: ['reposo', 'hover', 'presionado', 'foco', 'deshabilitado', 'con-marcas', 'separacion-minima'] }, '.sl')
+browsersSuite({ storyId: 'nebularangeslider', variants: [...VARIANTS.NebulaRangeSlider] }, '.sl')

@@ -2,9 +2,10 @@ import { expect, test } from '@playwright/test'
 import { axeSuite, ringSuite } from './suites'
 import { expectContrast, expectFocusRing, expectNoTransitions } from './a11y-checks'
 import { applyCombo, buildMatrix, openVariant } from './helpers'
+import { VARIANTS } from './variants'
 
 const ID = 'nebulafileupload'
-const VARIANTES = ['vacio', 'hover', 'presionado', 'foco', 'arrastrando', 'lista', 'subiendo', 'rechazo', 'deshabilitado', 'sin-arrastre']
+const VARIANTES: readonly string[] = VARIANTS.NebulaFileUpload
 
 axeSuite({ storyId: ID, variants: VARIANTES })
 ringSuite(ID, [

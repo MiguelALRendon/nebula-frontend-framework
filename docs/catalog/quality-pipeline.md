@@ -6,7 +6,7 @@ status: current
 source: code
 last_verified: 2026-12-05
 symbols: [pipeline.json, bossdream.json, stryker-config.json, cucumber.js, vitest.config.ts, scripts/check-changed-thresholds.mjs, scripts/mutation-changed.mjs, scripts/check-vue-styles.mjs, scripts/baseline-report.mjs, packages/ui/playwright.config.ts, packages/ui/histoire.config.ts]
-related: [adr-0012, adr-0013]
+related: [adr-0012, adr-0013, adr-0029]
 ---
 
 # Pipeline de calidad
@@ -20,16 +20,17 @@ Definido en `pipeline.json` y ejecutado por `.claude/bossdream-hooks/pipeline.ps
 | `theme-check` | activa | muro de estilos sobre `packages/tokens/css` (`bossdream.json` → `style`) |
 | `theme-check-vue` | activa | `node scripts/check-vue-styles.mjs`: colores, radios y sombras quemados en los `.vue` nuevos o modificados respecto a `--base` (por defecto `HEAD`) |
 | `gherkin` | activa | validación de escenarios `.feature` |
-| `unit` | activa | `npm test -w @nebula/ui` (Vitest, happy-dom, cobertura v8 sobre `packages/ui/src`) |
-| `mutation` | activa | `node scripts/mutation-changed.mjs` (`npm run mutation:changed`): mide solo los archivos de `packages/ui/src` nuevos o modificados respecto a `--base` (por defecto `HEAD`, vía `scripts/lib/git-changes.mjs`) y falla si alguno baja del 60 %; sin archivos cambiados sale con 0 sin correr Stryker. `--files=a,b` fija la lista a mano |
-| `mutation-full` | CI (aviso) | `npx stryker run stryker-config.json` sobre `stores`, `utils`, `icons`, `plugin.ts`, `components/**/*.vue` y `charts/**/*.vue` (sin `*.story.vue`); `break` sigue en 0; lo corre el job `mutation` de `quality-gate.yml` |
+| `unit` | activa | `npm test -w @nebula/ui` (Vitest, happy-dom); la cobertura v8 sobre `packages/ui/src` la mide `test:coverage` |
+| `mutation` | CI | `node scripts/mutation-changed.mjs` (`npm run mutation:changed`): mide solo los archivos de `packages/ui/src` nuevos o modificados respecto a `--base` (por defecto `HEAD`, vía `scripts/lib/git-changes.mjs`) y falla si alguno baja del 60 %; sin archivos cambiados sale con 0 sin correr Stryker. `--files=a,b` fija la lista a mano |
+| `mutation-full` | CI (aviso) | `npx stryker run stryker-config.json` sobre `stores`, `utils`, `icons`, `plugin.ts`, `components/**/*.vue` y `charts/**/*.vue` (sin `*.story.vue`); `break` en 60; lo corre el job `mutation` de `quality-gate.yml` como aviso: si falla, anota una advertencia y no bloquea. El 60 % que sí bloquea en CI es el de lo cambiado (`check:changed --mutation`) |
 | `bdd` | CI | `npx cucumber-js` (`cucumber.js`: `tests/features/**/*.feature`) |
-| `e2e` | desactivada | `npx playwright test` sin filtro; no se usa. Las pruebas de navegador corren con los scripts `test:visual`, `test:a11y` y `test:browsers` (workflow `visual-baseline.yml`); ver [catálogo visual](catalogo-visual.md) |
+| `e2e` | desactivada | `npx playwright test` sin filtro; no se usa. Las pruebas de navegador corren con los scripts `test:visual`, `test:a11y` y `test:browsers` (workflow `visual-baseline.yml`; firefox y webkit en el job `cross-browser` de `quality-gate.yml`); ver [catálogo visual](catalogo-visual.md) |
 | `perf` | activa | `npm run perf -w @nebula/ui`: peso gzip por punto de entrada contra `perf-budget.json` |
 | `interaction` (fuera de `pipeline.json`) | CI | `npm run test:interaction -w @nebula/ui`: chromium con `@tabout`, `@layer`, `@drag`, `@autosize` y `@density` (Tab que cierra las superficies, capas, arrastre de deslizadores, autoajuste y objetivos táctiles); job `interaction` de `quality-gate.yml` |
 | `fps` | CI | `npm run test:fps -w @nebula/ui -- --workers=1`: fluidez de `NButton` en chromium (job `performance` de `quality-gate.yml`) |
-| `check:changed` (fuera de `pipeline.json`) | CI en `pull_request` | umbral 80 % cobertura / 60 % mutación sobre los archivos cambiados; lo corre el job `pipeline` de `quality-gate.yml` (~11 min) y no forma parte del pipeline local, que ejecuta `unit` y `mutation` (solo archivos cambiados, umbral 60 %) |
-| `arch`, `integration`, `docdrift` | desactivadas | sin configurar |
+| `check:changed` (fuera de `pipeline.json`) | local: cobertura; CI en `pull_request`: cobertura y mutación | umbral 80 % de cobertura sobre los archivos cambiados y, con `--mutation`, 60 % de mutación; bloquea el `pull_request`; en CI lo corre el job `pipeline` de `quality-gate.yml` con `--mutation` (~11 min) |
+| `arch` | activa | `npx depcruise packages/ui/src packages/tokens` con `.dependency-cruiser.cjs`: la librería no importa de `apps` ni de sus pruebas, sin ciclos ni imports sin resolver |
+| `integration`, `docdrift` | desactivadas | sin configurar |
 
 ## Línea base
 
@@ -40,7 +41,7 @@ Definido en `pipeline.json` y ejecutado por `.claude/bossdream-hooks/pipeline.ps
 
 - Entorno de pruebas: happy-dom con `@vue/test-utils`; Vitest corre los archivos en paralelo (`fileParallelism`).
 - Alcance de cobertura: `packages/ui/src/**/*.{ts,vue}` sin `*.story.vue`, `*.d.ts` ni `src/index.ts`; reporte `packages/ui/coverage/coverage-summary.json`.
-- `npm run check:changed -w @nebula/ui [-- --base <ref>]` selecciona los archivos cambiados (`git diff` contra el ancestro común con `<ref>`, más los no versionados), exige 80 % en líneas, ramas, funciones y sentencias, y después 60 % de mutación con Stryker sobre solo esos archivos (`reports/stryker-changed.json`). La unidad es el archivo completo. Un archivo no cambiado no se evalúa, aunque tenga cobertura baja. Sin archivos cambiados sale con 0 y aviso.
+- `npm run check:changed -w @nebula/ui [-- --base <ref>]` selecciona los archivos cambiados (`git diff` contra el ancestro común con `<ref>`, más los no versionados), exige 80 % en líneas, ramas, funciones y sentencias, y, solo con `--mutation` (CI), 60 % de mutación con Stryker sobre solo esos archivos (`reports/stryker-changed.json`). La unidad es el archivo completo. Un archivo no cambiado no se evalúa, aunque tenga cobertura baja. Sin archivos cambiados sale con 0 y aviso.
 - Puntaje de mutación por archivo: (`Killed` + `Timeout`) / (`Killed` + `Timeout` + `Survived` + `NoCoverage`); `Ignored` y errores no cuentan; un archivo sin mutantes válidos pasa.
 - Códigos de salida: 0 cumple, 1 incumple, 2 argumentos o referencia inválidos.
 - En CI corre en los `pull_request` con `--base origin/main`.
@@ -48,9 +49,9 @@ Definido en `pipeline.json` y ejecutado por `.claude/bossdream-hooks/pipeline.ps
 ## Regresión visual y navegadores
 
 - `npm run story:build -w @nebula/ui` compila el catálogo de Histoire; Playwright lo levanta solo (`webServer`, puerto 6006, sin reutilizar un servidor previo).
-- `npm run test:visual -w @nebula/ui` (chromium, `@visual`): 48 capturas por componente (6 estados × 8 combinaciones de tema, densidad y movimiento). Tolerancia `maxDiffPixelRatio: 0.001`. Nunca crea referencias por sí solo: una referencia ausente falla.
-- Referencias: en local viven en `packages/ui/e2e/.local-screenshots/` (ignoradas por git, se crean con `-- --update-snapshots`); las de CI, en `packages/ui/e2e/__screenshots__/`, se generan con el workflow manual `visual-baseline.yml` y se versionan al aprobarlas.
-- `npm run test:browsers -w @nebula/ui` (`@browsers`): cada variante sin errores de consola y con altura mínima de 24 px en ambas densidades, en chromium, firefox y webkit. Edge se cubre con Chromium. WebKit exige librerías del sistema (`sudo npx playwright install-deps webkit`).
+- `npm run test:visual -w @nebula/ui` (chromium, `@visual`): 48 capturas por componente (6 estados × 8 combinaciones de tema, densidad y movimiento). Tolerancia `maxDiffPixelRatio: 0.001`. Solo compara en CI, donde nunca crea referencias por sí solo y una referencia ausente falla.
+- Referencias: viven en `packages/ui/e2e/__screenshots__/`, se generan en CI con `visual-baseline.yml` y se versionan al aprobarlas. La comparación corre solo en CI; en local no se comparan ni se escriben capturas ([ADR 0029](../adr/0029-referencias-de-capturas-versionadas-y-comparacion-en-ci.md)).
+- `npm run test:browsers -w @nebula/ui` (`@browsers`): cada variante sin errores de consola y con altura mínima de 24 px en ambas densidades. Los scripts locales de e2e usan chromium; el job `cross-browser` de `quality-gate.yml` corre en CI las suites en firefox y webkit (sin `@visual` ni `@fps`) y el e2e de la demo. Edge se cubre con Chromium. WebKit exige librerías del sistema (`sudo npx playwright install-deps webkit`).
 - `.github/workflows/visual-baseline.yml`: en `pull_request` corre visual, accesibilidad y navegadores; `workflow_dispatch` regenera las referencias y las sube como artefacto.
 
 ## Auditoría de accesibilidad
@@ -58,24 +59,24 @@ Definido en `pipeline.json` y ejecutado por `.claude/bossdream-hooks/pipeline.ps
 - `npm run test:a11y -w @nebula/ui` (chromium, `@a11y`): axe (`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`) sobre cada historia en las 8 combinaciones de la matriz; cualquier violación falla.
 - Contraste (axe no tiene regla de contraste no textual): `measureContrast` compara el color computado con el peor píxel del fondo. Texto >= 4,5:1; icono y anillo de foco >= 3:1; los estados deshabilitados están exentos (WCAG 1.4.3). La razón se calcula en `packages/ui/src/utils/quality/contrast.ts`.
 - Además se comprueba foco visible con Tab, Enter y Espacio, `aria-label` en solo-icono y `transition-duration` <= 0,01 ms con movimiento reducido.
-- Las fixtures de `packages/ui/e2e/fixtures/` son controles negativos: una sin etiqueta (`button-name`), una con texto atenuado y una con transparencia excesiva sobre blur.
+- Las fixtures de `packages/ui/e2e/fixtures/` solo entran al catálogo con `NEBULA_STORY_FIXTURES=1` (lo fija `playwright.config.ts`) y son controles negativos: una sin etiqueta (`button-name`), una con texto atenuado y una con transparencia excesiva sobre blur.
 - La línea `Auditoria WCAG 2.2 AA: pendiente|pasada (fecha)` de `registro-validacion/<Componente>.md` alimenta la columna de [baseline-calidad.md](baseline-calidad.md); la firma humana la escribe quien ejecuta la revisión manual.
 
 ## Presupuesto de rendimiento
 
 - `npm run perf -w @nebula/ui [-- <Nombre> ...]` mide cada punto de entrada de `packages/ui/perf-entries.json` (sin nombres, todos): genera un módulo temporal que reexporta solo esa ruta, lo construye con `packages/ui/vite.perf.config.ts` (modo lib, `vue` externo, sin escribir en `dist/`) y suma con gzip el JavaScript de los chunks iniciales (entrada e imports estáticos) y el CSS. 1 kB = 1000 bytes. Los chunks de `import()` se listan aparte y no tienen presupuesto.
-- `packages/ui/perf-budget.json`: `base` (60 kB JS, 10 kB CSS), `tope` (100 kB JS, 15 kB CSS) y `entradas.<Nombre>` con `js`, `css` y `motivo`. Una entrada ausente usa la base. Códigos de salida: 0 cumple; 1 el peso supera el límite o un límite mayor que la base no trae `motivo`; 2 el peso o el límite superan el tope.
+- `packages/ui/perf-budget.json`: `base` (60 kB JS, 10 kB CSS), `cap` (tope de 100 kB JS, 15 kB CSS) y `entries.<Nombre>` con `js`, `css` y `reason`. Una entrada ausente usa la base. Códigos de salida: 0 cumple; 1 el peso supera el límite o un límite mayor que la base no trae `reason`; 2 el peso o el límite superan el tope.
 - `packages/ui/perf-heavy.json` lista las bibliotecas pesadas (`pdfjs-dist`, `@tiptap/`, `@vue-flow/`, `frappe-gantt`): si algún módulo de los chunks iniciales viene de `node_modules/<patrón>/` la medición falla (código 1); cargadas con `import()` pasan. Opciones para pruebas: `--heavy <subcadena>` (repetible), `--entries <archivo>` y `--budget <archivo>`.
-- Regla: toda biblioteca nueva que supere el límite de una entrada o entre en la lista de pesadas exige un ADR; ampliar un límite pide `motivo` en `perf-budget.json` y nunca pasa del tope.
+- Regla: toda biblioteca nueva que supere el límite de una entrada o entre en la lista de pesadas exige un ADR; ampliar un límite pide `reason` en `perf-budget.json` y nunca pasa del tope.
 - `npm run test:fps -w @nebula/ui` (chromium, `@fps`, un solo worker): cuenta `requestAnimationFrame` durante 2 s alternando hover, presionado y `data-theme` sobre `nbutton-reposo`; falla bajo 55 fps (referencia 60). Se corre solo y en serie porque la CPU compartida falsea la medida; los scripts `test:visual`, `test:a11y` y `test:browsers` no lo incluyen. Corre en el job `performance` de `quality-gate.yml` y como etapa `fps` (tier ci) de `pipeline.json`.
 
 ## Comandos útiles
 
-- `npm test -w @nebula/ui`: pruebas con cobertura.
-- `npx stryker run stryker-config.json`: mutación completa de todos los componentes (CI; Stryker no detecta `stryker-config.json` por sí solo).
-- `npm run mutation:changed`: mutación solo de lo cambiado respecto a HEAD, con umbral 60 %.
+- `npm test -w @nebula/ui`: pruebas. `npm run test:coverage -w @nebula/ui`: pruebas con cobertura.
+- `npx stryker run stryker-config.json`: mutación completa de todos los componentes (CI, aviso que no bloquea; Stryker no detecta `stryker-config.json` por sí solo).
+- `npm run mutation:changed`: mutación solo de lo cambiado respecto a HEAD, con umbral 60 %. No forma parte del pipeline local; la mutación va en CI.
 - `npm run test:interaction -w @nebula/ui`: specs de interacción en chromium.
-- `npm run check:changed -w @nebula/ui -- --base <ref>`: umbral 80 % / 60 % sobre archivos cambiados.
+- `npm run check:changed -w @nebula/ui -- --base <ref> [--mutation]`: umbral 80 % de cobertura sobre archivos cambiados; `--mutation` (CI) añade 60 % de mutación.
 - `npm run baseline -w @nebula/ui`: regenera la línea base por componente.
 - `node scripts/check-vue-styles.mjs --base <ref>`: estilos quemados en `.vue`.
 - `npm run story:dev -w @nebula/ui`: catálogo de Histoire en desarrollo.

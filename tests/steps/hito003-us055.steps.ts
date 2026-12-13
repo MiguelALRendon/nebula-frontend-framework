@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { VARIANTS } from "../../packages/ui/e2e/variants";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { Given, Then, When } from "@cucumber/cucumber";
@@ -121,15 +122,19 @@ Then("el estado de la auditoría WCAG 2.2 AA es {string}", function (this: A11yW
   assert.equal(wcagStatus(undefined), expected);
 });
 
+const specStates = (spec: string): readonly string[] => {
+  const reference = spec.match(/const ESTADOS: readonly string\[\] = VARIANTS\.(\w+)/);
+  assert.ok(reference, "el spec no declara ESTADOS");
+  return VARIANTS[reference[1] as keyof typeof VARIANTS];
+};
+
 Given("el spec {string}", function (this: A11yWorld, file: string) {
   this.spec = read(file);
 });
 
 Then("el spec audita los {int} estados en las {int} combinaciones de la matriz", function (this: A11yWorld, states: number, combos: number) {
   assert.ok(this.spec);
-  const declared = this.spec.match(/const ESTADOS = \[([^\]]*)\]/);
-  assert.ok(declared, "el spec no declara ESTADOS");
-  assert.equal([...declared[1].matchAll(/'[a-z]+'/g)].length, states);
+  assert.equal(specStates(this.spec).length, states);
   assert.equal(buildMatrix().length, combos);
   assert.match(this.spec, /for \(const combo of buildMatrix\(\)\)/);
   assert.match(this.spec, /auditStory\(/);

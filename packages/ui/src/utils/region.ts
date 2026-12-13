@@ -1,14 +1,15 @@
 import { reactive } from 'vue'
 import { globalLocale, type NebulaLocale } from './i18n'
 
-export interface RegionalFormat { id: string; locale: string; currency: string; firstDayOfWeek: 0 | 1; phoneMask?: string; postalMask?: string }
+export type HourCycle = 'h12' | 'h23'
+export interface RegionalFormat { id: string; locale: string; currency: string; firstDayOfWeek: 0 | 1; phoneMask?: string; postalMask?: string; hourCycle?: HourCycle }
 export interface FormatContext { region?: string; lang?: NebulaLocale }
 
 const fallback = 'mx'
 const base: RegionalFormat[] = [
-  { id: 'mx', locale: 'es-MX', currency: 'MXN', firstDayOfWeek: 1, phoneMask: '###-###-####', postalMask: '#####' },
-  { id: 'us', locale: 'en-US', currency: 'USD', firstDayOfWeek: 0, phoneMask: '(###) ###-####', postalMask: '#####' },
-  { id: 'ca', locale: 'en-CA', currency: 'CAD', firstDayOfWeek: 0, phoneMask: '(###) ###-####', postalMask: 'A#A #A#' },
+  { id: 'mx', locale: 'es-MX', currency: 'MXN', firstDayOfWeek: 1, phoneMask: '###-###-####', postalMask: '#####', hourCycle: 'h23' },
+  { id: 'us', locale: 'en-US', currency: 'USD', firstDayOfWeek: 0, phoneMask: '(###) ###-####', postalMask: '#####', hourCycle: 'h12' },
+  { id: 'ca', locale: 'en-CA', currency: 'CAD', firstDayOfWeek: 0, phoneMask: '(###) ###-####', postalMask: 'A#A #A#', hourCycle: 'h12' },
 ]
 const regions = reactive(new Map<string, RegionalFormat>(base.map((format) => [format.id, Object.freeze(format)])))
 const warned = new Set<string>()
@@ -38,12 +39,13 @@ const isLocale = (value: unknown) => {
 }
 
 function checked(entry: RegionalFormat): RegionalFormat {
-  const { id, locale, currency, firstDayOfWeek, phoneMask, postalMask } = (entry ?? {}) as RegionalFormat
+  const { id, locale, currency, firstDayOfWeek, phoneMask, postalMask, hourCycle } = (entry ?? {}) as RegionalFormat
   if (typeof id !== 'string' || id === '') throw new Error('Falta el id de la región')
   if (!isLocale(locale)) throw new Error(`Locale no válido en la región «${id}»: ${locale}`)
   if (!Intl.supportedValuesOf('currency').includes(currency)) throw new Error(`Moneda no válida en la región «${id}»: ${currency}`)
   if (firstDayOfWeek !== 0 && firstDayOfWeek !== 1) throw new Error(`Primer día de la semana no válido en la región «${id}»: ${firstDayOfWeek}`)
-  return Object.freeze({ id, locale, currency, firstDayOfWeek, phoneMask, postalMask })
+  if (hourCycle !== undefined && hourCycle !== 'h12' && hourCycle !== 'h23') throw new Error(`Ciclo horario no válido en la región «${id}»: ${hourCycle}`)
+  return Object.freeze({ id, locale, currency, firstDayOfWeek, phoneMask, postalMask, ...(hourCycle && { hourCycle }) })
 }
 
 function addRegions(list: RegionalFormat[]) {
@@ -81,12 +83,15 @@ function wordsTag(locale: string, lang: NebulaLocale) {
   return region ? `${lang}-${region}` : lang
 }
 
+const showsHours = ({ hour, timeStyle, hourCycle, hour12 }: Intl.DateTimeFormatOptions) =>
+  (hour !== undefined || timeStyle !== undefined) && hourCycle === undefined && hour12 === undefined
+
 export function formatDate(value: Date | string | number, options: Intl.DateTimeFormatOptions = {}, context: FormatContext = {}): string {
   const { locale } = useRegion(context.region)
   const date = toDate(value)
   if (Number.isNaN(date.getTime())) return ''
   const tag = hasWords(options) ? wordsTag(locale, context.lang ?? globalLocale()) : locale
-  return new Intl.DateTimeFormat(tag, options).format(date)
+  return new Intl.DateTimeFormat(tag, showsHours(options) ? { ...options, hourCycle: getHourCycle(context.region) } : options).format(date)
 }
 
 export function formatNumber(value: number, options?: Intl.NumberFormatOptions, context: FormatContext = {}): string {
@@ -109,6 +114,18 @@ export function formatSize(bytes: number, context: FormatContext = {}): string {
 export function formatMoney(value: number, options?: Intl.NumberFormatOptions, context: FormatContext = {}): string {
   const { locale, currency } = useRegion(context.region)
   return new Intl.NumberFormat(locale, { ...options, style: 'currency', currency }).format(value)
+}
+
+export function getHourCycle(regionId?: string): HourCycle {
+  const { locale, hourCycle } = useRegion(regionId)
+  if (hourCycle) return hourCycle
+  return new Intl.DateTimeFormat(locale, { hour: 'numeric' }).resolvedOptions().hour12 ? 'h12' : 'h23'
+}
+
+export function getPercentAffix(regionId?: string): { symbol: string; leading: boolean } {
+  const parts = new Intl.NumberFormat(useRegion(regionId).locale, { style: 'percent' }).formatToParts(0.5)
+  const sign = parts.findIndex((part) => part.type === 'percentSign')
+  return { symbol: parts[sign]?.value ?? '%', leading: sign < parts.findIndex((part) => part.type === 'integer') }
 }
 
 export function getNumberSeparators(regionId?: string): { decimal: string; group: string } {

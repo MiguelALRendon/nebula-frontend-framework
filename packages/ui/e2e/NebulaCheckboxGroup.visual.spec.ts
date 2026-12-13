@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test'
 import { applyCombo, buildMatrix } from './matrix'
 import { longestTransitionMs, openVariant, perform, REDUCED_MS, type Gesture } from './helpers'
+import { VARIANTS } from './variants'
 
-const ESTADOS = ['reposo', 'parcial', 'completo', 'hover', 'presionado', 'foco', 'opcion-deshabilitada', 'deshabilitado']
+const ESTADOS: readonly string[] = VARIANTS.NebulaCheckboxGroup
 const GESTOS: Record<string, Gesture> = {'hover': 'hover', 'presionado': 'press', 'foco': 'focus'}
 
 for (const estado of ESTADOS) {

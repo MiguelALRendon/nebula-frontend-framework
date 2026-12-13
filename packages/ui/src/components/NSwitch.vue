@@ -12,7 +12,7 @@ defineEmits<{ 'update:modelValue': [v: boolean] }>()
 <style scoped>
 .sw { position: relative; width: 56px; height: 32px; border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--inset); transition: background var(--dur), box-shadow var(--dur); flex: none; }
 .sw.on { background: color-mix(in srgb, var(--primary) 38%, var(--surface)); }
-.knob { position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: var(--surface); box-shadow: var(--elev-2); transition: transform 420ms var(--ease-spring), background var(--dur); }
+.knob { position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: var(--surface); box-shadow: var(--elev-2); transition: transform var(--dur-swing) var(--ease-spring), background var(--dur); }
 .sw:active .knob { width: 32px; }
 .on .knob { transform: translateX(24px); background: var(--filled-bg); }
 .on:active .knob { transform: translateX(18px); }

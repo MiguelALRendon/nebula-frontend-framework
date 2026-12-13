@@ -136,12 +136,13 @@ describe('NButton variantes y estados', () => {
     expect(render({}, 'Borrar').classes()).not.toContain('danger')
   })
 
-  it.each(['hover', 'pressed', 'focus'] as const)('forceState %s fuerza solo su clase', (state) => {
-    const classes = render({ forceState: state }, 'Guardar').classes()
-    expect(classes.filter((name) => name.startsWith('f-'))).toEqual([`f-${state}`])
+  it.each(['f-hover', 'f-pressed', 'f-focus'])('la clase %s de una muestra llega al botón sin perder las suyas', (state) => {
+    const classes = mount(NButton, { attrs: { class: state }, slots: { default: 'Guardar' } }).classes()
+    expect(classes).toEqual(expect.arrayContaining(['btn', 'v-filled', state]))
+    expect(classes.filter((name) => name.startsWith('f-'))).toEqual([state])
   })
 
-  it('sin forceState no fuerza ningun estado', () => {
+  it('sin clase de muestra no fuerza ningun estado', () => {
     expect(render({}, 'Guardar').classes().filter((name) => name.startsWith('f-'))).toEqual([])
   })
 

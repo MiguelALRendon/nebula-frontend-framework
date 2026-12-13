@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test'
 import { densityShrinksSuite, densitySuite, surfaceSuite } from './suites'
 import { applyCombo, densityCombos, MIN_TOUCH_PX, openVariant, sizesOf } from './helpers'
+import { VARIANTS } from './variants'
 
-const closed = ['reposo', 'con-valor', 'hover', 'presionado', 'foco', 'error', 'deshabilitado']
+const closed = [...VARIANTS.NebulaCombobox]
 
 densitySuite({ storyId: 'nebulacombobox', variants: closed }, [{ selector: '.cb-input', count: 1 }])
 densitySuite({ storyId: 'nebulacombobox', variants: ['con-valor'] }, [{ selector: '.cb-clear', count: 1 }])

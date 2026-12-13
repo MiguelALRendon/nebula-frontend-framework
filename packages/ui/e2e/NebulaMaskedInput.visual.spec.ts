@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test'
 import { applyCombo, buildMatrix } from './matrix'
 import { openVariant, perform, type Gesture } from './helpers'
+import { VARIANTS } from './variants'
 
-const ESTADOS = ['vacio', 'parcial', 'invalido', 'clabe-invalida', 'completo', 'hover', 'presionado', 'foco', 'deshabilitado']
+const ESTADOS: readonly string[] = VARIANTS.NebulaMaskedInput
 const GESTOS: Record<string, [Gesture, string]> = {'presionado': ['press', '.mi-input'], 'hover': ['hover', '.mi-input'], 'foco': ['focus', '']}
 
 for (const estado of ESTADOS) {

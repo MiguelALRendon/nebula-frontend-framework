@@ -6,7 +6,7 @@ import { buildMatrix } from './matrix'
 
 export interface SuiteSpec {
   storyId: string
-  variants: string[]
+  variants: readonly string[]
 }
 
 export function browsersSuite({ storyId, variants }: SuiteSpec, expectedRoot: string): void {
@@ -80,7 +80,7 @@ export function axeSuite({ storyId, variants }: SuiteSpec): void {
 export interface OpenSpec extends SuiteSpec {
   fieldSelector: string
   ariaSelector?: string
-  variants: string[]
+  variants: readonly string[]
 }
 
 export function surfaceSuite(spec: OpenSpec, name: string, targets: { selector: string; min: number }[]): void {

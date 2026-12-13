@@ -1,13 +1,25 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi, beforeAll } from 'vitest'
 import { enableAutoUnmount, mount } from '@vue/test-utils'
-import { defineComponent, h, nextTick, withDirectives } from 'vue'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { defineComponent, h, nextTick, withDirectives, ref, type Ref } from 'vue'
 import GlassMenu from '../src/components/GlassMenu.vue'
-import NModal from '../src/components/NModal.vue'
+import NebulaDialog from '../src/components/NebulaDialog.vue'
+import NebulaFloatingWindow from '../src/components/NebulaFloatingWindow.vue'
+import WindowFrame from '../src/components/internal/WindowFrame.vue'
+import { setLocale } from '../src/utils/i18n'
+import { useWindowDrag } from '../src/utils/useWindowDrag'
+import { useModalFocus } from '../src/utils/useModalFocus'
 import TooltipHost from '../src/components/TooltipHost.vue'
 import { closeMenu, menu, openMenu } from '../src/stores/menu'
 import { vCtx } from '../src/utils/ctx'
-import { lastPointer } from '../src/utils/pointer'
+import { lastPointer, trackPointer } from '../src/utils/pointer'
 import { tip, vTooltip } from '../src/utils/tooltip'
+import { createToastsStore, NEBULA_TOASTS } from '../src/stores/toasts'
+import { createMenuStore, NEBULA_MENU } from '../src/stores/menu'
+import { createTooltipStore, NEBULA_TOOLTIP } from '../src/utils/tooltip'
+import { createCtxDirective } from '../src/utils/ctx'
+import ToastHost from '../src/components/ToastHost.vue'
 
 enableAutoUnmount(afterEach)
 
@@ -300,6 +312,14 @@ describe('vTooltip y TooltipHost', () => {
 })
 
 describe('lastPointer', () => {
+  beforeAll(() => trackPointer())
+
+  it('seguir el puntero dos veces no duplica la escucha', () => {
+    const add = vi.spyOn(window, 'addEventListener')
+    trackPointer()
+    expect(add).not.toHaveBeenCalled()
+  })
+
   it('guarda el último punto pulsado', () => {
     window.dispatchEvent(new PointerEvent('pointerdown', { clientX: 12, clientY: 34 }))
     expect(lastPointer).toMatchObject({ x: 12, y: 34 })
@@ -330,14 +350,14 @@ describe('lastPointer', () => {
   })
 })
 
-describe('NModal', () => {
+describe('NebulaDialog y NebulaFloatingWindow', () => {
   const original = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'offsetParent')
   afterEach(() => {
     if (original) Object.defineProperty(HTMLElement.prototype, 'offsetParent', original)
     else delete (HTMLElement.prototype as unknown as Record<string, unknown>).offsetParent
   })
-  function modal(props: Record<string, unknown> = {}, slots: Record<string, string> = {}) {
-    return mount(NModal, {
+  function modal({ floating, ...props }: Record<string, unknown> = {}, slots: Record<string, string> = {}) {
+    return mount((floating ? NebulaFloatingWindow : NebulaDialog) as typeof NebulaDialog, {
       props: { modelValue: false, title: 'Detalle', 'onUpdate:modelValue': (value: boolean) => wrapper.setProps({ modelValue: value }), ...props },
       slots: { default: '<input id="primero" /><button id="ultimo">ok</button>', ...slots },
       attachTo: document.body,
@@ -346,15 +366,16 @@ describe('NModal', () => {
   let wrapper: ReturnType<typeof modal>
   const dialog = () => document.body.querySelector<HTMLElement>('[role=dialog]')
 
-  it('al abrir muestra el diálogo con nombre, ancho y pie opcional; Escape cierra y devuelve el foco', async () => {
+  it('al abrir muestra el diálogo con nombre, tamaño y pie opcional; Escape cierra y devuelve el foco', async () => {
     const origin = document.createElement('button')
     document.body.appendChild(origin)
     origin.focus()
-    wrapper = modal({ width: 400 }, { footer: '<span id="pie">pie</span>' })
+    wrapper = modal({ size: 'lg' }, { footer: '<span id="pie">pie</span>' })
     await wrapper.setProps({ modelValue: true })
     await settle()
     expect(dialog()!.getAttribute('aria-label')).toBe('Detalle')
-    expect(dialog()!.style.width).toBe('400px')
+    expect(dialog()!.classList).toContain('s-lg')
+    expect(dialog()!.style.width).toBe('')
     expect(document.getElementById('pie')).not.toBeNull()
     const escape = key(document, 'Escape')
     expect(escape.defaultPrevented).toBe(false)
@@ -363,11 +384,11 @@ describe('NModal', () => {
     expect(document.activeElement).toBe(origin)
   })
 
-  it('el ancho por defecto es 560 y sin pie no hay footer', async () => {
+  it('el tamaño por defecto es md y sin pie no hay footer', async () => {
     wrapper = modal()
     await wrapper.setProps({ modelValue: true })
     await settle()
-    expect(dialog()!.style.width).toBe('560px')
+    expect(dialog()!.classList).toContain('s-md')
     expect(document.body.querySelector('.df')).toBeNull()
   })
 
@@ -428,6 +449,34 @@ describe('NModal', () => {
     expect(dialog()!.style.translate).toBe('30px 15px')
   })
 
+  it.each([false, true])('el pie, el tamaño y el nombre del botón de cierre siguen el idioma (flotante %s)', async (floating) => {
+    setLocale('en')
+    wrapper = modal({ floating, size: 'sm' }, { footer: '<span id="pie">pie</span>' })
+    await wrapper.setProps({ modelValue: true })
+    await settle()
+    expect(dialog()!.classList).toContain('s-sm')
+    expect(dialog()!.classList.contains('floating')).toBe(floating)
+    expect(document.getElementById('pie')).not.toBeNull()
+    expect(document.body.querySelector('[aria-label="Close window"]')).not.toBeNull()
+    document.body.querySelector<HTMLElement>('.scrim')!.click()
+    expect(wrapper.emitted('update:modelValue')).toEqual([[false]])
+    setLocale('es')
+  })
+
+  it('flotante vuelve al centro al reabrirse', async () => {
+    wrapper = modal({ floating: true })
+    await wrapper.setProps({ modelValue: true })
+    await settle()
+    document.body.querySelector<HTMLElement>('.dh')!.dispatchEvent(new PointerEvent('pointerdown', { clientX: 10, clientY: 10, bubbles: true }))
+    window.dispatchEvent(new PointerEvent('pointermove', { clientX: 40, clientY: 25 }))
+    window.dispatchEvent(new PointerEvent('pointerup'))
+    await wrapper.setProps({ modelValue: false })
+    await settle()
+    await wrapper.setProps({ modelValue: true })
+    await settle()
+    expect(wrapper.findComponent(WindowFrame).props('offset')).toEqual({ x: 0, y: 0 })
+  })
+
   it('sin flotante o sobre un botón la cabecera no arrastra', async () => {
     wrapper = modal()
     await wrapper.setProps({ modelValue: true })
@@ -436,7 +485,8 @@ describe('NModal', () => {
     head.dispatchEvent(new PointerEvent('pointerdown', { clientX: 10, clientY: 10, bubbles: true }))
     window.dispatchEvent(new PointerEvent('pointermove', { clientX: 50, clientY: 50 }))
     await nextTick()
-    expect(dialog()!.style.translate).toBe('0px 0px')
+    expect(dialog()!.style.translate).toBe('')
+    expect(head.classList.contains('grab')).toBe(false)
     wrapper.unmount()
     wrapper = modal({ floating: true })
     await wrapper.setProps({ modelValue: true })
@@ -453,7 +503,7 @@ describe('NModal', () => {
     wrapper = modal({}, { default: '<button id="a">a</button><input id="b" data-autofocus />' })
     await wrapper.setProps({ modelValue: true })
     await settle()
-    const vm = wrapper.vm as unknown as { $: { setupState: { onEnter: (el: Element) => void; afterEnter: () => Promise<void> } } }
+    const vm = wrapper.findComponent(WindowFrame).vm as unknown as { $: { setupState: { onEnter: (el: Element) => void; afterEnter: () => Promise<void> } } }
     const fake = { offsetWidth: 100, offsetHeight: 50, style: {} as Record<string, string> } as unknown as HTMLElement
     vm.$.setupState.onEnter(fake)
     expect(fake.style.transformOrigin).toBe(`${300 - (window.innerWidth - 100) / 2}px ${200 - (window.innerHeight - 50) / 2}px`)
@@ -463,7 +513,7 @@ describe('NModal', () => {
     wrapper = modal({}, { default: '<button id="c">c</button>' })
     await wrapper.setProps({ modelValue: true })
     await settle()
-    await (wrapper.vm as unknown as { $: { setupState: { afterEnter: () => Promise<void> } } }).$.setupState.afterEnter()
+    await (wrapper.findComponent(WindowFrame).vm as unknown as { $: { setupState: { afterEnter: () => Promise<void> } } }).$.setupState.afterEnter()
     expect((document.activeElement as HTMLElement).tagName).toBe('BUTTON')
   })
 
@@ -482,6 +532,306 @@ describe('NModal', () => {
     wrapper = modal()
     await wrapper.setProps({ modelValue: true })
     wrapper.unmount()
-    expect(remove.mock.calls.some((call) => call[0] === 'keydown' && call[2] === true)).toBe(true)
+    expect(remove.mock.calls.some((call) => call[0] === 'keydown')).toBe(true)
+  })
+})
+
+describe('useWindowDrag con límites', () => {
+  const drag = (from: [number, number], to: [number, number], box: { left: number; right: number; top: number }) => {
+    const header = document.createElement('header')
+    header.getBoundingClientRect = () => box as DOMRect
+    let api!: ReturnType<typeof useWindowDrag>
+    const host = mount(defineComponent({ setup() { api = useWindowDrag(); return () => h('div') } }))
+    api.drag({ clientX: from[0], clientY: from[1], currentTarget: header, target: header } as unknown as PointerEvent)
+    window.dispatchEvent(new PointerEvent('pointermove', { clientX: to[0], clientY: to[1] }))
+    window.dispatchEvent(new PointerEvent('pointerup'))
+    host.unmount()
+    return api.offset.value
+  }
+  const box = { left: 200, right: 600, top: 100 }
+
+  it.each([
+    [[0, 0], [30, 20], { x: 30, y: 20 }],
+    [[0, 0], [-5000, -5000], { x: 48 - 600, y: -100 }],
+    [[0, 0], [5000, 5000], { x: window.innerWidth - 48 - 200, y: window.innerHeight - 48 - 100 }],
+  ] as const)('de %j a %j deja la cabecera alcanzable', (from, to, expected) => {
+    expect(drag([...from], [...to], box)).toEqual(expected)
+  })
+})
+
+describe('directivas sin escuchas huérfanas', () => {
+  it('v-tooltip retira sus escuchas y cierra el aviso al desmontar', () => {
+    vi.useFakeTimers()
+    const store = createTooltipStore()
+    const host = mount(defineComponent({ template: '<button v-tip="\'ayuda\'">x</button>' }), { global: { directives: { tip: store.directive } }, attachTo: document.body })
+    const element = host.element as HTMLElement
+    element.dispatchEvent(new Event('mouseenter'))
+    vi.advanceTimersByTime(400)
+    expect([store.tip.show, store.tip.text]).toEqual([true, 'ayuda'])
+    host.unmount()
+    expect(store.tip.show).toBe(false)
+    element.dispatchEvent(new Event('mouseenter'))
+    vi.advanceTimersByTime(400)
+    expect(store.tip.show).toBe(false)
+    vi.useRealTimers()
+  })
+
+  it('v-ctx deja de abrir el menú al desmontar', () => {
+    const open = vi.fn()
+    const host = mount(defineComponent({ template: '<div v-ctx="() => []">x</div>' }), { global: { directives: { ctx: createCtxDirective(open) } } })
+    const element = host.element as HTMLElement
+    element.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true }))
+    host.unmount()
+    element.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true }))
+    expect(open).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('hosts con un almacén inyectado', () => {
+  it('ToastHost, GlassMenu y TooltipHost leen el suyo en lugar del global', async () => {
+    const toastsStore = createToastsStore()
+    const menuStore = createMenuStore()
+    const tooltipStore = createTooltipStore()
+    const host = mount(defineComponent({ components: { ToastHost, GlassMenu, TooltipHost }, template: '<ToastHost /><GlassMenu /><TooltipHost />' }), {
+      global: { provide: { [NEBULA_TOASTS as symbol]: toastsStore, [NEBULA_MENU as symbol]: menuStore, [NEBULA_TOOLTIP as symbol]: tooltipStore } },
+      attachTo: document.body,
+    })
+    toastsStore.notify('info', 'aviso propio')
+    menuStore.openMenu([{ label: 'opción propia' }], 1, 1)
+    Object.assign(tooltipStore.tip, { show: true, text: 'pista propia' })
+    await nextTick()
+    await nextTick()
+    for (const text of ['aviso propio', 'opción propia', 'pista propia']) expect(document.body.textContent).toContain(text)
+    host.unmount()
+  })
+})
+
+describe('useModalFocus', () => {
+  const host = (open: ReturnType<typeof ref<boolean>>) => {
+    const dialog = ref<HTMLElement>()
+    return mount(defineComponent({
+      setup() {
+        useModalFocus(() => !!open.value, dialog, () => { open.value = false })
+        return () => h('div', [h('div', { ref: dialog }, [h('button', { id: 'dentro' }, 'x')]), h('button', { id: 'fuera' }, 'y')])
+      },
+    }), { attachTo: document.body })
+  }
+
+  it.each([['dentro', 'origen'], ['fuera', 'fuera']])('al cerrar con el foco %s del diálogo queda en %s', async (from, expected) => {
+    const origin = document.body.appendChild(Object.assign(document.createElement('button'), { id: 'origen' }))
+    origin.focus()
+    const open = ref(false)
+    const wrapper = host(open)
+    open.value = true
+    await nextTick()
+    document.getElementById(from)!.focus()
+    open.value = false
+    await nextTick()
+    expect(document.activeElement?.id).toBe(expected)
+    wrapper.unmount()
+    origin.remove()
+  })
+
+  it('reabrir por código una ventana inferior la deja por encima de todas', async () => {
+    const open = [ref(false), ref(false), ref(false)]
+    const levels: Ref<number>[] = []
+    const wrappers = open.map((flag) => mount(defineComponent({
+      setup() {
+        const dialog = ref<HTMLElement>()
+        levels.push(useModalFocus(() => flag.value, dialog, () => { flag.value = false }).level)
+        return () => h('div', { ref: dialog })
+      },
+    })))
+    for (const flag of open) { flag.value = true; await nextTick() }
+    expect(levels.map((level) => level.value)).toEqual([0, 1, 2])
+    open[1].value = false
+    await nextTick()
+    open[1].value = true
+    await nextTick()
+    expect(levels.map((level) => level.value)).toEqual([0, 3, 2])
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    expect(open.map((flag) => flag.value)).toEqual([true, false, true])
+    wrappers.forEach((wrapper) => wrapper.unmount())
+  })
+
+  it('al desmontar abierto retira la escucha y devuelve el foco', async () => {
+    const origin = document.body.appendChild(Object.assign(document.createElement('button'), { id: 'origen' }))
+    origin.focus()
+    const open = ref(false)
+    const wrapper = host(open)
+    open.value = true
+    await nextTick()
+    document.getElementById('dentro')!.focus()
+    wrapper.unmount()
+    expect(document.activeElement).toBe(origin)
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    expect(open.value).toBe(true)
+    origin.remove()
+  })
+})
+
+describe('ToastHost y v-tooltip, actualización y cierre', () => {
+  it('pinta el texto opcional y el botón cierra su aviso', async () => {
+    const store = createToastsStore()
+    const host = mount(ToastHost, { global: { provide: { [NEBULA_TOASTS as symbol]: store } }, attachTo: document.body })
+    store.notify('info', 'con texto', 'detalle del aviso')
+    store.notify('error', 'sin texto')
+    await nextTick()
+    const toasts = [...document.body.querySelectorAll<HTMLElement>('.toast')]
+    expect(toasts.map((toast) => toast.querySelector('p')?.textContent)).toEqual(['detalle del aviso', undefined])
+    expect(toasts.map((toast) => toast.querySelector<HTMLElement>('.timer')!.style.animationDuration)).toEqual(['5200ms', '5200ms'])
+    toasts[0].querySelector('button')!.click()
+    expect(store.toasts.map((toast) => toast.title)).toEqual(['sin texto'])
+    host.unmount()
+  })
+
+  it('v-tooltip usa el texto actualizado e ignora elementos que no enlazó', async () => {
+    vi.useFakeTimers()
+    const store = createTooltipStore()
+    const host = mount(defineComponent({ props: { text: { type: String, default: 'antes' } }, template: '<button v-tip="text">x</button>' }), { global: { directives: { tip: store.directive } }, attachTo: document.body })
+    await host.setProps({ text: 'después' })
+    host.element.dispatchEvent(new Event('focus'))
+    vi.advanceTimersByTime(400)
+    expect(store.tip.text).toBe('después')
+    const stranger = document.createElement('button')
+    const binding = { value: 'nada' } as never
+    expect(() => {
+      store.directive.updated!(stranger, binding, null as never, null as never)
+      store.directive.unmounted!(stranger, binding, null as never, null as never)
+    }).not.toThrow()
+    expect(store.tip.show).toBe(true)
+    host.unmount()
+    vi.useRealTimers()
+  })
+})
+
+describe('NebulaDialog montado abierto, apilado y con capas encima', () => {
+  const visible = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'offsetParent')
+  beforeEach(() => {
+    Object.defineProperty(HTMLElement.prototype, 'offsetParent', { configurable: true, get: () => document.body })
+  })
+  afterEach(() => {
+    if (visible) Object.defineProperty(HTMLElement.prototype, 'offsetParent', visible)
+    else delete (HTMLElement.prototype as unknown as Record<string, unknown>).offsetParent
+  })
+  const open = (title: string, slot = '<input /><button>ok</button>') => mount(NebulaDialog, { props: { modelValue: true, title }, slots: { default: slot }, attachTo: document.body })
+  const dialog = (title: string) => document.body.querySelector<HTMLElement>(`[role=dialog][aria-label="${title}"]`)!
+
+  it('montado abierto atiende Escape', async () => {
+    const modal = open('Inicial')
+    await settle()
+    key(document, 'Escape')
+    expect(modal.emitted('update:modelValue')).toEqual([[false]])
+  })
+
+  it('de dos modales apilados solo actúa el superior y queda por encima', async () => {
+    const lower = open('Abajo')
+    const upper = open('Arriba')
+    await settle()
+    key(document, 'Escape')
+    expect(upper.emitted('update:modelValue')).toEqual([[false]])
+    expect(lower.emitted('update:modelValue')).toBeUndefined()
+    const layer = (title: string) => dialog(title).closest<HTMLElement>('.layer')!.style.zIndex
+    expect(layer('Arriba')).not.toBe(layer('Abajo'))
+    await upper.setProps({ modelValue: false })
+    key(document, 'Escape')
+    expect(lower.emitted('update:modelValue')).toEqual([[false]])
+  })
+
+  it('cede el Escape que una capa de encima ya atendió', async () => {
+    const modal = open('Con capa')
+    await modal.setProps({ modelValue: false })
+    await modal.setProps({ modelValue: true })
+    await settle()
+    const layer = document.body.appendChild(document.createElement('div'))
+    layer.addEventListener('keydown', (event) => event.preventDefault())
+    key(layer, 'Escape')
+    expect(modal.emitted('update:modelValue')).toBeUndefined()
+  })
+
+  it('el diálogo recibe el foco del hueco y el Tab desde él o desde el body no sale', async () => {
+    const outside = document.body.appendChild(document.createElement('button'))
+    open('Trampa')
+    await settle()
+    const box = dialog('Trampa')
+    expect(box.getAttribute('tabindex')).toBe('-1')
+    const stops = [...box.querySelectorAll<HTMLElement>('button,input')]
+    box.focus()
+    expect(key(box, 'Tab', { shiftKey: true }).defaultPrevented).toBe(true)
+    expect(document.activeElement).toBe(stops.at(-1))
+    ;(document.activeElement as HTMLElement).blur()
+    expect(key(document.body, 'Tab', { shiftKey: true }).defaultPrevented).toBe(true)
+    expect(document.activeElement).toBe(stops.at(-1))
+    ;(document.activeElement as HTMLElement).blur()
+    expect(key(document.body, 'Tab').defaultPrevented).toBe(true)
+    expect(document.activeElement).toBe(stops[0])
+    expect(outside).not.toBe(document.activeElement)
+  })
+})
+
+describe('useWindowDrag al encoger la ventana', () => {
+  it('reacota la ventana arrastrada y retira la escucha al desmontar', () => {
+    vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(1440)
+    vi.spyOn(window, 'innerHeight', 'get').mockReturnValue(900)
+    let api!: ReturnType<typeof useWindowDrag>
+    const host = mount(defineComponent({ setup() { api = useWindowDrag(); return () => h('div') } }))
+    const header = document.body.appendChild(document.createElement('header'))
+    header.getBoundingClientRect = () => ({ left: 400 + api.offset.value.x, right: 1000 + api.offset.value.x, top: 100 + api.offset.value.y }) as DOMRect
+    api.drag({ clientX: 0, clientY: 0, currentTarget: header, target: header } as unknown as PointerEvent)
+    window.dispatchEvent(new PointerEvent('pointermove', { clientX: 900, clientY: 700 }))
+    window.dispatchEvent(new PointerEvent('pointerup'))
+    expect(api.offset.value).toEqual({ x: 900, y: 700 })
+    vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(800)
+    vi.spyOn(window, 'innerHeight', 'get').mockReturnValue(600)
+    window.dispatchEvent(new Event('resize'))
+    expect(api.offset.value).toEqual({ x: 800 - 48 - 400, y: 600 - 48 - 100 })
+    const remove = vi.spyOn(window, 'removeEventListener')
+    host.unmount()
+    expect(remove.mock.calls.some((call) => call[0] === 'resize')).toBe(true)
+  })
+})
+
+describe('GlassMenu en vuelo', () => {
+  it('reabrir con el menú abierto lo recoloca', async () => {
+    mount(GlassMenu, { attachTo: document.body, global: { stubs: { transition: true } } })
+    openMenu([{ label: 'A' }], 20, 30)
+    await settle()
+    openMenu([{ label: 'A' }], 200, 300)
+    await settle()
+    const element = document.body.querySelector<HTMLElement>('[role=menu]')!
+    expect([element.style.left, element.style.top]).toEqual(['200px', '300px'])
+  })
+
+  it('desmontar antes de colocarse no lanza ni deja la escucha de clic fuera', async () => {
+    const errors: unknown[] = []
+    const add = vi.spyOn(document, 'addEventListener')
+    const host = mount(GlassMenu, { attachTo: document.body, global: { config: { errorHandler: (error) => errors.push(error) } } })
+    openMenu([{ label: 'A' }], 20, 30)
+    await nextTick()
+    host.unmount()
+    await settle()
+    expect(errors).toEqual([])
+    expect(add.mock.calls.filter((call) => call[0] === 'pointerdown')).toEqual([])
+  })
+
+  it('cerrar antes de colocarse no lanza', async () => {
+    const errors: unknown[] = []
+    mount(GlassMenu, { attachTo: document.body, global: { config: { errorHandler: (error) => errors.push(error) }, stubs: { transition: false } } })
+    openMenu([{ label: 'A' }], 20, 30)
+    await Promise.resolve()
+    closeMenu()
+    await settle()
+    expect(errors).toEqual([])
+  })
+})
+
+describe('escala de capas', () => {
+  const tokens = readFileSync(resolve(__dirname, '../../tokens/css/tokens.css'), 'utf8')
+  const level = (name: string) => Number(tokens.match(new RegExp(`--z-${name}:\\s*(\\d+)`))?.[1])
+
+  it('modal, desplegables, avisos y tooltips quedan en ese orden', () => {
+    const order = ['dropdown', 'bar', 'panel', 'drawer', 'modal', 'popover', 'toast', 'tooltip'].map(level)
+    expect(order).toEqual([...order].sort((a, b) => a - b))
+    expect(order.every((value) => Number.isFinite(value))).toBe(true)
   })
 })

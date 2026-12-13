@@ -22,5 +22,7 @@
   "NebulaCascader": "src/components/NebulaCascader.vue",
   "NebulaRating": "src/components/NebulaRating.vue",
   "NebulaOtpInput": "src/components/NebulaOtpInput.vue",
-  "NebulaFileUpload": "src/components/NebulaFileUpload.vue"
+  "NebulaFileUpload": "src/components/NebulaFileUpload.vue",
+  "NebulaDialog": "src/components/NebulaDialog.vue",
+  "NebulaFloatingWindow": "src/components/NebulaFloatingWindow.vue"
 }

@@ -335,6 +335,8 @@ Dos tratamientos:
 
 Los botones deben compartir estados y comportamiento: reposo, hover, presionado, foco, deshabilitado y carga, cuando aplique.
 
+Ambos tratamientos, incluida la variante de peligro, usan los tokens de contraste del ADR 0028 (`--filled-danger-bg`, `--text-on-danger`, `--text-on-primary` (token previo), `--link-strong`, `--danger-text`, `--ring-primary` y `--ring-error`). El contorno aplica a bordered y al filled principal; el filled de peligro no lleva contorno.
+
 ### 10.2 Campos de entrada
 
 - Elevados en reposo.
@@ -528,3 +530,4 @@ Todas aprobadas por el responsable del proyecto mediante ADR (gobierno: ADR 0001
 | 2026-11-28 | 0017 | §9.5 | Widgets reorganizables en modo de edición |
 | 2026-11-28 | 0018 | §9.2 | Paleta de comandos de navegación y acciones |
 | 2026-12-05 | 0019 | §2.1 y §3.4 | Cuatro tonos de estado y objetivo táctil de 24 px |
+| 2026-12-12 | 0028 | §10.1 | Tokens de contraste de los tratamientos del botón |

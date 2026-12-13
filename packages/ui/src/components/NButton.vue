@@ -14,7 +14,6 @@ const props = withDefaults(defineProps<{
   disabled?: boolean
   danger?: boolean
   type?: 'button' | 'submit'
-  forceState?: 'hover' | 'pressed' | 'focus'
   iconFilled?: boolean
 }>(), { variant: 'filled', size: 'md', type: 'button' })
 
@@ -27,7 +26,7 @@ const iconSize = computed(() => ({ sm: 16, md: 19, lg: 22 }[props.size]))
 <template>
   <button
     class="btn"
-    :class="[`v-${variant}`, `s-${size}`, { round: iconOnly, danger, loading, [`f-${forceState}`]: !!forceState }]"
+    :class="[`v-${variant}`, `s-${size}`, { round: iconOnly, danger, loading }]"
     :type="type"
     :disabled="disabled || loading"
     :aria-label="iconOnly ? label : undefined"
@@ -46,7 +45,7 @@ const iconSize = computed(() => ({ sm: 16, md: 19, lg: 22 }[props.size]))
   height: var(--h); min-width: var(--h); padding: 0 calc(var(--h) * 0.5); border-radius: var(--r-pill);
   font-weight: var(--fw-medium); font-size: var(--fs-md); white-space: nowrap; user-select: none; -webkit-tap-highlight-color: transparent;
   color: var(--text); background: var(--surface); box-shadow: var(--elev-2);
-  transition: box-shadow var(--dur) var(--ease-out), transform 380ms var(--ease-spring), background var(--dur), color var(--dur);
+  transition: box-shadow var(--dur) var(--ease-out), transform var(--dur-lift) var(--ease-spring), background var(--dur), color var(--dur);
 }
 .btn.s-sm { --h: var(--h-control-sm); font-size: var(--fs-sm); }
 .btn.s-lg { --h: var(--h-control-lg); font-size: var(--fs-lg); }
@@ -63,7 +62,7 @@ const iconSize = computed(() => ({ sm: 16, md: 19, lg: 22 }[props.size]))
 .v-filled:hover:not(:disabled), .v-filled.f-hover { box-shadow: var(--filled-shadow-hover); filter: brightness(1.05) saturate(1.05); }
 .v-filled:not(.danger):hover:not(:disabled), .v-filled:not(.danger).f-hover { box-shadow: var(--filled-shadow-hover), var(--ring-primary); }
 .v-bordered:hover:not(:disabled), .v-bordered.f-hover { box-shadow: var(--elev-2-hover), var(--ring-primary); }
-.btn:active:not(:disabled), .btn.f-pressed { transform: translateY(1px) scale(0.975); box-shadow: var(--inset-deep); transition-duration: 70ms; filter: none; }
+.btn:active:not(:disabled), .btn.f-pressed { transform: translateY(1px) scale(0.975); box-shadow: var(--inset-deep); transition-duration: var(--dur-press); filter: none; }
 .v-filled:active:not(:disabled), .v-filled.f-pressed { box-shadow: var(--filled-inset); }
 .v-filled:not(.danger):active:not(:disabled), .v-filled:not(.danger).f-pressed { box-shadow: var(--filled-inset), var(--ring-primary); }
 .v-bordered:active:not(:disabled), .v-bordered.f-pressed { box-shadow: var(--inset-deep), var(--ring-primary); }
@@ -72,7 +71,7 @@ const iconSize = computed(() => ({ sm: 16, md: 19, lg: 22 }[props.size]))
 .btn.loading { cursor: progress; box-shadow: var(--inset); transform: none; }
 .v-filled.loading { box-shadow: var(--filled-inset); }
 .v-filled:not(.danger).loading { box-shadow: var(--filled-inset), var(--ring-primary); }
-.btn-icon { transition: transform 420ms var(--ease-spring); }
+.btn-icon { transition: transform var(--dur-swing) var(--ease-spring); }
 .btn:hover:not(:disabled) .btn-icon { transform: scale(1.12) rotate(-4deg); }
 .btn-loader { margin: 0 -2px; }
 .v-filled .btn-loader { filter: brightness(0.35) saturate(0.4); }

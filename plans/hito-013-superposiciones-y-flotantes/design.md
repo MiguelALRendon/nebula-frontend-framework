@@ -25,14 +25,14 @@ La trampa de foco de NModal vive en `NModal.vue:26-34` y su arrastre en `NModal.
 | Contrato de Escape y escala | Un solo `keydown` en `window` (burbuja) que respeta `defaultPrevented` y cierra la capa mas alta con `onEscape`; NModal, Confirm/Prompt, TreeSelect, SortableList y QueryPanel retiran sus capturas. Escala por tokens: `--z-sticky`, `--z-bar`, `--z-layer-base` (+10 por capa), `--z-pinned` | Escucha en `document` con `stopPropagation` (descartado: no detiene la captura que NModal tiene en el mismo nodo y cerraria el modal de abajo); toast, tooltip y barras dentro de la pila (descartado: su orden no depende de cuando se abren) | ADR 0026 |
 | Composables compartidos | Crear `useFocusTrap`, `useDismiss` y `useFloating` en `packages/ui/src/utils/` y usarlos en los componentes nuevos | Copiar la logica de NModal/GlassMenu en cada componente nuevo (descartado: sumaria una quinta implementacion divergente, deuda TD-09) | ADR 0026 |
 | NebulaContextMenu frente a GlassMenu y `v-ctx` | Componer: NebulaContextMenu es un envoltorio con slot por defecto que registra `contextmenu` y llama a `openMenu` del store existente; GlassMenu sigue siendo el unico renderizador del menu | Sustituir GlassMenu (descartado: mover el singleton rompe `v-ctx` y la demo); coexistir con un segundo menu propio (descartado: dos menus apilables sin dueno unico). La migracion de nombre de GlassMenu es de HITO-019 | ADR 0026 |
-| NebulaWindowManager frente a NModal flotante | Coexistir: el administrador implementa su propio marco de ventana usando un composable `useDrag` nuevo; NModal no se toca salvo la integracion de capas | Reutilizar `NModal floating` (descartado: acopla modal, ventana y arrastre sin limites, deuda TD-22). La separacion `NebulaDialog`/`NebulaFloatingWindow` no se hace aqui (pregunta 14) | ADR 0026 |
+| NebulaWindowManager frente a NebulaFloatingWindow | Coexistir: el administrador maneja varias ventanas no modales; NebulaFloatingWindow es una sola ventana modal. Comparten el arrastre (`useDrag`, sobre `useWindowDrag`) | Componer el administrador con NebulaFloatingWindow (descartado: es modal) | ADR 0026 |
 | Tour y Popover | NebulaTour compone NebulaPopover para el globo del paso | Posicionador propio en Tour (descartado: duplica `useFloating`) | sin ADR (supuesto — verificar) |
 | Atajos de HotkeysHelp | Registro en `packages/ui/src/utils/hotkeys.ts` (`registerHotkey`, `listHotkeys`); NebulaHotkeysHelp lista el registro y acepta una prop `items` que lo sustituye | Que el panel reciba siempre una lista escrita a mano (descartado: se desincroniza de los atajos reales); lista fija dentro de la libreria (descartado: viola el agnosticismo del dominio, `entendimiento.md:109`) | sin ADR (supuesto — verificar) |
 
 ## Estado de la deuda tecnica (docs/TECH_DEBT.md)
 
 - TD-09 (`NSelect.vue:18-39`, `NDatePicker.vue:29-52`, `GlassMenu.vue:11-24`, `NModal.vue:14-34`): se paga parcialmente. Este hito crea los composables y los usa en lo nuevo; NModal, GlassMenu, NSelect y NDatePicker adoptan solo capas y Escape. El refactor interno de posicion y cierre no lo hace HITO-004 ni HITO-005 y ningun plan lo tiene (pregunta 14).
-- TD-22 (`NModal.vue:7,15,39,54,71,77`): se paga solo la parte de arrastre (composable `useDrag` usado por NebulaWindowManager). HITO-005 no separa NModal y HITO-019 solo renombra (su design.md deja la decision a este hito): decision aqui, no separar (pregunta 14).
+- TD-22: pagada el 2026-12-12 (`NebulaDialog` y `NebulaFloatingWindow`). `useDrag` de NebulaWindowManager parte de `utils/useWindowDrag.ts`.
 - TD-12 (`NModal.vue:51`): lo retira HITO-019 paso 2.17; aqui no se toca.
 - TD-13: se paga solo en `stores/notifications.ts` y `stores/dialogs.ts` (plan 1.27).
 - TD-11 (breakpoints) y TD-18 (atajos globales de la demo): no se pagan (preguntas 11 y 15).
@@ -99,7 +99,7 @@ Todos son "supuesto — verificar" y se listan abajo como preguntas abiertas.
 11. HITO-009 dejo el atajo global (Ctrl K) «hasta HITO-013»: el registro de atajos solo declara, no enlaza. Recomendacion: la aplicacion enlaza; servicio de atajos fuera de alcance (supuesto — verificar).
 12. TD-13: convertir en fabrica tambien `menu`, `toasts`, `theme` y `tooltip`. Recomendacion: no en este hito (supuesto — verificar).
 13. NebulaTour en movil (AC-038.2). Recomendacion: anclado si cabe y pantalla completa si no, aunque oculte el elemento resaltado (supuesto — verificar).
-14. Dueno del refactor interno de NSelect/NDatePicker (TD-09) y de la separacion de NModal (TD-22): HITO-004/005 no lo hacen y HITO-019 solo renombra. Recomendacion: HITO-019 para TD-09 y dejar TD-22 abierta, ya que NebulaWindowManager cubre las ventanas flotantes (supuesto — verificar).
+14. Resuelta: el refactor interno de NSelect/NDatePicker (TD-09) es de HITO-019 (2.12a, 2.13a) y la separacion de NModal (TD-22) se hizo el 2026-12-12.
 15. Breakpoints 720/640 (TD-11, asignada en parte aqui por HITO-012). Recomendacion: HITO-014 o HITO-019; unificarlos cambia el aspecto de componentes ajenos (supuesto — verificar).
 
 ## Prueba simultanea

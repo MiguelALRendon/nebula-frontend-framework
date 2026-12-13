@@ -3,11 +3,12 @@ import { ringSuite } from './suites'
 import { axeSuite } from './suites'
 import { expectContrast, expectFieldRing, expectNoTransitions } from './a11y-checks'
 import { applyCombo, buildMatrix, openVariant } from './helpers'
+import { VARIANTS } from './variants'
 
 const ID = 'nebulanumberinput'
-const VARIANTS = ['reposo', 'hover', 'presionado', 'foco', 'vacio', 'error', 'deshabilitado', 'limite-alcanzado']
+const ESTADOS: readonly string[] = VARIANTS.NebulaNumberInput
 
-axeSuite({ storyId: ID, variants: VARIANTS })
+axeSuite({ storyId: ID, variants: ESTADOS })
 
 for (const combo of buildMatrix()) {
   test(`@a11y ${ID} contraste de etiqueta, texto y ayuda ${combo.id}`, async ({ page }) => {

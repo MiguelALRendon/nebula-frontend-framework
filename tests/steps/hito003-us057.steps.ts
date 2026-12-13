@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { resolve } from "node:path";
 import { Given, Then, When } from "@cucumber/cucumber";
-import { evaluarPresupuesto, type Budget, type BudgetEvaluation } from "../../packages/ui/src/utils/quality/budget";
+import { evaluateBudget, type Budget, type BudgetEvaluation } from "../../packages/ui/src/utils/quality/budget";
 
 const ROOT = resolve(__dirname, "../..");
 const MEASURE_TIMEOUT = 120000;
@@ -18,7 +18,7 @@ interface PerfWorld {
 Given(
   "un presupuesto con base de {float} kB de JS y {float} kB de CSS y tope de {float} kB de JS y {float} kB de CSS",
   function (this: PerfWorld, baseJs: number, baseCss: number, topeJs: number, topeCss: number) {
-    this.budget = { base: { js: baseJs, css: baseCss }, tope: { js: topeJs, css: topeCss }, entradas: {} };
+    this.budget = { base: { js: baseJs, css: baseCss }, cap: { js: topeJs, css: topeCss }, entries: {} };
   },
 );
 
@@ -29,20 +29,20 @@ Given("la entrada {string} pesa {float} kB de JS y {float} kB de CSS", function 
 
 Given("la entrada {string} tiene un límite de {float} kB de JS sin motivo", function (this: PerfWorld, name: string, js: number) {
   assert.ok(this.budget, "falta el presupuesto");
-  this.budget.entradas = { ...this.budget.entradas, [name]: { js } };
+  this.budget.entries = { ...this.budget.entries, [name]: { js } };
 });
 
 Given(
   "la entrada {string} tiene un límite de {float} kB de JS con motivo {string}",
   function (this: PerfWorld, name: string, js: number, motivo: string) {
     assert.ok(this.budget, "falta el presupuesto");
-    this.budget.entradas = { ...this.budget.entradas, [name]: { js, motivo } };
+    this.budget.entries = { ...this.budget.entries, [name]: { js, reason: motivo } };
   },
 );
 
 When("se evalúa el presupuesto de la entrada", function (this: PerfWorld) {
   assert.ok(this.budget && this.name && this.weight, "faltan datos del presupuesto");
-  this.evaluation = evaluarPresupuesto(this.name, this.weight, this.budget);
+  this.evaluation = evaluateBudget(this.name, this.weight, this.budget);
 });
 
 Then("el presupuesto pasa", function (this: PerfWorld) {

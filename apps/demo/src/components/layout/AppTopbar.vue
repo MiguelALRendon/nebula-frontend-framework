@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { NIcon, NButton, NBadge, openMenu, notify, vTooltip, lastPointer, theme, toggleTheme } from '@nebula/ui'
 import UserAvatar from '@/components/UserAvatar.vue'
 import { ui } from '@/stores/ui'
-import { activeTab, ws, viewMeta, openProject, newProject, openView } from '@/stores/workspace'
+import { openProject, newProject } from '@/stores/projectTabs'
+import { activeTab, ws, viewMeta, openView } from '@/stores/workspace'
 import { projects, clients, me, activity, userById, activityMeta, statusMeta } from '@/data/mock'
 import { relative } from '@/utils/format'
 
@@ -16,7 +17,6 @@ const crumbs = computed(() => {
   return [...base, ...(parent ? [parent.title] : [])]
 })
 
-/* Búsqueda contextual */
 const q = ref(''), focus = ref(false)
 const blurSoon = () => window.setTimeout(() => (focus.value = false), 150)
 const results = computed(() => {
@@ -27,13 +27,21 @@ const results = computed(() => {
 function pick(id: string) { q.value = ''; openProject(id) }
 function pickClient() { q.value = ''; openView('clients') }
 
-/* Notificaciones */
 const nOpen = ref(false)
 const unread = ref(new Set(['a1', 'a2', 'a10']))
 const feed = activity.slice(0, 6)
 const panelPos = ref({ right: 24, top: 80 })
+let bell: HTMLElement | null = null
+function onPanelKey(e: KeyboardEvent) {
+  if (e.key !== 'Escape') return
+  nOpen.value = false
+  bell?.focus()
+}
+watch(nOpen, (open) => (open ? document.addEventListener : document.removeEventListener)('keydown', onPanelKey))
+onBeforeUnmount(() => document.removeEventListener('keydown', onPanelKey))
 function toggleN(e: MouseEvent) {
-  const r = (e.currentTarget as HTMLElement).getBoundingClientRect()
+  bell = e.currentTarget as HTMLElement
+  const r = bell.getBoundingClientRect()
   panelPos.value = { right: Math.max(12, window.innerWidth - r.right - 8), top: r.bottom + 12 }
   nOpen.value = !nOpen.value
 }
@@ -92,7 +100,7 @@ const action = computed(() => {
     <Teleport to="body">
       <Transition name="fade"><div v-if="nOpen" class="catch" @pointerdown="nOpen = false" /></Transition>
       <Transition name="pop">
-        <section v-if="nOpen" class="glass npanel" role="dialog" aria-label="Notificaciones" :style="{ right: panelPos.right + 'px', top: panelPos.top + 'px' }">
+        <section v-if="nOpen" class="glass npanel" role="dialog" aria-label="Notificaciones" :style="{ '--panel-right': panelPos.right + 'px', '--panel-top': panelPos.top + 'px' }">
           <header><h3>Notificaciones</h3><NButton size="sm" variant="bordered" icon="check" @click="readAll">Marcar leídas</NButton></header>
           <ul>
             <li v-for="a in feed" :key="a.id" :class="{ un: unread.has(a.id) }">
@@ -110,27 +118,27 @@ const action = computed(() => {
 <style scoped>
 .top { display: flex; align-items: center; gap: var(--sp-4); padding: 0 var(--sp-2); min-height: 64px; }
 .title { min-width: 0; flex: 1 1 auto; }
-.crumbs { display: flex; gap: 6px; font-size: var(--fs-xs); color: var(--text-3); font-weight: 560; margin-bottom: 2px; }
+.crumbs { display: flex; gap: 6px; font-size: var(--fs-xs); color: var(--text-3); font-weight: var(--fw-medium); margin-bottom: 2px; }
 .crumbs li { display: flex; align-items: center; gap: 6px; }
 h1 { font-size: var(--fs-2xl); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.search { position: relative; display: flex; align-items: center; gap: 10px; width: 340px; flex: 0 1 340px; height: 48px; padding: 0 var(--sp-4); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--inset); color: var(--text-3); transition: box-shadow var(--dur), flex-basis 420ms var(--ease-out); }
-.search.focus { box-shadow: var(--inset), 0 0 0 2px var(--focus); color: var(--link); flex-basis: 420px; }
+.search { position: relative; display: flex; align-items: center; gap: 10px; width: 340px; flex: 0 1 340px; height: var(--h-control); padding: 0 var(--sp-4); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--inset); color: var(--text-3); transition: box-shadow var(--dur), flex-basis var(--dur-swing) var(--ease-out); }
+.search.focus { box-shadow: var(--inset), var(--halo-focus); color: var(--link); flex-basis: 420px; }
 .search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--text); }
 .search input::placeholder { color: var(--text-3); }
-kbd { font-family: var(--font-mono); font-size: 11px; color: var(--text-3); padding: 3px 8px; border-radius: var(--r-pill); box-shadow: var(--elev-1); }
-.results { position: absolute; z-index: 700; left: 0; right: 0; top: calc(100% + 10px); padding: var(--sp-2); border-radius: var(--r-md); transform-origin: top; }
-.results button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 14px; border-radius: 16px; text-align: left; color: var(--text); }
+kbd { font-family: var(--font-mono); font-size: var(--fs-2xs); color: var(--text-3); padding: 3px 8px; border-radius: var(--r-pill); box-shadow: var(--elev-1); }
+.results { position: absolute; z-index: var(--z-dropdown); left: 0; right: 0; top: calc(100% + 10px); padding: var(--sp-2); border-radius: var(--r-md); transform-origin: top; }
+.results button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 14px; border-radius: var(--r-sm); text-align: left; color: var(--text); }
 .results button:hover { background: var(--glass-hover); } .results span { flex: 1; display: flex; flex-direction: column; min-width: 0; } small { color: var(--text-3); font-size: var(--fs-xs); }
 .empty { padding: 14px; color: var(--text-2); font-size: var(--fs-sm); }
 .actions { display: flex; align-items: center; gap: var(--sp-3); }
-.bell { position: relative; display: inline-flex; } .pip { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--error-em); color: #fff; font-size: 11px; font-weight: 700; font-style: normal; display: grid; place-items: center; pointer-events: none; animation: pop 500ms var(--ease-spring); }
-.me { border-radius: 50%; transition: transform 360ms var(--ease-spring); } .me:hover { transform: scale(1.06); } .me:active { transform: scale(0.94); }
-.catch { position: fixed; inset: 0; z-index: 1049; }
-.npanel { position: fixed; z-index: 1050; width: min(420px, calc(100vw - 24px)); border-radius: var(--r-card); padding: var(--sp-5); transform-origin: top right; background: var(--glass-bg-strong); }
+.bell { position: relative; display: inline-flex; } .pip { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: var(--r-pill); background: var(--filled-danger-bg); color: var(--text-on-danger); font-size: var(--fs-2xs); font-weight: var(--fw-heavy); font-style: normal; display: grid; place-items: center; pointer-events: none; animation: pop var(--dur-pop) var(--ease-spring); }
+.me { border-radius: 50%; transition: transform var(--dur-spring) var(--ease-spring); } .me:hover { transform: scale(1.06); } .me:active { transform: scale(var(--press-scale)); }
+.catch { position: fixed; inset: 0; z-index: calc(var(--z-panel) - 1); }
+.npanel { --panel-w: min(420px, calc(100vw - 2 * var(--sp-3))); position: fixed; z-index: var(--z-panel); right: min(var(--panel-right), calc(100vw - var(--panel-w) - var(--sp-3))); width: var(--panel-w); max-height: calc(100dvh - var(--panel-top) - var(--sp-3)); overflow-y: auto; overscroll-behavior: contain; top: var(--panel-top); border-radius: var(--r-card); padding: var(--sp-5); transform-origin: top right; background: var(--glass-bg-strong); }
 .npanel header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--sp-3); }
 .npanel h3 { font-size: var(--fs-lg); }
-.npanel li { position: relative; display: flex; gap: 12px; padding: 12px; border-radius: 20px; align-items: flex-start; } .npanel li.un { background: var(--primary-tint); }
-.npanel p { font-size: var(--fs-sm); line-height: 1.4; } em { font-style: normal; font-weight: 600; } .npanel small { display: flex; align-items: center; gap: 5px; margin-top: 3px; }
+.npanel li { position: relative; display: flex; gap: 12px; padding: 12px; border-radius: var(--r-md); align-items: flex-start; } .npanel li.un { background: var(--primary-tint); }
+.npanel p { font-size: var(--fs-sm); line-height: 1.4; } em { font-style: normal; font-weight: var(--fw-strong); } .npanel small { display: flex; align-items: center; gap: 5px; margin-top: 3px; }
 .udot { position: absolute; right: 14px; top: 16px; width: 8px; height: 8px; border-radius: 50%; background: var(--primary-lo); }
 @media (max-width: 1100px) { .search { flex-basis: 200px; width: 200px; min-width: 120px; } .search.focus { flex-basis: 260px; } kbd { display: none; } }
 @media (max-width: 720px) {

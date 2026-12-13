@@ -11,7 +11,7 @@
 - [ ] 1.6 `utils/useDismiss.ts` — HAB-2
 - [ ] 1.7 `utils/useFloating.ts` — AC-035.2
 - [ ] 1.8 `utils/useDrag.ts` — AC-037.1
-- [ ] 1.9 Migrar NModal al servicio de capas — HAB-1
+- [ ] 1.9 Migrar WindowFrame (NebulaDialog y NebulaFloatingWindow) al servicio de capas — HAB-1
 - [ ] 1.10 Migrar GlassMenu al servicio de capas — HAB-1
 - [ ] 1.11 Migrar ToastHost al servicio de capas — HAB-1
 - [ ] 1.12 Migrar TooltipHost al servicio de capas — HAB-1

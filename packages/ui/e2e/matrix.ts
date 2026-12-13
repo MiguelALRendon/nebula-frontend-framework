@@ -13,5 +13,12 @@ export async function applyCombo(page: Page, combo: Combo): Promise<void> {
     if (motion === 'reduce') root.dataset.motion = 'reduce'
     else delete root.dataset.motion
   }, combo)
-  await page.evaluate(() => Promise.allSettled(document.getAnimations().filter((animation) => animation instanceof CSSTransition).map((animation) => animation.finished)))
+  await page.evaluate(async () => {
+    for (let pass = 0; pass < 20; pass += 1) {
+      await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+      const running = document.getAnimations().filter((animation) => animation instanceof CSSTransition)
+      if (running.length === 0) return
+      await Promise.allSettled(running.map((animation) => animation.finished))
+    }
+  })
 }

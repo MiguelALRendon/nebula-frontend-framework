@@ -2,11 +2,12 @@ import { expect, test } from '@playwright/test'
 import { axeSuite } from './suites'
 import { expectContrast, expectFillContrast, expectControlRings, expectFocusRing, expectNoTransitions } from './a11y-checks'
 import { applyCombo, buildMatrix, openVariant } from './helpers'
+import { VARIANTS } from './variants'
 
 const ID = 'nebularadio'
-const VARIANTS = ['reposo', 'seleccionado', 'hover', 'presionado', 'foco', 'deshabilitado', 'deshabilitado-seleccionado']
+const ESTADOS: readonly string[] = VARIANTS.NebulaRadio
 
-axeSuite({ storyId: ID, variants: VARIANTS })
+axeSuite({ storyId: ID, variants: ESTADOS })
 
 for (const combo of buildMatrix()) {
   test(`@a11y ${ID} contraste de etiqueta y punto ${combo.id}`, async ({ page }) => {

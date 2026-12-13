@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import { toastTone } from '@/utils/tones'
 import { computed, ref } from 'vue'
 import { NButton, NBadge, NCard, NField, NCheckbox, NSegmented, NIcon, NProgress, openMenu, notify, vTooltip } from '@nebula/ui'
 import UserAvatar from '@/components/UserAvatar.vue'
 import { projectById, statusMeta, clientById, userById, tasks, taskStatusMeta, activity, activityMeta, type ProjectStatus } from '@/data/mock'
-import { editProject, closeTab, newProject } from '@/stores/workspace'
-import { fmtDate, fmtMoney, daysUntil, relative } from '@/utils/format'
+import { editProject, newProject } from '@/stores/projectTabs'
+import { closeTab } from '@/stores/workspace'
+import { fmtDate, fmtMoney, daysUntil, relative, fmtPercent } from '@/utils/format'
 
 const props = defineProps<{ id: string; tabId?: string }>()
 const p = computed(() => projectById(props.id))
@@ -22,7 +24,7 @@ function addTask() {
 }
 function statusMenu(e: MouseEvent) {
   const r = (e.currentTarget as HTMLElement).getBoundingClientRect()
-  openMenu((Object.keys(statusMeta) as ProjectStatus[]).map((s) => ({ label: statusMeta[s].label, icon: statusMeta[s].icon, checked: p.value!.status === s, action: () => { p.value!.status = s; notify(statusMeta[s].tone === 'neutral' ? 'info' : (statusMeta[s].tone as any), 'Estado actualizado', `Ahora «${statusMeta[s].label}».`) } })), r.left, r.bottom + 8, { title: 'Cambiar estado' })
+  openMenu((Object.keys(statusMeta) as ProjectStatus[]).map((s) => ({ label: statusMeta[s].label, icon: statusMeta[s].icon, checked: p.value!.status === s, action: () => { p.value!.status = s; notify(toastTone(statusMeta[s].tone), 'Estado actualizado', `Ahora «${statusMeta[s].label}».`) } })), r.left, r.bottom + 8, { title: 'Cambiar estado' })
 }
 function focusAdd() { document.querySelector<HTMLInputElement>(`[data-pane="${props.tabId}"] .add input`)?.focus() }
 function statusMenuAt() { openMenu((Object.keys(statusMeta) as ProjectStatus[]).map((s) => ({ label: statusMeta[s].label, icon: statusMeta[s].icon, checked: p.value!.status === s, action: () => { p.value!.status = s; notify('info', 'Estado actualizado', statusMeta[s].label) } })), 420, 260, { title: 'Cambiar estado' }) }
@@ -90,7 +92,7 @@ function moreMenu(e: MouseEvent) {
           <div class="span-all ring">
             <svg viewBox="0 0 120 120" width="150" role="img" :aria-label="`Progreso ${p.progress} %`">
               <circle cx="60" cy="60" :r="R" class="trk" /><circle cx="60" cy="60" :r="R" class="bar" :stroke-dasharray="`${(p.progress / 100) * C} ${C}`" />
-              <text x="60" y="64" text-anchor="middle" class="big">{{ p.progress }}%</text><text x="60" y="80" text-anchor="middle" class="sub">completado</text>
+              <text x="60" y="64" text-anchor="middle" class="big">{{ fmtPercent(p.progress) }}</text><text x="60" y="80" text-anchor="middle" class="sub">completado</text>
             </svg>
             <NProgress :value="p.progress" thick :tone="p.status === 'riesgo' ? 'warning' : p.status === 'bloqueado' ? 'error' : 'primary'" />
           </div>
@@ -111,12 +113,12 @@ function moreMenu(e: MouseEvent) {
 
 <style scoped>
 .small { font-size: var(--fs-sm); } .desc { color: var(--text-2); line-height: 1.7; max-width: 70ch; }
-.tt { font-weight: 560; } .doneRow .tt { text-decoration: line-through; color: var(--text-3); }
+.tt { font-weight: var(--fw-medium); } .doneRow .tt { text-decoration: line-through; color: var(--text-3); }
 .add { display: flex; gap: var(--sp-3); margin-top: var(--sp-4); align-items: flex-start; } .add > :first-child { flex: 1; }
 .ring { display: grid; justify-items: center; gap: var(--sp-5); }
 .trk { fill: none; stroke: var(--card-sunken); stroke-width: 11; } .bar { fill: none; stroke: url(#ringg); stroke: var(--p-500); stroke-width: 11; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 60px 60px; animation: ring 1.2s var(--ease-out) both; }
 @keyframes ring { from { stroke-dasharray: 0 400; } }
-.big { font-family: var(--font-display); font-size: 25px; font-weight: 650; fill: var(--text); } .sub { font-size: 9px; fill: var(--text-3); }
+.big { font-family: var(--font-display); font-size: 25px; font-weight: var(--fw-bold); fill: var(--text); } .sub { font-size: 9px; fill: var(--text-3); }
 .ring :deep(.prog) { width: 100%; }
 .tl { display: flex; flex-direction: column; gap: var(--sp-4); position: relative; } .tl li { display: flex; gap: 12px; position: relative; } .tl li:not(:last-child)::before { content: ''; position: absolute; left: 14px; top: 30px; bottom: -16px; width: 2px; background: var(--divider); }
 .dot { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--card-sunken); color: var(--text-2); } .dot.info { background: var(--info-bg); color: var(--info-ic); } .dot.success { background: var(--success-bg); color: var(--success-ic); } .dot.warning { background: var(--warning-bg); color: var(--warning-ic); }

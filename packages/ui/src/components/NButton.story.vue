@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import NButton from './NButton.vue'
+import NebulaProvider from './NebulaProvider.vue'
 
-type Estado = { id: string; forceState?: 'hover' | 'pressed' | 'focus'; disabled?: boolean; loading?: boolean }
+type Estado = { id: string; muestra?: 'f-hover' | 'f-pressed' | 'f-focus'; disabled?: boolean; loading?: boolean }
 
 const estados: Estado[] = [
   { id: 'reposo' },
-  { id: 'hover', forceState: 'hover' },
-  { id: 'presionado', forceState: 'pressed' },
-  { id: 'foco', forceState: 'focus' },
+  { id: 'hover', muestra: 'f-hover' },
+  { id: 'presionado', muestra: 'f-pressed' },
+  { id: 'foco', muestra: 'f-focus' },
   { id: 'deshabilitado', disabled: true },
   { id: 'cargando', loading: true },
 ]
@@ -18,6 +19,7 @@ const tamanos = ['sm', 'md', 'lg'] as const
 <template>
   <Story id="nbutton" title="NButton">
     <Variant v-for="estado in estados" :id="`nbutton-${estado.id}`" :key="estado.id" :title="estado.id">
+      <NebulaProvider :ambient="false" />
       <div data-testid="story-root" class="story-root">
         <div v-for="variant in tratamientos" :key="variant" class="story-row">
           <NButton
@@ -25,7 +27,7 @@ const tamanos = ['sm', 'md', 'lg'] as const
             :key="size"
             :variant="variant"
             :size="size"
-            :force-state="estado.forceState"
+            :class="estado.muestra"
             :disabled="estado.disabled"
             :loading="estado.loading"
           >
@@ -33,7 +35,7 @@ const tamanos = ['sm', 'md', 'lg'] as const
           </NButton>
           <NButton
             :variant="variant"
-            :force-state="estado.forceState"
+            :class="estado.muestra"
             :disabled="estado.disabled"
             :loading="estado.loading"
             danger
@@ -44,7 +46,7 @@ const tamanos = ['sm', 'md', 'lg'] as const
             :variant="variant"
             icon="plus"
             label="Agregar"
-            :force-state="estado.forceState"
+            :class="estado.muestra"
             :disabled="estado.disabled"
             :loading="estado.loading"
           />

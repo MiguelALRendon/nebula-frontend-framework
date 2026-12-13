@@ -17,9 +17,12 @@ const fail = (lines) => {
   process.exit(1)
 }
 
+const args = process.argv.slice(2)
+const withMutation = args.includes('--mutation')
+
 let base
 try {
-  ;({ base } = parseArgs(process.argv.slice(2)))
+  ;({ base } = parseArgs(args.filter((arg) => arg !== '--mutation')))
 } catch (error) {
   console.error(error.message)
   process.exit(2)
@@ -35,7 +38,7 @@ try {
 
 const summaryPath = resolve(root, 'packages/ui/coverage/coverage-summary.json')
 rmSync(summaryPath, { force: true })
-const tests = spawnSync('npm', ['test', '-w', '@nebula/ui'], { cwd: root, stdio: 'inherit' })
+const tests = spawnSync('npm', ['run', 'test:coverage', '-w', '@nebula/ui'], { cwd: root, stdio: 'inherit' })
 if (tests.status !== 0) fail(['Las pruebas fallaron.'])
 
 if (files.length === 0) {
@@ -50,6 +53,8 @@ if (!existsSync(summaryPath)) fail(['No se genero packages/ui/coverage/coverage-
 const coverageFailures = evaluateCoverage(files, JSON.parse(readFileSync(summaryPath, 'utf8')), root)
 if (coverageFailures.length > 0) fail([`Cobertura bajo el umbral de ${COVERAGE_MIN} %:`, ...coverageFailures.map((line) => `  ${line}`)])
 console.log(`Cobertura: todos los archivos cambiados cumplen ${COVERAGE_MIN} %.`)
+
+if (!withMutation) process.exit(0)
 
 const configPath = resolve(root, 'reports/stryker-changed.json')
 const reportPath = resolve(root, 'reports/mutation/mutation.json')

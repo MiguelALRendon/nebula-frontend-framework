@@ -3,7 +3,7 @@
 > Bitácora de supuestos y ambigüedades recientes (referenciada por `CLAUDE.md` y la constitución). Contenido duradero reorganizado en `docs/concepts/calibration-assumptions.md`, `docs/concepts/library-demo-boundary.md`, `docs/catalog/design-tokens.md` y `docs/adr/0016-calibracion-de-valores-pendientes.md`. Si hay discrepancia, mandan esos documentos.
 
 Aplicación ficticia en Vue 3 + Vite + TypeScript que usa `DESIGN.md` como sistema de diseño.
-`DESIGN.md` no se modificó. No hay backend: los datos son locales (`src/data/mock.ts`).
+`DESIGN.md` solo cambia mediante ADR aprobado (ver su historial de enmiendas). No hay backend: los datos son locales (`src/data/mock.ts`).
 
 ## Ejecutar
 
@@ -72,9 +72,9 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 
 ## Pendientes conocidos
 
-- No se hizo una auditoría de contraste automatizada ni pruebas con lector de pantalla.
-- No se probó en navegadores distintos de Chromium ni en dispositivos táctiles reales.
-- Arrastrar tarjetas del tablero usa HTML5 Drag & Drop (no funciona en táctil; el menú de cada tarjeta es la alternativa).
+- La accesibilidad con lector de pantalla y las pruebas en dispositivos táctiles reales requieren revisión humana.
+- La auditoría con axe de la demo es el paso 2.13 de `plans/hito-011-extraccion-y-adopcion-demo/tasks.md`; la de los componentes anteriores a HITO-004, el 3.18 de `plans/hito-019-actualizacion-26-existentes/tasks.md`.
+- Resuelto: el tablero de tareas arrastra con puntero, también en táctil por el asa de cada tarjeta.
 - Para dispositivos que no sostengan `backdrop-filter`, el vidrio degrada a un fondo semitransparente.
 
 ## Empaquetado como librería
@@ -87,83 +87,60 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 ## Ambigüedades de gobierno
 
 - Ambigüedad: `DESIGN.md:53` (44 px en móvil) y `DESIGN.md:101` (cinco tonos) contradicen la biblia (24×24 px CSS y cuatro tonos). Resuelta por el ADR 0019, aprobado por Gestión de proyecto el 2026-12-05 y aplicado a `DESIGN.md`.
-- Ambigüedad: el ADR 0008 dice que el idioma elegido también gobierna el formato de fechas y números; la biblia (US-070) define el formato regional como eje propio con México por defecto. La nota de ejes independientes está en el [ADR 0020](docs/adr/0020-lucide-vue-y-animateicons-punto-de-extension.md), en estado `proposed`, pendiente de aprobación.
+- Ambigüedad: el ADR 0008 dice que el idioma elegido también gobierna el formato de fechas y números; la biblia (US-070) define el formato regional como eje propio con México por defecto. La nota de ejes independientes está en el [ADR 0020](docs/adr/0020-lucide-vue-y-animateicons-punto-de-extension.md), aprobado por Gestión de proyecto el 2026-12-12.
 
 ## Objetivos táctiles (HITO-002)
 
-- `TasksView.vue`, `button.proj` (18 px de alto): se acepta por la excepción de espaciado de WCAG 2.2, criterio 2.5.8.
-- `TabStrip.vue`, botón de cerrar pestaña (`.x`): mide al menos 24×24 px CSS y está dentro de un elemento `role="tab"` clicable; la lectura estricta del anidamiento queda pendiente de la auditoría de accesibilidad.
+- Resuelto: `TasksView.vue`, `button.proj` mide al menos `--tap`.
+- `TabStrip.vue`, botón de cerrar pestaña (`.x`): mide al menos 24×24 px CSS. El anidamiento dentro de `role="tab"` desaparece con la adopción de `NebulaTabStrip` (`plans/hito-011-extraccion-y-adopcion-demo/tasks.md`, 2.6) y se audita en 2.13.
 
 ## Pendientes de la auditoría visual (HITO-002, increment 1)
 
-- No hay control de densidad en la interfaz de la demo; el parámetro `?density` queda guardado como preferencia.
-- `--h-row` está definido pero ningún componente lo consume: las filas de tabla solo se reducen por el espaciado.
-- Pestañas, chips, filas y buscador del selector de objetos tienen alturas fijas que no cambian en compacto.
-- `NObjectPicker` pierde el foco al cancelar, aplicar o quitar un chip (WCAG 2.4.3).
-- A 375 px y 320 px la tira de pestañas deja pestañas cortadas, con su botón de cerrar sin título visible o fuera de la zona visible.
-- La auditoría con axe no se ejecutó: el servidor de accesibilidad no pudo lanzar su navegador.
+- Resuelto: control de densidad en Preferencias; las filas de la tabla de la demo consumen `--h-row`; pestañas, chips y buscadores siguen los tokens de densidad. Las filas y chips del selector de objetos son de `plans/hito-019-actualizacion-26-existentes/tasks.md`, 2.14.
+- Resuelto: `NObjectPicker` devuelve el foco al cancelar, aplicar o quitar un chip.
+- Resuelto: hasta 480 px la tira muestra solo la pestaña activa completa y «Todas las pestañas» da acceso al resto.
+- La auditoría con axe de la demo es el paso 2.13 de `plans/hito-011-extraccion-y-adopcion-demo/tasks.md`.
 
 ## Pendientes de QA (HITO-002, increment 2)
 
-- `NModal` («Cerrar ventana») y otros textos fijos quedan para HITO-019: `NProgress`, `GlassMenu`, `NLoader`, `FloatingBar` y `ToastHost`.
-- El atributo `lang` del documento lo fija la aplicación consumidora; la demo lo deja en `es` aun con `?locale=en` (WCAG 3.1.2).
-- Pérdida de foco: Tab dentro del calendario, y «Cancelar» o «Aplicar» en el selector de objetos.
-- A 320 px el calendario se sale por la izquierda y el selector de objetos tiene desplazamiento horizontal interno.
-- Una búsqueda larga sin espacios desborda la lista del selector de objetos.
+- Los textos fijos de `NProgress`, `GlassMenu`, `NLoader`, `FloatingBar` y `ToastHost` son de `plans/hito-019-actualizacion-26-existentes/tasks.md`, 3.1 a 3.5 y 3.7a.
+- Resuelto: la demo fija `lang` según `?locale`; Tab se queda dentro del calendario; el selector de objetos devuelve el foco; a 320 px ni el calendario ni el selector se salen y una búsqueda larga se parte.
 
 ## Pendientes de QA (HITO-002, increment 3)
 
-- En las tablas de la demo, `.n-num` aplicado a un `th` no alinea a la derecha: gana el estilo de cabecera de `ProjectsView.vue`.
-- `registerStatuses` acepta un icono aún no registrado, para no imponer orden respecto a `registerIcons`; la aplicación debe registrarlo.
+- Resuelto: `.n-num` alinea a la derecha la cabecera y las celdas de la tabla de la demo.
+- Resuelto: `registerStatuses` sigue sin imponer orden y `NIcon` avisa en consola al pintar un icono sin registrar.
 
 ## Pendientes de QA (HITO-002, increment 4)
 
-- `IconName` sigue cerrado a los nombres de fábrica en las props `icon` de varios componentes; un nombre registrado por la aplicación requiere un cast.
-- El ADR 0020 incluye, además de los iconos, la decisión de idioma y región; se aprueba o rechaza en bloque.
-- `packages/ui/package.json` declara `@lucide/vue` como `^1.86.0`; el lock fija 1.86.0.
-- `NIcon` acepta `size` y `stroke` negativos, y `registerIcons` no valida entradas fuera de tipo.
-- Tras cerrar notificaciones con Escape, una capa siguió interceptando el clic en «Menú de perfil» (observado una vez, sin investigar).
+- Resuelto: un nombre propio de icono se declara ampliando la interfaz `NebulaIconRegistry` y ya no requiere cast.
+- Resuelto: ADR 0020 aprobado; `@lucide/vue` fijado en `1.86.0`; `NIcon` ignora `size` y `stroke` no positivos y `registerIcons` rechaza entradas no válidas.
+- Resuelto: el panel de notificaciones de la demo se cierra con Escape, devuelve el foco a la campana y retira la capa que interceptaba el clic en «Menú de perfil».
 
 ## Pendientes de la auditoría visual (HITO-002, increment 5)
 
-- `DESIGN.md` pide que las cifras de indicadores sean tabulares y se alineen a la derecha; es ambiguo si aplica a la cifra destacada de las tarjetas de Inicio, cuya composición (icono, rótulo, cifra) está alineada a la izquierda. Se aplican cifras tabulares y la alineación no se cambia.
+- Resuelto (decisión del responsable, 2026-12-12): la cifra destacada de las tarjetas de Inicio queda alineada a la izquierda, con cifras tabulares.
 - Entre 1101 y 1199 px la tarjeta de «Ingreso recurrente» no admite el importe al tamaño del título de página; la cifra se reduce para no salirse.
 
 ## Pendientes de calidad (HITO-003, increment 2)
 
-- WebKit no arranca por librerías del sistema ausentes; la persona debe ejecutar `sudo npx playwright install-deps webkit`. Hasta entonces AC-051.3 queda pendiente para WebKit (paso 2.13) y el flujo de CI (paso 2.8) solo está verificado en parte.
-- La historia de NButton no define el filtro `#nebula-goo` de `NLoader`: el estado cargando se captura sin ese efecto.
-- La enmienda del ADR 0013 por Histoire sigue pendiente.
+- Resuelto: la historia de `NButton` monta `NebulaProvider` y el estado cargando usa el filtro `#nebula-goo`.
+- Resuelto: enmienda del ADR 0013 aprobada el 2026-12-12 ([ADR 0029](docs/adr/0029-referencias-de-capturas-versionadas-y-comparacion-en-ci.md)): referencias versionadas y comparación visual solo en CI.
 
 ## Decisiones a revisar (HITO-003, increment 3)
 
-- Para cumplir contraste, el piloto NButton usa tokens nuevos (`--filled-danger-bg`, `--text-on-danger`, `--link-strong`, `--danger-text`, `--ring-primary`, `--ring-error`). En oscuro, el botón de peligro relleno cambia el texto a `--text-on-primary` y su degradado va de `--error-fg` a `--error-ic` (antes de `--error-ic` a `--error-em`, que quedaba en 4.47:1 en Firefox). `DESIGN.md` no fija esos colores: requiere revisión de Gestión de proyecto.
-- Las referencias locales de capturas quedaron desactualizadas por ese cambio de color; se regeneran con `test:visual -- --update-snapshots`.
-- WebKit sin verificar en accesibilidad por falta de librerías del sistema.
+- Resuelto: los tokens de contraste de `NButton` quedaron aprobados y formalizados en el ADR 0028 y en `DESIGN.md` §10.1.
 
 ## Pendientes de la auditoría SOLID y smoker (HITO-003)
 
-- `forceState` sigue como prop de la API pública de `NButton`; solo lo usan las historias y las capturas.
-- Duplicación sin refactorizar: `parseFlags` entre `thresholds.ts` y `budget.ts`, las constantes `ESTADOS` y la construcción de URL repetidas en los specs de `e2e/`, y `e2e/a11y.ts` mezcla auditoría axe y medición de contraste (conviene partirlo).
-- `budget.ts` mezcla nombres en español (`evaluarPresupuesto`, `entradas`, `tope`, `motivo`) e inglés (`detectHeavy`, `splitChunks`); se mantienen por los contratos del plan.
-- Las fixtures con fallos intencionales (`e2e/fixtures/*.story.vue`) entran al catálogo de Histoire y se publicarían con él.
-- La demo (Catálogo visual) no tiene la fila `danger` de los botones.
-- `vueStyles.ts` acepta `border-radius: 50%` (círculo) aunque la exención «porcentajes» de `bossdream.json` es más amplia; cualquier otro porcentaje no cero se marca.
+- Resuelto: `forceState` sale de `NButton` y `NField`; las muestras usan las clases `f-hover`, `f-pressed`, `f-focus` y `sunk focus`.
+- Resuelto: `parseFlags` compartido (`utils/quality/flags.ts`), listas de variantes en `e2e/variants.ts`, `a11y.ts` separado de `contrast-measure.ts`, `budget.ts` y `perf-budget.json` en inglés (`cap`, `entries`, `reason`), fixtures fuera del catálogo publicado y fila de peligro en el catálogo de la demo.
+- `vueStyles.ts` acepta como radio en porcentaje solo `50%` (círculo): es intencional, porque otro porcentaje sería un radio fuera de los tokens.
 
 ## Deuda de la auditoría SOLID y smoker (HITO-004)
 
-- El chrome de campo (etiqueta, contenedor hundido, anillo de foco, mensaje) se repite en 11 componentes; falta extraer `FieldShell` y un `PickerField` para los cuatro selectores.
-- `clamp` existe en `slider.ts` y en `useNumericField.ts`; conviene unificar `slider.ts` y un módulo numérico común.
-- `calendar.ts` mezcla fechas, meses, horas y rangos; conviene partirlo.
-- `NDatePicker`, `NSelect` y `GlassMenu` siguen con su propia capa; falta migrarlos a `usePopoverLayer` (HITO-013 la integra al servicio de capas).
-- `NebulaMaskedInput` no admite registrar máscaras nuevas (`registerMask` extensible).
-- El símbolo `%` de `NebulaPercentInput` no varía por región.
-- `NebulaNumberInput` no responde a `PageUp` ni `PageDown`.
-- `NebulaTimePicker` muestra siempre 24 horas (`hourCycle: 'h23'`), también en la región de Estados Unidos.
-- El favicon de la demo responde 404.
-- La demo no usa ningún componente nuevo de HITO-004.
-
-- Pendiente ajeno a HITO-004: en la demo, el nombre accesible de un porcentaje se anuncia sin redondear.
+- Resuelto: `FieldShell` y `PickerField`; `clamp` en `utils/number.ts`; `calendar.ts` repartido en `utils/date/`; `registerMask`; signo de porcentaje y ciclo de 12 o 24 horas por región; `PageUp` y `PageDown` en campos numéricos; favicon; componentes de HITO-004 en el catálogo de la demo; porcentaje redondeado en `NProgress`.
+- La migración de `NDatePicker`, `NSelect` y `GlassMenu` a capas es de `plans/hito-013-superposiciones-y-flotantes/tasks.md`, 1.10, 1.13 y 1.22, y de `plans/hito-019-actualizacion-26-existentes/tasks.md`, 2.12a y 2.13a.
 
 ## Deuda resuelta: contorno de controles (CL-04, 2026-12-07)
 
@@ -175,19 +152,19 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 
 ## Pendientes de la regresión en Firefox (2026-12-07)
 
-- WebKit sigue sin verificarse: faltan librerías del sistema (`sudo npx playwright install-deps webkit`, a cargo de la persona).
-- Las referencias visuales son locales (Chromium y Firefox); las de CI siguen pendientes.
+- Resuelto: la suite e2e completa pasa en Chromium, Firefox y WebKit, con referencias visuales locales para los tres.
+- Paso del responsable: ejecutar `visual-baseline.yml` en GitHub, descargar el artefacto `visual-references` y commitearlo en `packages/ui/e2e/__screenshots__/`. En local ya no hay comparación visual (ADR 0029).
 
 ## Ambigüedades de HITO-005
 
-- US-008 (AC-008.2) no define si dos etiquetas que solo difieren en mayúsculas o acentos son duplicadas. `NebulaTagInput` las trata como distintas («Uno» y «uno» se aceptan las dos) hasta que se decida; `maxLength` cuenta grafemas (`Intl.Segmenter`).
+- Resuelto (AC-008.2): dos etiquetas que solo difieren en mayúsculas son duplicadas y se conserva la primera grafía; los acentos distinguen. `maxLength` cuenta grafemas (`Intl.Segmenter`).
 
 ## Auditorías smoker y SOLID de HITO-005 (2026-12-08)
 
 - Resuelto: `NebulaCascader` recalcula su superficie al abrir o cerrar un nivel; Escape cierra desde cualquier punto del diálogo; con todos los nodos de un nivel deshabilitados el foco queda en el diálogo.
 - Resuelto: `NebulaCombobox` y `NebulaMultiSelect` aplican `maxHeight` con `placeBeside` (lado con más espacio, sin tapar el campo) y desplazamiento interno de la lista.
 - Resuelto: `usePickerLayer` pasa a `usePopoverLayer` (`popoverLayer.ts`, `field` en `LayerOptions`, `deferCheck` compartido); `useListbox` reúne teclas, apertura y clic del campo, y lo usan también `NSelect` y la búsqueda de `NObjectPicker` (`matchesText`); `TagChip` usa clases estables; hoja compartida `field-listbox.css`.
-- Resuelto: tokens `--fw-soft`, `--fw-medium`, `--fw-strong`, `--fw-bold`, `--fw-heavy`, `--op-disabled`, `--press-scale`, `--dur-spring` y halos `--halo-focus`, `--halo-error`, `--halo-error-strong` y `--halo-success`; sin literales de peso, opacidad deshabilitada, 360 ms ni `scale(0.94)` en `packages/ui/src` ni en `packages/tokens/css`. Sin comentarios en `packages/ui/src` (queda la directiva `/// <reference types="vite/client" />` de `env.d.ts`, que no es comentario sino instrucción del compilador).
+- Resuelto: tokens `--fw-soft`, `--fw-medium`, `--fw-strong`, `--fw-bold`, `--fw-heavy`, `--op-disabled` y sus variantes `-cell`, `-item`, `-control` e `-input`, `--press-scale`, `--dur-press`, `--dur-shake`, `--dur-spring`, `--dur-lift`, `--dur-swing`, `--dur-pop`, `--fs-2xs` y halos `--halo-focus`, `--halo-error`, `--halo-error-strong` y `--halo-success`; fuera de las definiciones de `tokens.css` no quedan literales de peso, opacidad deshabilitada, 360 ms ni `scale(0.94)` en `packages/ui/src` ni en `packages/tokens/css`. Sin comentarios en `packages/ui/src` (queda la directiva `/// <reference types="vite/client" />` de `env.d.ts`, que no es comentario sino instrucción del compilador).
 - Al tocar componentes heredados por estos cambios, quedaron con pruebas propias: gráficas, `GlassMenu` (que además ya retira su escucha de clic fuera al desmontarse), `NModal`, `TooltipHost`, `vTooltip`, `vCtx`, `lastPointer`, `theme`, `useMedia`, `NAvatarStack`, `NBadge`, `NCard`, `NField`, `NLoader`, `NSegmented`, `NSwitch` y `NSelect`.
 - `applyCombo` de los specs espera a que terminen las transiciones del cambio de tema: en Firefox se medían colores a medio camino.
 
@@ -197,4 +174,13 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 - Resuelto: el foco entra en `GlassMenu`; `NSelect` sin opciones no falla y Tab no deja el foco en el documento; `NebulaCascader` vuelve con ← desde un nivel deshabilitado; `NebulaRating` apaga las estrellas al limpiar.
 - Resuelto en `NebulaFileUpload`: textos largos sin espacios se parten, el foco pasa a la fila vecina al quitar o cancelar y los valores no numéricos se muestran como cero. Sus reglas viven en `utils/fileRules.ts` y el tamaño en `formatSize` (`utils/region.ts`).
 - `NProgress` pasa a relleno sólido con contorno `--ring-primary` (tonos `-ic`), y `NebulaFileUpload` lo reutiliza. Afecta a las barras de la demo.
-- Las listas flotantes garantizan alto para una opción. Con menos de 68 px libres pasan a modo ajustado (sin separación y relleno vertical `--sp-1`, 60 px): a 1280x200 `NebulaMultiSelect` con etiquetas (campo de 51.5 a 139.5 px, 60.5 px libres debajo) ya no tapa el campo. Limitación geométrica: si ningún lado tiene 60 px (campo más una opción de 52 px no caben en la ventana), la lista cubre la parte del campo que falte.
+- Las listas flotantes garantizan alto para una opción. Con menos de 68 px libres pasan a modo ajustado (sin separación y relleno vertical `--sp-1`, 60 px): a 1280x200 `NebulaMultiSelect` con etiquetas (campo de 51.5 a 139.5 px, 60.5 px libres debajo) ya no tapa el campo. Si ningún lado tiene 60 px pero el campo y una opción caben en la ventana, el campo se desplaza al borde superior antes de colocar la lista; solo en una ventana más baja que esa suma la lista se superpone al campo.
+
+## Separación del modal (TD-22, 2026-12-12)
+
+- `NModal` se sustituye sin alias por `NebulaDialog` y `NebulaFloatingWindow` (renombrado sin alias, paquete sin publicar). La prop `width` pasa a `size`: `sm` 460, `md` 560 y `lg` 620 px; el modal del catálogo de la demo pasa de 480 a 460 px.
+
+## Doble anillo de foco y verificación local (2026-12-12)
+
+- Resuelto: el anillo global de `base.css` usa `:where(:focus-visible)`, así que el `outline: 0` de cada campo gana con cualquier orden de carga; un `NField` con estado de éxito muestra además el foco (`--halo-success-strong`). Lo cubre `apps/demo/e2e/focus.spec.ts`.
+- Decisión del responsable: en local el e2e corre solo en Chromium y sin mutación; la mutación, Firefox y WebKit van en CI (enmienda del ADR 0012).

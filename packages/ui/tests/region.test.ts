@@ -18,9 +18,9 @@ const spaces = (text: string) => text.replace(/\s/g, ' ')
 const long = { day: 'numeric', month: 'long', year: 'numeric' } as const
 const valid = { id: 'co', locale: 'es-CO', currency: 'COP', firstDayOfWeek: 1 as const }
 const definitions = {
-  mx: { id: 'mx', locale: 'es-MX', currency: 'MXN', firstDayOfWeek: 1, phoneMask: '###-###-####', postalMask: '#####' },
-  us: { id: 'us', locale: 'en-US', currency: 'USD', firstDayOfWeek: 0, phoneMask: '(###) ###-####', postalMask: '#####' },
-  ca: { id: 'ca', locale: 'en-CA', currency: 'CAD', firstDayOfWeek: 0, phoneMask: '(###) ###-####', postalMask: 'A#A #A#' },
+  mx: { id: 'mx', locale: 'es-MX', currency: 'MXN', firstDayOfWeek: 1, phoneMask: '###-###-####', postalMask: '#####', hourCycle: 'h23' },
+  us: { id: 'us', locale: 'en-US', currency: 'USD', firstDayOfWeek: 0, phoneMask: '(###) ###-####', postalMask: '#####', hourCycle: 'h12' },
+  ca: { id: 'ca', locale: 'en-CA', currency: 'CAD', firstDayOfWeek: 0, phoneMask: '(###) ###-####', postalMask: 'A#A #A#', hourCycle: 'h12' },
 }
 const unknown = (id: string) => {
   const warn = silence()
@@ -227,6 +227,15 @@ describe('formatDate', () => {
 
   it('una cadena YYYY-MM-DD se interpreta a mediodía local', () => {
     expect(region.formatDate('2026-11-20', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })).toBe('12:00')
+  })
+
+  it.each([['mx', /^15:05$/], ['us', /^03:05\sPM$/]])('en %s aplica el ciclo horario de la región', (id, expected) => {
+    expect(region.formatDate('2026-11-20T15:05:00', { hour: '2-digit', minute: '2-digit' }, { region: id })).toMatch(expected)
+    expect(region.formatDate('2026-11-20T15:05:00', { timeStyle: 'short' }, { region: id })).toMatch(id === 'mx' ? /^15:05$/ : /^3:05\sPM$/)
+  })
+
+  it.each<[Intl.DateTimeFormatOptions]>([[{ hourCycle: 'h12' }], [{ hour12: true }]])('la opción explícita %j prevalece sobre la región', (option) => {
+    expect(region.formatDate('2026-11-20T15:05:00', { hour: 'numeric', ...option }, { region: 'mx' })).toMatch(/^3\D/)
   })
 
   it('una cadena con hora conserva su hora', () => {
@@ -445,5 +454,25 @@ describe('formatSize', () => {
     const { formatSize, registerRegion } = await import('../src/utils/region')
     registerRegion({ id: 'es-test', locale: 'es-ES', currency: 'EUR', firstDayOfWeek: 1 })
     expect(formatSize(1572864, { region: 'es-test' })).toBe('1,5 MB')
+  })
+})
+
+describe('ciclo horario y porcentaje por región', () => {
+  it.each([['mx', 'h23'], ['us', 'h12'], ['ca', 'h12']])('%s usa %s', (id, cycle) => {
+    expect(region.getHourCycle(id)).toBe(cycle)
+  })
+
+  it('una región sin ciclo declarado usa el de su locale y una con ciclo inválido se rechaza', () => {
+    region.registerRegion({ id: 'de-h', locale: 'de-DE', currency: 'EUR', firstDayOfWeek: 1 })
+    region.registerRegion({ id: 'ph-h', locale: 'en-PH', currency: 'PHP', firstDayOfWeek: 0 })
+    region.registerRegion({ id: 'us-24', locale: 'en-US', currency: 'USD', firstDayOfWeek: 0, hourCycle: 'h23' })
+    expect([region.getHourCycle('de-h'), region.getHourCycle('ph-h'), region.getHourCycle('us-24')]).toEqual(['h23', 'h12', 'h23'])
+    expect(() => region.registerRegion({ id: 'mal-ciclo', locale: 'es-MX', currency: 'MXN', firstDayOfWeek: 1, hourCycle: 'h24' as never })).toThrow('Ciclo horario no válido')
+  })
+
+  it('el signo de porcentaje y su posición salen del locale', () => {
+    region.registerRegion({ id: 'tr-p', locale: 'tr-TR', currency: 'TRY', firstDayOfWeek: 1 })
+    expect(region.getPercentAffix('mx')).toEqual({ symbol: '%', leading: false })
+    expect(region.getPercentAffix('tr-p')).toEqual({ symbol: '%', leading: true })
   })
 })

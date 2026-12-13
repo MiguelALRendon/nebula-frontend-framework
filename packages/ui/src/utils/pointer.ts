@@ -1,5 +1,11 @@
-export const lastPointer = { x: window.innerWidth / 2, y: window.innerHeight / 2 }
-if (typeof window !== 'undefined') {
+export const lastPointer = { x: 0, y: 0 }
+let tracked = false
+
+export function trackPointer(): void {
+  if (tracked || typeof window === 'undefined') return
+  tracked = true
+  lastPointer.x = window.innerWidth / 2
+  lastPointer.y = window.innerHeight / 2
   window.addEventListener('pointerdown', (e) => { lastPointer.x = e.clientX; lastPointer.y = e.clientY }, true)
   window.addEventListener('keydown', (e) => {
     const el = document.activeElement as HTMLElement | null

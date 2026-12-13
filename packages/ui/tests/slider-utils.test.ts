@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { buildMarks, clamp, decimalsOf, keyToValue, moveThumb, nearestThumb, normalizePair, positionToValue, precisionOf, resolveMax, snapToStep, toPercent } from '../src/utils/slider'
+import { clamp } from '../src/utils/number'
+import { buildMarks, decimalsOf, keyToValue, moveThumb, nearestThumb, normalizePair, positionToValue, precisionOf, resolveMax, snapToStep, toPercent } from '../src/utils/slider'
 
 describe('decimalsOf y precisionOf', () => {
   it.each([

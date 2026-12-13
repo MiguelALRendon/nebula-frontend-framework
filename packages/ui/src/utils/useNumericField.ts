@@ -1,6 +1,7 @@
 import { computed, ref } from 'vue'
 import type { NebulaI18n } from './i18n'
 import { formatMoney, formatNumber, getNumberSeparators, useRegion } from './region'
+import { PAGE_STEPS, clamp as clampNumber, finiteOrUndefined } from './number'
 import { decimalsOf } from './slider'
 
 export type NumericKind = 'number' | 'currency' | 'percent'
@@ -23,7 +24,6 @@ const MAX_DIGITS = 20
 const WHITESPACE = /[\s  ]/g
 
 const escapeRegExp = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-const finiteOrUndefined = (value: number | undefined): number | undefined => (typeof value === 'number' && Number.isFinite(value) ? value : undefined)
 
 export function parseNumber(text: string, separators: { decimal: string; group: string }): number | null {
   const { decimal, group } = separators
@@ -39,23 +39,13 @@ export function parseNumber(text: string, separators: { decimal: string; group: 
   return value === 0 ? 0 : value
 }
 
-export function clampNumber(value: number, min?: number, max?: number): number {
-  const lower = finiteOrUndefined(min)
-  const upper = finiteOrUndefined(max)
-  const effectiveUpper = lower !== undefined && upper !== undefined && lower > upper ? lower : upper
-  let result = value
-  if (effectiveUpper !== undefined && result > effectiveUpper) result = effectiveUpper
-  if (lower !== undefined && result < lower) result = lower
-  return result
-}
-
 export function roundTo(value: number, digits: number): number {
   const rounded = Number(value.toFixed(Math.min(MAX_DIGITS, Math.max(0, digits))))
   return rounded === 0 ? 0 : rounded
 }
 
-export function stepNumber(base: number, direction: 1 | -1, step: number, precision?: number): number {
-  return roundTo(base + direction * step, precision ?? Math.max(decimalsOf(base), decimalsOf(step)))
+export function stepNumber(base: number, direction: 1 | -1, step: number, precision?: number, times = 1): number {
+  return roundTo(base + direction * step * times, precision ?? Math.max(decimalsOf(base), decimalsOf(step)))
 }
 
 export const stepOf = (step: number | undefined): number => (typeof step === 'number' && step > 0 && Number.isFinite(step) ? step : 1)
@@ -82,7 +72,11 @@ export function useNumericField(spec: () => NumericSpec) {
     const wanted = spec().currency
     return wanted !== undefined && Intl.supportedValuesOf('currency').includes(wanted) ? wanted : region().currency
   }
-  const digits = (): number | undefined => (spec().kind === 'currency' ? currencyDigits(region().locale, currency()) : spec().precision)
+  const precision = (): number | undefined => {
+    const wanted = finiteOrUndefined(spec().precision)
+    return wanted === undefined ? undefined : clampNumber(Math.trunc(wanted), 0, MAX_DIGITS)
+  }
+  const digits = (): number | undefined => (spec().kind === 'currency' ? currencyDigits(region().locale, currency()) : precision())
   const bounds = (): { min?: number; max?: number } => {
     const current = spec()
     const min = finiteOrUndefined(current.min)
@@ -111,7 +105,7 @@ export function useNumericField(spec: () => NumericSpec) {
     formatNumber(value, { useGrouping: false, maximumFractionDigits: fractionDigits() }, { region: spec().region })
 
   const clamp = (value: number): number => clampNumber(value, bounds().min, bounds().max)
-  const stepFrom = (base: number, direction: 1 | -1): number => clamp(stepNumber(base, direction, stepOf(spec().step), digits()))
+  const stepFrom = (base: number, direction: 1 | -1, times = 1): number => clamp(stepNumber(base, direction, stepOf(spec().step), digits(), times))
 
   const commit = (text: string): CommitResult => {
     if (text.trim() === '') return { kind: 'empty' }
@@ -206,10 +200,10 @@ export function useNumericEditor(spec: () => NumericSpec, model: () => number | 
     commit()
   }
 
-  function stepBy(direction: 1 | -1): void {
+  function stepBy(direction: 1 | -1, times = 1): void {
     const typed = draft.value === null ? null : field.parse(draft.value)
     const base = typed ?? value.value ?? 0
-    const next = field.stepFrom(base, direction)
+    const next = field.stepFrom(base, direction, times)
     message.value = null
     if (draft.value !== null) draft.value = field.formatEdit(next)
     change(next)
@@ -220,6 +214,9 @@ export function useNumericEditor(spec: () => NumericSpec, model: () => number | 
     if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
       event.preventDefault()
       stepBy(event.key === 'ArrowUp' ? 1 : -1)
+    } else if (event.key === 'PageUp' || event.key === 'PageDown') {
+      event.preventDefault()
+      stepBy(event.key === 'PageUp' ? 1 : -1, PAGE_STEPS)
     } else if (event.key === 'Enter') {
       commit()
     }

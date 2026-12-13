@@ -272,7 +272,7 @@ describe('NebulaDateTimePicker formato regional y textos', () => {
   it('con el diccionario inglés los nombres salen en inglés', () => {
     const text = picker({ modelValue: '2026-03-15T14:30', region: 'us' }, { provide: provideI18n(createI18n({ locale: 'en' })) }).find('.dt-value').text()
     expect(text.toLowerCase()).toContain('march')
-    expect(text).toContain('14:30')
+    expect(text).toContain('02:30 PM')
   })
 
   it('en Estados Unidos la semana empieza en domingo', async () => {

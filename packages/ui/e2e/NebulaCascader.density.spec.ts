@@ -1,6 +1,7 @@
 import { densityShrinksSuite, densitySuite, surfaceSuite } from './suites'
+import { VARIANTS } from './variants'
 
-const closed = ['cerrado', 'hover', 'presionado', 'foco', 'con-ruta', 'error', 'deshabilitado']
+const closed = [...VARIANTS.NebulaCascader]
 
 densitySuite({ storyId: 'nebulacascader', variants: ['cerrado', 'con-ruta'] }, [{ selector: 'button.cs-field', count: 1 }])
 densityShrinksSuite({ storyId: 'nebulacascader', variants: closed }, 'cerrado', '.cs-field')

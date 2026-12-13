@@ -1,4 +1,4 @@
-import { applyMask, isComplete } from './mask'
+import { applyMask, isComplete, tokenCount } from './mask'
 import { useRegion } from './region'
 
 export type NebulaMaskPreset = 'phone' | 'rfc' | 'clabe'
@@ -63,8 +63,34 @@ function patternEngine(pattern: string): MaskEngine {
   }
 }
 
+export type NebulaMaskDefinition = string | { format: (text: string) => string; validate?: (masked: string) => MaskReason | null }
+
+const engines = new Map<string, (region?: string) => MaskEngine>([
+  ['phone', (region) => patternEngine(phonePattern(region))],
+  ['rfc', () => ({ format: formatRfc, validate: validateRfc })],
+  ['clabe', () => ({ format: (text) => applyMask(text, '#'.repeat(CLABE_LENGTH)), validate: validateClabe })],
+])
+const unresolved = new Set<string>()
+
+export function registerMask(name: string, definition: NebulaMaskDefinition): void {
+  if (typeof name !== 'string' || name.trim() === '') throw new Error('Falta el nombre de la máscara')
+  if (engines.has(name)) throw new Error(`Máscara ya registrada: «${name}»`)
+  if (typeof definition === 'string') {
+    if (tokenCount(definition) === 0) throw new Error(`La máscara «${name}» no tiene posiciones editables`)
+    engines.set(name, () => patternEngine(definition))
+    return
+  }
+  const { format, validate = () => null } = definition ?? {}
+  if (typeof format !== 'function' || typeof validate !== 'function') throw new Error(`La máscara «${name}» necesita funciones format y validate`)
+  engines.set(name, () => ({ format, validate }))
+}
+
 export function engineFor(mask: string, region?: string): MaskEngine {
-  if (mask === 'rfc') return { format: formatRfc, validate: validateRfc }
-  if (mask === 'clabe') return { format: (text) => applyMask(text, '#'.repeat(CLABE_LENGTH)), validate: validateClabe }
-  return patternEngine(mask === 'phone' ? phonePattern(region) : mask)
+  const named = engines.get(mask)
+  if (named) return named(region)
+  if (tokenCount(mask) === 0 && !unresolved.has(mask)) {
+    unresolved.add(mask)
+    console.warn(`Máscara sin resolver: «${mask}» no es un nombre registrado ni un patrón con posiciones editables.`)
+  }
+  return patternEngine(mask)
 }

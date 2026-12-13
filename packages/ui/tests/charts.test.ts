@@ -3,6 +3,7 @@ import { enableAutoUnmount, mount } from '@vue/test-utils'
 import AreaChart from '../src/charts/AreaChart.vue'
 import BarChart from '../src/charts/BarChart.vue'
 import DonutChart from '../src/charts/DonutChart.vue'
+import Sparkline from '../src/charts/Sparkline.vue'
 
 enableAutoUnmount(afterEach)
 
@@ -131,5 +132,23 @@ describe('DonutChart', () => {
     await w.findAll('.leg li')[0].trigger('pointerleave')
     expect(w.findAll('.seg').some((seg) => seg.classes().includes('dim'))).toBe(false)
     expect(w.findAll('.leg b').map((value) => value.text())).toEqual(['30', '10'])
+  })
+})
+
+describe('Sparkline', () => {
+  const points = (data: number[]) => mount(Sparkline, { props: { data } }).find('polyline').attributes('points')
+
+  it('reparte los puntos a lo ancho y escala entre el mínimo y el máximo', () => {
+    expect(points([10, 30, 20])).toBe('0,28 50,4 100,16')
+  })
+
+  it('una serie constante queda plana en la base sin dividir entre cero', () => {
+    expect(points([7, 7])).toBe('0,28 100,28')
+  })
+
+  it('es decorativa para la tecnología de asistencia', () => {
+    const w = mount(Sparkline, { props: { data: [1, 2] } })
+    expect(w.attributes('aria-hidden')).toBe('true')
+    expect(w.attributes('viewBox')).toBe('0 0 100 32')
   })
 })

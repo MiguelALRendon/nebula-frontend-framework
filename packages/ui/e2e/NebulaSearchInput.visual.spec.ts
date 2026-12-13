@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test'
 import { applyCombo, buildMatrix } from './matrix'
 import { longestTransitionMs, openVariant, perform, REDUCED_MS, type Gesture } from './helpers'
+import { VARIANTS } from './variants'
 
-const ESTADOS = ['vacio', 'con-texto', 'hover', 'presionado', 'foco', 'deshabilitado']
+const ESTADOS: readonly string[] = VARIANTS.NebulaSearchInput
 const CON_BOTON = ['con-texto', 'presionado']
 const GESTOS: Record<string, [Gesture, string]> = {'hover': ['hover', '.si-input'], 'presionado': ['press', '.si-clear'], 'foco': ['focus', '']}
 

@@ -4,6 +4,8 @@ import NAvatar from '../src/components/NAvatar.vue'
 import NAvatarStack from '../src/components/NAvatarStack.vue'
 import NBadge from '../src/components/NBadge.vue'
 import NCard from '../src/components/NCard.vue'
+import NCheckbox from '../src/components/NCheckbox.vue'
+import NSkeleton from '../src/components/NSkeleton.vue'
 import NField from '../src/components/NField.vue'
 import NIcon from '../src/components/NIcon.vue'
 import NLoader from '../src/components/NLoader.vue'
@@ -144,7 +146,7 @@ describe('NField', () => {
     expect(w.find('label').attributes('for')).toBe(input.attributes('id'))
     expect(w.find('.req').exists()).toBe(true)
     expect(w.find('.sr-only').text()).toBe('(obligatorio)')
-    expect(input.attributes('aria-describedby')).toBe(w.find('.msg').attributes('id'))
+    expect(input.attributes('aria-describedby')).toBe(w.find('.n-field-note').attributes('id'))
     await input.setValue('Ana')
     expect(w.emitted('update:modelValue')).toEqual([['Ana']])
   })
@@ -160,32 +162,33 @@ describe('NField', () => {
     expect(w.emitted('blur')).toHaveLength(1)
     await w.setProps({ modelValue: 0 })
     expect(w.classes()).toContain('sunk')
-    expect(mount(NField, { props: { forceState: 'focus' } }).classes()).toEqual(expect.arrayContaining(['sunk', 'focus']))
+    expect(mount(NField, { attrs: { class: 'sunk focus' } }).classes()).toEqual(expect.arrayContaining(['sunk', 'focus']))
   })
 
   it('el error lleva clase, icono, alerta e inválido; prevalece sobre el éxito', () => {
     const w = mount(NField, { props: { error: 'Obligatorio', success: 'Bien' } })
     expect(w.classes()).toContain('is-error')
     expect(w.find('input').attributes('aria-invalid')).toBe('true')
-    expect(w.find('.msg').attributes('role')).toBe('alert')
-    expect(w.find('.msg').classes()).toContain('m-error')
-    expect(w.find('.msg').text()).toContain('Obligatorio')
+    expect(w.find('.n-field-note').attributes('role')).toBe('alert')
+    expect(w.find('.n-field-note').classes()).toContain('is-error')
+    expect(w.find('.n-field-note').text()).toContain('Obligatorio')
     expect(w.findAllComponents(NIcon).map((icon) => icon.props('name'))).toEqual(expect.arrayContaining(['error', 'warning']))
   })
 
-  it('el éxito lleva su icono y mensaje sin alerta', () => {
+  it('el éxito lleva su icono y mensaje como estado, sin alerta', () => {
     const w = mount(NField, { props: { success: 'Disponible' } })
     expect(w.classes()).toContain('is-success')
-    expect(w.find('.msg').attributes('role')).toBeUndefined()
-    expect(w.find('.msg').classes()).toContain('m-success')
+    expect(w.find('.n-field-note').attributes('role')).toBe('status')
+    expect(w.find('.n-field-note').classes()).toContain('is-success')
     expect(w.findAllComponents(NIcon).map((icon) => icon.props('name'))).toContain('success')
     expect(w.find('input').attributes('aria-invalid')).toBeUndefined()
   })
 
   it('sin estado muestra la ayuda y ningún icono de estado', () => {
     const w = mount(NField, { props: { hint: 'Como en el RFC' } })
-    expect(w.find('.msg').text()).toContain('Como en el RFC')
-    expect(w.find('.msg').classes()).toEqual(['msg'])
+    expect(w.find('.n-field-note').text()).toContain('Como en el RFC')
+    expect(w.find('.n-field-note').classes()).not.toContain('is-error')
+    expect(w.find('.n-field-note').classes()).not.toContain('is-success')
     expect(w.find('.state-ic').exists()).toBe(false)
   })
 
@@ -212,5 +215,29 @@ describe('NField', () => {
     expect(plain.findComponent(NIcon).props('name')).toBe('search')
     expect(mount(NField).find('textarea').exists()).toBe(false)
     expect(mount(NField, { props: { type: 'textarea' } }).find('textarea').attributes('rows')).toBe('4')
+  })
+})
+
+describe('NSkeleton', () => {
+  it('es decorativo y aplica ancho, alto y radio', () => {
+    const w = mount(NSkeleton, { props: { w: '40px', h: '8px', r: '2px' } })
+    expect(w.attributes('aria-hidden')).toBe('true')
+    expect(w.attributes('style')).toContain('40px')
+    expect(w.attributes('style')).toContain('8px')
+    expect(w.attributes('style')).toContain('2px')
+  })
+})
+
+describe('NCheckbox', () => {
+  it.each([
+    [{ modelValue: false }, 'false', true],
+    [{ modelValue: true }, 'true', false],
+    [{ modelValue: false, indeterminate: true }, 'mixed', true],
+  ])('con %j expone aria-checked %s y al pulsar pide %s', async (props, checked, next) => {
+    const w = mount(NCheckbox, { props: { label: 'Elegir', ...props } })
+    expect(w.attributes('aria-checked')).toBe(checked)
+    expect(w.attributes('aria-label')).toBe('Elegir')
+    await w.trigger('click')
+    expect(w.emitted('update:modelValue')).toEqual([[next]])
   })
 })

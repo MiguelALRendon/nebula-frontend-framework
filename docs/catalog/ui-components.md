@@ -5,7 +5,7 @@ type: reference
 status: current
 source: code
 last_verified: 2026-11-28
-symbols: [NebulaRadio, NebulaRadioGroup, NebulaCheckboxGroup, NebulaSlider, NebulaRangeSlider, NebulaNumberInput, NebulaCurrencyInput, NebulaPercentInput, NebulaMaskedInput, NebulaPasswordInput, NebulaSearchInput, NebulaTextarea, NebulaTimePicker, NebulaDateTimePicker, NebulaDateRangePicker, NebulaMonthPicker, NebulaCombobox, NebulaMultiSelect, NebulaTagInput, NebulaCascader, NebulaRating, NebulaOtpInput, NebulaFileUpload, NButton, NField, NSelect, NDatePicker, NObjectPicker, NModal, NCard, NBadge, NAvatar, NAvatarStack, NProgress, NSkeleton, NLoader, NIcon, NSwitch, NCheckbox, NSegmented, FloatingBar, NebulaProvider, AreaChart, BarChart, DonutChart, Sparkline]
+symbols: [NebulaRadio, NebulaRadioGroup, NebulaCheckboxGroup, NebulaSlider, NebulaRangeSlider, NebulaNumberInput, NebulaCurrencyInput, NebulaPercentInput, NebulaMaskedInput, NebulaPasswordInput, NebulaSearchInput, NebulaTextarea, NebulaTimePicker, NebulaDateTimePicker, NebulaDateRangePicker, NebulaMonthPicker, NebulaCombobox, NebulaMultiSelect, NebulaTagInput, NebulaCascader, NebulaRating, NebulaOtpInput, NebulaFileUpload, NButton, NField, NSelect, NDatePicker, NObjectPicker, NebulaDialog, NebulaFloatingWindow, NCard, NBadge, NAvatar, NAvatarStack, NProgress, NSkeleton, NLoader, NIcon, NSwitch, NCheckbox, NSegmented, FloatingBar, NebulaProvider, AreaChart, BarChart, DonutChart, Sparkline]
 related: [ref-ui-services, ref-design-tokens, adr-0009, skill-use-nebula]
 ---
 
@@ -17,17 +17,17 @@ Fuente: `packages/ui/src/index.ts` y cada `.vue`. Todos los textos internos est�
 
 | Componente | Props | Eventos / slots |
 |---|---|---|
-| `NButton` | `variant` (`filled`\|`bordered`), `icon`, `label` (accesible, solo-icono), `size` (`sm`\|`md`\|`lg`), `loading`, `disabled`, `danger`, `type`, `forceState` (`hover`\|`pressed`\|`focus`, para catálogo), `iconFilled` | slot por defecto. Sin slot y con `icon` es **circular**; con texto es **cápsula**. |
+| `NButton` | `variant` (`filled`\|`bordered`), `icon`, `label` (accesible, solo-icono), `size` (`sm`\|`md`\|`lg`), `loading`, `disabled`, `danger`, `type`, `iconFilled` | slot por defecto. Sin slot y con `icon` es **circular**; con texto es **cápsula**. |
 | `FloatingBar` | `show` | slot por defecto (barra de vidrio inferior) |
 
 ## Formulario
 
 | Componente | Props | Eventos |
 |---|---|---|
-| `NField` | `modelValue`, `label`, `type` (`text`\|`number`\|`email`\|`textarea`\|`search`), `placeholder`, `icon`, `required`, `disabled`, `error`, `success`, `hint`, `suffix`, `rows`, `min`, `max`, `forceState`, `mono` | `update:modelValue`, `focus`, `blur` |
+| `NField` | `modelValue`, `label`, `type` (`text`\|`number`\|`email`\|`textarea`\|`search`), `placeholder`, `icon`, `required`, `disabled`, `error`, `success`, `hint`, `suffix`, `rows`, `min`, `max`, `mono` | `update:modelValue`, `focus`, `blur` |
 | `NSelect` | `modelValue`, `options` (`{ value, label, icon?, hint? }`), `label`, `placeholder`, `required`, `error`, `disabled`, `icon`, `hint` | `update:modelValue` |
 | `NDatePicker` | `modelValue` (ISO `YYYY-MM-DD`), `label`, `required`, `error`, `success`, `hint`, `disabled`, `placeholder`, `min`, `today`, `region` | `update:modelValue`, `blur` |
-| `NObjectPicker` | `modelValue` (ids), `items` (`{ id, title, sub?, avatar?, meta? }`), `title`, `label`, `icon`, `placeholder`, `multiple`, `required`, `error` | `update:modelValue` |
+| `NObjectPicker` | `modelValue` (ids), `items` (`{ id, title, sub?, avatar?, meta? }`), `title`, `label`, `icon`, `placeholder`, `multiple`, `required`, `error`, `filter` (`(item, query) => boolean`) | `update:modelValue`. Slots `item` (`item`, `selected`) y `chip` (`item`) |
 | `NSwitch` | `modelValue`, `label`, `disabled` | `update:modelValue` |
 | `NCheckbox` | `modelValue`, `label`, `indeterminate` | `update:modelValue` |
 | `NSegmented` | `modelValue`, `options` (`{ value, label, icon?, textLabel? }`), `label` | `update:modelValue` |
@@ -46,11 +46,11 @@ Componentes nuevos con prefijo `Nebula`; los de arriba conservan su nombre hasta
 | `NebulaNumberInput` | `label`, `modelValue` (`number \| null`), `min`, `max`, `step` (1), `precision`, `region`, `disabled`, `readonly`, `error`, `hint` | `update:modelValue`. Botones circulares `+`/`−`, flechas y rueda con foco; el texto se valida al salir del campo |
 | `NebulaCurrencyInput` | `label`, `modelValue`, `currency` (por defecto la de la región), `region`, `allowNegative` (`true`), `min`, `max`, `disabled`, `error`, `hint` | `update:modelValue`. Muestra con símbolo y separadores regionales; al enfocar edita el número |
 | `NebulaPercentInput` | `label`, `modelValue` (unidades de porcentaje), `min` (0), `max` (100), `step` (1), `precision`, `region`, `disabled`, `error`, `hint` | `update:modelValue`. Sufijo `%` fuera del texto editable |
-| `NebulaMaskedInput` | `label`, `mask` (`phone`\|`rfc`\|`clabe`\|patrón propio: `#` dígito, `A` letra, `*` alfanumérico, `\\` literal), `modelValue` (con máscara aplicada), `region`, `disabled`, `hint` | `update:modelValue`, `validate({ valid, reason })` al salir (`incomplete`, `format`, `checkDigit`); `phone` usa la máscara del formato regional |
+| `NebulaMaskedInput` | `label`, `mask` (`phone`\|`rfc`\|`clabe`\|patrón propio: `#` dígito, `A` letra, `*` alfanumérico, `\\` literal; o un nombre dado de alta con `registerMask`), `modelValue` (con máscara aplicada), `region`, `disabled`, `hint` | `update:modelValue`, `validate({ valid, reason })` al salir (`incomplete`, `format`, `checkDigit`); `phone` usa la máscara del formato regional |
 | `NebulaPasswordInput` | `label`, `modelValue`, `showStrength` (`true`), `autocomplete`, `disabled`, `hint` | `update:modelValue`. Ojo para mostrar u ocultar e indicador de fortaleza de 5 niveles con icono, texto y tono |
 | `NebulaSearchInput` | `label`, `modelValue`, `placeholder`, `debounce` (300 ms), `shortcut` (`/`), `disabled` | `update:modelValue` (inmediato), `search` (tras el retardo o con Enter), `clear` |
 | `NebulaTextarea` | `label`, `modelValue`, `maxlength`, `showCounter`, `autosize`, `minRows`, `maxRows`, `disabled`, `error`, `hint` | `update:modelValue`. Recorta al límite, contador con aviso al 90 % y al 100 % |
-| `NebulaTimePicker` | `label`, `modelValue` (`HH:mm`), `minuteStep`, `min`, `max`, `region`, `disabled` | `update:modelValue`. Escribir `1430` se normaliza; listas de horas y minutos con teclado |
+| `NebulaTimePicker` | `label`, `modelValue` (`HH:mm`), `minuteStep`, `min`, `max`, `region`, `disabled` | `update:modelValue`. Escribir `1430` se normaliza; el ciclo de 12 o 24 horas sale de la región (`us` y `ca` en 12, `mx` en 24) y en 12 horas se admite `2:30 p. m.`; listas de horas y minutos con teclado |
 | `NebulaDateTimePicker` | `label`, `modelValue` (`YYYY-MM-DDTHH:mm`), `min`, `max`, `minuteStep`, `today`, `region`, `disabled` | `update:modelValue` solo con fecha y hora |
 | `NebulaDateRangePicker` | `label`, `modelValue` (`{ start, end }` ISO o `null`), `min`, `max`, `shortcuts`, `today`, `region`, `disabled` | `update:modelValue`. Atajos «este mes» y «últimos 30 días» |
 | `NebulaMonthPicker` | `label`, `modelValue` (`YYYY-MM`), `min`, `max`, `region`, `disabled` | `update:modelValue` |
@@ -79,7 +79,7 @@ Para más de cinco opciones conviene `NSelect`; el límite no se impone en códi
 ### NebulaMultiSelect, NebulaTagInput y NebulaCascader
 
 - `NebulaMultiSelect` elige varios valores de una lista conocida y los muestra como etiquetas dentro del campo; `NObjectPicker` sigue siendo la opción para elegir en una ventana con filas ricas. Backspace con el cursor al inicio quita la última etiqueta; ← recorre las etiquetas y Supr o Backspace quitan la enfocada.
-- `NebulaTagInput` captura etiquetas libres con Enter o pegando varias separadas por `separators`. Reglas vigentes, en este orden: vacía (se descarta en silencio), `maxLength` (`too-long`), duplicada (`duplicate`, salvo `allowDuplicates`), `max` (`max`) y por último `validate` de la aplicación; un motivo propio que no es clave del diccionario se muestra tal cual. Un pegado sin separadores se inserta como texto.
+- `NebulaTagInput` captura etiquetas libres con Enter o pegando varias separadas por `separators`. Reglas vigentes, en este orden: vacía (se descarta en silencio), `maxLength` (`too-long`), duplicada sin distinguir mayúsculas (`duplicate`, salvo `allowDuplicates`; se conserva la primera grafía y los acentos sí distinguen), `max` (`max`) y por último `validate` de la aplicación; un motivo propio que no es clave del diccionario se muestra tal cual. Un pegado sin separadores se inserta como texto.
 - `NebulaCascader` recibe el árbol completo en `options` (sin carga perezosa) y solo emite al elegir una hoja; los nodos intermedios abren el nivel siguiente. Una ruta que no existe o que termina en un nodo intermedio se muestra vacía.
 
 ### NebulaRating, NebulaOtpInput y NebulaFileUpload
@@ -93,9 +93,10 @@ Para más de cinco opciones conviene `NSelect`; el límite no se impone en códi
 | Componente | Props | Slots |
 |---|---|---|
 | `NCard` | `title`, `variant` (`card`\|`simple`), `padded`, `columns` (1–3), `flush` | por defecto, `head` |
-| `NModal` | `modelValue`, `title`, `width`, `floating` (arrastrable y redimensionable) | por defecto, `footer` |
+| `NebulaDialog` | `modelValue`, `title`, `size` (`sm`\|`md`\|`lg`; `md` por defecto) | por defecto, `footer` |
+| `NebulaFloatingWindow` | las mismas que `NebulaDialog`; arrastrable por la cabecera y redimensionable | por defecto, `footer` |
 
-El modal escala desde el último punto de interacción y cierra con Esc.
+Ambas son modales: escalan desde el último punto de interacción, atrapan el foco y cierran con Esc o con clic en el fondo. Los anchos salen de `--window-w-sm`, `--window-w-md` y `--window-w-lg`; a 640 px o menos ocupan todo el ancho disponible. `NebulaDialog` sustituye al antiguo `NModal`, y `NebulaFloatingWindow` a `NModal` con `floating`; la prop `width` pasa a ser `size`.
 
 ## Indicadores
 
@@ -108,6 +109,8 @@ El modal escala desde el último punto de interacción y cierra con Esc.
 | `NSkeleton` | `w`, `h`, `r` |
 | `NLoader` | `size`, `mode` (`loading`\|`static`\|`hover`), `label` |
 | `NIcon` | `name`, `size`, `stroke` (2.5 por defecto), `filled` |
+
+Nombres del registro de iconos: los de base son alias cortos en minúsculas según su uso (`home`, `trash`, `addcircle`); los de sub-estados conservan el nombre de Lucide en kebab-case (`calendar-clock`). `registerIcons` acepta nombres propios y actualiza los `NIcon` ya montados.
 
 ## Servicios montados por el provider
 

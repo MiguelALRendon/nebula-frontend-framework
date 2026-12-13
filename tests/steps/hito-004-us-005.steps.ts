@@ -27,7 +27,7 @@ After({ tags: "@busqueda" }, function (this: SearchWorld) {
 
 const input = (world: SearchWorld) => world.control!.find("input");
 const area = (world: SearchWorld) => world.control!.find("textarea");
-const searched = (world: SearchWorld) => world.control!.findComponent(NebulaSearchInput as never).emitted("search")?.map((args) => args[0]);
+const searched = (world: SearchWorld) => (world.control!.emitted("search") ?? world.control!.findComponent(NebulaSearchInput as never).emitted("search"))?.map((args) => (args as unknown[])[0]);
 
 function build(world: SearchWorld, component: typeof NebulaSearchInput | typeof NebulaTextarea, props: Record<string, unknown>, locale?: "en") {
   world.control?.unmount();

@@ -9,7 +9,7 @@ register()
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const uiRoot = resolve(root, 'packages/ui')
-const { detectHeavy, evaluarPresupuesto, heavyMarkers, parsePerfArgs, selectEntries, splitChunks, validateBudget } = await import(
+const { detectHeavy, evaluateBudget, heavyMarkers, parsePerfArgs, selectEntries, splitChunks, validateBudget } = await import(
   '../packages/ui/src/utils/quality/budget.ts'
 )
 const { build } = await import('vite')
@@ -68,7 +68,7 @@ for (const [name, path] of Object.entries(entries)) {
   const { initial, deferred } = splitChunks(chunks)
   const js = round(initial.reduce((sum, chunk) => sum + gzipKb(chunk.code), 0))
   const cssKb = round(css.reduce((sum, asset) => sum + gzipKb(asset.source), 0))
-  const evaluation = evaluarPresupuesto(name, { js, css: cssKb }, budget)
+  const evaluation = evaluateBudget(name, { js, css: cssKb }, budget)
   const heavy = detectHeavy(initial.flatMap((chunk) => chunk.moduleIds), markers)
   console.log(`${name}: JS ${js} kB gzip (limite ${evaluation.limit.js}), CSS ${cssKb} kB gzip (limite ${evaluation.limit.css})`)
   for (const chunk of deferred) console.log(`  diferido ${chunk.fileName}: ${round(gzipKb(chunk.code))} kB gzip`)

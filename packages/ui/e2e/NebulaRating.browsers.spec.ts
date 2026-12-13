@@ -1,3 +1,4 @@
 import { browsersSuite } from './suites'
+import { VARIANTS } from './variants'
 
-browsersSuite({ storyId: 'nebularating', variants: ['cero', 'hover', 'presionado', 'foco', 'parcial', 'maximo', 'niveles', 'solo-lectura', 'deshabilitado'] }, '.rt')
+browsersSuite({ storyId: 'nebularating', variants: [...VARIANTS.NebulaRating] }, '.rt')

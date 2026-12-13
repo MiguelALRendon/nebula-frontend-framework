@@ -21,6 +21,8 @@ Todos se exportan desde `packages/ui/src/index.ts`.
 
 - `notify(tone, title, text?, ttl = 5200)`: `tone` ∈ `success` | `info` | `warning` | `error`. Máximo 4 simultáneas (se descarta la más antigua).
 - `dismiss(id)`, `toasts` (estado reactivo).
+- `createToastsStore()`, `createMenuStore()` y `createTooltipStore()` crean instancias propias; se inyectan con `NEBULA_TOASTS`, `NEBULA_MENU` y `NEBULA_TOOLTIP`. `createCtxDirective(openMenu)` enlaza `v-ctx` a un menú propio y `createThemeStore(raíz)` aísla el tema en un elemento; su `stopTheme()` detiene la sincronización y el guardado iniciados por `initTheme`.
+- `initials(nombre)`: hasta dos iniciales en mayúsculas; es la que usa `NAvatar`.
 
 ## Menús
 
@@ -92,7 +94,7 @@ Servicio de estados de negocio (`packages/ui/src/utils/status.ts`). La tabla ini
 
 ## Formato regional
 
-Servicio de formatos por país (`packages/ui/src/utils/region.ts`). La región es un eje independiente del idioma ([ADR 0020](../adr/0020-lucide-vue-y-animateicons-punto-de-extension.md), estado `proposed`). Comportamiento: [`hito-002-us-070.feature`](../../tests/features/hito-002-us-070.feature).
+Servicio de formatos por país (`packages/ui/src/utils/region.ts`). La región es un eje independiente del idioma ([ADR 0020](../adr/0020-lucide-vue-y-animateicons-punto-de-extension.md), estado `accepted`). Comportamiento: [`hito-002-us-070.feature`](../../tests/features/hito-002-us-070.feature).
 
 | id | `locale` | `currency` | `firstDayOfWeek` | `phoneMask` | `postalMask` |
 |---|---|---|---|---|---|
@@ -111,6 +113,7 @@ En las máscaras `#` es un dígito y `A` una letra. La librería expone las más
 - `contexto` es `{ region?, lang? }`; `lang` es por defecto el idioma global. Un componente con instancia de textos propia pasa su `locale` en `lang`.
 - Etiqueta `Intl` de `formatDate`: sin partes textuales (`month` `long`, `short` o `narrow`, `weekday`, `dateStyle` `long`, `full` o `medium`) se usa el `locale` de la región. Con ellas se usa ese `locale` si su idioma coincide con `lang`, y `<lang>-<país de la región>` si no.
 - `NebulaProvider` acepta la prop `region`; al estar presente fija la región activa y sigue sus cambios. `NDatePicker` acepta `region`, que prevalece sobre la activa y define también el primer día de la semana.
+- Si `formatDate` muestra horas (`hour` o `timeStyle`) y no se pasa `hourCycle` ni `hour12`, aplica el ciclo horario de la región.
 - Tipos: `RegionalFormat`, `FormatContext`.
 
 ### Añadir países: `nebula.regions.json`
@@ -125,6 +128,8 @@ La aplicación declara sus regiones en un arreglo JSON de `RegionalFormat` y lo 
 
 - `id`, `locale`, `currency` y `firstDayOfWeek` (`0` domingo, `1` lunes) son obligatorios; `phoneMask` y `postalMask`, opcionales. Otros campos se ignoran.
 - `locale` debe estar soportado por `Intl` y `currency` figurar en `Intl.supportedValuesOf('currency')`.
+- `hourCycle` (`h12` \| `h23`) es opcional; sin él se usa el del `locale`.
+- `registerMask(nombre, patrón | { format, validate? })` añade una máscara; no se pueden sustituir las de fábrica ni repetir un nombre. Un nombre sin registrar y sin posiciones editables avisa una vez con `console.warn`.
 - `registerRegion(formato)` añade una región; `loadRegions(config)` acepta el texto JSON o el arreglo.
 - Un dato inválido o un `id` repetido (incluidos `mx`, `us` y `ca`) lanza `Error`; el JSON mal formado lanza `SyntaxError`. `loadRegions` es atómico: si una entrada falla no registra ninguna.
 
@@ -135,7 +140,7 @@ La aplicación declara sus regiones en un arreglo JSON de `RegionalFormat` y lo 
 
 ## Iconos
 
-- `icons`: registro (basado en Lucide). `registerIcons({ nombre: Componente })` lo amplía; `NIcon` acepta cualquier nombre registrado. `IconName` tipa los nombres base.
+- `icons`: registro (basado en Lucide). `registerIcons({ nombre: Componente })` lo amplía; `NIcon` acepta cualquier nombre registrado y avisa en consola de los que no lo están. Un nombre propio se tipa ampliando la interfaz `NebulaIconRegistry`. `IconName` tipa los nombres base.
 
 ## Utilidades
 

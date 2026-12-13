@@ -15,6 +15,20 @@ Característica: Selección múltiple y etiquetas libres
     Entonces el campo de etiquetas rechazó "uno" por "duplicate"
     Y el campo de etiquetas muestra el aviso "La etiqueta ya existe."
 
+  @error @cubre:AC-008.2
+  Escenario: Una etiqueta que solo cambia en mayúsculas es duplicada y se conserva la primera
+    Dado un campo de etiquetas con "Hola"
+    Cuando se escribe "hola" en el campo de etiquetas y se pulsa Enter
+    Entonces el campo de etiquetas rechazó "hola" por "duplicate"
+    Y el campo de etiquetas no cambió
+
+  @borde @cubre:AC-008.2
+  Escenario: Una etiqueta que solo cambia en acentos no es duplicada
+    Dado un campo de etiquetas con "Jose"
+    Cuando se escribe "José" en el campo de etiquetas y se pulsa Enter
+    Entonces el campo de etiquetas tiene "Jose,José"
+    Y el campo de etiquetas no rechazó nada
+
   @borde @cubre:AC-008.2
   Escenario: Un separador al final no crea una etiqueta vacía
     Dado un campo de etiquetas vacío

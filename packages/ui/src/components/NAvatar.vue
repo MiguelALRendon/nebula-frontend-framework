@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { initials } from '../utils/initials'
 
 const props = withDefaults(defineProps<{ name: string; hue?: number; size?: number }>(), { hue: 158, size: 34 })
-const initials = computed(() => props.name.split(' ').filter(Boolean).slice(0, 2).map((s) => s[0]).join('').toUpperCase())
+const shown = computed(() => initials(props.name))
 </script>
 
 <template>
-  <span class="avatar" :style="{ '--s': size + 'px', '--h': hue }" :title="name" role="img" :aria-label="name">{{ initials }}</span>
+  <span class="avatar" :style="{ '--s': size + 'px', '--h': hue }" :title="name" role="img" :aria-label="name">{{ shown }}</span>
 </template>
 
 <style scoped>

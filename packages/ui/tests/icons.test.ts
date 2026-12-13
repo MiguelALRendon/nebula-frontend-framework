@@ -35,13 +35,37 @@ const draw = (name: string, props: Record<string, unknown> = {}) => mount(NIcon,
 const probeOf = (name: string) => draw(name).find('[data-probe]')
 
 describe('NIcon con nombres que no están registrados', () => {
-  it.each(['no-existe', '', 'Home', 'HOME', ' home', 'home ', 'House', 'circle-x', ...inherited])('%j no lanza, no avisa y no pinta nada', (name) => {
-    const warn = vi.spyOn(console, 'warn')
+  it.each(['no-existe', '', 'Home', 'HOME', ' home', 'home ', 'House', 'circle-x', ...inherited])('%j no lanza, avisa una sola vez y no pinta nada', (name) => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     const error = vi.spyOn(console, 'error')
     const wrapper = draw(name)
-    expect(wrapper.html()).toBe('')
+    draw(name)
     expect(wrapper.find('svg').exists()).toBe(false)
-    expect([warn.mock.calls, error.mock.calls]).toEqual([[], []])
+    expect(wrapper.text()).toBe('')
+    expect([warn.mock.calls, error.mock.calls]).toEqual([[[`Icono sin registrar: «${name}».`]], []])
+  })
+
+  it.each([
+    [null, 'registerIcons necesita un objeto de iconos'],
+    ['home', 'registerIcons necesita un objeto de iconos'],
+    [{ '': () => null }, 'Icono no válido: «»'],
+    [{ '  ': () => null }, 'Icono no válido'],
+    [{ roto: 'House' }, 'Icono no válido: «roto»'],
+    [{ bien: () => null, mal: null }, 'Icono no válido: «mal»'],
+  ])('registerIcons rechaza %j sin registrar nada', (extra, message) => {
+    const before = Object.keys(registry.icons)
+    expect(() => registry.registerIcons(extra as never)).toThrow(message)
+    expect(Object.keys(registry.icons)).toEqual(before)
+  })
+
+  it.each([
+    [{ size: -8, stroke: -1 }, '20', '2.5'],
+    [{ size: 0, stroke: 0 }, '20', '2.5'],
+    [{ size: Number.NaN, stroke: Number.POSITIVE_INFINITY }, '20', '2.5'],
+  ])('con %j usa el tamaño y el trazo por defecto', (props, size, stroke) => {
+    registry.registerIcons({ 'erp-medida': probe('Medida') })
+    const painted = draw('erp-medida', props).find('[data-probe]')
+    expect([painted.attributes('data-size'), painted.attributes('data-stroke')]).toEqual([size, stroke])
   })
 
   it.each(inherited)('%j no figura en el registro de fábrica', (name) => {
@@ -142,7 +166,7 @@ describe('registerIcons', () => {
 
   it('registrar __proto__ desde JSON no cambia el prototipo del registro ni inventa nombres', () => {
     const prototype = Object.getPrototypeOf(registry.icons)
-    registry.registerIcons(JSON.parse('{"__proto__": {"name": "Intruso", "polluted": {"name": "Colado"}}}'))
+    registry.registerIcons(JSON.parse('{"__proto__": {"template": "<i />", "name": "Intruso", "polluted": {"name": "Colado"}}}'))
     expect(Object.getPrototypeOf(registry.icons)).toBe(prototype)
     expect([registry.icons.polluted, registry.icons.name]).toEqual([undefined, undefined])
     expect(draw('polluted').html()).toBe('')
@@ -162,5 +186,25 @@ describe('API pública', () => {
     const library = await import('../src/index')
     expect(library.icons).toBe(registry.icons)
     expect(library.registerIcons).toBe(registry.registerIcons)
+  })
+})
+
+describe('registerIcons solo acepta componentes', () => {
+  it.each([[{ a3: {} }], [{ a4: [] }], [[{ render: () => null }]], [{ a5: { name: 'Solo nombre' } }]])('rechaza %j', async (extra) => {
+    const registry = await import('../src/icons')
+    const before = Object.keys(registry.icons)
+    expect(() => registry.registerIcons(extra as never)).toThrow()
+    expect(Object.keys(registry.icons)).toEqual(before)
+  })
+})
+
+describe('registro reactivo', () => {
+  it('un NIcon ya montado pinta el icono que se registra después', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const wrapper = draw('tardio')
+    expect(wrapper.find('[data-probe]').exists()).toBe(false)
+    registry.registerIcons({ tardio: probe('tardio') })
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('[data-probe="tardio"]').exists()).toBe(true)
   })
 })

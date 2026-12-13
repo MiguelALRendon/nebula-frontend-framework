@@ -1,11 +1,4 @@
-.n-field-label { padding-left: var(--sp-4); font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--text-2); }
-.n-field-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-2); padding: 0 var(--sp-4); }
-.n-field-head .n-field-label { padding-left: 0; }
-.n-field-count { font-size: var(--fs-sm); color: var(--text-2); }
 .n-field-tags { display: contents; margin: 0; padding: 0; list-style: none; }
-.n-field-note { display: flex; align-items: center; gap: var(--sp-2); margin: 0; padding-left: var(--sp-4); font-size: var(--fs-sm); color: var(--text-2); }
-.n-field-note.is-error { color: var(--error-fg); }
-.n-field-note.is-error .n-icon { color: var(--error-ic); }
 .n-popover { position: fixed; z-index: var(--z-popover); padding: var(--sp-2); border-radius: var(--r-card); outline: 0; background: var(--glass-bg-strong); }
 .n-popover-list { display: flex; flex-direction: column; }
 .n-popover.is-tight { padding-block: var(--sp-1); }

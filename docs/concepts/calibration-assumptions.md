@@ -5,7 +5,7 @@ type: concept
 status: current
 source: both
 last_verified: 2026-11-28
-symbols: [--hue, --ease-spring, BP, NModal, NObjectPicker]
+symbols: [--hue, --ease-spring, BP, NebulaDialog, NebulaFloatingWindow, NObjectPicker]
 related: [ref-design-tokens, adr-0016, adr-0001]
 ---
 
@@ -22,7 +22,7 @@ Decisiones de implementación que `DESIGN.md` no fijaba o que se resolvieron de 
 
 - **Datos de la demo:** fecha «actual» fija en 2026-11-20 para que los vencimientos sean coherentes. Los cambios viven en memoria y se pierden al recargar; tema y color principal sí se guardan.
 - **Arrastre HTML5 en el tablero:** no funciona en táctil; el menú de cada tarjeta es la alternativa.
-- **Ventanas flotantes:** solo el selector de objetos es arrastrable y redimensionable (`NModal` con `floating`); los demás modales no.
+- **Ventanas flotantes:** solo el selector de objetos es arrastrable y redimensionable (`NebulaFloatingWindow`); los demás diálogos usan `NebulaDialog`.
 - **Sidebar colapsado:** los agrupadores abren un menú de vidrio con sus subelementos, de modo que sigue siendo navegable.
 - **Selección múltiple, paginación y acciones por fila:** interpretaciones conservadoras (5/8/12 por página, barra flotante, menú por fila); no son decisiones visuales aprobadas.
 - **Aurora:** los tonos cian y violeta existen solo en el fondo ambiental del tema oscuro.

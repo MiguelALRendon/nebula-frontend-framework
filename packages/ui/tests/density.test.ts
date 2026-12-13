@@ -100,9 +100,9 @@ describe('44 px no es requisito', () => {
 
 describe('objetivo táctil del chip', () => {
   it('el botón de quitar un chip mide --tap en ancho y alto', () => {
-    const source = readFileSync(resolve(here, '../src/components/NObjectPicker.vue'), 'utf8')
+    const source = readFileSync(resolve(here, '../src/components/internal/TagChip.vue'), 'utf8')
     const style = source.split('<style scoped>')[1].split('</style>')[0]
-    const rule = parseBlocks(style).find((block) => block.selectors.includes('.chip button'))
+    const rule = parseBlocks(style).find((block) => block.selectors.includes('.tag-chip.is-tinted .tag-chip-remove'))
     const declarations = new Map(rule?.declarations)
     expect(declarations.get('width')).toBe('var(--tap)')
     expect(declarations.get('height')).toBe('var(--tap)')

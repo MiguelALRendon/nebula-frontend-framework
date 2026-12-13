@@ -17,5 +17,5 @@ defineEmits<{ 'update:modelValue': [v: boolean] }>()
 .cb:hover { transform: translateY(-1px); box-shadow: var(--elev-2), var(--ring-primary); }
 .cb:active { transform: scale(0.92); box-shadow: var(--inset), var(--ring-primary); }
 .cb.on { box-shadow: var(--inset), var(--ring-primary); background: color-mix(in srgb, var(--primary) 30%, var(--surface)); }
-.tick { animation: pop 380ms var(--ease-spring); }
+.tick { animation: pop var(--dur-lift) var(--ease-spring); }
 </style>

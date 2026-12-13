@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test'
 import { applyCombo, buildMatrix } from './matrix'
 import { dialogFor, openVariant, perform, settled, type Gesture } from './helpers'
+import { VARIANTS } from './variants'
 
-const CERRADOS = ['cerrado', 'hover', 'presionado', 'foco', 'con-ruta', 'error', 'deshabilitado']
+const CERRADOS = [...VARIANTS.NebulaCascader]
 const ABIERTOS: Record<string, { variant: string; path: string[] }> = {
   abierto: { variant: 'abierto', path: [] },
   'abierto-nivel-2': { variant: 'abierto', path: ['México'] },

@@ -1,6 +1,7 @@
 import { densityShrinksSuite, densitySuite, surfaceSuite } from './suites'
+import { VARIANTS } from './variants'
 
-const closed = ['cerrado', 'con-valor', 'hover', 'presionado', 'foco', 'deshabilitado']
+const closed = [...VARIANTS.NebulaDateTimePicker]
 
 densitySuite({ storyId: 'nebuladatetimepicker', variants: ['con-valor'] }, [{ selector: 'button.dt-field', count: 1 }])
 densityShrinksSuite({ storyId: 'nebuladatetimepicker', variants: closed }, 'cerrado', '.dt')

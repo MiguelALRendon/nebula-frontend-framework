@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, useId, watch } from 'vue'
+import FieldShell from './internal/FieldShell.vue'
 import NIcon from './NIcon.vue'
 import TagChip from './internal/TagChip.vue'
 import { useI18n } from '../utils/i18n'
@@ -27,7 +28,8 @@ const i18n = useI18n()
 const id = useId()
 const listId = `${id}-list`
 const input = ref<HTMLInputElement | null>(null)
-const box = ref<HTMLElement | null>(null)
+const shell = ref<InstanceType<typeof FieldShell> | null>(null)
+const box = computed(() => shell.value?.box ?? null)
 const pop = ref<HTMLElement | null>(null)
 const layer = usePopoverLayer(box, pop, () => box.value?.getBoundingClientRect().width || 0, { takeFocus: false, fitSide: true })
 const query = ref('')
@@ -122,12 +124,24 @@ function onChipKeydown(event: KeyboardEvent, value: string): void {
 </script>
 
 <template>
-  <div class="ms" :class="{ 'is-disabled': disabled, 'is-open': layer.open.value, 'is-error': !!error }">
-    <div class="n-field-head ms-head">
-      <label :id="`${id}-label`" class="n-field-label ms-label" :for="id">{{ label }}<span v-if="required" aria-hidden="true"> *</span></label>
-      <span v-if="max !== undefined" class="n-field-count ms-count n-num">{{ i18n.t('nebula.multiSelect.count', { n: modelValue.length, max }) }}</span>
-    </div>
-    <div ref="box" class="ms-field" @click="onFieldClick">
+  <FieldShell
+    ref="shell"
+    prefix="ms"
+    :label="label"
+    :label-for="id"
+    :label-id="`${id}-label`"
+    :required="required"
+    :count="max !== undefined ? i18n.t('nebula.multiSelect.count', { n: modelValue.length, max }) : undefined"
+    :disabled="disabled"
+    :invalid="!!error"
+    :open="layer.open.value"
+    :message-id="`${id}-note`"
+    :error="error"
+    error-icon="warning"
+    :status="full ? i18n.t('nebula.multiSelect.maxReached') : ''"
+    :hint="hint"
+    @box-click="onFieldClick"
+  >
       <ul v-if="modelValue.length > 0" class="n-field-tags ms-tags">
         <TagChip
           v-for="value in modelValue"
@@ -142,7 +156,7 @@ function onChipKeydown(event: KeyboardEvent, value: string): void {
       <input
         :id="id"
         ref="input"
-        class="ms-input"
+        class="n-field-input ms-input"
         type="text"
         role="combobox"
         autocomplete="off"
@@ -161,60 +175,50 @@ function onChipKeydown(event: KeyboardEvent, value: string): void {
         @keydown="onKeydown"
       />
       <NIcon name="down" :size="18" class="ms-chev" />
-    </div>
-    <p v-if="error" :id="`${id}-note`" class="n-field-note ms-note is-error" role="alert">
-      <NIcon name="warning" :size="16" />
-      <span>{{ error }}</span>
-    </p>
-    <p v-else-if="full" :id="`${id}-note`" class="n-field-note ms-note" role="status">{{ i18n.t('nebula.multiSelect.maxReached') }}</p>
-    <p v-else-if="hint" :id="`${id}-note`" class="n-field-note ms-note">{{ hint }}</p>
-    <span class="sr-only ms-live" aria-live="polite" aria-atomic="true">{{ announcement }}</span>
-    <Teleport to="body">
-      <div
-        v-if="layer.open.value"
-        :id="`${id}-pop`"
-        ref="pop"
-        class="glass n-popover n-popover-list ms-pop"
-        :class="{ 'is-tight': layer.placement.value.tight }"
-        :style="{ left: `${layer.placement.value.x}px`, top: `${layer.placement.value.y}px`, width: `${layer.placement.value.width}px`, maxHeight: `${layer.placement.value.maxHeight}px` }"
-        @mousedown.prevent
-      >
-        <ul :id="listId" class="n-listbox ms-list" role="listbox" aria-multiselectable="true" :aria-labelledby="`${id}-label`" :hidden="visible.length === 0">
-          <li
-            v-for="(option, index) in visible"
-            :id="optionId(index)"
-            :key="option.value"
-            class="n-option ms-option"
-            :class="{ 'is-active': index === active, 'is-selected': chosen(option.value), 'is-off': blocked(option) }"
-            role="option"
-            :aria-selected="chosen(option.value)"
-            :aria-disabled="blocked(option) || undefined"
-            @click="toggle(index)"
-          >
-            <span class="n-option-text ms-text">{{ option.label }}</span>
-            <NIcon v-if="chosen(option.value)" name="check" :size="16" />
-          </li>
-        </ul>
-        <p v-if="visible.length === 0" class="n-listbox-status ms-status" role="status">{{ i18n.t('nebula.multiSelect.empty') }}</p>
-      </div>
-    </Teleport>
-  </div>
+    <template #after>
+      <span class="sr-only ms-live" aria-live="polite" aria-atomic="true">{{ announcement }}</span>
+      <Teleport to="body">
+        <div
+          v-if="layer.open.value"
+          :id="`${id}-pop`"
+          ref="pop"
+          class="glass n-popover n-popover-list ms-pop"
+          :class="{ 'is-tight': layer.placement.value.tight }"
+          :style="{ left: `${layer.placement.value.x}px`, top: `${layer.placement.value.y}px`, width: `${layer.placement.value.width}px`, maxHeight: `${layer.placement.value.maxHeight}px` }"
+          @mousedown.prevent
+        >
+          <ul :id="listId" class="n-listbox ms-list" role="listbox" aria-multiselectable="true" :aria-labelledby="`${id}-label`" :hidden="visible.length === 0">
+            <li
+              v-for="(option, index) in visible"
+              :id="optionId(index)"
+              :key="option.value"
+              class="n-option ms-option"
+              :class="{ 'is-active': index === active, 'is-selected': chosen(option.value), 'is-off': blocked(option) }"
+              role="option"
+              :aria-selected="chosen(option.value)"
+              :aria-disabled="blocked(option) || undefined"
+              @click="toggle(index)"
+            >
+              <span class="n-option-text ms-text">{{ option.label }}</span>
+              <NIcon v-if="chosen(option.value)" name="check" :size="16" />
+            </li>
+          </ul>
+          <p v-if="visible.length === 0" class="n-listbox-status ms-status" role="status">{{ i18n.t('nebula.multiSelect.empty') }}</p>
+        </div>
+      </Teleport>
+    </template>
+  </FieldShell>
 </template>
 
 <style src="../styles/field-listbox.css"></style>
 
 <style scoped>
-.ms { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
-.ms-field { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); min-height: var(--h-control); padding: var(--sp-1) var(--sp-3) var(--sp-1) var(--sp-4); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--inset), var(--ring-primary); cursor: text; }
-.ms-field:has(.ms-input:focus-visible), .ms-field:has(.tag-chip-remove:focus-visible) { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
-.ms.is-error .ms-field { box-shadow: var(--inset), var(--ring-error); }
-.ms-input { flex: 1; min-width: 6rem; height: calc(var(--h-control) - var(--sp-2)); border: 0; outline: 0; background: transparent; font-size: var(--fs-md); color: var(--text); appearance: none; }
-.ms-input::placeholder { color: var(--text-2); }
-.ms-input:disabled { cursor: not-allowed; }
+.n-field :deep(.ms-field) { flex-wrap: wrap; padding: var(--sp-1) var(--sp-3) var(--sp-1) var(--sp-4); cursor: text; }
+.n-field.is-disabled :deep(.ms-field) { opacity: 1; cursor: not-allowed; box-shadow: var(--inset); }
+.n-field :deep(.ms-field:has(.tag-chip-remove:focus-visible)) { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
+.ms-input { min-width: 6rem; height: calc(var(--h-control) - var(--sp-2)); }
 .ms-chev { flex: none; margin-left: auto; color: var(--text-2); transition: transform var(--dur); }
 .ms.is-open .ms-chev { transform: rotate(180deg); }
-.ms.is-disabled .ms-label, .ms.is-disabled .ms-count { color: var(--text-3); }
-.ms.is-disabled .ms-field { cursor: not-allowed; box-shadow: var(--inset); }
 .ms.is-disabled .ms-chev { opacity: var(--op-disabled); }
 .ms.is-disabled .ms-input { opacity: var(--op-disabled); }
 </style>

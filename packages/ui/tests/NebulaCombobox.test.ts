@@ -176,10 +176,16 @@ describe('NebulaCombobox «crear nuevo»', () => {
     expect(emitted(w, 'create')).toEqual(['nuevo'])
   })
 
-  it('un texto igual a una opción sin importar mayúsculas ni acentos no ofrece la fila', async () => {
+  it('un texto igual a una opción sin importar mayúsculas no ofrece la fila', async () => {
     const w = combo()
-    await type(w, 'MALAGA')
+    await type(w, 'MÁLAGA')
     expect(document.body.querySelector('.cb-create')).toBeNull()
+  })
+
+  it('un texto que solo cambia en acentos sí ofrece la fila', async () => {
+    const w = combo()
+    await type(w, 'malaga')
+    expect(document.body.querySelector('.cb-create')).not.toBeNull()
   })
 
   it('con creatable en falso no hay fila', async () => {

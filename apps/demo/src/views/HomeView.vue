@@ -1,12 +1,15 @@
 <script setup lang="ts">
+import { progressTone } from '@/utils/tones'
+import { isoDaysFromToday } from '@/data/clock'
 import { computed, onMounted, ref } from 'vue'
 import { NCard, NButton, NBadge, NProgress, NSkeleton, NLoader, NIcon, AreaChart, DonutChart, BarChart, Sparkline, notify } from '@nebula/ui'
 import UserAvatar from '@/components/UserAvatar.vue'
 import UserAvatarStack from '@/components/UserAvatarStack.vue'
 import { projects, tasks, activity, statusMeta, monthlyDelivery, weeklyActivity, me, userById, activityMeta, clientById, type ProjectStatus } from '@/data/mock'
-import { openProject, openView, editProject } from '@/stores/workspace'
+import { openProject, editProject } from '@/stores/projectTabs'
+import { openView } from '@/stores/workspace'
 import { projectFilter } from '@/stores/filters'
-import { relative, fmtShort, fmtMoney } from '@/utils/format'
+import { relative, fmtShort, fmtMoney, fmtPercent } from '@/utils/format'
 
 const loading = ref(true)
 const refreshing = ref(false)
@@ -17,7 +20,7 @@ const hour = new Date().getHours()
 const greeting = hour < 12 ? 'Buenos días' : hour < 19 ? 'Buenas tardes' : 'Buenas noches'
 const active = computed(() => projects.filter((p) => p.status !== 'completado').length)
 const risk = computed(() => projects.filter((p) => p.status === 'riesgo' || p.status === 'bloqueado').length)
-const dueToday = tasks.filter((t) => t.status !== 'hecha' && t.due <= '2026-11-24').length
+const dueToday = tasks.filter((t) => t.status !== 'hecha' && t.due <= isoDaysFromToday(4)).length
 const mrr = 247400
 const counts = computed(() => (Object.keys(statusMeta) as ProjectStatus[]).map((s) => ({ s, n: projects.filter((p) => p.status === s).length })))
 const taskDist = computed(() => [
@@ -72,7 +75,7 @@ function goFilter(s: string) { projectFilter.value = s; openView('projects') }
             <button v-for="p in recent" :key="p.id" class="list-row" v-ctx="() => projMenu(p.id)" @click="openProject(p.id)">
               <div class="grow"><div class="ellipsis"><b>{{ p.name }}</b></div><small class="faint">{{ clientById(p.client).name }} · vence {{ fmtShort(p.due) }}</small></div>
               <UserAvatarStack :ids="p.owners" :max="2" :size="28" />
-              <div class="pg"><NProgress :value="p.progress" :tone="p.status === 'riesgo' ? 'warning' : p.status === 'bloqueado' ? 'error' : 'primary'" /><small class="mono">{{ p.progress }}%</small></div>
+              <div class="pg"><NProgress :value="p.progress" :tone="p.status === 'riesgo' ? 'warning' : p.status === 'bloqueado' ? 'error' : 'primary'" /><small class="mono">{{ fmtPercent(p.progress) }}</small></div>
             </button>
           </div>
         </NCard>
@@ -80,7 +83,7 @@ function goFilter(s: string) { projectFilter.value = s; openView('projects') }
           <div class="span-all stack">
             <button v-for="c in counts" :key="c.s" class="list-row st" @click="goFilter(c.s === 'planificacion' ? '' : c.s)">
               <NBadge :tone="statusMeta[c.s].tone" :icon="statusMeta[c.s].icon">{{ statusMeta[c.s].label }}</NBadge>
-              <div class="grow"><NProgress :value="(c.n / projects.length) * 100" :tone="statusMeta[c.s].tone === 'neutral' ? 'primary' : (statusMeta[c.s].tone === 'info' ? 'primary' : (statusMeta[c.s].tone as any))" /></div>
+              <div class="grow"><NProgress :value="(c.n / projects.length) * 100" :tone="progressTone(statusMeta[c.s].tone)" /></div>
               <b class="mono">{{ c.n }}</b>
             </button>
           </div>
@@ -109,7 +112,7 @@ function goFilter(s: string) { projectFilter.value = s; openView('projects') }
 .metric { display: flex; flex-direction: column; gap: var(--sp-4); }
 .ic { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--s-600); background: var(--primary-tint); }
 [data-theme='dark'] .ic { color: var(--p-300); }
-.num { font-family: var(--font-display); font-size: clamp(var(--fs-xl), 19.5cqi, var(--fs-3xl)); font-variant-numeric: tabular-nums; font-weight: 650; letter-spacing: -0.03em; line-height: 1.1; }
+.num { font-family: var(--font-display); font-size: clamp(var(--fs-xl), 19.5cqi, var(--fs-3xl)); font-variant-numeric: tabular-nums; font-weight: var(--fw-bold); letter-spacing: -0.03em; line-height: 1.1; }
 .foot { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 28px; flex-wrap: wrap; } .foot :deep(.prog) { flex: 1; min-width: 60px; } small { font-size: var(--fs-xs); color: var(--text-3); }
 .pg { width: 110px; display: flex; flex-direction: column; gap: 4px; align-items: flex-end; } .pg :deep(.prog) { width: 100%; }
 .st { gap: var(--sp-3); } .st :deep(.badge) { min-width: 138px; }

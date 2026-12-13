@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import {
-  addDays, addMonths, clampDateTime, snapTimeToStep, isDisabled, isIso, isTimeDisabled, minuteOptions, monthCells, monthIso, normalizeTime, orderRange, pad2, parseIso, parseMonth, rangeShortcut, splitTime, toIso,
-} from '../src/utils/calendar'
+import { addDays, isIso, pad2, parseIso, toIso } from '../src/utils/date/iso'
+import { addMonths, monthCells, monthIso, parseMonth } from '../src/utils/date/month'
+import { clampDateTime, snapTimeToStep, isTimeDisabled, minuteOptions, normalizeTime, splitTime } from '../src/utils/date/time'
+import { isDisabled, orderRange, rangeShortcut } from '../src/utils/date/range'
 
 describe('toIso y parseIso', () => {
   it('ida y vuelta de una fecha normal', () => {

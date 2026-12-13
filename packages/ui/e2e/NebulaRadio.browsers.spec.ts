@@ -1,3 +1,4 @@
 import { browsersSuite } from './suites'
+import { VARIANTS } from './variants'
 
-browsersSuite({ storyId: 'nebularadio', variants: ['reposo', 'seleccionado', 'hover', 'presionado', 'foco', 'deshabilitado', 'deshabilitado-seleccionado'] }, '.nr')
+browsersSuite({ storyId: 'nebularadio', variants: [...VARIANTS.NebulaRadio] }, '.nr')

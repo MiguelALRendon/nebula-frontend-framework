@@ -1,3 +1,4 @@
+import { BASE_FLAG, parseFlags, rejectPositionals } from './flags'
 import { MUTATION_MIN, type MutationEvaluation } from './thresholds'
 
 export interface MutationArgs { base: string; files: string[] | null }
@@ -5,23 +6,10 @@ export interface MutationPlan { run: boolean; mutate: string[]; message: string 
 export interface MutationOutcome { ok: boolean; lines: string[] }
 
 export function parseMutationArgs(argv: string[], fallback: string = 'HEAD'): MutationArgs {
-  let base = fallback
-  let files: string[] | null = null
-  for (let index = 0; index < argv.length; index++) {
-    const arg = argv[index]
-    if (arg === '--base') {
-      const value = argv[++index]
-      if (value === undefined || value === '' || value.startsWith('--')) throw new Error('--base requiere una referencia')
-      base = value
-    } else if (arg.startsWith('--base=') && arg.length > '--base='.length) {
-      base = arg.slice('--base='.length)
-    } else if (arg.startsWith('--files=')) {
-      files = arg.slice('--files='.length).split(',').map((file) => file.trim()).filter((file) => file !== '')
-    } else {
-      throw new Error(`argumento desconocido: ${arg}`)
-    }
-  }
-  return { base, files }
+  const flags = rejectPositionals(parseFlags(argv, { '--base': BASE_FLAG, '--files': { missing: '--files requiere una lista', spaced: false, allowEmpty: true } }))
+  const last = (name: string): string | undefined => flags.filter((argument) => argument.flag === name).at(-1)?.value
+  const files = last('--files')?.split(',').map((file) => file.trim()).filter((file) => file !== '') ?? null
+  return { base: last('--base') ?? fallback, files }
 }
 
 export function planMutation(files: string[], base: string): MutationPlan {

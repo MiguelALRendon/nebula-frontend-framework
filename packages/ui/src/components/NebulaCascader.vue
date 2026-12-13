@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, watch } from 'vue'
+import FieldShell from './internal/FieldShell.vue'
 import NIcon from './NIcon.vue'
 import { useI18n } from '../utils/i18n'
 import { usePopoverLayer } from '../utils/popoverLayer'
@@ -159,8 +160,19 @@ const expanded = (level: number, node: CascaderNode): boolean => trail.value[lev
 </script>
 
 <template>
-  <div class="cs" :class="{ 'is-disabled': disabled, 'is-open': layer.open.value, 'is-error': !!error }">
-    <span :id="`${id}-label`" class="n-field-label cs-label">{{ label }}<span v-if="required" aria-hidden="true"> *</span></span>
+  <FieldShell
+    prefix="cs"
+    :box="false"
+    :label="label"
+    :label-id="`${id}-label`"
+    :required="required"
+    :disabled="disabled"
+    :invalid="!!error"
+    :open="layer.open.value"
+    :message-id="`${id}-note`"
+    :error="error"
+    error-icon="warning"
+  >
     <button
       :id="id"
       ref="button"
@@ -181,72 +193,69 @@ const expanded = (level: number, node: CascaderNode): boolean => trail.value[lev
       <span :id="`${id}-value`" class="cs-value" :class="{ 'is-empty': !shownRoute }">{{ shownRoute || placeholder || i18n.t('nebula.cascader.placeholder') }}</span>
       <NIcon name="down" :size="18" class="cs-chev" />
     </button>
-    <p v-if="error" :id="`${id}-note`" class="n-field-note cs-note is-error" role="alert">
-      <NIcon name="warning" :size="16" />
-      <span>{{ error }}</span>
-    </p>
-    <Teleport to="body">
-      <div
-        v-if="layer.open.value"
-        :id="dialogId"
-        ref="pop"
-        class="glass n-popover cs-pop"
-        :class="{ 'is-mobile': mobile }"
-        role="dialog"
-        tabindex="-1"
-        :aria-label="i18n.t('nebula.cascader.dialog')"
-        :style="mobile ? undefined : { left: `${layer.placement.value.x}px`, top: `${layer.placement.value.y}px`, width: `${layer.placement.value.width}px`, maxHeight: `${layer.placement.value.maxHeight}px` }"
-        @keydown="onKeydown"
-      >
-        <div v-if="mobile" class="cs-head">
-          <button v-if="columns.length > 1" class="cs-back" type="button" @click="back">
-            <NIcon name="left" :size="18" />
-            <span>{{ i18n.t('nebula.cascader.back') }}</span>
-          </button>
-          <button class="cs-close" type="button" @click="layer.hide()">
-            <NIcon name="close" :size="18" />
-            <span>{{ i18n.t('nebula.cascader.close') }}</span>
-          </button>
-        </div>
-        <p v-if="options.length === 0" class="n-listbox-status cs-empty" role="status">{{ i18n.t('nebula.cascader.empty') }}</p>
-        <div v-else class="cs-cols">
-          <ul
-            v-for="(column, offset) in shown"
-            :key="firstShown + offset"
-            class="cs-col"
-            role="tree"
-            :aria-label="i18n.t('nebula.cascader.level', { n: firstShown + offset + 1 })"
-          >
-            <li
-              v-for="(node, index) in column"
-              :key="node.value"
-              class="n-option cs-node"
-              :class="{ 'is-selected': selected(firstShown + offset, node), 'is-open': expanded(firstShown + offset, node), 'is-off': node.disabled }"
-              role="treeitem"
-              :aria-level="firstShown + offset + 1"
-              :aria-expanded="hasChildren(node) ? expanded(firstShown + offset, node) : undefined"
-              :aria-selected="selected(firstShown + offset, node)"
-              :aria-disabled="node.disabled || undefined"
-              :data-level="firstShown + offset"
-              :data-index="index"
-              :tabindex="firstShown + offset === focusLevel && index === focusIndex ? 0 : -1"
-              @click="enter(firstShown + offset, index)"
+    <template #after>
+      <Teleport to="body">
+        <div
+          v-if="layer.open.value"
+          :id="dialogId"
+          ref="pop"
+          class="glass n-popover cs-pop"
+          :class="{ 'is-mobile': mobile }"
+          role="dialog"
+          tabindex="-1"
+          :aria-label="i18n.t('nebula.cascader.dialog')"
+          :style="mobile ? undefined : { left: `${layer.placement.value.x}px`, top: `${layer.placement.value.y}px`, width: `${layer.placement.value.width}px`, maxHeight: `${layer.placement.value.maxHeight}px` }"
+          @keydown="onKeydown"
+        >
+          <div v-if="mobile" class="cs-head">
+            <button v-if="columns.length > 1" class="cs-back" type="button" @click="back">
+              <NIcon name="left" :size="18" />
+              <span>{{ i18n.t('nebula.cascader.back') }}</span>
+            </button>
+            <button class="cs-close" type="button" @click="layer.hide()">
+              <NIcon name="close" :size="18" />
+              <span>{{ i18n.t('nebula.cascader.close') }}</span>
+            </button>
+          </div>
+          <p v-if="options.length === 0" class="n-listbox-status cs-empty" role="status">{{ i18n.t('nebula.cascader.empty') }}</p>
+          <div v-else class="cs-cols">
+            <ul
+              v-for="(column, offset) in shown"
+              :key="firstShown + offset"
+              class="cs-col"
+              role="tree"
+              :aria-label="i18n.t('nebula.cascader.level', { n: firstShown + offset + 1 })"
             >
-              <span class="n-option-text cs-text">{{ node.label }}</span>
-              <NIcon v-if="hasChildren(node)" name="right" :size="16" />
-              <NIcon v-else-if="selected(firstShown + offset, node)" name="check" :size="16" />
-            </li>
-          </ul>
+              <li
+                v-for="(node, index) in column"
+                :key="node.value"
+                class="n-option cs-node"
+                :class="{ 'is-selected': selected(firstShown + offset, node), 'is-open': expanded(firstShown + offset, node), 'is-off': node.disabled }"
+                role="treeitem"
+                :aria-level="firstShown + offset + 1"
+                :aria-expanded="hasChildren(node) ? expanded(firstShown + offset, node) : undefined"
+                :aria-selected="selected(firstShown + offset, node)"
+                :aria-disabled="node.disabled || undefined"
+                :data-level="firstShown + offset"
+                :data-index="index"
+                :tabindex="firstShown + offset === focusLevel && index === focusIndex ? 0 : -1"
+                @click="enter(firstShown + offset, index)"
+              >
+                <span class="n-option-text cs-text">{{ node.label }}</span>
+                <NIcon v-if="hasChildren(node)" name="right" :size="16" />
+                <NIcon v-else-if="selected(firstShown + offset, node)" name="check" :size="16" />
+              </li>
+            </ul>
+          </div>
         </div>
-      </div>
-    </Teleport>
-  </div>
+      </Teleport>
+    </template>
+  </FieldShell>
 </template>
 
 <style src="../styles/field-listbox.css"></style>
 
 <style scoped>
-.cs { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
 .cs-field { display: flex; align-items: center; gap: var(--sp-2); width: 100%; min-height: var(--h-control); padding: 0 var(--sp-4); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--elev-1), var(--ring-primary); text-align: left; transition: box-shadow var(--dur); }
 .cs-field:hover:not(:disabled) { box-shadow: var(--elev-2), var(--ring-primary); }
 .cs.is-open .cs-field { box-shadow: var(--inset), var(--ring-primary); }
@@ -255,7 +264,6 @@ const expanded = (level: number, node: CascaderNode): boolean => trail.value[lev
 .cs-value.is-empty { color: var(--text-2); }
 .cs-chev { flex: none; color: var(--text-2); transition: transform var(--dur); }
 .cs.is-open .cs-chev { transform: rotate(180deg); }
-.cs.is-disabled .cs-label { color: var(--text-3); }
 .cs.is-disabled .cs-field { opacity: var(--op-disabled); cursor: not-allowed; }
 .cs-pop { overflow: auto; }
 .cs-pop.is-mobile { inset: 0; width: 100%; height: 100%; max-height: none; border-radius: 0; }

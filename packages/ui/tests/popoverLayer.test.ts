@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { defineComponent, h, nextTick, ref } from 'vue'
-import { placeBeside, placePopover, usePopoverLayer } from '../src/utils/popoverLayer'
+import { outsidePress, placeAtPoint, placeBeside, placePopover, usePopoverLayer } from '../src/utils/popoverLayer'
 
 const VIEW = { width: 1000, height: 800 }
 
@@ -586,5 +586,73 @@ describe('placeBeside', () => {
   it('no se sale por los lados', () => {
     expect(placeBeside({ left: 950, top: 10, bottom: 50 }, 10, VIEW, 300).x).toBe(1000 - 300 - 8)
     expect(placeBeside({ left: -40, top: 10, bottom: 50 }, 10, VIEW, 300).x).toBe(8)
+  })
+})
+
+describe('usePopoverLayer hace sitio cuando ningún lado admite una opción', () => {
+  it.each([
+    ['en el centro de una ventana baja', { top: 55, bottom: 145 }, true, 1],
+    ['con sitio debajo', { top: 10, bottom: 60 }, true, 0],
+    ['cuando el campo más la opción no caben en la ventana', { top: 20, bottom: 180 }, true, 0],
+    ['sin ajuste de lado', { top: 55, bottom: 145 }, false, 0],
+  ])('%s desplaza el campo %s', async (_case, box, fitSide, calls) => {
+    const height = window.innerHeight
+    Object.defineProperty(window, 'innerHeight', { configurable: true, value: 200 })
+    const anchor = document.createElement('button')
+    anchor.getBoundingClientRect = () => ({ left: 0, width: 100, right: 100, height: box.bottom - box.top, ...box }) as DOMRect
+    anchor.scrollIntoView = vi.fn()
+    let layer!: ReturnType<typeof usePopoverLayer>
+    const host = mount(defineComponent({
+      setup() {
+        const pop = ref<HTMLElement | null>(null)
+        layer = usePopoverLayer(ref(anchor), pop, 100, { fitSide, takeFocus: false })
+        return () => h('div', { ref: pop })
+      },
+    }))
+    await layer.show()
+    expect(anchor.scrollIntoView).toHaveBeenCalledTimes(calls)
+    host.unmount()
+    Object.defineProperty(window, 'innerHeight', { configurable: true, value: height })
+  })
+})
+
+describe('placeAtPoint', () => {
+  const SIZE = { width: 200, height: 300 }
+
+  it.each([
+    ['con espacio', { x: 100, y: 100 }, false, { x: 100, y: 100 }],
+    ['alineado a la derecha', { x: 500, y: 100 }, true, { x: 300, y: 100 }],
+    ['pegado al borde izquierdo', { x: 0, y: 0 }, false, { x: 12, y: 0 }],
+    ['pegado al borde derecho', { x: 990, y: 100 }, false, { x: 788, y: 100 }],
+    ['al pie abre hacia arriba', { x: 100, y: 700 }, false, { x: 100, y: 400 }],
+    ['volteado sin caber arriba', { x: 100, y: 900 }, false, { x: 100, y: 488 }],
+  ])('%s', (_case, point, alignRight, expected) => {
+    expect(placeAtPoint(point, SIZE, VIEW, alignRight)).toEqual(expected)
+  })
+
+  it('más alto que la ventana queda al margen superior', () => {
+    expect(placeAtPoint({ x: 100, y: 500 }, { width: 200, height: 900 }, VIEW).y).toBe(12)
+  })
+})
+
+describe('outsidePress', () => {
+  it('descarta solo al pulsar fuera y mientras escucha', () => {
+    const own = document.body.appendChild(document.createElement('div'))
+    const other = document.body.appendChild(document.createElement('div'))
+    const dismiss = vi.fn()
+    const press = outsidePress((node) => own.contains(node), dismiss)
+    const down = (target: Element) => target.dispatchEvent(new Event('pointerdown', { bubbles: true }))
+    down(other)
+    expect(dismiss).not.toHaveBeenCalled()
+    press.listen()
+    down(own)
+    expect(dismiss).not.toHaveBeenCalled()
+    down(other)
+    expect(dismiss).toHaveBeenCalledTimes(1)
+    press.unlisten()
+    down(other)
+    expect(dismiss).toHaveBeenCalledTimes(1)
+    own.remove()
+    other.remove()
   })
 })

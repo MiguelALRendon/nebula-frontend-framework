@@ -1,3 +1,4 @@
 import { browsersSuite } from './suites'
+import { VARIANTS } from './variants'
 
-browsersSuite({ storyId: 'nebulataginput', variants: ['vacio', 'hover', 'presionado', 'foco', 'con-etiquetas', 'maximo', 'error', 'deshabilitado'] }, '.tg')
+browsersSuite({ storyId: 'nebulataginput', variants: [...VARIANTS.NebulaTagInput] }, '.tg')

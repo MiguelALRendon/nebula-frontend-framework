@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test'
 import { applyCombo, buildMatrix } from './matrix'
 import { longestTransitionMs, openVariant, perform, REDUCED_MS, type Gesture } from './helpers'
+import { VARIANTS } from './variants'
 
-const ESTADOS = ['reposo', 'hover', 'presionado', 'foco', 'deshabilitado', 'con-marcas', 'en-el-limite']
+const ESTADOS: readonly string[] = VARIANTS.NebulaSlider
 const GESTOS: Record<string, Gesture> = {'hover': 'hover', 'presionado': 'press', 'foco': 'focus'}
 
 for (const estado of ESTADOS) {

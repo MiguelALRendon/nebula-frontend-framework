@@ -29,7 +29,7 @@ createApp(App).use(NebulaUI, { theme: { storageKey: 'mi-app' } }).mount('#app')
 | Acciones | `NButton` (círculo / cápsula / icono+texto × filled / bordered), `FloatingBar` |
 | Formulario | `NField`, `NSelect`, `NDatePicker`, `NObjectPicker`, `NSwitch`, `NCheckbox`, `NSegmented` |
 | Entrada y selección | `NebulaRadio`, `NebulaRadioGroup`, `NebulaCheckboxGroup`, `NebulaSlider`, `NebulaRangeSlider`, `NebulaNumberInput`, `NebulaCurrencyInput`, `NebulaPercentInput`, `NebulaMaskedInput`, `NebulaPasswordInput`, `NebulaSearchInput`, `NebulaTextarea`, `NebulaTimePicker`, `NebulaDateTimePicker`, `NebulaDateRangePicker`, `NebulaMonthPicker` |
-| Superficies | `NCard` (1–3 columnas), `NModal` (escala desde el clic; `floating` = arrastrable/redimensionable) |
+| Superficies | `NCard` (1–3 columnas), `NebulaDialog` y `NebulaFloatingWindow` (escalan desde el clic; la segunda es arrastrable y redimensionable) |
 | Indicadores | `NBadge`, `NProgress`, `NAvatar`, `NAvatarStack`, `NSkeleton`, `NLoader` (isotipo), `NIcon` |
 | Flotantes | `GlassMenu`, `ToastHost`, `TooltipHost` (incluidos en `NebulaProvider`) |
 | Gráficas | `AreaChart`, `BarChart`, `DonutChart`, `Sparkline` |

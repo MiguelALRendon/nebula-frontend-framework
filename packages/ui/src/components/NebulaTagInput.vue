@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed, ref, useId } from 'vue'
+import FieldShell from './internal/FieldShell.vue'
 import NIcon from './NIcon.vue'
 import TagChip from './internal/TagChip.vue'
 import { useI18n } from '../utils/i18n'
+import { caselessKey } from '../utils/textFilter'
 
 export interface TagRejection { tag: string; reason: string }
 
@@ -34,10 +36,15 @@ const announcement = ref('')
 const message = computed(() => (reason.value === null ? '' : i18n.t(BUILT_IN.includes(reason.value) ? `nebula.tagInput.${reason.value}` : reason.value, { maxLength: props.maxLength ?? 0, max: props.max ?? 0 })))
 const describedBy = computed(() => (reason.value !== null || props.hint ? `${id}-note` : undefined))
 
+function repeated(tag: string, current: string[]): boolean {
+  const key = caselessKey(tag, i18n.locale)
+  return current.some((other) => caselessKey(other, i18n.locale) === key)
+}
+
 function check(tag: string, current: string[]): string | null {
   if (tag === '') return 'empty'
   if (props.maxLength !== undefined && lengthOf(tag) > props.maxLength) return 'too-long'
-  if (!props.allowDuplicates && current.includes(tag)) return 'duplicate'
+  if (!props.allowDuplicates && repeated(tag, current)) return 'duplicate'
   if (props.max !== undefined && current.length >= props.max) return 'max'
   return props.validate?.(tag) ?? null
 }
@@ -112,12 +119,20 @@ function remove(index: number): void {
 </script>
 
 <template>
-  <div class="tg" :class="{ 'is-disabled': disabled, 'is-error': reason !== null }">
-    <div class="n-field-head tg-head">
-      <label class="n-field-label tg-label" :for="id">{{ label }}</label>
-      <span v-if="max !== undefined" class="n-field-count tg-count n-num">{{ i18n.t('nebula.tagInput.count', { n: modelValue.length, max }) }}</span>
-    </div>
-    <div class="tg-field" @click="input?.focus()">
+  <FieldShell
+    prefix="tg"
+    :label="label"
+    :label-for="id"
+    :count="max !== undefined ? i18n.t('nebula.tagInput.count', { n: modelValue.length, max }) : undefined"
+    :disabled="disabled"
+    :invalid="reason !== null"
+    :message-id="`${id}-note`"
+    :error="message"
+    error-icon="warning"
+    error-role="status"
+    :hint="hint"
+    @box-click="input?.focus()"
+  >
       <ul v-if="modelValue.length > 0" class="n-field-tags tg-tags">
         <TagChip
           v-for="(tag, index) in modelValue"
@@ -131,7 +146,7 @@ function remove(index: number): void {
       <input
         :id="id"
         ref="input"
-        class="tg-input"
+        class="n-field-input tg-input"
         type="text"
         autocomplete="off"
         :aria-invalid="reason !== null ? true : undefined"
@@ -143,27 +158,18 @@ function remove(index: number): void {
         @keydown="onKeydown"
         @paste="onPaste"
       />
-    </div>
-    <p v-if="reason !== null" :id="`${id}-note`" class="n-field-note tg-note is-error" role="status" aria-live="polite">
-      <NIcon name="warning" :size="16" />
-      <span>{{ message }}</span>
-    </p>
-    <p v-else-if="hint" :id="`${id}-note`" class="n-field-note tg-note">{{ hint }}</p>
-    <span class="sr-only tg-live" aria-live="polite" aria-atomic="true">{{ announcement }}</span>
-  </div>
+    <template #after>
+      <span class="sr-only tg-live" aria-live="polite" aria-atomic="true">{{ announcement }}</span>
+    </template>
+  </FieldShell>
 </template>
 
 <style src="../styles/field-listbox.css"></style>
 
 <style scoped>
-.tg { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
-.tg-field { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); min-height: var(--h-control); padding: var(--sp-1) var(--sp-3) var(--sp-1) var(--sp-4); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--inset), var(--ring-primary); cursor: text; }
-.tg-field:has(.tg-input:focus-visible), .tg-field:has(.tag-chip-remove:focus-visible) { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
-.tg.is-error .tg-field { box-shadow: var(--inset), var(--ring-error); }
-.tg-input { flex: 1; min-width: 6rem; height: calc(var(--h-control) - var(--sp-2)); border: 0; outline: 0; background: transparent; font-size: var(--fs-md); color: var(--text); appearance: none; }
-.tg-input::placeholder { color: var(--text-2); }
-.tg-input:disabled { cursor: not-allowed; }
-.tg.is-disabled .tg-label, .tg.is-disabled .tg-count { color: var(--text-3); }
-.tg.is-disabled .tg-field { cursor: not-allowed; box-shadow: var(--inset); }
+.n-field :deep(.tg-field) { flex-wrap: wrap; padding: var(--sp-1) var(--sp-3) var(--sp-1) var(--sp-4); cursor: text; }
+.n-field.is-disabled :deep(.tg-field) { opacity: 1; cursor: not-allowed; box-shadow: var(--inset); }
+.n-field :deep(.tg-field:has(.tag-chip-remove:focus-visible)) { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
+.tg-input { min-width: 6rem; height: calc(var(--h-control) - var(--sp-2)); }
 .tg.is-disabled .tg-input { opacity: var(--op-disabled); }
 </style>

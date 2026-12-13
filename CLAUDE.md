@@ -5,6 +5,7 @@ Este proyecto usa el framework **BossDream**. El flujo detallado y las reglas vi
 ## Contexto
 
 Core Tenets en @docs/constitution.md. Mapa del sistema en @docs/ARCHITECTURE.md.
+Reglas de trabajo del responsable (verificación, auditorías, cierre) en @docs/reglas-de-trabajo.md.
 Especificación visual (fuente de verdad de la identidad de diseño, parte de la biblia): @DESIGN.md. No se modifica para justificar decisiones de implementación; las ambigüedades se documentan en @DEMO-NOTES.md.
 
 ## Required Cycle

@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test'
 import { applyCombo, buildMatrix } from './matrix'
 import { openVariant, perform, settled, type Gesture } from './helpers'
+import { VARIANTS } from './variants'
 
-const CERRADOS = ['reposo', 'con-valor', 'hover', 'presionado', 'foco', 'error', 'deshabilitado']
+const CERRADOS = [...VARIANTS.NebulaCombobox]
 const ABIERTOS = ['abierto', 'cargando', 'vacio', 'con-crear']
 const GESTOS: Record<string, Gesture> = { hover: 'hover', presionado: 'press', foco: 'focus' }
 

@@ -42,7 +42,7 @@ function build(world: PickerWorld, component: unknown, props: Record<string, unk
 }
 
 const emitted = (world: PickerWorld, component: unknown) =>
-  world.control!.findComponent(component as never).emitted("update:modelValue")?.map((args) => args[0]);
+  (world.control!.emitted("update:modelValue") ?? world.control!.findComponent(component as never).emitted("update:modelValue"))?.map((args) => (args as unknown[])[0]);
 
 Given("un selector de hora con el valor {string}", function (this: PickerWorld, modelValue: string) {
   build(this, NebulaTimePicker, { modelValue });

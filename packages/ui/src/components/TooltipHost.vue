@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { tip } from '../utils/tooltip'
+import { computed, inject } from 'vue'
+import { NEBULA_TOOLTIP, tooltipStore } from '../utils/tooltip'
 
+const { tip } = inject(NEBULA_TOOLTIP, tooltipStore)
 const style = computed(() => ({ left: `${tip.x}px`, top: `${tip.y}px` }))
 const placement = computed(() => ({ below: tip.below }))
 </script>
@@ -13,6 +14,6 @@ const placement = computed(() => ({ below: tip.below }))
   </Teleport>
 </template>
 <style scoped>
-.tip { position: fixed; z-index: 1200; transform: translate(-50%, -100%); padding: 7px 14px; border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: var(--fw-medium); pointer-events: none; white-space: nowrap; transform-origin: 50% 100%; }
+.tip { position: fixed; z-index: var(--z-tooltip); transform: translate(-50%, -100%); padding: 7px 14px; border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: var(--fw-medium); pointer-events: none; white-space: nowrap; transform-origin: 50% 100%; }
 .tip.below { transform: translate(-50%, 0); transform-origin: 50% 0; }
 </style>

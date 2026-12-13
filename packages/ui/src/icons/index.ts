@@ -10,7 +10,7 @@ import {
   PackageCheck, GitCompare, Wifi, ClockAlert, CircleDotDashed, Pause, CirclePause, CircleMinus, Ban, OctagonAlert,
   CircleAlert, FileX, WifiOff, EyeOff, File as FileIcon,
 } from '@lucide/vue'
-import type { Component } from 'vue'
+import { shallowRef, type Component } from 'vue'
 
 const baseIcons = {
   home: House, activity: Activity, calendar: CalendarDays, projects: FolderKanban, tasks: ListChecks, clients: Building2,
@@ -34,7 +34,32 @@ const baseIcons = {
   'wifi-off': WifiOff, 'eye-off': EyeOff, file: FileIcon,
 } as const
 
-export type IconName = keyof typeof baseIcons
+export interface NebulaIconRegistry {}
+export type IconName = keyof typeof baseIcons | Extract<keyof NebulaIconRegistry, string>
 
 export const icons: Record<string, Component> = Object.assign(Object.create(null) as Record<string, Component>, baseIcons)
-export function registerIcons(extra: Record<string, Component>) { Object.assign(icons, extra) }
+const COMPONENT_KEYS = ['render', 'setup', 'template', 'ssrRender', '__vccOpts', 'extends', 'mixins']
+const isComponent = (value: unknown): boolean =>
+  typeof value === 'function' || (typeof value === 'object' && value !== null && COMPONENT_KEYS.some((key) => key in value))
+
+export function registerIcons(extra: Record<string, Component>) {
+  if (typeof extra !== 'object' || extra === null || Array.isArray(extra)) throw new Error('registerIcons necesita un objeto de iconos')
+  for (const [name, component] of Object.entries(extra)) {
+    if (name.trim() === '' || !isComponent(component)) throw new Error(`Icono no válido: «${name}»`)
+  }
+  Object.assign(icons, extra)
+  revision.value += 1
+}
+
+const revision = shallowRef(0)
+const warned = new Set<string>()
+
+export function resolveIcon(name: string): Component | undefined {
+  void revision.value
+  const component = icons[name]
+  if (!component && !warned.has(name)) {
+    warned.add(name)
+    console.warn(`Icono sin registrar: «${name}».`)
+  }
+  return component
+}

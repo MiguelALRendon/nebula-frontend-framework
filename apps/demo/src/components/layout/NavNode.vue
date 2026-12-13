@@ -3,7 +3,6 @@ import { computed } from 'vue'
 import { NIcon } from '@nebula/ui'
 import type { NavItem } from './navTree'
 
-/* Nodo recursivo: hasta tres niveles; un agrupador también puede ser navegable (§9.2). */
 const props = defineProps<{ item: NavItem; depth: number; collapsed: boolean; open: Record<string, boolean>; activeId: string; forceOpen: boolean }>()
 const emit = defineEmits<{ go: [item: NavItem, ev: MouseEvent]; toggle: [id: string] }>()
 const navMenu = () => ({ title: props.item.label, items: [
@@ -38,10 +37,10 @@ const childActive = computed(() => hasKids.value && JSON.stringify(props.item.ch
 
 <style scoped>
 .row-wrap { position: relative; }
-.item { display: flex; align-items: center; gap: 12px; width: 100%; height: 44px; padding: 0 44px 0 calc(14px + var(--d) * 14px); border-radius: var(--r-pill); font-weight: 520; color: var(--text-2); text-align: left; transition: box-shadow var(--dur) var(--ease-out), transform 360ms var(--ease-spring), color var(--dur), background var(--dur); }
+.item { display: flex; align-items: center; gap: 12px; width: 100%; height: 44px; padding: 0 44px 0 calc(14px + var(--d) * 14px); border-radius: var(--r-pill); font-weight: var(--fw-soft); color: var(--text-2); text-align: left; transition: box-shadow var(--dur) var(--ease-out), transform var(--dur-spring) var(--ease-spring), color var(--dur), background var(--dur); }
 .item:hover { color: var(--text); box-shadow: var(--elev-1); transform: translateX(2px); }
 .item:active { box-shadow: var(--inset); transform: none; transition-duration: 70ms; }
-.item.active { color: var(--s-700); font-weight: 650; box-shadow: var(--inset); background: var(--primary-tint); }
+.item.active { color: var(--s-700); font-weight: var(--fw-bold); box-shadow: var(--inset); background: var(--primary-tint); }
 [data-theme='dark'] .item.active { color: var(--p-300); }
 .item.active .n-icon { color: var(--s-600); } [data-theme='dark'] .item.active .n-icon { color: var(--p-300); }
 .has-active { color: var(--text); }

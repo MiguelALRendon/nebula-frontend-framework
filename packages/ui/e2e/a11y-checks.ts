@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Locator, type Page } from '@playwright/test'
-import { measureContrast } from './a11y'
+import { measureContrast } from './contrast-measure'
 import { compositeOver, contrastRatio, meetsContrast, parseRgb, type Rgb } from '../src/utils/quality/contrast'
 import { REDUCED_MS } from './helpers'
 

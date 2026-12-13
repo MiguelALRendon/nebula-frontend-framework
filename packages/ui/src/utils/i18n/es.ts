@@ -1,6 +1,4 @@
-import type { Dictionary } from '../i18n'
-
-export const es: Dictionary = {
+export const es: Record<string, string> = {
   'nebula.datepicker.placeholder': 'Elegir fecha',
   'nebula.datepicker.calendar': 'Calendario, {month}',
   'nebula.datepicker.prevMonth': 'Mes anterior',
@@ -49,6 +47,7 @@ export const es: Dictionary = {
   'nebula.calendar.prevMonth': 'Mes anterior',
   'nebula.calendar.nextMonth': 'Mes siguiente',
   'nebula.timepicker.placeholder': 'HH:mm',
+  'nebula.timepicker.placeholder12': 'hh:mm a. m./p. m.',
   'nebula.timepicker.open': 'Abrir selector de hora',
   'nebula.timepicker.dialog': 'Elegir hora',
   'nebula.timepicker.hours': 'Horas',
@@ -65,6 +64,7 @@ export const es: Dictionary = {
   'nebula.monthpicker.prevYear': 'Año anterior',
   'nebula.monthpicker.nextYear': 'Año siguiente',
   'nebula.timepicker.invalid': 'Escribe una hora válida, por ejemplo 14:30.',
+  'nebula.timepicker.invalid12': 'Escribe una hora válida, por ejemplo 2:30 p. m.',
   'nebula.timepicker.outOfRange': 'La hora está fuera del rango permitido.',
   'nebula.maskedinput.valid': 'Formato válido',
   'nebula.combobox.loading': 'Cargando…',
@@ -149,4 +149,5 @@ export const es: Dictionary = {
   'nebula.status.anulado': 'Anulado',
   'nebula.status.bloqueado': 'Bloqueado',
   'nebula.status.desconectado': 'Desconectado',
+  'nebula.window.close': 'Cerrar ventana',
 }

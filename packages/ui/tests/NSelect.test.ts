@@ -165,6 +165,22 @@ describe('NSelect teclado, capa y presentación', () => {
     expect(list()).toBeNull()
   })
 
+  it.each([
+    ['un campo más ancho que la ventana', 24, 2000, 100, '8px', `${window.innerWidth - 16}px`],
+    ['una lista que se saldría por la derecha', window.innerWidth - 100, 80, 200, `${window.innerWidth - 208}px`, '80px'],
+    ['una lista que cabe', 10, 200, 200, '10px', '200px'],
+    ['un campo desplazado fuera por la izquierda', -16, 200, 200, '8px', '200px'],
+  ])('con %s coloca la lista dentro del viewport', async (_case, left, width, listWidth, x, minWidth) => {
+    Object.defineProperty(HTMLElement.prototype, 'offsetWidth', { configurable: true, get: () => listWidth })
+    const w = select()
+    w.find('button').element.getBoundingClientRect = () => ({ left, top: 10, bottom: 50, width }) as DOMRect
+    await w.find('button').trigger('click')
+    await nextTick()
+    await nextTick()
+    expect([list()!.style.left, list()!.style.minWidth]).toEqual([x, minWidth])
+    delete (HTMLElement.prototype as { offsetWidth?: number }).offsetWidth
+  })
+
   it('sin espacio abajo abre hacia arriba y con espacio hacia abajo', async () => {
     const w = select()
     w.find('button').element.getBoundingClientRect = () => ({ left: 10, top: window.innerHeight - 50, bottom: window.innerHeight - 10, width: 200 }) as DOMRect
@@ -183,14 +199,14 @@ describe('NSelect teclado, capa y presentación', () => {
   it('muestra el valor elegido, su icono, el error con alerta o la ayuda', () => {
     const w = select({ modelValue: 'a', options: [{ value: 'a', label: 'Alfa', icon: 'star' }], error: 'Falta', required: true, icon: 'search' })
     expect(w.find('.val').text()).toBe('Alfa')
-    expect(w.find('.msg').attributes('role')).toBe('alert')
-    expect(w.find('.msg').text()).toBe('Falta')
+    expect(w.find('.n-field-note').attributes('role')).toBe('alert')
+    expect(w.find('.n-field-note').text()).toBe('Falta')
     expect(w.find('.req').exists()).toBe(true)
     expect(w.find('.lead').exists()).toBe(true)
     wrapper!.unmount()
     const hint = select({ hint: 'Elige una', placeholder: 'Ninguna' })
-    expect(hint.find('.msg').text()).toBe('Elige una')
-    expect(hint.find('.msg').attributes('role')).toBeUndefined()
+    expect(hint.find('.n-field-note').text()).toBe('Elige una')
+    expect(hint.find('.n-field-note').attributes('role')).toBeUndefined()
     expect(hint.find('.val').text()).toBe('Ninguna')
     wrapper!.unmount()
     const bare = select({ label: undefined })

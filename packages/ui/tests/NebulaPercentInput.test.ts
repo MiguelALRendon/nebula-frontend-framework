@@ -43,7 +43,7 @@ describe('NebulaPercentInput adversarial', () => {
     const w = percent({ modelValue: 10 })
     await type(w, '150')
     expect(models(w)).toEqual([100])
-    expect(w.find('[role=alert]').text()).toBe('El valor debe estar entre 0 % y 100 %.')
+    expect(w.find('[role=alert]').text()).toBe('El valor debe estar entre 0% y 100%.')
   })
 
   it('escribir un negativo con mínimo 0 emite 0', async () => {
@@ -182,13 +182,13 @@ describe('NebulaPercentInput textos', () => {
     await type(w, 'x')
     expect(w.find('[role=alert]').text()).toBe('⟦nebula.numeric.invalid⟧')
     await type(w, '500')
-    expect(w.find('[role=alert]').text()).toBe('⟦nebula.numeric.outOfRange {"min":"0 %","max":"100 %"}⟧')
+    expect(w.find('[role=alert]').text()).toBe('⟦nebula.numeric.outOfRange {"min":"0%","max":"100%"}⟧')
   })
 
   it('con un solo límite el aviso nombra ese límite en inglés', async () => {
     const w = percent({ modelValue: 5, max: Number.NaN, min: 2 }, { provide: provideI18n(createI18n({ locale: 'en' })) })
     await type(w, '1')
-    expect(w.find('[role=alert]').text()).toBe('The minimum value is 2 %.')
+    expect(w.find('[role=alert]').text()).toBe('The minimum value is 2%.')
   })
 })
 

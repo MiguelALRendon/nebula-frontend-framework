@@ -1,3 +1,4 @@
 import { browsersSuite } from './suites'
+import { VARIANTS } from './variants'
 
-browsersSuite({ storyId: 'nebulaotpinput', variants: ['vacio', 'hover', 'foco', 'parcial', 'completo', 'error', 'deshabilitado'] }, '.otp')
+browsersSuite({ storyId: 'nebulaotpinput', variants: [...VARIANTS.NebulaOtpInput] }, '.otp')

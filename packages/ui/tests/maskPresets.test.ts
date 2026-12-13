@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { registerRegion } from '../src/utils/region'
-import { clabeCheckDigit, engineFor, formatRfc, phonePattern, validateClabe, validateRfc } from '../src/utils/maskPresets'
+import { clabeCheckDigit, engineFor, formatRfc, phonePattern, validateClabe, validateRfc, registerMask } from '../src/utils/maskPresets'
 
 try {
   registerRegion({ id: 'test-fr', locale: 'fr-FR', currency: 'EUR', firstDayOfWeek: 1, phoneMask: '## ## ## ## ##' })
@@ -124,7 +124,55 @@ describe('phonePattern y engineFor', () => {
     expect(engine.validate('FAC-1234')).toBeNull()
   })
 
-  it('el nombre phone no se confunde con un patrón literal', () => {
+  it('un nombre desconocido no produce texto y avisa una sola vez', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
     expect(engineFor('phones').format('5')).toBe('')
+    engineFor('phones')
+    expect(warn.mock.calls).toEqual([[expect.stringContaining('«phones»')]])
+    warn.mockRestore()
+  })
+
+  it('un patrón con posiciones editables no avisa', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+    engineFor('##-##')
+    expect(warn).not.toHaveBeenCalled()
+    warn.mockRestore()
+  })
+})
+
+describe('registerMask', () => {
+  it('registra un patrón propio y lo aplica y valida', () => {
+    registerMask('placa', 'AAA-###')
+    const engine = engineFor('placa')
+    expect(engine.format('abc123')).toBe('abc-123')
+    expect(engine.validate('abc-123')).toBeNull()
+    expect(engine.validate('abc-1')).toBe('incomplete')
+  })
+
+  it('registra un motor con format y validate propios, y sin validate acepta todo', () => {
+    registerMask('par', { format: (text) => text.replace(/\D/g, ''), validate: (masked) => (Number(masked) % 2 === 0 ? null : 'checkDigit') })
+    registerMask('libre', { format: (text) => text.toUpperCase() })
+    expect(engineFor('par').format('1a2')).toBe('12')
+    expect(engineFor('par').validate('3')).toBe('checkDigit')
+    expect(engineFor('libre').format('ab')).toBe('AB')
+    expect(engineFor('libre').validate('AB')).toBeNull()
+  })
+
+  it.each([
+    ['', '##', 'Falta el nombre de la máscara'],
+    ['   ', '##', 'Falta el nombre de la máscara'],
+    ['rfc', '##', 'Máscara ya registrada'],
+    ['phone', '##', 'Máscara ya registrada'],
+    ['fija', 'abc', 'no tiene posiciones editables'],
+    ['rota', {}, 'necesita funciones format y validate'],
+    ['rota', null, 'necesita funciones format y validate'],
+    ['rota', { format: String, validate: 1 }, 'necesita funciones format y validate'],
+  ])('rechaza el registro %j con %j', (name, definition, message) => {
+    expect(() => registerMask(name, definition as never)).toThrow(message)
+  })
+
+  it('no permite registrar dos veces el mismo nombre', () => {
+    registerMask('unica', '##')
+    expect(() => registerMask('unica', '###')).toThrow('Máscara ya registrada: «unica»')
   })
 })

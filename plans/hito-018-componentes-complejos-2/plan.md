@@ -1,5 +1,9 @@
 # Plan — HITO-018 Componentes complejos II
 
+> Nota (2026-12-12, ADR 0029): la comparación visual corre solo en CI. En local `test:visual` no compara ni escribe referencias; donde este plan pida capturas locales o una segunda corrida en verde, basta que los specs `@visual` pasen.
+
+> Nota (2026-12-12): `NModal` ya no existe. Donde este plan lo cite, se usa `NebulaDialog` (prop `size` `sm`/`md`/`lg` en lugar de `width`; `floating` corresponde a `NebulaFloatingWindow`). Ambos comparten `components/internal/WindowFrame.vue`, que es el archivo donde viven el marcado, los `z-index`, el boton «Cerrar ventana» (ya traducido, clave `nebula.window.close`) y los estilos; la trampa de foco esta en `utils/useModalFocus.ts` y el arrastre con limites en `utils/useWindowDrag.ts`.
+
 > Producto de `/bossdream-plan`. Referencia: `spec.md` (QUE), `design.md` (diseno, tabla de requisitos comunes y preguntas abiertas). Agrupamiento: propuesta del planner confirmada por el usuario.
 
 ## Rama

@@ -2,9 +2,10 @@ import { expect, test } from '@playwright/test'
 import { axeSuite, ringSuite } from './suites'
 import { expectContrast, expectFocusRing, expectNoTransitions } from './a11y-checks'
 import { applyCombo, buildMatrix, openVariant } from './helpers'
+import { VARIANTS } from './variants'
 
 const ID = 'nebularating'
-const VARIANTES = ['cero', 'hover', 'presionado', 'foco', 'parcial', 'maximo', 'niveles', 'solo-lectura', 'deshabilitado']
+const VARIANTES: readonly string[] = VARIANTS.NebulaRating
 
 axeSuite({ storyId: ID, variants: VARIANTES })
 ringSuite(ID, [

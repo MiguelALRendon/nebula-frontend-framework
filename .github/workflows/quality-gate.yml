@@ -28,7 +28,7 @@ jobs:
         run: node scripts/check-vue-styles.mjs --base origin/main
       - name: Umbral sobre codigo cambiado (incluye las pruebas)
         if: github.event_name == 'pull_request'
-        run: npm run check:changed -w @nebula/ui -- --base origin/main
+        run: npm run check:changed -w @nebula/ui -- --base origin/main --mutation
 
   performance:
     runs-on: ubuntu-latest
@@ -62,6 +62,25 @@ jobs:
       - name: Interaccion (Tab, capas, arrastre, autoajuste y densidad)
         run: npm run test:interaction -w @nebula/ui
 
+  cross-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+      - name: Install
+        run: npm ci
+      - name: Browsers
+        run: npx playwright install --with-deps chromium firefox webkit
+        working-directory: packages/ui
+      - name: E2E de la libreria en Firefox y WebKit
+        run: npx playwright test --project=firefox --project=webkit --grep-invert "@visual|@fps"
+        working-directory: packages/ui
+      - name: E2E de la demo en los tres navegadores
+        run: npm run test:e2e -w @nebula/demo -- --project=firefox --project=webkit
+
   mutation:
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -72,5 +91,11 @@ jobs:
           node-version: '22.x'
       - name: Install
         run: npm ci
-      - name: Mutacion completa de todos los componentes
+      - name: Mutacion completa de todos los componentes (aviso)
+        id: mutation-full
+        continue-on-error: true
+        timeout-minutes: 80
         run: npx stryker run stryker-config.json
+      - name: Aviso de mutacion completa
+        if: steps.mutation-full.outcome == 'failure'
+        run: echo "::warning::La mutacion completa quedo por debajo del umbral o fallo; es un aviso y no bloquea"

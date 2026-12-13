@@ -2,8 +2,9 @@ import { expect, test } from '@playwright/test'
 import { browsersSuite, mobileOpenSuite } from './suites'
 import { dialogFor, openVariant } from './helpers'
 import { expectDialogClean } from './a11y-checks'
+import { VARIANTS } from './variants'
 
-const closed = ['cerrado', 'hover', 'presionado', 'foco', 'con-ruta', 'error', 'deshabilitado']
+const closed = [...VARIANTS.NebulaCascader]
 browsersSuite({ storyId: 'nebulacascader', variants: closed }, '.cs')
 mobileOpenSuite({ storyId: 'nebulacascader', variants: ['abierto', 'abierto-ruta'], fieldSelector: 'button.cs-field' })
 

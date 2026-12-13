@@ -5,7 +5,7 @@ type: concept
 status: current
 source: both
 last_verified: 2026-11-28
-symbols: [theme.motion, --dur, --ease-spring, NLoader, NModal, TabStrip]
+symbols: [theme.motion, --dur, --ease-spring, NLoader, NebulaDialog, NebulaFloatingWindow, TabStrip]
 related: [ref-ui-services, skill-theme-motion, adr-0010]
 ---
 

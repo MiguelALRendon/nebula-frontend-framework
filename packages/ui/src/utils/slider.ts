@@ -1,9 +1,10 @@
+import { PAGE_STEPS, clamp } from './number'
+
 export interface SliderMark { value: number; label?: string }
 export type SliderMarks = boolean | SliderMark[]
 export type Thumb = 'lo' | 'hi'
 
 const MAX_AUTO_MARKS = 100
-const PAGE_STEPS = 10
 
 export function decimalsOf(value: number): number {
   if (!Number.isFinite(value)) return 0
@@ -13,8 +14,6 @@ export function decimalsOf(value: number): number {
 }
 
 export const precisionOf = (min: number, step: number): number => Math.min(20, Math.max(decimalsOf(min), decimalsOf(step)))
-
-export const clamp = (value: number, lo: number, hi: number): number => Math.min(Math.max(value, lo), hi)
 
 export const resolveMax = (min: number, max: number): number => (max > min ? max : min)
 

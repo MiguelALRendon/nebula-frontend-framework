@@ -35,8 +35,8 @@ const texts = (wrapper: VueWrapper) => [
 
 describe('NObjectPicker', () => {
   it('el botón de quitar chip no se encoge por debajo del objetivo táctil', () => {
-    const source = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../src/components/NObjectPicker.vue'), 'utf8')
-    const rule = source.match(/\.chip button \{([^}]*)\}/)?.[1] ?? ''
+    const source = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../src/components/internal/TagChip.vue'), 'utf8')
+    const rule = source.match(/\.tag-chip\.is-tinted \.tag-chip-remove \{([^}]*)\}/)?.[1] ?? ''
     expect(rule).toContain('flex: none')
     expect(rule).toContain('width: var(--tap)')
     expect(rule).toContain('height: var(--tap)')
@@ -211,5 +211,69 @@ describe('NObjectPicker búsqueda con matchesText', () => {
     expect(listed(wrapper)).toEqual(['Álvaro'])
     await search(wrapper).setValue('zz')
     expect(listed(wrapper)).toEqual(['Beta'])
+  })
+})
+
+describe('NObjectPicker foco, filtro y contenido propio', () => {
+  const controlled = (modelValue: string[], props: Record<string, unknown> = {}, slots: Record<string, string> = {}) => {
+    const wrapper: VueWrapper = mount(NObjectPicker, {
+      props: { title: 'Elementos', items, modelValue, ...props, 'onUpdate:modelValue': (value: string[]) => wrapper.setProps({ modelValue: value } as never) },
+      slots,
+      global: { stubs: { teleport: true } },
+      attachTo: document.body,
+    })
+    return wrapper
+  }
+  const settle = () => new Promise((resolve) => setTimeout(resolve))
+
+  it.each([
+    [['a', 'b', 'c'], 0, 'Quitar Beta'],
+    [['a', 'b', 'c'], 1, 'Quitar Gama'],
+    [['a', 'b', 'c'], 2, 'Quitar Beta'],
+    [['a'], 0, 'Elegir: Elementos'],
+  ])('al quitar de %j el chip %i el foco pasa a «%s»', async (modelValue, at, label) => {
+    const wrapper = controlled(modelValue)
+    await wrapper.findAll('.chip button')[at].trigger('click')
+    await settle()
+    expect(document.activeElement?.getAttribute('aria-label')).toBe(label)
+  })
+
+  it('usa el filtro inyectado en lugar de la búsqueda por texto', async () => {
+    const filter = vi.fn((item: { id: string }, query: string) => query === '' || item.id === 'c')
+    const wrapper = controlled([], { filter })
+    await open(wrapper)
+    await search(wrapper).setValue('zzz')
+    expect(listed(wrapper)).toEqual(['Gama'])
+    expect(filter).toHaveBeenCalledWith(items[0], 'zzz')
+  })
+
+  it('los slots chip e item sustituyen el contenido y reciben el elemento', async () => {
+    const wrapper = controlled(['b'], {}, {
+      chip: '<template #chip="{ item }"><em class="propio">{{ item.title }}!</em></template>',
+      item: '<template #item="{ item, selected }"><u class="fila">{{ item.id }}:{{ selected }}</u></template>',
+    })
+    expect(wrapper.find('.chip .propio').text()).toBe('Beta!')
+    await open(wrapper)
+    expect(wrapper.findAll('.fila').map((node) => node.text())).toEqual(['a:false', 'b:true', 'c:false'])
+  })
+})
+
+describe('NObjectPicker error y cierre', () => {
+  it('describe el botón de elegir con el mensaje de error y deja de hacerlo sin error', async () => {
+    const wrapper = render({ error: 'Falta elegir' })
+    const describedBy = chooser(wrapper).attributes('aria-describedby')!
+    expect(wrapper.find(`[id="${describedBy}"]`).text()).toContain('Falta elegir')
+    await wrapper.setProps({ error: '' } as never)
+    expect(chooser(wrapper).attributes('aria-describedby')).toBeUndefined()
+  })
+
+  it.each(['Cancelar', 'Aplicar selección'])('tras «%s» el foco vuelve al botón que abrió', async (label) => {
+    const wrapper: VueWrapper = mount(NObjectPicker, { props: { title: 'Elementos', items, modelValue: [] }, global: { stubs: { teleport: true } }, attachTo: document.body })
+    ;(chooser(wrapper).element as HTMLElement).focus()
+    await open(wrapper)
+    ;(button(wrapper, label).element as HTMLElement).focus()
+    await button(wrapper, label).trigger('click')
+    await nextTick()
+    expect(document.activeElement).toBe(chooser(wrapper).element)
   })
 })

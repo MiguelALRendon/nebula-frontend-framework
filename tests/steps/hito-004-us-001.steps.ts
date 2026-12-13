@@ -145,7 +145,7 @@ Then("el contador del grupo de casillas dice {string}", function (this: Selectio
 });
 
 Given("el estilo del componente {string} con la declaración añadida {string}", function (this: SelectionWorld, name: string, declaration: string) {
-  const source = readFileSync(resolve(componentsDir, `${name}.vue`), "utf8").replace("</style>", `.sabotaje { ${declaration}; }\n</style>`);
+  const source = `${readFileSync(resolve(componentsDir, `${name}.vue`), "utf8")}\n<style scoped>\n.sabotaje { ${declaration}; }\n</style>\n`;
   this.styleFindings = checkVueStyles(source).length;
 });
 

@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue'
 import NButton from '../NButton.vue'
-import { addDays, addMonths, isDisabled, monthCells, orderRange, parseIso, toIso } from '../../utils/calendar'
+import { addDays, parseIso, toIso } from '../../utils/date/iso'
+import { addMonths, monthCells } from '../../utils/date/month'
+import { isDisabled, orderRange } from '../../utils/date/range'
 import { useI18n } from '../../utils/i18n'
 import { formatDate, useRegion } from '../../utils/region'
 
@@ -124,7 +126,7 @@ defineExpose({ focus: () => focusCell(props.focusDay) })
 </template>
 
 <style scoped>
-.cg { display: flex; flex-direction: column; gap: var(--sp-3); min-width: calc(var(--h-control) * 7); }
+.cg { display: flex; flex-direction: column; gap: var(--sp-3); min-width: min(calc(var(--h-control) * 7), calc(100vw - var(--sp-1) * 18)); }
 .cg-head { display: flex; align-items: center; justify-content: space-between; }
 .cg-month { font-family: var(--font-display); }
 .cg-month::first-letter { text-transform: uppercase; }
@@ -137,5 +139,5 @@ defineExpose({ focus: () => focusCell(props.focusDay) })
 .cg-day.is-today { color: var(--link-strong); box-shadow: var(--ring-primary); }
 .cg-day.is-in { background: var(--primary-tint); box-shadow: var(--ring-primary); }
 .cg-day.is-edge { background: var(--filled-bg); color: var(--text-on-primary); box-shadow: var(--filled-shadow), var(--ring-primary); }
-.cg-day.is-off { opacity: 0.35; cursor: not-allowed; }
+.cg-day.is-off { opacity: var(--op-disabled-cell); cursor: not-allowed; }
 </style>

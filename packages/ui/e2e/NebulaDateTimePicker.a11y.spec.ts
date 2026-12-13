@@ -3,9 +3,10 @@ import { ringSuite } from './suites'
 import { axeSuite } from './suites'
 import { expectContrast, expectDialogClean, expectFieldRing, expectNoTransitions } from './a11y-checks'
 import { applyCombo, buildMatrix, openVariant, dialogFor } from './helpers'
+import { VARIANTS } from './variants'
 
 const ID = 'nebuladatetimepicker'
-const CERRADOS = ['cerrado', 'con-valor', 'hover', 'presionado', 'foco', 'deshabilitado']
+const CERRADOS = [...VARIANTS.NebulaDateTimePicker]
 const ABIERTOS = ['abierto', 'abierto-vacio']
 
 axeSuite({ storyId: ID, variants: CERRADOS })

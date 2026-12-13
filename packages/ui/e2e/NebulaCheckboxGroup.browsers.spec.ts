@@ -1,3 +1,4 @@
 import { browsersSuite } from './suites'
+import { VARIANTS } from './variants'
 
-browsersSuite({ storyId: 'nebulacheckboxgroup', variants: ['reposo', 'parcial', 'completo', 'hover', 'presionado', 'foco', 'opcion-deshabilitada', 'deshabilitado'] }, '.cg')
+browsersSuite({ storyId: 'nebulacheckboxgroup', variants: [...VARIANTS.NebulaCheckboxGroup] }, '.cg')

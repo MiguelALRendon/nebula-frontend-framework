@@ -1,4 +1,4 @@
-// Datos ficticios locales de Nébula. Sin backend.
+import { TODAY_ISO } from './clock'
 import { reactive } from 'vue'
 import { type IconName } from '@nebula/ui'
 
@@ -168,4 +168,4 @@ export const monthlyDelivery = {
 }
 export const monthlyRevenue = [182, 196, 204, 221, 238, 247]
 
-export const dueSoon = '2026-11-20'
+export const dueSoon = TODAY_ISO

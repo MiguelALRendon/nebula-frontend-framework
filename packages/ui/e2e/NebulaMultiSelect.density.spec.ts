@@ -1,6 +1,7 @@
 import { densityShrinksSuite, densitySuite, surfaceSuite } from './suites'
+import { VARIANTS } from './variants'
 
-const closed = ['vacio', 'hover', 'presionado', 'foco', 'con-etiquetas', 'maximo', 'error', 'deshabilitado']
+const closed = [...VARIANTS.NebulaMultiSelect]
 
 densitySuite({ storyId: 'nebulamultiselect', variants: ['vacio'] }, [{ selector: '.ms-field', count: 1 }])
 densitySuite({ storyId: 'nebulamultiselect', variants: ['con-etiquetas', 'maximo'] }, [{ selector: '.tag-chip-remove', count: 2 }])

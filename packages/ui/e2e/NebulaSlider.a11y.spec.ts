@@ -2,11 +2,12 @@ import { expect, test } from '@playwright/test'
 import { axeSuite } from './suites'
 import { expectContrast, expectFillContrast, expectControlRings, expectFocusRing, expectNoTransitions } from './a11y-checks'
 import { applyCombo, buildMatrix, openVariant } from './helpers'
+import { VARIANTS } from './variants'
 
 const ID = 'nebulaslider'
-const VARIANTS = ['reposo', 'hover', 'presionado', 'foco', 'deshabilitado', 'con-marcas', 'en-el-limite']
+const ESTADOS: readonly string[] = VARIANTS.NebulaSlider
 
-axeSuite({ storyId: ID, variants: VARIANTS })
+axeSuite({ storyId: ID, variants: ESTADOS })
 
 for (const combo of buildMatrix()) {
   test(`@a11y ${ID} contraste de etiqueta, valor y rotulos ${combo.id}`, async ({ page }) => {

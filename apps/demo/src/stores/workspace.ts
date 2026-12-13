@@ -1,7 +1,7 @@
 import { reactive, computed } from 'vue'
 import { type IconName } from '@nebula/ui'
 
-export interface Tab { id: string; view: string; title: string; icon: IconName; parent?: string; params?: Record<string, any> }
+export interface Tab { id: string; view: string; title: string; icon: IconName; parent?: string; params?: Record<string, unknown> }
 
 export const viewMeta: Record<string, { title: string; icon: IconName; crumbs: string[] }> = {
   home: { title: 'Inicio', icon: 'home', crumbs: ['General'] },
@@ -21,7 +21,7 @@ export const ws = reactive({
   tabs: [{ id: 'home', view: 'home', title: 'Inicio', icon: 'home' }] as Tab[],
   active: 'home',
   collapsed: {} as Record<string, boolean>,
-  order: 0, // dirección de la última transición (para el movimiento líquido)
+  order: 0,
 })
 
 export const activeTab = computed(() => ws.tabs.find((t) => t.id === ws.active)!)
@@ -36,14 +36,13 @@ export function activate(id: string) {
   if (t?.parent) ws.collapsed[t.parent] = false
 }
 
-export function openView(view: string) {
+export function openView(view: string, { activateIt = true } = {}) {
   const m = viewMeta[view]
   if (!ws.tabs.some((t) => t.id === view)) ws.tabs.push({ id: view, view, title: m.title, icon: m.icon })
-  activate(view)
+  if (activateIt) activate(view)
 }
 
-/** Abre un detalle como pestaña hija de la lista madre (§9.3). Se inserta tras el último hijo del grupo. */
-export function openDetail(parent: string, id: string, view: string, title: string, icon: IconName, params: Record<string, any> = {}) {
+export function openDetail(parent: string, id: string, view: string, title: string, icon: IconName, params: Record<string, unknown> = {}) {
   if (!ws.tabs.some((t) => t.id === id)) {
     const pIdx = ws.tabs.findIndex((t) => t.id === parent)
     let at = pIdx + 1
@@ -72,15 +71,6 @@ export function toggleGroup(parent: string) {
 export function visibleTabs() {
   return ws.tabs.filter((t) => !(t.parent && ws.collapsed[t.parent]))
 }
-
-import { projectById } from '@/data/mock'
-export function ensureProjectsTab() { if (!ws.tabs.some((t) => t.id === 'projects')) ws.tabs.push({ id: 'projects', view: 'projects', title: 'Proyectos', icon: 'projects' }) }
-export function openProject(id: string) {
-  ensureProjectsTab()
-  openDetail('projects', `project:${id}`, 'projectDetail', projectById(id)?.name ?? id, 'folder', { id })
-}
-export function newProject() { ensureProjectsTab(); openDetail('projects', 'project:new', 'projectForm', 'Nuevo proyecto', 'addcircle', {}) }
-export function editProject(id: string) { ensureProjectsTab(); openDetail('projects', `project-edit:${id}`, 'projectForm', `Editar ${id}`, 'edit', { id }) }
 
 export function closeOthers(id: string) {
   const keep = new Set(['home', id, ...childrenOf(id).map((c) => c.id), ...(ws.tabs.find((t) => t.id === id)?.parent ? [ws.tabs.find((t) => t.id === id)!.parent!] : [])])

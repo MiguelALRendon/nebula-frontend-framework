@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, watch } from 'vue'
+import FieldShell from './internal/FieldShell.vue'
 import NIcon from './NIcon.vue'
 import { useI18n } from '../utils/i18n'
 
@@ -99,8 +100,17 @@ function onKeydown(event: KeyboardEvent, index: number): void {
 </script>
 
 <template>
-  <div class="otp" :class="{ 'is-error': !!message, 'is-disabled': disabled }">
-    <span :id="`${id}-label`" class="n-field-label otp-label">{{ label }}</span>
+  <FieldShell
+    prefix="otp"
+    :box="false"
+    :label="label"
+    :label-id="`${id}-label`"
+    :disabled="disabled"
+    :invalid="!!message"
+    :message-id="`${id}-note`"
+    :error="message"
+    error-icon="warning"
+  >
     <div ref="group" class="otp-cells" role="group" :aria-labelledby="`${id}-label`" :aria-describedby="message ? `${id}-note` : undefined">
       <span v-for="(cell, index) in cells" :key="index" class="otp-box">
         <input
@@ -120,23 +130,17 @@ function onKeydown(event: KeyboardEvent, index: number): void {
         />
       </span>
     </div>
-    <p v-if="message" :id="`${id}-note`" class="n-field-note otp-note is-error" role="alert">
-      <NIcon name="warning" :size="16" />
-      <span>{{ message }}</span>
-    </p>
-  </div>
+  </FieldShell>
 </template>
 
 <style src="../styles/field-listbox.css"></style>
 
 <style scoped>
-.otp { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
 .otp-cells { display: flex; flex-wrap: wrap; gap: var(--sp-2); padding-left: var(--sp-2); }
 .otp-box { display: inline-grid; place-items: center; width: max(var(--tap), var(--h-control)); height: max(var(--tap), var(--h-control)); border-radius: var(--r-sm); background: var(--surface); box-shadow: var(--inset), var(--ring-primary); }
 .otp-box:has(.otp-cell:focus-visible) { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
 .otp-cell { width: calc(100% - var(--sp-4)); height: calc(100% - var(--sp-4)); padding: 0; border: 0; outline: 0; background: transparent; font-size: var(--fs-lg); font-weight: var(--fw-strong); color: var(--text); text-align: center; caret-color: var(--link); }
 .otp.is-error .otp-box { box-shadow: var(--inset), var(--ring-error); }
-.otp.is-disabled .otp-label { color: var(--text-3); }
 .otp.is-disabled .otp-box { opacity: var(--op-disabled); }
 .otp.is-disabled .otp-cell { cursor: not-allowed; }
 </style>

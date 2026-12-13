@@ -204,7 +204,7 @@ describe('contenido de los diccionarios (AC-052.2)', () => {
   it('todas las claves de ambos idiomas llevan el prefijo nebula', async () => {
     const { es, en } = await dictionariesOf()
     const keys = [...Object.keys(es), ...Object.keys(en)]
-    expect(keys).toHaveLength(296)
+    expect(keys).toHaveLength(302)
     expect(keys.filter((key) => !key.startsWith('nebula.'))).toEqual([])
   })
 

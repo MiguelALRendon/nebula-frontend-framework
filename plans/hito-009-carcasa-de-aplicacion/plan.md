@@ -1,5 +1,7 @@
 # Plan — HITO-009 Carcasa de aplicación
 
+> Nota (2026-12-12, ADR 0029): la comparación visual corre solo en CI. En local `test:visual` no compara ni escribe referencias; donde este plan pida capturas locales o una segunda corrida en verde, basta que los specs `@visual` pasen.
+
 > Producto de `/bossdream-plan`, reescrito tras revision adversarial 2026-12-02. Referencia: `spec.md` (QUE), `design.md` (diseno y contrato). Agrupamiento: propuesta del planner confirmada por el usuario.
 
 ## Rama

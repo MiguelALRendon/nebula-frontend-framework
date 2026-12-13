@@ -1,3 +1,5 @@
+import { BASE_FLAG, parseFlags, rejectPositionals } from './flags'
+
 export const COVERAGE_MIN = 80
 export const MUTATION_MIN = 60
 export const COVERAGE_METRICS = ['lines', 'branches', 'functions', 'statements'] as const
@@ -86,18 +88,6 @@ export function buildStrykerConfig(base: Record<string, unknown>, files: string[
 }
 
 export function parseArgs(argv: string[], fallback: string = 'main'): { base: string } {
-  let base = fallback
-  for (let index = 0; index < argv.length; index++) {
-    const arg = argv[index]
-    if (arg === '--base') {
-      const value = argv[++index]
-      if (value === undefined || value === '' || value.startsWith('--')) throw new Error('--base requiere una referencia')
-      base = value
-    } else if (arg.startsWith('--base=') && arg.length > '--base='.length) {
-      base = arg.slice('--base='.length)
-    } else {
-      throw new Error(`argumento desconocido: ${arg}`)
-    }
-  }
-  return { base }
+  const flags = rejectPositionals(parseFlags(argv, { '--base': BASE_FLAG }))
+  return { base: flags.at(-1)?.value ?? fallback }
 }

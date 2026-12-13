@@ -1,6 +1,7 @@
 import { densitySuite, densityShrinksSuite } from './suites'
+import { VARIANTS } from './variants'
 
-const spec = { storyId: 'nebulaslider', variants: ['reposo', 'hover', 'presionado', 'foco', 'deshabilitado', 'con-marcas', 'en-el-limite'] }
+const spec = { storyId: 'nebulaslider', variants: [...VARIANTS.NebulaSlider] }
 
 densitySuite(spec, [{ selector: '[role=slider]', count: 1 }])
 densityShrinksSuite(spec, 'reposo', '.sl')

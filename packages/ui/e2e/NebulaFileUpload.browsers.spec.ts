@@ -1,3 +1,4 @@
 import { browsersSuite } from './suites'
+import { VARIANTS } from './variants'
 
-browsersSuite({ storyId: 'nebulafileupload', variants: ['vacio', 'hover', 'presionado', 'foco', 'arrastrando', 'lista', 'subiendo', 'rechazo', 'deshabilitado', 'sin-arrastre'] }, '.fu')
+browsersSuite({ storyId: 'nebulafileupload', variants: [...VARIANTS.NebulaFileUpload] }, '.fu')

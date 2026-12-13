@@ -6,7 +6,7 @@ const percent = computed(() => (Number.isFinite(props.value) ? Math.min(100, Mat
 </script>
 
 <template>
-  <div class="prog" :class="[`t-${tone}`, { thick }]" role="progressbar" :aria-valuenow="percent" aria-valuemin="0" aria-valuemax="100" :aria-label="label ?? 'Progreso'">
+  <div class="prog" :class="[`t-${tone}`, { thick }]" role="progressbar" :aria-valuenow="Math.round(percent)" aria-valuemin="0" aria-valuemax="100" :aria-label="label ?? 'Progreso'">
     <span class="fill" :style="{ width: `${percent}%` }" />
   </div>
 </template>

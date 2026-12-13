@@ -5,10 +5,11 @@ import { initTheme, type ThemeOptions } from './stores/theme'
 import { initDensity, type DensityOptions } from './stores/density'
 import { setLocale, type NebulaLocale } from './utils/i18n'
 import { setRegion } from './utils/region'
-import './utils/pointer'
+import { trackPointer } from './utils/pointer'
 
 export const NebulaUI = {
   install(app: App, options: { theme?: ThemeOptions; density?: DensityOptions; locale?: NebulaLocale; region?: string } = {}) {
+    trackPointer()
     app.directive('tooltip', vTooltip).directive('ctx', vCtx)
     initTheme(options.theme)
     initDensity(options.density)

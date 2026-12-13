@@ -3,12 +3,13 @@ import { ringSuite } from './suites'
 import { axeSuite } from './suites'
 import { expectContrast, expectFieldRing, expectFillContrast, expectNoTransitions } from './a11y-checks'
 import { applyCombo, buildMatrix, openVariant } from './helpers'
+import { VARIANTS } from './variants'
 
 const ID = 'nebulapasswordinput'
-const VARIANTS = ['oculta', 'visible', 'nivel-0', 'nivel-1', 'nivel-2', 'nivel-3', 'nivel-4', 'vacio', 'hover', 'presionado', 'foco', 'deshabilitado']
+const ESTADOS: readonly string[] = VARIANTS.NebulaPasswordInput
 const NIVELES = ['nivel-0', 'nivel-1', 'nivel-2', 'nivel-3', 'nivel-4']
 
-axeSuite({ storyId: ID, variants: VARIANTS })
+axeSuite({ storyId: ID, variants: ESTADOS })
 
 for (const combo of buildMatrix()) {
   test(`@a11y ${ID} contraste de etiqueta, texto, ayuda e icono del ojo ${combo.id}`, async ({ page }) => {

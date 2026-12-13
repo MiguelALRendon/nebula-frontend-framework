@@ -1,7 +1,6 @@
 import { defineConfig, devices } from '@playwright/test'
 
 const inCI = Boolean(process.env.CI)
-const screenshotsDir = inCI ? '__screenshots__' : '.local-screenshots'
 
 export default defineConfig({
   testDir: 'e2e',
@@ -10,12 +9,14 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: inCI,
   updateSnapshots: 'none',
-  snapshotPathTemplate: `{testDir}/${screenshotsDir}/{projectName}/{testFilePath}/{arg}{ext}`,
+  ignoreSnapshots: !inCI,
+  snapshotPathTemplate: '{testDir}/__screenshots__/{projectName}/{testFilePath}/{arg}{ext}',
   expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.001 } },
   use: { baseURL: 'http://localhost:6006' },
   webServer: {
     command: 'npx histoire build && npx histoire preview --port 6006',
     url: 'http://localhost:6006',
+    env: { NEBULA_STORY_FIXTURES: '1' },
     reuseExistingServer: false,
     timeout: 180000,
   },

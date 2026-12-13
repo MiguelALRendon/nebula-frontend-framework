@@ -22,4 +22,3 @@ reports/
 .histoire/
 test-results/
 playwright-report/
-packages/ui/e2e/.local-screenshots/

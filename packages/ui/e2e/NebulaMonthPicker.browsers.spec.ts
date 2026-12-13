@@ -1,5 +1,6 @@
 import { browsersSuite, mobileOpenSuite } from './suites'
+import { VARIANTS } from './variants'
 
-const closed = ['cerrado', 'con-valor', 'hover', 'presionado', 'foco', 'deshabilitado']
+const closed = [...VARIANTS.NebulaMonthPicker]
 browsersSuite({ storyId: 'nebulamonthpicker', variants: closed }, '.mp')
 mobileOpenSuite({ storyId: 'nebulamonthpicker', variants: ['abierto', 'abierto-con-limites'], fieldSelector: 'button.mp-field' })

@@ -1,10 +1,10 @@
 import { openMenu, type MenuItem, notify, theme, toggleTheme } from '@nebula/ui'
 import { ui } from '@/stores/ui'
-import { activeTab, openView, newProject, closeTab, ws } from '@/stores/workspace'
+import { newProject } from '@/stores/projectTabs'
+import { activeTab, openView, closeTab, ws } from '@/stores/workspace'
 
-/** Menú general de la aplicación: aparece con clic derecho en cualquier zona sin menú propio. */
-export function installAppContextMenu() {
-  document.addEventListener('contextmenu', (e) => {
+export function installAppContextMenu(): () => void {
+  const onContextMenu = (e: MouseEvent) => {
     if (e.defaultPrevented) return
     if ((e.target as HTMLElement).closest('input,textarea,[contenteditable]')) return
     e.preventDefault()
@@ -22,5 +22,7 @@ export function installAppContextMenu() {
       { label: 'Cerrar esta pestaña', icon: 'close', disabled: ws.active === 'home', action: () => closeTab(ws.active) },
     ]
     openMenu(items, e.clientX, e.clientY, { title: 'Nébula · ' + t.title })
-  })
+  }
+  document.addEventListener('contextmenu', onContextMenu)
+  return () => document.removeEventListener('contextmenu', onContextMenu)
 }

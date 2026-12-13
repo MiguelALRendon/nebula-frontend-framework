@@ -1,6 +1,7 @@
 import { densitySuite, densityShrinksSuite } from './suites'
+import { VARIANTS } from './variants'
 
-const spec = { storyId: 'nebulasearchinput', variants: ['vacio', 'con-texto', 'hover', 'presionado', 'foco', 'deshabilitado'] }
+const spec = { storyId: 'nebulasearchinput', variants: [...VARIANTS.NebulaSearchInput] }
 
 densitySuite(spec, [{ selector: '.si-input', count: 1 }])
 densityShrinksSuite(spec, 'vacio', '.si')

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, useId } from 'vue'
+import FieldShell from './internal/FieldShell.vue'
 import NIcon from './NIcon.vue'
 import { useI18n } from '../utils/i18n'
 import { useNumericEditor } from '../utils/useNumericField'
@@ -33,12 +34,20 @@ const editor = useNumericEditor(
 </script>
 
 <template>
-  <div class="ci" :class="{ 'is-disabled': disabled, 'is-error': editor.messageText.value !== '' }">
-    <label :for="inputId" class="ci-label">{{ label }}</label>
-    <div class="ci-field">
+  <FieldShell
+    prefix="ci"
+    small
+    :label="label"
+    :label-for="inputId"
+    :disabled="disabled"
+    :invalid="editor.messageText.value !== ''"
+    :message-id="describeId"
+    :error="editor.messageText.value"
+    :hint="hint"
+  >
       <input
         :id="inputId"
-        class="ci-input n-num"
+        class="n-field-input ci-input n-num"
         type="text"
         inputmode="decimal"
         autocomplete="off"
@@ -53,23 +62,6 @@ const editor = useNumericEditor(
         @blur="editor.onBlur"
         @keydown="editor.onKeydown"
       />
-    </div>
-    <p v-if="editor.messageText.value" :id="describeId" class="ci-msg" role="alert"><NIcon name="error" :size="16" />{{ editor.messageText.value }}</p>
-    <p v-else-if="hint" :id="describeId" class="ci-hint">{{ hint }}</p>
-  </div>
+  </FieldShell>
 </template>
 
-<style scoped>
-.ci { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
-.ci-label { padding-left: var(--sp-4); font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--text-2); }
-.ci-field { display: flex; align-items: center; min-height: var(--h-control); padding: 0 var(--sp-4); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--inset), var(--ring-primary); }
-.ci-field:has(.ci-input:focus-visible) { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
-.ci-input { flex: 1; min-width: 0; height: calc(var(--h-control) - var(--sp-1)); border: 0; outline: 0; background: transparent; font-size: var(--fs-md); color: var(--text); }
-.ci-input:disabled { cursor: not-allowed; }
-.ci.is-error .ci-field { box-shadow: var(--inset), var(--ring-error); }
-.ci.is-disabled .ci-label { color: var(--text-3); }
-.ci.is-disabled .ci-field { opacity: var(--op-disabled); cursor: not-allowed; }
-.ci-msg, .ci-hint { display: flex; align-items: center; gap: var(--sp-2); padding-left: var(--sp-4); font-size: var(--fs-xs); color: var(--text-2); }
-.ci-msg { color: var(--error-fg); font-weight: var(--fw-medium); }
-.ci-msg .n-icon { color: var(--error-ic); }
-</style>

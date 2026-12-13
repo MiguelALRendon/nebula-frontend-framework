@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
+import FieldShell from './internal/FieldShell.vue'
 import NIcon from './NIcon.vue'
 import { useI18n } from '../utils/i18n'
 import { clipText, limitLevel, normalizeLimit } from '../utils/textLimit'
@@ -71,13 +72,11 @@ onBeforeUnmount(() => observer?.disconnect())
 </script>
 
 <template>
-  <div class="ta" :class="{ 'is-disabled': disabled, 'is-error': !!error }">
-    <label :for="inputId" class="ta-label">{{ label }}</label>
-    <div class="ta-field">
+  <FieldShell prefix="ta" :label="label" :label-for="inputId" :disabled="disabled" :invalid="!!error">
       <textarea
         :id="inputId"
         ref="area"
-        class="ta-input"
+        class="n-field-input ta-input"
         :rows="minRows"
         :value="shown"
         :maxlength="limit"
@@ -86,25 +85,22 @@ onBeforeUnmount(() => observer?.disconnect())
         :aria-describedby="describedBy"
         @input="onInput"
       />
-    </div>
-    <div v-if="error || hint || showCount" :id="describeId" class="ta-foot">
-      <p v-if="error" class="ta-msg" role="alert"><NIcon name="error" :size="16" />{{ error }}</p>
-      <p v-else-if="hint" class="ta-hint">{{ hint }}</p>
-      <span v-if="showCount" class="ta-count n-num" :class="`is-${level}`">{{ counterText }}</span>
-    </div>
-    <p class="ta-limit" :class="`is-${level}`" aria-live="polite">
-      <template v-if="levelText"><NIcon :name="level === 'warning' ? 'warning' : 'error'" :size="16" />{{ levelText }}</template>
-    </p>
-  </div>
+    <template #footer>
+      <div v-if="error || hint || showCount" :id="describeId" class="ta-foot">
+        <p v-if="error" class="ta-msg" role="alert"><NIcon name="error" :size="16" />{{ error }}</p>
+        <p v-else-if="hint" class="ta-hint">{{ hint }}</p>
+        <span v-if="showCount" class="ta-count n-num" :class="`is-${level}`">{{ counterText }}</span>
+      </div>
+      <p class="ta-limit" :class="`is-${level}`" aria-live="polite">
+        <template v-if="levelText"><NIcon :name="level === 'warning' ? 'warning' : 'error'" :size="16" />{{ levelText }}</template>
+      </p>
+    </template>
+  </FieldShell>
 </template>
 
 <style scoped>
-.ta { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
-.ta-label { padding-left: var(--sp-4); font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--text-2); }
-.ta-field { padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--surface); box-shadow: var(--inset), var(--ring-primary); }
-.ta-field:has(.ta-input:focus-visible) { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
-.ta-input { display: block; width: 100%; resize: none; border: 0; outline: 0; background: transparent; font-family: inherit; font-size: var(--fs-md); line-height: var(--lh-ui); color: var(--text); }
-.ta-input:disabled { cursor: not-allowed; }
+.n-field :deep(.ta-field) { display: block; min-height: 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); }
+.ta-input { display: block; width: 100%; height: auto; resize: none; font-family: inherit; line-height: var(--lh-ui); }
 .ta-foot { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-3); padding: 0 var(--sp-4); font-size: var(--fs-xs); color: var(--text-2); }
 .ta-msg, .ta-hint { display: flex; align-items: center; gap: var(--sp-2); }
 .ta-msg { color: var(--error-fg); font-weight: var(--fw-medium); }
@@ -118,7 +114,4 @@ onBeforeUnmount(() => observer?.disconnect())
 .ta-limit.is-warning .n-icon { color: var(--warning-ic); }
 .ta-limit.is-error { color: var(--error-fg); }
 .ta-limit.is-error .n-icon { color: var(--error-ic); }
-.ta.is-error .ta-field { box-shadow: var(--inset), var(--ring-error); }
-.ta.is-disabled .ta-label { color: var(--text-3); }
-.ta.is-disabled .ta-field { opacity: var(--op-disabled); cursor: not-allowed; }
 </style>

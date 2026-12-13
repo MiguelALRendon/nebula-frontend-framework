@@ -2,9 +2,10 @@ import { expect, test } from '@playwright/test'
 import { axeSuite, ringSuite } from './suites'
 import { expectContrast, expectFieldRing } from './a11y-checks'
 import { applyCombo, buildMatrix, openVariant } from './helpers'
+import { VARIANTS } from './variants'
 
 const ID = 'nebulaotpinput'
-const VARIANTES = ['vacio', 'hover', 'foco', 'parcial', 'completo', 'error', 'deshabilitado']
+const VARIANTES: readonly string[] = VARIANTS.NebulaOtpInput
 
 axeSuite({ storyId: ID, variants: VARIANTES })
 ringSuite(ID, [{ variant: 'parcial', targets: [{ selector: '.otp-box', count: 6 }] }, { variant: 'error', targets: [{ selector: '.otp-box', count: 6 }] }])

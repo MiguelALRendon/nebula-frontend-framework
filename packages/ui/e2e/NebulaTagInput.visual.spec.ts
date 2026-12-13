@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test'
 import { applyCombo, buildMatrix } from './matrix'
 import { openVariant, perform, type Gesture } from './helpers'
+import { VARIANTS } from './variants'
 
-const ESTADOS = ['vacio', 'hover', 'presionado', 'foco', 'con-etiquetas', 'maximo', 'error', 'deshabilitado']
+const ESTADOS: readonly string[] = VARIANTS.NebulaTagInput
 const GESTOS: Record<string, [Gesture, string]> = { hover: ['hover', '.tg-field'], presionado: ['press', '.tag-chip-remove'], foco: ['focus', ''] }
 
 for (const estado of ESTADOS) {

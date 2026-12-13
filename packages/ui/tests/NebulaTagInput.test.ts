@@ -403,3 +403,35 @@ describe('NebulaTagInput anuncios', () => {
     expect(live(w).text()).toBe('Removed: one')
   })
 })
+
+describe('NebulaTagInput duplicados sin distinguir mayúsculas', () => {
+  const enter = async (current: string[], tag: string, props: Record<string, unknown> = {}) => {
+    const wrapper = mount(NebulaTagInput, { props: { label: 'Etiquetas', modelValue: current, ...props } })
+    const input = wrapper.find('input')
+    await input.setValue(tag)
+    await input.trigger('keydown', { key: 'Enter' })
+    return wrapper
+  }
+
+  it.each([['Hola', 'hola'], ['hola', 'HOLA'], ['Ñandú', 'ñANDÚ'], ['José', 'JOSÉ']])('con «%s», «%s» es duplicada', async (first, second) => {
+    const wrapper = await enter([first], second)
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    expect(wrapper.emitted('invalid')).toEqual([[{ tag: second, reason: 'duplicate' }]])
+  })
+
+  it.each([['Jose', 'José'], ['ano', 'año'], ['Uno', 'Dos']])('con «%s», «%s» es distinta', async (first, second) => {
+    const wrapper = await enter([first], second)
+    expect(wrapper.emitted('update:modelValue')).toEqual([[[first, second]]])
+  })
+
+  it('con allowDuplicates admite la variante en mayúsculas tal como se escribió', async () => {
+    const wrapper = await enter(['Hola'], 'HOLA', { allowDuplicates: true })
+    expect(wrapper.emitted('update:modelValue')).toEqual([[['Hola', 'HOLA']]])
+  })
+
+  it('al pegar conserva la primera grafía de cada etiqueta', async () => {
+    const wrapper = mount(NebulaTagInput, { props: { label: 'Etiquetas' } })
+    await wrapper.find('input').trigger('paste', { clipboardData: { getData: () => 'Rojo, rojo, ROJO, verde' } })
+    expect(wrapper.emitted('update:modelValue')).toEqual([[['Rojo', 'verde']]])
+  })
+})

@@ -2,9 +2,10 @@ import { expect, test, type Locator, type Page } from '@playwright/test'
 import { axeSuite, ringSuite } from './suites'
 import { expectContrast, expectDialogClean, expectFieldRing, expectNoTransitions } from './a11y-checks'
 import { applyCombo, buildMatrix, dialogFor, openVariant } from './helpers'
+import { VARIANTS } from './variants'
 
 const ID = 'nebulacascader'
-const CERRADOS = ['cerrado', 'hover', 'presionado', 'foco', 'con-ruta', 'error', 'deshabilitado']
+const CERRADOS = [...VARIANTS.NebulaCascader]
 const field = (root: Locator) => root.locator('button.cs-field')
 
 async function opened(page: Page, variant: string): Promise<{ root: Locator; dialog: Locator }> {

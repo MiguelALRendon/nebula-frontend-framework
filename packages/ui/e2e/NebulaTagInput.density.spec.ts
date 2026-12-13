@@ -1,6 +1,7 @@
 import { densityShrinksSuite, densitySuite } from './suites'
+import { VARIANTS } from './variants'
 
-const spec = { storyId: 'nebulataginput', variants: ['vacio', 'hover', 'presionado', 'foco', 'con-etiquetas', 'maximo', 'error', 'deshabilitado'] }
+const spec = { storyId: 'nebulataginput', variants: [...VARIANTS.NebulaTagInput] }
 
 densitySuite({ storyId: spec.storyId, variants: ['vacio'] }, [{ selector: '.tg-field', count: 1 }, { selector: '.tg-input', count: 1 }])
 densitySuite({ storyId: spec.storyId, variants: ['con-etiquetas'] }, [{ selector: '.tag-chip-remove', count: 3 }])

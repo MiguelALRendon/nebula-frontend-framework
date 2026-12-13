@@ -45,8 +45,14 @@ Característica: Campo con búsqueda asíncrona
   @borde @cubre:AC-007.1
   Escenario: Un texto igual a una opción no ofrece crear
     Dado un combobox con las opciones "Madrid,Málaga"
-    Cuando se escribe "MALAGA" en el combobox
+    Cuando se escribe "MÁLAGA" en el combobox
     Entonces el combobox no ofrece crear
+
+  @borde @cubre:AC-007.1
+  Escenario: Un texto que solo cambia en acentos ofrece crear
+    Dado un combobox con las opciones "Madrid,Málaga"
+    Cuando se escribe "Malaga" en el combobox
+    Entonces el combobox ofrece crear "Malaga"
 
   @borde @cubre:AC-007.2
   Escenario: Sin configurar nada la búsqueda y crear nuevo vienen activados

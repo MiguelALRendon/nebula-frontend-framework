@@ -1,3 +1,4 @@
 import { browsersSuite } from './suites'
+import { VARIANTS } from './variants'
 
-browsersSuite({ storyId: 'nebulasearchinput', variants: ['vacio', 'con-texto', 'hover', 'presionado', 'foco', 'deshabilitado'] }, '.si')
+browsersSuite({ storyId: 'nebulasearchinput', variants: [...VARIANTS.NebulaSearchInput] }, '.si')

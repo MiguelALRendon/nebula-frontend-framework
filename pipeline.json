@@ -40,10 +40,10 @@
     {
       "id": "arch",
       "order": 5,
-      "cmd": "npx dependency-cruiser --validate src",
+      "cmd": "npx depcruise packages/ui/src packages/tokens",
       "tier": "local",
       "blocking": "hard",
-      "enabled": false
+      "enabled": true
     },
     {
       "id": "unit",
@@ -83,7 +83,7 @@
       "id": "mutation",
       "order": 10,
       "cmd": "node scripts/mutation-changed.mjs",
-      "tier": "local",
+      "tier": "ci",
       "blocking": "hard",
       "requiresTesting": true,
       "enabled": true

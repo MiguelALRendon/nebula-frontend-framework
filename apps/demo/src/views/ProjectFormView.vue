@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import { TODAY_ISO } from '@/data/clock'
 import { computed, reactive, ref } from 'vue'
 import { NButton, NCard, NField, NDatePicker, NSelect, NSwitch, NObjectPicker, NBadge, notify } from '@nebula/ui'
-import { projects, projectById, clients, users, statusMeta, type ProjectStatus } from '@/data/mock'
-import { closeTab, openProject } from '@/stores/workspace'
+import { projects, projectById, clients, users, statusMeta, type ProjectStatus, type Project } from '@/data/mock'
+import { openProject } from '@/stores/projectTabs'
+import { closeTab } from '@/stores/workspace'
 
 const props = defineProps<{ id?: string; tabId?: string }>()
 const editing = computed(() => (props.id ? projectById(props.id) : undefined))
@@ -49,12 +51,12 @@ function submit() {
     submitting.value = false
     const owners = [...new Set([...f.owner, ...f.team])]
     if (editing.value) {
-      Object.assign(editing.value, { name: f.name.trim(), client: f.client, status: f.status as ProjectStatus, priority: f.priority as any, budget: Number(f.budget), start: f.start, due: f.due, progress: Number(f.progress), owners, description: f.description.trim() })
+      Object.assign(editing.value, { name: f.name.trim(), client: f.client, status: f.status as ProjectStatus, priority: f.priority as Project['priority'], budget: Number(f.budget), start: f.start, due: f.due, progress: Number(f.progress), owners, description: f.description.trim() })
       notify('success', 'Cambios guardados', `«${f.name}» se actualizó correctamente.`)
       const id = editing.value.id; closeTab(props.tabId!); openProject(id)
     } else {
       const id = `PRY-${1065 + projects.length - 23}`
-      projects.unshift({ id, name: f.name.trim(), client: f.client, status: f.status as ProjectStatus, priority: f.priority as any, owners, progress: Number(f.progress), start: f.start, due: f.due, budget: Number(f.budget), description: f.description.trim(), tasks: 0 })
+      projects.unshift({ id, name: f.name.trim(), client: f.client, status: f.status as ProjectStatus, priority: f.priority as Project['priority'], owners, progress: Number(f.progress), start: f.start, due: f.due, budget: Number(f.budget), description: f.description.trim(), tasks: 0 })
       notify('success', 'Proyecto creado', `«${f.name}» ya aparece en la lista.${f.notify ? ' Se notificó al equipo.' : ''}`)
       closeTab(props.tabId!); openProject(id)
     }
@@ -80,8 +82,8 @@ function submit() {
         </NCard>
 
         <NCard title="Planeación" :columns="3" class="enter" style="--i:2">
-          <NDatePicker v-model="f.start" today="2026-11-20" label="Inicio" required :error="err('start')" @blur="blur('start')" />
-          <NDatePicker v-model="f.due" today="2026-11-20" label="Fecha límite" required :min="f.start || undefined" :error="err('due')" :success="ok('due')" @blur="blur('due')" />
+          <NDatePicker v-model="f.start" :today="TODAY_ISO" label="Inicio" required :error="err('start')" @blur="blur('start')" />
+          <NDatePicker v-model="f.due" :today="TODAY_ISO" label="Fecha límite" required :min="f.start || undefined" :error="err('due')" :success="ok('due')" @blur="blur('due')" />
           <NField v-model="f.progress" type="number" label="Progreso" suffix="%" :min="0" :max="100" :error="err('progress')" hint="Entre 0 y 100" @blur="blur('progress')" />
           <div class="span-all"><NField v-model="f.budget" type="number" label="Presupuesto estimado" required suffix="MXN" icon="wallet" placeholder="0" :error="err('budget')" :success="ok('budget')" @blur="blur('budget')" /></div>
         </NCard>
@@ -106,6 +108,6 @@ function submit() {
 </template>
 
 <style scoped>
-.req { color: var(--error-ic); font-weight: 700; }
+.req { color: var(--error-ic); font-weight: var(--fw-heavy); }
 .sw { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-4); } .sw span { display: flex; flex-direction: column; }
 </style>

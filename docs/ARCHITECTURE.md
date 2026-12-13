@@ -48,10 +48,10 @@ Principios de diseño de la arquitectura:
 - `npm run build:lib` genera `packages/ui/dist` (`nebula-ui.js`, `style.css`, declaraciones `.d.ts`).
 - `NEBULA_DIST=1 npm run build -w @nebula/demo` compila la demo contra el paquete construido para validar el empaquetado.
 - `npm run typecheck` ejecuta `vue-tsc` en la librería y en la demo.
-- `npm test -w @nebula/ui` corre Vitest en happy-dom con cobertura sobre `packages/ui/src`.
+- `npm test -w @nebula/ui` corre Vitest en happy-dom; `test:coverage` añade la cobertura sobre `packages/ui/src`.
 - `npm run story:dev -w @nebula/ui` sirve el catálogo de Histoire en `http://localhost:6006`; `story:build` lo compila.
 - `npm run test:visual -w @nebula/ui` compara capturas de las historias (48 por componente) y `npm run test:browsers -w @nebula/ui` abre cada variante en chromium, firefox y webkit.
-- `npm run check:changed -w @nebula/ui -- --base <ref>` evalúa 80 % de cobertura y 60 % de mutación solo sobre los archivos cambiados respecto a `<ref>` (por defecto `main`).
+- `npm run check:changed -w @nebula/ui -- --base <ref>` evalúa 80 % de cobertura sobre los archivos cambiados respecto a `<ref>` (por defecto `main`); con `--mutation`, que usa CI, evalúa además 60 % de mutación. En local el e2e corre solo en Chromium; la mutación, Firefox y WebKit van en CI.
 
 ## Decisiones
 
@@ -67,6 +67,6 @@ Gobierno de diseño: [concepto](concepts/gobierno-de-diseno-por-adr.md), [proced
 
 ## Estado y deuda conocida
 
-- Cobertura de pruebas y mutación bajas (línea base en `docs/catalog/baseline-calidad.md`); el umbral de 80 % y 60 % se exige sobre el código nuevo o modificado con `npm run check:changed -w @nebula/ui`; ver ADR 0012.
+- Cobertura de pruebas y mutación bajas (línea base en `docs/catalog/baseline-calidad.md`); el umbral de 80 % y 60 % se exige sobre el código nuevo o modificado con `npm run check:changed -w @nebula/ui` (cobertura en local; la mutación, con `--mutation`, en CI); ver ADR 0012.
 - Sin auditoría formal de accesibilidad; ver ADR 0010.
 - Los patrones de alto nivel (tabla, formulario, carcasa) viven hoy en `apps/demo` y deben extraerse a `@nebula/ui` como componentes genéricos (ADR 0002).

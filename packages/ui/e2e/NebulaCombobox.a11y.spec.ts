@@ -3,9 +3,10 @@ import { ringSuite } from './suites'
 import { axeSuite } from './suites'
 import { expectContrast, expectDialogClean, expectFieldRing, expectNoTransitions } from './a11y-checks'
 import { applyCombo, buildMatrix, openVariant, settled } from './helpers'
+import { VARIANTS } from './variants'
 
 const ID = 'nebulacombobox'
-const CERRADOS = ['reposo', 'con-valor', 'hover', 'presionado', 'foco', 'error', 'deshabilitado']
+const CERRADOS = [...VARIANTS.NebulaCombobox]
 const ABIERTOS = ['abierto', 'cargando', 'vacio', 'con-crear']
 const pop = (page: Page) => page.locator('.cb-pop')
 

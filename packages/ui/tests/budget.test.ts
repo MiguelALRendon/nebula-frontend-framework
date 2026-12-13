@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   detectHeavy,
-  evaluarPresupuesto,
+  evaluateBudget,
   heavyMarkers,
   limitFor,
   validateBudget,
@@ -12,10 +12,10 @@ import {
   type ChunkInfo,
 } from '../src/utils/quality/budget'
 
-const budget = (entradas: Budget['entradas'] = {}): Budget => ({
+const budget = (entries: Budget['entries'] = {}): Budget => ({
   base: { js: 60, css: 10 },
-  tope: { js: 100, css: 15 },
-  entradas,
+  cap: { js: 100, css: 15 },
+  entries,
 })
 
 const chunk = (fileName: string, over: Partial<ChunkInfo> = {}): ChunkInfo => ({
@@ -27,83 +27,83 @@ const chunk = (fileName: string, over: Partial<ChunkInfo> = {}): ChunkInfo => ({
   ...over,
 })
 
-describe('evaluarPresupuesto', () => {
+describe('evaluateBudget', () => {
   it('falla con 61 kB de JS sobre la base de 60', () => {
-    const result = evaluarPresupuesto('NButton', { js: 61, css: 1 }, budget())
+    const result = evaluateBudget('NButton', { js: 61, css: 1 }, budget())
     expect(result.exitCode).toBe(1)
     expect(result.failures).toEqual(['NButton: js 61 kB supera el limite de 60 kB'])
   })
 
   it('falla con 10.1 kB de CSS sobre la base de 10', () => {
-    const result = evaluarPresupuesto('NButton', { js: 1, css: 10.1 }, budget())
+    const result = evaluateBudget('NButton', { js: 1, css: 10.1 }, budget())
     expect(result.exitCode).toBe(1)
     expect(result.failures).toEqual(['NButton: css 10.1 kB supera el limite de 10 kB'])
   })
 
-  it('falla cuando un limite mayor que la base no trae motivo', () => {
-    const result = evaluarPresupuesto('NTable', { js: 70, css: 1 }, budget({ NTable: { js: 80 } }))
+  it('falla cuando un limite mayor que la base no trae reason', () => {
+    const result = evaluateBudget('NTable', { js: 70, css: 1 }, budget({ NTable: { js: 80 } }))
     expect(result.exitCode).toBe(1)
     expect(result.failures).toEqual(['NTable: limite js 80 kB mayor que la base 60 kB sin motivo'])
   })
 
-  it('falla cuando el motivo es solo espacios', () => {
-    const result = evaluarPresupuesto('NTable', { js: 70, css: 1 }, budget({ NTable: { js: 80, motivo: '   ' } }))
+  it('falla cuando el reason es solo espacios', () => {
+    const result = evaluateBudget('NTable', { js: 70, css: 1 }, budget({ NTable: { js: 80, reason: '   ' } }))
     expect(result.exitCode).toBe(1)
   })
 
   it('falla cuando solo el limite de CSS supera la base sin motivo', () => {
-    const result = evaluarPresupuesto('NTable', { js: 1, css: 11 }, budget({ NTable: { css: 12 } }))
+    const result = evaluateBudget('NTable', { js: 1, css: 11 }, budget({ NTable: { css: 12 } }))
     expect(result.exitCode).toBe(1)
     expect(result.failures).toEqual(['NTable: limite css 12 kB mayor que la base 10 kB sin motivo'])
   })
 
-  it('falla cuando el peso supera el limite ampliado aunque tenga motivo', () => {
-    const result = evaluarPresupuesto('NTable', { js: 81, css: 1 }, budget({ NTable: { js: 80, motivo: 'tabla virtual' } }))
+  it('falla cuando el peso supera el limite ampliado aunque tenga reason', () => {
+    const result = evaluateBudget('NTable', { js: 81, css: 1 }, budget({ NTable: { js: 80, reason: 'tabla virtual' } }))
     expect(result.exitCode).toBe(1)
     expect(result.failures).toEqual(['NTable: js 81 kB supera el limite de 80 kB'])
   })
 
-  it('devuelve 2 con 101 kB de JS aunque el limite de 101 traiga motivo', () => {
-    const result = evaluarPresupuesto('NTable', { js: 101, css: 1 }, budget({ NTable: { js: 101, motivo: 'tabla' } }))
+  it('devuelve 2 con 101 kB de JS aunque el limite de 101 traiga reason', () => {
+    const result = evaluateBudget('NTable', { js: 101, css: 1 }, budget({ NTable: { js: 101, reason: 'tabla' } }))
     expect(result.exitCode).toBe(2)
     expect(result.failures).toContain('NTable: js 101 kB supera el tope de 100 kB')
     expect(result.failures).toContain('NTable: limite js 101 kB supera el tope de 100 kB')
   })
 
   it('devuelve 2 con 15.1 kB de CSS', () => {
-    const result = evaluarPresupuesto('NTable', { js: 1, css: 15.1 }, budget({ NTable: { css: 15.1, motivo: 'tabla' } }))
+    const result = evaluateBudget('NTable', { js: 1, css: 15.1 }, budget({ NTable: { css: 15.1, reason: 'tabla' } }))
     expect(result.exitCode).toBe(2)
     expect(result.failures).toContain('NTable: css 15.1 kB supera el tope de 15 kB')
   })
 
-  it('devuelve 2 cuando solo el limite declarado supera el tope', () => {
-    const result = evaluarPresupuesto('NTable', { js: 50, css: 1 }, budget({ NTable: { js: 120, motivo: 'tabla' } }))
+  it('devuelve 2 cuando solo el limite declarado supera el cap', () => {
+    const result = evaluateBudget('NTable', { js: 50, css: 1 }, budget({ NTable: { js: 120, reason: 'tabla' } }))
     expect(result.exitCode).toBe(2)
     expect(result.failures).toEqual(['NTable: limite js 120 kB supera el tope de 100 kB'])
   })
 
-  it('prioriza el tope sobre el limite cuando ambos se superan', () => {
-    const result = evaluarPresupuesto('NTable', { js: 101, css: 1 }, budget())
+  it('prioriza el cap sobre el limite cuando ambos se superan', () => {
+    const result = evaluateBudget('NTable', { js: 101, css: 1 }, budget())
     expect(result.exitCode).toBe(2)
     expect(result.failures).toContain('NTable: js 101 kB supera el limite de 60 kB')
   })
 
-  it('acepta 100 kB de JS con limite 100 y motivo', () => {
-    const result = evaluarPresupuesto('NTable', { js: 100, css: 15 }, budget({ NTable: { js: 100, css: 15, motivo: 'tabla' } }))
+  it('acepta 100 kB de JS con limite 100 y reason', () => {
+    const result = evaluateBudget('NTable', { js: 100, css: 15 }, budget({ NTable: { js: 100, css: 15, reason: 'tabla' } }))
     expect(result).toEqual({ exitCode: 0, failures: [], limit: { js: 100, css: 15 } })
   })
 
-  it('evalua un presupuesto sin la seccion de entradas', () => {
-    const sinEntradas: Budget = { base: { js: 60, css: 10 }, tope: { js: 100, css: 15 } }
-    expect(evaluarPresupuesto('NButton', { js: 61, css: 1 }, sinEntradas).exitCode).toBe(1)
+  it('evalua un presupuesto sin la seccion de entries', () => {
+    const withoutEntries: Budget = { base: { js: 60, css: 10 }, cap: { js: 100, css: 15 } }
+    expect(evaluateBudget('NButton', { js: 61, css: 1 }, withoutEntries).exitCode).toBe(1)
   })
 
   it('acepta CSS en 10 kB exactos', () => {
-    expect(evaluarPresupuesto('NButton', { js: 1, css: 10 }, budget()).exitCode).toBe(0)
+    expect(evaluateBudget('NButton', { js: 1, css: 10 }, budget()).exitCode).toBe(0)
   })
 
   it('acepta 60 kB de JS exactos y 10 de CSS', () => {
-    const result = evaluarPresupuesto('NButton', { js: 60, css: 10 }, budget())
+    const result = evaluateBudget('NButton', { js: 60, css: 10 }, budget())
     expect(result).toEqual({ exitCode: 0, failures: [], limit: { js: 60, css: 10 } })
   })
 })
@@ -117,8 +117,8 @@ describe('limitFor', () => {
     expect(limitFor('NTable', budget({ NTable: { js: 80 } }))).toEqual({ js: 80, css: 10 })
   })
 
-  it('tolera un presupuesto sin entradas', () => {
-    expect(limitFor('NButton', { base: { js: 60, css: 10 }, tope: { js: 100, css: 15 } })).toEqual({ js: 60, css: 10 })
+  it('tolera un presupuesto sin entries', () => {
+    expect(limitFor('NButton', { base: { js: 60, css: 10 }, cap: { js: 100, css: 15 } })).toEqual({ js: 60, css: 10 })
   })
 })
 
@@ -238,7 +238,7 @@ describe('selectEntries', () => {
     expect(() => selectEntries(all, ['NFoo', 'NBar'])).toThrow('entrada desconocida: NFoo, NBar')
   })
 
-  it('no trata propiedades heredadas como entradas', () => {
+  it('no trata propiedades heredadas como entries', () => {
     expect(() => selectEntries(all, ['toString'])).toThrow('entrada desconocida: toString')
   })
 
@@ -252,7 +252,7 @@ describe('selectEntries', () => {
 })
 
 describe('validateBudget', () => {
-  const valid = { base: { js: 60, css: 10 }, tope: { js: 100, css: 15 } }
+  const valid = { base: { js: 60, css: 10 }, cap: { js: 100, css: 15 } }
   const KNOWN = ['NButton', 'NTable']
 
   it('rechaza algo que no es un objeto', () => {
@@ -261,11 +261,11 @@ describe('validateBudget', () => {
   })
 
   it('rechaza un presupuesto sin base', () => {
-    expect(() => validateBudget({ tope: valid.tope }, KNOWN)).toThrow('perf-budget: falta base')
+    expect(() => validateBudget({ cap: valid.cap }, KNOWN)).toThrow('perf-budget: falta base')
   })
 
-  it('rechaza un presupuesto sin tope', () => {
-    expect(() => validateBudget({ base: valid.base }, KNOWN)).toThrow('perf-budget: falta tope')
+  it('rechaza un presupuesto sin cap', () => {
+    expect(() => validateBudget({ base: valid.base }, KNOWN)).toThrow('perf-budget: falta cap')
   })
 
   it.each([
@@ -278,43 +278,43 @@ describe('validateBudget', () => {
     expect(() => validateBudget({ ...valid, base: { js: value, css: 10 } }, KNOWN)).toThrow('base.js debe ser un numero finito')
   })
 
-  it('rechaza un css del tope ausente', () => {
-    expect(() => validateBudget({ ...valid, tope: { js: 100 } }, KNOWN)).toThrow('tope.css debe ser un numero finito')
+  it('rechaza un css del cap ausente', () => {
+    expect(() => validateBudget({ ...valid, cap: { js: 100 } }, KNOWN)).toThrow('cap.css debe ser un numero finito')
   })
 
-  it('rechaza una base mayor que el tope', () => {
-    expect(() => validateBudget({ base: { js: 101, css: 10 }, tope: valid.tope }, KNOWN)).toThrow('base.js no puede superar tope.js')
-    expect(() => validateBudget({ base: { js: 60, css: 16 }, tope: valid.tope }, KNOWN)).toThrow('base.css no puede superar tope.css')
+  it('rechaza una base mayor que el cap', () => {
+    expect(() => validateBudget({ base: { js: 101, css: 10 }, cap: valid.cap }, KNOWN)).toThrow('base.js no puede superar cap.js')
+    expect(() => validateBudget({ base: { js: 60, css: 16 }, cap: valid.cap }, KNOWN)).toThrow('base.css no puede superar cap.css')
   })
 
-  it('rechaza entradas que no son un objeto', () => {
-    expect(() => validateBudget({ ...valid, entradas: [] }, KNOWN)).toThrow('entradas debe ser un objeto')
+  it('rechaza entries que no son un objeto', () => {
+    expect(() => validateBudget({ ...valid, entries: [] }, KNOWN)).toThrow('entries debe ser un objeto')
   })
 
   it('rechaza una entrada que no es un objeto', () => {
-    expect(() => validateBudget({ ...valid, entradas: { NTable: 5 } }, KNOWN)).toThrow('entradas.NTable debe ser un objeto')
+    expect(() => validateBudget({ ...valid, entries: { NTable: 5 } }, KNOWN)).toThrow('entries.NTable debe ser un objeto')
   })
 
   it('rechaza un limite de entrada no numerico', () => {
-    expect(() => validateBudget({ ...valid, entradas: { NTable: { css: 'x' } } }, KNOWN)).toThrow('entradas.NTable.css debe ser un numero finito')
+    expect(() => validateBudget({ ...valid, entries: { NTable: { css: 'x' } } }, KNOWN)).toThrow('entries.NTable.css debe ser un numero finito')
   })
 
   it('rechaza una entrada que no existe en perf-entries.json', () => {
-    expect(() => validateBudget({ ...valid, entradas: { NFantasma: { js: 70, motivo: 'x' } } }, KNOWN)).toThrow(
-      'entradas.NFantasma no existe en perf-entries.json',
+    expect(() => validateBudget({ ...valid, entries: { NFantasma: { js: 70, reason: 'x' } } }, KNOWN)).toThrow(
+      'entries.NFantasma no existe en perf-entries.json',
     )
   })
 
-  it('rechaza un motivo que no es texto', () => {
-    expect(() => validateBudget({ ...valid, entradas: { NTable: { js: 70, motivo: 3 } } }, KNOWN)).toThrow('entradas.NTable.motivo debe ser texto')
+  it('rechaza un reason que no es texto', () => {
+    expect(() => validateBudget({ ...valid, entries: { NTable: { js: 70, reason: 3 } } }, KNOWN)).toThrow('entries.NTable.reason debe ser texto')
   })
 
   it('acepta cero como peso y limite', () => {
-    expect(validateBudget({ base: { js: 0, css: 0 }, tope: { js: 0, css: 0 } }, KNOWN).entradas).toEqual({})
+    expect(validateBudget({ base: { js: 0, css: 0 }, cap: { js: 0, css: 0 } }, KNOWN).entries).toEqual({})
   })
 
-  it('devuelve el presupuesto con sus entradas', () => {
-    const entradas = { NTable: { js: 80, motivo: 'tabla' } }
-    expect(validateBudget({ ...valid, entradas }, KNOWN)).toEqual({ ...valid, entradas })
+  it('devuelve el presupuesto con sus entries', () => {
+    const entries = { NTable: { js: 80, reason: 'tabla' } }
+    expect(validateBudget({ ...valid, entries }, KNOWN)).toEqual({ ...valid, entries })
   })
 })

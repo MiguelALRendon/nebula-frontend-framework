@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { fmtPercent } from '@/utils/format'
 import { computed, reactive } from 'vue'
 import { NCard, NButton, NBadge, NIcon, AreaChart, DonutChart, BarChart, notify, type IconName } from '@nebula/ui'
 import { monthlyRevenue, monthlyDelivery, clients, teams, projects, weeklyActivity } from '@/data/mock'
@@ -33,7 +34,7 @@ const isReports = computed(() => props.mode === 'reports')
       <NCard class="s6 enter" title="Creadas vs. hechas · semana" style="--i:4"><div class="span-all"><BarChart :labels="weeklyActivity.labels" :a="weeklyActivity.created" :b="weeklyActivity.done" a-name="Creadas" b-name="Hechas" :height="200" /></div></NCard>
       <NCard class="s12 enter" title="Resumen" :columns="3" style="--i:5">
         <div class="kv"><span class="k">Presupuesto total</span><span class="num">{{ (projects.reduce((a, p) => a + p.budget, 0) / 1e6).toFixed(1) }} M</span></div>
-        <div class="kv"><span class="k">Avance promedio</span><span class="num">{{ Math.round(projects.reduce((a, p) => a + p.progress, 0) / projects.length) }}%</span></div>
+        <div class="kv"><span class="k">Avance promedio</span><span class="num">{{ fmtPercent(projects.reduce((a, p) => a + p.progress, 0) / projects.length) }}</span></div>
         <div class="kv"><span class="k">Proyectos en riesgo o bloqueados</span><span class="num">{{ projects.filter((p) => p.status === 'riesgo' || p.status === 'bloqueado').length }}</span></div>
       </NCard>
     </div>
@@ -42,6 +43,6 @@ const isReports = computed(() => props.mode === 'reports')
 
 <style scoped>
 .ri { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--primary-tint); color: var(--s-600); flex: none; } [data-theme='dark'] .ri { color: var(--p-300); }
-.rep { align-items: center; } h3 { font-size: var(--fs-lg); } small { font-size: var(--fs-xs); } .num { font-family: var(--font-display); font-size: var(--fs-2xl); font-weight: 650; }
+.rep { align-items: center; } h3 { font-size: var(--fs-lg); } small { font-size: var(--fs-xs); } .num { font-family: var(--font-display); font-size: var(--fs-2xl); font-weight: var(--fw-bold); }
 @media (max-width: 720px) { .rep { flex-wrap: wrap; } }
 </style>

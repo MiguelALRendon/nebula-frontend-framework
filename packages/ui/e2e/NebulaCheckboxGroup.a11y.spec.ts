@@ -3,11 +3,12 @@ import { ringSuite } from './suites'
 import { axeSuite } from './suites'
 import { expectContrast, expectFocusRing, expectNoTransitions } from './a11y-checks'
 import { applyCombo, buildMatrix, openVariant } from './helpers'
+import { VARIANTS } from './variants'
 
 const ID = 'nebulacheckboxgroup'
-const VARIANTS = ['reposo', 'parcial', 'completo', 'hover', 'presionado', 'foco', 'opcion-deshabilitada', 'deshabilitado']
+const ESTADOS: readonly string[] = VARIANTS.NebulaCheckboxGroup
 
-axeSuite({ storyId: ID, variants: VARIANTS })
+axeSuite({ storyId: ID, variants: ESTADOS })
 
 for (const combo of buildMatrix()) {
   test(`@a11y ${ID} contraste de leyenda, textos y contador ${combo.id}`, async ({ page }) => {

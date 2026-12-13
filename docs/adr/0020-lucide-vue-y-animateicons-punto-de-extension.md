@@ -1,7 +1,7 @@
 ---
-status: proposed
+status: accepted
 date: 2026-12-05
-deciders: []
+deciders: [Gestión de proyecto]
 ---
 
 # 0020. `@lucide/vue` como registro base y AnimateIcons solo como punto de extensión
@@ -42,4 +42,12 @@ Regla de etiqueta `Intl` al formatear fechas: sin partes textuales (sin `month` 
 
 ## More Information
 
-Plan: `plans/hito-002-requisitos-comunes/plan.md`, increment 4. ADR relacionados: [0003](0003-monorepo-paquetes-licencia-npm.md), [0007](0007-iconografia-lucide-base-animateicons-opcional.md), [0008](0008-internacionalizacion-inyectable.md). Estado `proposed`: pendiente de aprobación del responsable.
+Plan: `plans/hito-002-requisitos-comunes/plan.md`, increment 4. ADR relacionados: [0003](0003-monorepo-paquetes-licencia-npm.md), [0007](0007-iconografia-lucide-base-animateicons-opcional.md), [0008](0008-internacionalizacion-inyectable.md).
+
+## Registro de aprobación
+
+| Campo | Valor |
+|---|---|
+| Aprobado por | Gestión de proyecto (usuario de la sesión) |
+| Fecha | 2026-12-12 |
+| Estado | aprobado |

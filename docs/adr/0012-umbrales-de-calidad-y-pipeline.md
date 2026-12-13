@@ -31,3 +31,7 @@ El pipeline local es: `build` (`npm run typecheck`), `theme-check` (muro de esti
 ## More Information
 
 Archivos: `bossdream.json`, `pipeline.json`, `stryker-config.json`, `packages/ui/vitest.config.ts`.
+
+## Enmienda 2026-12-12
+
+Aprobada por el responsable: el pipeline local ya no ejecuta mutación y el e2e local corre solo en Chromium. La mutación y el e2e en Firefox y WebKit corren en CI. Los umbrales no cambian; `check:changed` mide en local solo cobertura y con `--mutation` añade mutación.

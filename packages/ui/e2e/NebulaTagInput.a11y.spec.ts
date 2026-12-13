@@ -2,9 +2,10 @@ import { expect, test } from '@playwright/test'
 import { axeSuite, ringSuite } from './suites'
 import { expectContrast, expectFieldRing, expectNoTransitions } from './a11y-checks'
 import { applyCombo, buildMatrix, openVariant } from './helpers'
+import { VARIANTS } from './variants'
 
 const ID = 'nebulataginput'
-const VARIANTES = ['vacio', 'hover', 'presionado', 'foco', 'con-etiquetas', 'maximo', 'error', 'deshabilitado']
+const VARIANTES: readonly string[] = VARIANTS.NebulaTagInput
 
 axeSuite({ storyId: ID, variants: VARIANTES })
 ringSuite(ID, [{ variant: 'con-etiquetas', targets: [{ selector: '.tg-field', count: 1 }, { selector: '.tag-chip', count: 3 }] }])

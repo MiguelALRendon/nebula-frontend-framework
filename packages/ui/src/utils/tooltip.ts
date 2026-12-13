@@ -1,25 +1,58 @@
-import { reactive, type Directive } from 'vue'
+import { reactive, type Directive, type InjectionKey } from 'vue'
 
-export const tip = reactive({ show: false, text: '', x: 0, y: 0, below: false })
-let timer = 0
-const open = (el: HTMLElement, text: string) => {
-  window.clearTimeout(timer)
-  timer = window.setTimeout(() => {
-    const r = el.getBoundingClientRect()
-    tip.text = text; tip.x = r.left + r.width / 2
-    tip.below = r.top < 64
-    tip.y = tip.below ? r.bottom + 10 : r.top - 10
-    tip.show = true
-  }, 320)
-}
-const close = () => { window.clearTimeout(timer); tip.show = false }
+const OPEN_DELAY_MS = 320
+const FLIP_BELOW_TOP_PX = 64
+const GAP_PX = 10
 
-export const vTooltip: Directive<HTMLElement, string> = {
-  mounted(el, b) {
-    ;(el as any)._tip = b.value
-    el.addEventListener('mouseenter', () => open(el, (el as any)._tip))
-    el.addEventListener('focus', () => open(el, (el as any)._tip))
-    el.addEventListener('mouseleave', close); el.addEventListener('blur', close); el.addEventListener('pointerdown', close)
-  },
-  updated(el, b) { (el as any)._tip = b.value },
+export function createTooltipStore() {
+  const tip = reactive({ show: false, text: '', x: 0, y: 0, below: false })
+  const bound = new WeakMap<HTMLElement, { text: string; open: () => void }>()
+  let timer = 0
+  let owner: HTMLElement | null = null
+
+  const close = () => { window.clearTimeout(timer); tip.show = false; owner = null }
+
+  function open(el: HTMLElement) {
+    window.clearTimeout(timer)
+    owner = el
+    timer = window.setTimeout(() => {
+      const r = el.getBoundingClientRect()
+      tip.text = bound.get(el)!.text; tip.x = r.left + r.width / 2
+      tip.below = r.top < FLIP_BELOW_TOP_PX
+      tip.y = tip.below ? r.bottom + GAP_PX : r.top - GAP_PX
+      tip.show = true
+    }, OPEN_DELAY_MS)
+  }
+
+  const events = (el: HTMLElement, handler: () => void, method: 'addEventListener' | 'removeEventListener') => {
+    el[method]('mouseenter', handler); el[method]('focus', handler)
+    for (const type of ['mouseleave', 'blur', 'pointerdown']) el[method](type, close)
+  }
+
+  const directive: Directive<HTMLElement, string> = {
+    mounted(el, binding) {
+      const entry = { text: binding.value, open: () => open(el) }
+      bound.set(el, entry)
+      events(el, entry.open, 'addEventListener')
+    },
+    updated(el, binding) {
+      const entry = bound.get(el)
+      if (entry) entry.text = binding.value
+    },
+    unmounted(el) {
+      const entry = bound.get(el)
+      if (!entry) return
+      events(el, entry.open, 'removeEventListener')
+      if (owner === el) close()
+      bound.delete(el)
+    },
+  }
+
+  return { tip, directive }
 }
+
+export type TooltipStore = ReturnType<typeof createTooltipStore>
+export const NEBULA_TOOLTIP: InjectionKey<TooltipStore> = Symbol('nebula-tooltip')
+export const tooltipStore = createTooltipStore()
+export const tip = tooltipStore.tip
+export const vTooltip = tooltipStore.directive

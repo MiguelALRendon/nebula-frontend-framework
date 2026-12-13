@@ -3,12 +3,11 @@ import vue from '@vitejs/plugin-vue'
 import { fileURLToPath } from 'node:url'
 
 const r = (p: string) => fileURLToPath(new URL(p, import.meta.url))
-/* Por defecto la demo consume la librería desde su código fuente (HMR inmediato).
-   Con NEBULA_DIST=1 consume el paquete construido (dist) para validar el empaquetado. */
 const useDist = process.env.NEBULA_DIST === '1'
 
 export default defineConfig({
   plugins: [vue()],
+  cacheDir: process.env.NEBULA_E2E === '1' ? 'node_modules/.vite-e2e' : 'node_modules/.vite',
   resolve: {
     alias: [
       { find: '@', replacement: r('./src') },

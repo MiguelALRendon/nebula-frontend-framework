@@ -96,12 +96,43 @@ describe('NebulaTimePicker escritura', () => {
     expect(field(picker({ modelValue: 'mañana' })).element.value).toBe('')
   })
 
-  it('la hora se muestra en 24 horas en cualquier región', () => {
-    expect(field(picker({ modelValue: '14:30' })).element.value).toBe('14:30')
-    wrapper!.unmount()
-    expect(field(picker({ modelValue: '14:30', region: 'us' })).element.value).toBe('14:30')
-    wrapper!.unmount()
-    expect(field(picker({ modelValue: '09:05', region: 'ca' })).element.value).toBe('09:05')
+  it.each([
+    ['mx', '14:30', '14:30', 'HH:mm'],
+    ['us', '14:30', '02:30 PM', 'hh:mm a. m./p. m.'],
+    ['ca', '09:05', '09:05 a.m.', 'hh:mm a. m./p. m.'],
+    ['us', '00:00', '12:00 AM', 'hh:mm a. m./p. m.'],
+  ])('la región %s muestra %s como %s', (region, modelValue, text, placeholder) => {
+    const element = field(picker({ modelValue, region })).element
+    expect(element.value).toBe(text)
+    expect(element.placeholder).toBe(placeholder)
+  })
+
+  it.each([
+    ['2:30 p. m.', '14:30'],
+    ['02:30 PM', '14:30'],
+    ['12:15 am', '00:15'],
+    ['12 p.m.', '12:00'],
+    ['730a', '07:30'],
+  ])('escribir %j en 12 horas emite %s', async (text, value) => {
+    const w = picker({ region: 'us' })
+    await type(w, text)
+    expect(models(w)).toEqual([value])
+  })
+
+  it.each(['13:00 pm', '0:15 am', 'pm'])('%j no es una hora y avisa con el ejemplo de 12 horas', async (text) => {
+    const w = picker({ region: 'us' })
+    await type(w, text)
+    expect(models(w) ?? []).toEqual([])
+    expect(w.find('[role=alert]').text()).toContain('2:30 p. m.')
+  })
+
+  it('las columnas muestran las horas con am y pm en 12 horas', async () => {
+    const w = picker({ region: 'us', modelValue: '14:00' })
+    await w.find('.tp-open').trigger('click')
+    await new Promise((resolve) => setTimeout(resolve))
+    const hours = [...document.querySelectorAll('[data-list="hour"]')].map((option) => option.textContent)
+    expect(hours).toHaveLength(24)
+    expect([hours[0], hours[12], hours[14]]).toEqual(['12 AM', '12 PM', '2 PM'])
   })
 })
 

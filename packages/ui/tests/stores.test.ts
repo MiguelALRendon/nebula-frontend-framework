@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { notify, dismiss, toasts } from '../src/stores/toasts'
-import { openMenu, closeMenu, menu } from '../src/stores/menu'
-import { theme, toggleTheme, applyTheme } from '../src/stores/theme'
+import { nextTick } from 'vue'
+import { notify, dismiss, toasts, createToastsStore } from '../src/stores/toasts'
+import { openMenu, closeMenu, menu, createMenuStore } from '../src/stores/menu'
+import { theme, toggleTheme, applyTheme, createThemeStore } from '../src/stores/theme'
 
 describe('notify', () => {
   beforeEach(() => { toasts.splice(0) })
@@ -49,5 +50,74 @@ describe('tema', () => {
     theme.hue = 214
     applyTheme(false)
     expect(document.documentElement.style.getPropertyValue('--hue')).toBe('214')
+  })
+})
+
+describe('fábricas de servicios', () => {
+  it('cada almacén de notificaciones es independiente', () => {
+    const first = createToastsStore()
+    const second = createToastsStore()
+    first.notify('info', 'solo en el primero')
+    expect([first.toasts.length, second.toasts.length]).toEqual([1, 0])
+    first.dismiss(first.toasts[0].id)
+    expect(first.toasts).toHaveLength(0)
+  })
+
+  it('cada menú es independiente', () => {
+    const first = createMenuStore()
+    const second = createMenuStore()
+    first.openMenu([{ label: 'Editar' }], 1, 2)
+    expect([first.menu.open, second.menu.open]).toEqual([true, false])
+    first.closeMenu()
+    expect(first.menu.open).toBe(false)
+  })
+
+  it('un tema propio escribe solo en su raíz', () => {
+    const root = document.createElement('div')
+    const local = createThemeStore(() => root)
+    local.toggleTheme()
+    local.applyTheme(false)
+    expect([root.dataset.theme, local.theme.mode]).toEqual(['dark', 'dark'])
+    expect(root.style.getPropertyValue('--hue')).toBe('158')
+  })
+
+  it.each([
+    [{ theme: 'morado', hue: '999', motion: 'turbo' }, {}, { mode: 'light', hue: 158, motion: 'system' }],
+    [{ theme: '', hue: 'abc', motion: '' }, { mode: 'dark', hue: 0, motion: 'reduce' }, { mode: 'dark', hue: 0, motion: 'reduce' }],
+    [{ theme: 'dark', hue: '0', motion: 'full' }, { hue: 200 }, { mode: 'dark', hue: 0, motion: 'full' }],
+    [{}, { hue: -1 }, { mode: 'light', hue: 158, motion: 'system' }],
+  ] as const)('initTheme valida lo guardado %j con opciones %j', (saved, options, expected) => {
+    localStorage.clear()
+    for (const [name, value] of Object.entries(saved)) localStorage.setItem(`v-${name}`, value)
+    const local = createThemeStore(() => document.createElement('div'))
+    local.initTheme({ storageKey: 'v', ...options })
+    expect(local.theme).toMatchObject(expected)
+    localStorage.clear()
+  })
+
+  it('iniciar dos veces no duplica la persistencia', async () => {
+    const local = createThemeStore(() => document.createElement('div'))
+    local.initTheme({ storageKey: 'uno' })
+    local.initTheme({ storageKey: 'dos' })
+    localStorage.clear()
+    local.theme.hue = 90
+    await nextTick()
+    expect(localStorage.getItem('dos-hue')).toBe('90')
+    expect(localStorage.getItem('uno-hue')).toBeNull()
+    localStorage.clear()
+  })
+
+  it('stopTheme deja de reflejar y guardar los cambios', async () => {
+    const root = document.createElement('div')
+    const local = createThemeStore(() => root)
+    local.initTheme({ storageKey: 'alto', mode: 'light' })
+    local.stopTheme()
+    local.stopTheme()
+    localStorage.clear()
+    local.theme.mode = 'dark'
+    local.theme.hue = 40
+    await nextTick()
+    expect(root.dataset.theme).toBe('light')
+    expect(localStorage.getItem('alto-hue')).toBeNull()
   })
 })

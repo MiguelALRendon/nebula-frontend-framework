@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { VARIANTS } from "../../packages/ui/e2e/variants";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { Given, Then, When } from "@cucumber/cucumber";
@@ -116,6 +117,12 @@ Then("la regla no señala nada", function (this: VisualWorld) {
   assert.deepEqual(this.missing, []);
 });
 
+const specStates = (spec: string): readonly string[] => {
+  const reference = spec.match(/const ESTADOS: readonly string\[\] = VARIANTS\.(\w+)/);
+  assert.ok(reference, "el spec no declara ESTADOS");
+  return VARIANTS[reference[1] as keyof typeof VARIANTS];
+};
+
 const listOf = (states: string) => states.split(",").map((state) => state.trim());
 
 Then("la historia declara los estados {string}", function (this: VisualWorld, states: string) {
@@ -130,9 +137,7 @@ Then("la historia declara los estados {string}", function (this: VisualWorld, st
 Then("el spec visual captura los mismos estados", function (this: VisualWorld) {
   assert.ok(this.storyPath);
   const spec = read(`packages/ui/${specPathFor(this.storyPath)}`);
-  const states = spec.match(/ESTADOS\s*=\s*\[([^\]]*)\]/);
-  assert.ok(states, "el spec no declara ESTADOS");
-  const captured = [...states[1].matchAll(/'([a-z]+)'/g)].map((match) => match[1]);
+  const captured = [...specStates(spec)];
   const story = read(this.storyPath);
   const declared = [...story.matchAll(/\{\s*id:\s*'([a-z]+)'/g)].map((match) => match[1]);
   assert.deepEqual(captured, declared);

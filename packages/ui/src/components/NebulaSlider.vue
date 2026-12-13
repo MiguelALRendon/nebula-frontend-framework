@@ -2,7 +2,8 @@
 import { computed, ref, useId } from 'vue'
 import { useI18n } from '../utils/i18n'
 import { formatNumber } from '../utils/region'
-import { buildMarks, clamp, keyToValue, precisionOf, resolveMax, snapToStep, toPercent, type SliderMarks } from '../utils/slider'
+import { clamp } from '../utils/number'
+import { buildMarks, keyToValue, precisionOf, resolveMax, snapToStep, toPercent, type SliderMarks } from '../utils/slider'
 import { useSliderDrag } from '../utils/useSliderDrag'
 
 const props = withDefaults(defineProps<{

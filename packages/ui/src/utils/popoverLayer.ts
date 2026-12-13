@@ -9,6 +9,7 @@ const GAP = 8
 const MAX_WIDTH = 332
 const MIN_LIST_HEIGHT = 68
 const TIGHT_LIST_HEIGHT = 60
+const POINT_MARGIN = 12
 
 const clampX = (anchor: AnchorBox, width: number, viewport: Viewport): number => Math.max(GAP, Math.min(anchor.left, viewport.width - width - GAP))
 
@@ -42,6 +43,23 @@ export function placeBeside(anchor: AnchorBox, popHeight: number, viewport: View
   return { x: clampX(anchor, width, viewport), y: Math.max(gap, Math.min(y, viewport.height - gap - height)), width, maxHeight, flip, tight }
 }
 
+export function placeAtPoint(point: { x: number; y: number }, size: { width: number; height: number }, viewport: Viewport, alignRight = false): { x: number; y: number } {
+  const x = Math.max(POINT_MARGIN, Math.min(alignRight ? point.x - size.width : point.x, viewport.width - size.width - POINT_MARGIN))
+  const overflows = point.y + size.height > viewport.height - POINT_MARGIN
+  const y = overflows ? Math.max(POINT_MARGIN, Math.min(point.y - size.height, viewport.height - size.height - POINT_MARGIN)) : point.y
+  return { x, y }
+}
+
+export function outsidePress(inside: (node: Node) => boolean, dismiss: () => void): { listen: () => void; unlisten: () => void } {
+  const away = (event: Event): void => {
+    if (!inside(event.target as Node)) dismiss()
+  }
+  return {
+    listen: () => document.addEventListener('pointerdown', away, true),
+    unlisten: () => document.removeEventListener('pointerdown', away, true),
+  }
+}
+
 export function usePopoverLayer(anchor: Ref<HTMLElement | null>, pop: Ref<HTMLElement | null>, preferredWidth: number | (() => number) = MAX_WIDTH, options: LayerOptions = {}) {
   const takeFocus = options.takeFocus ?? true
   const position = options.fitSide ? placeBeside : placePopover
@@ -49,20 +67,25 @@ export function usePopoverLayer(anchor: Ref<HTMLElement | null>, pop: Ref<HTMLEl
   const widthOf = (): number => (typeof preferredWidth === 'function' ? preferredWidth() : preferredWidth)
   const placement = ref<Placement>({ x: 0, y: 0, width: widthOf(), maxHeight: 0, flip: false })
 
+  function makeRoom(element: HTMLElement, viewportHeight: number): void {
+    const box = element.getBoundingClientRect()
+    const cramped = Math.max(box.top, viewportHeight - box.bottom) < TIGHT_LIST_HEIGHT
+    if (cramped && box.bottom - box.top + TIGHT_LIST_HEIGHT <= viewportHeight) element.scrollIntoView?.({ block: 'start' })
+  }
+
   async function place(): Promise<void> {
     const viewport = { width: window.innerWidth, height: window.innerHeight }
     placement.value = { ...placement.value, width: Math.min(widthOf(), viewport.width - 2 * GAP), maxHeight: viewport.height - 2 * GAP }
     await nextTick()
     if (!pop.value || !anchor.value) return
+    if (options.fitSide) makeRoom(anchor.value, viewport.height)
     placement.value = position(anchor.value.getBoundingClientRect(), pop.value.offsetHeight, viewport, widthOf())
   }
 
   const onField = (node: Node): boolean => !!anchor.value?.contains(node) || !!options.field?.value?.contains(node)
   const inside = (node: Node): boolean => !!pop.value?.contains(node) || onField(node)
 
-  function away(event: Event): void {
-    if (!inside(event.target as Node)) hide(false)
-  }
+  const press = outsidePress(inside, () => hide(false))
 
   function onScroll(event: Event): void {
     if (pop.value?.contains(event.target as Node)) return
@@ -111,7 +134,7 @@ export function usePopoverLayer(anchor: Ref<HTMLElement | null>, pop: Ref<HTMLEl
   let watchedAnchor: HTMLElement | null = null
 
   function unlisten(): void {
-    document.removeEventListener('pointerdown', away, true)
+    press.unlisten()
     document.removeEventListener('scroll', onScroll, true)
     window.removeEventListener('resize', place)
     watched?.removeEventListener('focusout', onFocusOut)
@@ -126,7 +149,7 @@ export function usePopoverLayer(anchor: Ref<HTMLElement | null>, pop: Ref<HTMLEl
   async function show(): Promise<void> {
     if (open.value) return
     open.value = true
-    document.addEventListener('pointerdown', away, true)
+    press.listen()
     document.addEventListener('scroll', onScroll, true)
     window.addEventListener('resize', place)
     await nextTick()

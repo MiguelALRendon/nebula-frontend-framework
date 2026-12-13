@@ -29,13 +29,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .n-num { font-variant-numeric: tabular-nums; text-align: right; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-:focus { outline: none; }
-:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 3px; }
+:where(:focus) { outline: none; }
+:where(:focus-visible) { outline: 2.5px solid var(--focus); outline-offset: 3px; }
 
-/* Scrollbars discretas */
 * { scrollbar-width: thin; scrollbar-color: var(--sh) transparent; }
 
-/* ---------- Superficies (niveles 0–4) ---------- */
 .surface-0 { background: var(--bg); }
 .surface-1 { background: var(--surface); box-shadow: var(--elev-1); }
 .surface-2 { background: var(--surface); box-shadow: var(--elev-2); }
@@ -47,7 +45,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   box-shadow: var(--float-shadow), var(--glass-edge);
 }
 
-/* Fondo ambiental */
 .ambient { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 .ambient i { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(80px); opacity: 0; transition: opacity 0.8s var(--ease-soft); will-change: transform; }
 .ambient i:nth-child(1) { background: var(--aurora-1); top: -25vmax; left: -15vmax; animation: aurora-a var(--dur-ambient) ease-in-out infinite alternate; }
@@ -56,12 +53,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .ambient i { opacity: 1; }
 [data-theme='light'] .ambient i { animation-play-state: paused; }
 
-/* Transición de tema */
 html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
   transition: background-color 0.5s var(--ease-soft), color 0.5s var(--ease-soft), box-shadow 0.5s var(--ease-soft), border-color 0.5s var(--ease-soft), fill 0.5s, stroke 0.5s !important;
 }
 
-/* Movimiento reducido: preferencia del sistema o forzado desde Preferencias */
 html[data-motion='reduce'] *, html[data-motion='reduce'] *::before, html[data-motion='reduce'] *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
 html[data-motion='reduce'] .ambient i { animation: none !important; }
 html[data-motion='reduce'] .m-loading * { animation: pulse-rm 1.6s ease-in-out infinite !important; animation-duration: 1.6s !important; animation-iteration-count: infinite !important; }

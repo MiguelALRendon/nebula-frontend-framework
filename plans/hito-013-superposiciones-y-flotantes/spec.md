@@ -48,7 +48,7 @@ Criterios propios del habilitador (derivados de design.md, no de la biblia):
 - Escritura de derecha a izquierda (RTL), motor del generador, backend, autenticacion y logica de negocio (epic EPIC-001). Cualquier US de otro hito.
 - NebulaPrintView y NebulaDocumentViewer (HITO-016): NebulaLightbox solo admite imagenes (AC-036.3).
 - Renombrado de los componentes existentes al prefijo Nebula (HITO-019): este hito los toca solo para integrarlos al servicio de capas y los llama por su nombre actual.
-- Refactor interno de posicion y cierre de NSelect y NDatePicker hacia los composables nuevos (TD-09; aqui solo adoptan capas y Escape) y separacion `NebulaDialog`/`NebulaFloatingWindow` de NModal (TD-22). HITO-004 y HITO-005 no hacen ninguno de los dos y HITO-019 hoy solo renombra: quedan sin dueno (supuesto — verificar, design.md pregunta 14).
+- Refactor interno de posicion y cierre de NSelect y NDatePicker hacia los composables nuevos (TD-09; aqui solo adoptan capas y Escape): lo paga HITO-019 (pasos 2.12a y 2.13a). La separacion `NebulaDialog`/`NebulaFloatingWindow` (TD-22) ya esta hecha (2026-12-12).
 
 ## Dependencias de hitos previos: HITO-001, HITO-002, HITO-003 — detener si no estan cerrados
 

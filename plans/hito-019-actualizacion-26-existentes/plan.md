@@ -1,5 +1,9 @@
 # Plan — HITO-019 Actualización de los 26 existentes
 
+> Nota (2026-12-12, ADR 0029): la comparación visual corre solo en CI. En local `test:visual` no compara ni escribe referencias; donde este plan pida capturas locales o una segunda corrida en verde, basta que los specs `@visual` pasen.
+
+> Nota (2026-12-12): `NModal` ya no existe. Donde este plan lo cite, se usa `NebulaDialog` (prop `size` `sm`/`md`/`lg` en lugar de `width`; `floating` corresponde a `NebulaFloatingWindow`). Ambos comparten `components/internal/WindowFrame.vue`, que es el archivo donde viven el marcado, los `z-index`, el boton «Cerrar ventana» (ya traducido, clave `nebula.window.close`) y los estilos; la trampa de foco esta en `utils/useModalFocus.ts` y el arrastre con limites en `utils/useWindowDrag.ts`.
+
 > Producto de `/bossdream-plan`, reescrito tras revision adversarial 2026-12-02. Referencia: `spec.md` (QUE), `design.md` (diseno, tabla de 25 renombres y tabla de requisitos por componente).
 
 ## Rama
@@ -81,7 +85,7 @@ tipo: add-to-flow   ·   complejidad: large
 | TD-16 (graficas sin guardas) | Se paga: paso 2.22a (HITO-014 la deja a este hito) |
 | TD-19 (`any` en API publica) | Se paga la parte de la libreria: paso 1.31b (HITO-020 la deja a este hito) |
 | TD-20 (accesibilidad inconsistente) | Se paga en el paso 3.18 (axe sobre los 26, con correccion) |
-| TD-22 (NModal complejo) | No se paga: HITO-013 no separa NModal y ningun AC lo pide; queda abierta (supuesto — verificar) |
+| TD-22 | Ya pagada (2026-12-12): `NebulaDialog` y `NebulaFloatingWindow` |
 | TD-23 (NObjectPicker) | No se paga: cambio de comportamiento sin AC; queda abierta |
 | TD-24 (duplicacion en demo) | Se paga: paso 3.14a (supuesto — verificar) |
 | TD-30 (comentarios prohibidos, lineas largas) | Se paga la parte de comentarios en 1.4, 1.6, 1.20, 2.22 y 1.31a; Prettier no se activa (supuesto — verificar) |
@@ -112,7 +116,7 @@ tipo: add-to-flow   ·   complejidad: large
   - [ ] 1.17 Renombrar NSwitch a NebulaSwitch (`NSwitch.vue` -> `NebulaSwitch.vue`); su `defineEmits<...>()` hoy no esta asignado y rompe el dry run de Stryker (`defineEmits is not defined`): dejarlo como `const emit = defineEmits<...>()` — fuente: design.md fila 14; porque: mismo criterio
   - [ ] 1.18 Renombrar NCheckbox a NebulaCheckbox (`NCheckbox.vue` -> `NebulaCheckbox.vue`) y actualizar `NebulaCheckboxGroup` de HITO-004 si lo importa (plan de HITO-004); su `defineEmits<...>()` hoy no esta asignado y rompe el dry run de Stryker (`defineEmits is not defined`): dejarlo como `const emit = defineEmits<...>()` — fuente: design.md fila 15; porque: mismo criterio
   - [ ] 1.19 Renombrar NSegmented a NebulaSegmented (`NSegmented.vue` -> `NebulaSegmented.vue`); su `defineEmits<...>()` hoy no esta asignado y rompe el dry run de Stryker (`defineEmits is not defined`): dejarlo como `const emit = defineEmits<...>()` — fuente: design.md fila 16; porque: mismo criterio
-  - [ ] 1.20 Renombrar NModal a NebulaModal (`NModal.vue` -> `NebulaModal.vue`), quitar comentarios de `NModal.vue:6,35` (TD-30); la separacion en NebulaDialog es de HITO-013 — fuente: design.md fila 17, TD-22; porque: solo renombrar
+  - [ ] 1.20 Confirmar que `NModal` ya no existe (sustituido por NebulaDialog y NebulaFloatingWindow el 2026-12-12): `grep -rn "NModal" packages apps tests` sin resultados — fuente: TD-22; porque: nada que renombrar
   - [ ] 1.21 Renombrar FloatingBar a NebulaFloatingBar (`FloatingBar.vue` -> `NebulaFloatingBar.vue`) — fuente: design.md fila 18; porque: mismo criterio
   - [ ] 1.22 Renombrar GlassMenu a NebulaGlassMenu (`GlassMenu.vue` -> `NebulaGlassMenu.vue`) — fuente: design.md fila 19; porque: mismo criterio
   - [ ] 1.23 Renombrar ToastHost a NebulaToastHost (`ToastHost.vue` -> `NebulaToastHost.vue`) — fuente: design.md fila 20; porque: mismo criterio
@@ -158,8 +162,8 @@ tipo: add-to-flow   ·   complejidad: large
   - [ ] 2.15a NebulaSwitch: pista y pulgar (`NSwitch.vue:13-18`) con tokens de densidad y area tactil >= 24 px — fuente: TD-05; porque: AC-048.1
   - [ ] 2.15b NebulaCheckbox: caja (`NCheckbox.vue:15`) con tokens de densidad y area tactil >= 24 px — fuente: TD-05; porque: AC-048.1
   - [ ] 2.15c NebulaSegmented: segmentos (`NSegmented.vue:18-19`) con tokens de densidad y area tactil >= 24 px — fuente: TD-05; porque: AC-048.1
-  - [ ] 2.16 NebulaModal: relleno y botones de cabecera por tokens (`NModal.vue`) — fuente: TD-22, TD-05; porque: AC-048.1
-  - [ ] 2.17 NebulaModal: borrar el atributo `v-if="modelValue || true"` de `.layer` (no sustituirlo por `v-if="modelValue"`, que cortaria la animacion de salida); render identico, y siguen en verde las pruebas de NebulaConfirm y NebulaPrompt (dependen del orden en `body`) — fuente: TD-12; porque: condicion muerta
+  - [ ] 2.16 NebulaDialog y NebulaFloatingWindow: relleno y botones de cabecera por tokens (`components/internal/WindowFrame.vue`; los `--sp-*` y `--window-w-*` ya se usan, revisar `32px` y `10px` restantes) — fuente: TD-05; porque: AC-048.1
+  - [ ] 2.17 Ya hecho: el `v-if="modelValue || true"` desaparecio; comprobar con `grep -rn "|| true" packages/ui/src` — fuente: TD-12
   - [ ] 2.18 NebulaFloatingBar: alto y relleno de la barra por tokens (`FloatingBar.vue:7`) — fuente: design.md; porque: AC-048.1
   - [ ] 2.19 NebulaGlassMenu: alto de item por tokens (TD-05 `GlassMenu.vue:55,57`), color quemado de `GlassMenu.vue:60` por variable (TD-15) — fuente: TD-05, TD-15; porque: AC-048.1 y regla de tokens
   - [ ] 2.20 NebulaToastHost: relleno por tokens (TD-05 `ToastHost.vue:30`); estados: `t.tone` (`ToastHost.vue:11`) a los cuatro tonos con sub-estado, icono y texto — fuente: AC-053.2/053.3; porque: AC-048.1, AC-048.3
@@ -190,7 +194,7 @@ tipo: add-to-flow   ·   complejidad: large
   - [ ] 3.2 NebulaProgress: `aria-label` 'Progreso' (`NProgress.vue:6`) a diccionario — fuente: AC-052.1; porque: AC-049.1
   - [ ] 3.3 NebulaToastHost: 'Notificaciones' (`:9`) y 'Cerrar notificación' (`:14`) a diccionario — fuente: AC-052.1, TD-01; porque: AC-049.1
   - [ ] 3.4 NebulaFloatingBar: 'Acciones sobre la selección' (`FloatingBar.vue:7`) a diccionario — fuente: AC-052.1; porque: AC-049.1
-  - [ ] 3.5 NebulaModal: 'Cerrar ventana' (`NModal.vue:57`) a diccionario; comprobar con `locale='en'` la X en los anfitriones NebulaConfirm y NebulaPrompt y en NebulaTreeSelect y NebulaSortableList, y retirar la observacion de sus registros de validacion — fuente: AC-052.1, design.md de HITO-008 y HITO-012; porque: AC-049.1
+  - [ ] 3.5 Ya hecho el texto (clave `nebula.window.close`): comprobar con `locale='en'` la X en NebulaConfirm, NebulaPrompt, NebulaTreeSelect y NebulaSortableList y retirar la observacion de sus registros de validacion — fuente: AC-052.1; porque: AC-049.1
   - [ ] 3.6 NebulaObjectPicker: verificar que no queda texto fijo (HITO-002 ya migro sus textos como piloto); migrar solo residuos — fuente: AC-052.1, plan de HITO-002; porque: AC-049.1
   - [ ] 3.7 NebulaSelect: 'Seleccionar…' (`NSelect.vue:48`) y cualquier otro texto de `NSelect.vue:55` a diccionario — fuente: AC-052.1, TD-20; porque: AC-049.1
   - [ ] 3.7a NebulaGlassMenu: nombre accesible por defecto 'Menú' (`GlassMenu.vue:38`) a diccionario — fuente: AC-052.1, TD-01; porque: AC-049.1
