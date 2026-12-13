@@ -84,3 +84,21 @@ export async function settled(locator: Locator): Promise<void> {
     })
     .toBe(true)
 }
+
+export async function placeAtBottom(page: Page, root: Locator, trigger: Locator): Promise<void> {
+  await root.evaluate((element) => (element.style.paddingTop = '400px'))
+  const box = (await trigger.boundingBox())!
+  await page.setViewportSize({ width: 800, height: Math.ceil(box.y + box.height) + 16 })
+}
+
+export async function expectLongLabelFits(control: Locator, width: number): Promise<void> {
+  const label = control.locator('.btn-label')
+  await label.evaluate((element) => (element.firstChild!.textContent = 'Desincronizacionmasivadecomprobantesfiscales'))
+  const outer = (await control.boundingBox())!
+  const inner = (await label.boundingBox())!
+  expect(outer.x + outer.width).toBeLessThanOrEqual(width)
+  expect(inner.x).toBeGreaterThanOrEqual(outer.x)
+  expect(inner.x + inner.width).toBeLessThanOrEqual(outer.x + outer.width)
+  expect(inner.y).toBeGreaterThanOrEqual(outer.y)
+  expect(inner.y + inner.height).toBeLessThanOrEqual(outer.y + outer.height)
+}

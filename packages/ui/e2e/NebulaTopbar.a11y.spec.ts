@@ -12,7 +12,8 @@ for (const combo of buildMatrix()) {
   test(`@a11y ${ID} contraste de migas, titulo y busqueda ${combo.id}`, async ({ page }) => {
     const root = await openVariant(page, ID, `${ID}-default`)
     await applyCombo(page, combo)
-    await expectContrast(page, root.locator('.tb-crumb'), 'texto', 2)
+    await expectContrast(page, root.locator('.bc-link'), 'texto', 1)
+    await expectContrast(page, root.locator('.bc-text'), 'texto', 1)
     await expectContrast(page, root.locator('.tb-heading'), 'texto', 1)
     await expectContrast(page, root.locator('.tb-search kbd'), 'texto', 1)
     await expectContrast(page, root.locator('.tb-search .n-field-box svg'), 'icono', 1)
@@ -32,8 +33,6 @@ for (const combo of buildMatrix()) {
 test(`@a11y ${ID} recorre migas, busqueda, resultados y Esc con teclado`, async ({ page }) => {
   const root = await openVariant(page, ID, `${ID}-resultados`)
   const field = root.getByRole('combobox', { name: 'Buscar' })
-  await page.keyboard.press('Tab')
-  await expectFocusRing(page, root.getByRole('link', { name: 'Gestión' }))
   await page.keyboard.press('Tab')
   await expectFocusRing(page, root.getByRole('link', { name: 'Proyectos' }))
   await page.keyboard.press('Tab')

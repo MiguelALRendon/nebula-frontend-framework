@@ -1,0 +1,45 @@
+import { expect, test } from '@playwright/test'
+import { expectContrast, expectControlRings, expectFocusRing, expectNoTransitions } from './a11y-checks'
+import { applyCombo, buildMatrix, openVariant } from './helpers'
+import { axeSuite } from './suites'
+import { VARIANTS } from './variants'
+
+const ID = 'nebulaaccordion'
+
+axeSuite({ storyId: ID, variants: VARIANTS.NebulaAccordion })
+
+for (const combo of buildMatrix()) {
+  test(`@a11y ${ID} contraste ${combo.id}`, async ({ page }) => {
+    const root = await openVariant(page, ID, `${ID}-abierto`)
+    await applyCombo(page, combo)
+    await expectContrast(page, root.locator('.ac-title'), 'texto', 3)
+    await expectContrast(page, root.locator('.ac-chevron'), 'icono', 3)
+    await expectControlRings(root.locator('.ac-head'), 3, `cabecera ${combo.theme}`)
+  })
+}
+
+for (const combo of buildMatrix().filter((entry) => entry.density === 'comfortable' && entry.motion === 'normal')) {
+  test(`@a11y ${ID} recorre cabeceras, abre con teclado y mide la altura ${combo.theme}`, async ({ page }) => {
+    const root = await openVariant(page, ID, `${ID}-cerrado`)
+    await applyCombo(page, combo)
+    const panel = root.locator('.ac-panel').nth(1)
+    await expect(panel).toHaveCSS('height', '0px')
+    await page.keyboard.press('Tab')
+    await expectFocusRing(page, root.getByRole('button', { name: 'Datos de envío' }))
+    await page.keyboard.press('ArrowDown')
+    await expectFocusRing(page, root.getByRole('button', { name: 'Facturación' }))
+    await page.keyboard.press('Enter')
+    await expect(root.getByRole('button', { name: 'Facturación' })).toHaveAttribute('aria-expanded', 'true')
+    await expect.poll(async () => (await panel.boundingBox())!.height).toBeGreaterThan(0)
+    await page.keyboard.press(' ')
+    await expect(root.getByRole('button', { name: 'Facturación' })).toHaveAttribute('aria-expanded', 'false')
+  })
+}
+
+for (const combo of buildMatrix().filter((entry) => entry.motion === 'reduce')) {
+  test(`@a11y ${ID} movimiento reducido sin transiciones ${combo.id}`, async ({ page }) => {
+    const root = await openVariant(page, ID, `${ID}-abierto`)
+    await applyCombo(page, combo)
+    await expectNoTransitions(root.locator('.ac-panel'))
+  })
+}

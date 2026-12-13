@@ -15,9 +15,8 @@ test(`@flow ${ID} escribir muestra los resultados y salir del buscador los cierr
 
 test(`@flow ${ID} las migas avisan a la aplicacion y solo navegan si tienen destino`, async ({ page }) => {
   const root = await openVariant(page, ID, `${ID}-default`)
-  await root.getByRole('link', { name: 'Gestión' }).click()
-  await expect(root.getByTestId('events')).toHaveText('miga:Gestión')
-  expect(new URL(page.url()).hash).toBe('')
+  await expect(root.locator('.bc-text')).toHaveText('Gestión')
+  await expect(root.getByRole('link', { name: 'Gestión' })).toHaveCount(0)
   await root.getByRole('link', { name: 'Proyectos' }).click()
   await expect(root.getByTestId('events')).toHaveText('miga:Proyectos')
   expect(new URL(page.url()).hash).toBe('#proyectos')

@@ -38,7 +38,7 @@ const expanded = ref<string[]>([])
 const picked = ref<{ id: string; label: string } | null>(null)
 const { childrenOf, fetch } = useChildCache(() => props.nodes)
 const size = usePanelSize(root)
-const layer = usePopoverLayer(button, pop, () => button.value?.offsetWidth ?? 0, { fitSide: true })
+const layer = usePopoverLayer(button, pop, () => button.value?.offsetWidth ?? 0)
 const open = computed(() => layer.open.value || view.value !== null)
 
 function withLoaded(nodes: TreeNode[]): TreeNode[] {
@@ -120,18 +120,6 @@ watch(
   { flush: 'sync' },
 )
 
-let growth: ResizeObserver | undefined
-watch(
-  () => (layer.open.value ? panel.value : null),
-  (element) => {
-    growth?.disconnect()
-    if (!element) return
-    growth = new ResizeObserver(() => layer.placement.value.flip && void layer.place())
-    growth.observe(element)
-  },
-  { flush: 'post' },
-)
-
 watch(
   () => props.nodes,
   (nodes) => (shown.value = nodes),
@@ -146,7 +134,6 @@ watch(
 
 onBeforeUnmount(() => {
   unlisten()
-  growth?.disconnect()
 })
 </script>
 

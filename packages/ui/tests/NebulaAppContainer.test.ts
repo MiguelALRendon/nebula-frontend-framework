@@ -112,9 +112,10 @@ describe('NebulaAppContainer', () => {
   it('con una hija activa marca la madre y añade su miga', async () => {
     const view = render({ tabs: detail, active: 'atlas' })
     expect(item(view, 'proyectos').attributes('aria-current')).toBe('page')
-    expect(view.findAll('ol a').map((link) => link.text())).toEqual(['General', 'Proyectos'])
+    expect(view.findAll('ol a').map((link) => link.text())).toEqual(['Proyectos'])
+    expect(view.find('ol .bc-text').text()).toBe('General')
     expect(view.find('h1').text()).toBe('Atlas')
-    await view.findAll('ol a')[1].trigger('click')
+    await view.find('ol a').trigger('click')
     expect(view.emitted('crumb-click')![0].slice(0, 2)).toEqual([{ id: 'proyectos', label: 'Proyectos' }, 1])
     expect(view.emitted('update:active')!.at(-1)).toEqual(['proyectos'])
   })
@@ -124,7 +125,7 @@ describe('NebulaAppContainer', () => {
     await item(view, 'proyectos').trigger('click')
     await view.setProps({ resolveTab: () => ({ id: 'atlas', title: 'Atlas', parent: 'proyectos' }) })
     await item(view, 'inicio').trigger('click')
-    await view.findAll('ol a')[1].trigger('click')
+    await view.find('ol a').trigger('click')
     expect(view.find('h1').text()).toBe('Proyectos')
   })
 

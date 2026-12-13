@@ -32,6 +32,7 @@ createApp(App).use(NebulaUI, { theme: { storageKey: 'mi-app' } }).mount('#app')
 | Formularios declarativos | `NebulaForm`, `NebulaFormSection`, `NebulaFormField`, `NebulaReadonlyField`, `NebulaFormActions`, `NebulaAutosaveIndicator` |
 | Listas y árboles | `NebulaList`, `NebulaListItem`, `NebulaDescriptionList`, `NebulaTree`, `NebulaTreeSelect`, `NebulaTransfer`, `NebulaSortableList`, `NebulaEmptyState` |
 | Carcasa | `NebulaSidebar` (grupos, búsqueda, tres niveles y modo contraído), `NebulaTopbar` (migas, búsqueda contextual y acciones), `NebulaTabStrip` (pestañas de trabajo con grupos de detalle), `NebulaAppContainer` (une las tres, con versión móvil) |
+| Navegación y menús | `NebulaTabs` (indicador líquido y paneles), `NebulaBreadcrumb` (se colapsa en móvil), `NebulaSteps`, `NebulaAccordion`, `NebulaDropdown`, `NebulaSplitButton`, `NebulaLink`, `NebulaPageHeader` (título, estado, acciones y migas), `NebulaAnchorNav` (índice que sigue las secciones) |
 | Tablas | `NebulaTable` (orden, selección, acciones, totales, filas expandibles y tarjetas en móvil), `NebulaPagination`, `NebulaTableToolbar`, `NebulaColumnChooser`, `NebulaFilterChips`, `NebulaQueryBuilder` |
 | Superficies | `NCard` (1–3 columnas), `NebulaDialog` y `NebulaFloatingWindow` (escalan desde el clic; la segunda es arrastrable y redimensionable) |
 | Indicadores | `NBadge`, `NProgress`, `NAvatar`, `NAvatarStack`, `NSkeleton`, `NLoader` (isotipo), `NIcon` |
@@ -41,7 +42,7 @@ createApp(App).use(NebulaUI, { theme: { storageKey: 'mi-app' } }).mount('#app')
 | Directivas | `v-tooltip="'texto'"`, `v-ctx="() => ({ title, items })"` (clic derecho) |
 
 ## Capas de los selectores
-Los selectores de hora, fecha y periodo comparten una capa provisional (`utils/popoverLayer.ts`, token `--z-popover`). HITO-013 la integra al servicio de capas (ADR 0026).
+Los selectores de hora, fecha y periodo comparten una capa provisional (`utils/popoverLayer.ts`, token `--z-popover`) que no cubre el campo: recorta el panel y lo desplaza por dentro. HITO-013 la integra al servicio de capas (ADR 0026).
 
 ## Iconos
 Registro basado en Lucide (trazo 2.5). Se amplía con `registerIcons({ nombre: Componente })`; `NIcon` acepta cualquier nombre registrado.

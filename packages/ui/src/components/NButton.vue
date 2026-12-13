@@ -146,6 +146,14 @@ const iconSize = computed(() => ({ sm: 16, md: 19, lg: 22 })[props.size])
   outline: var(--focus-w) solid var(--focus);
   outline-offset: var(--focus-off);
 }
+.btn.v-filled.round:focus-visible,
+.btn.v-filled.round.f-focus {
+  box-shadow: var(--elev-1);
+}
+.btn.v-filled.round:not(.danger):focus-visible,
+.btn.v-filled.round:not(.danger).f-focus {
+  box-shadow: var(--elev-1), var(--ring-primary);
+}
 .btn:disabled:not(.loading) {
   opacity: var(--op-disabled);
   cursor: not-allowed;

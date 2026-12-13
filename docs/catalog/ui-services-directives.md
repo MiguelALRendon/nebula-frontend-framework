@@ -26,7 +26,8 @@ Todos se exportan desde `packages/ui/src/index.ts`.
 
 ## Menús
 
-- `openMenu(items, x, y, { title?, align? })` y `closeMenu()`. `align` ∈ `left` | `right`.
+- `openMenu(items, x, y, { title?, align?, anchorTop? })` y `closeMenu()`. `align` ∈ `left` | `right`. `anchorTop` es el borde superior del disparador: si el menú no cabe bajo `y`, abre por encima de él sin cubrirlo y, si tampoco cabe, limita su alto y desplaza su contenido.
+- El menú de vidrio toma su nombre de `title` o del diccionario y las flechas mueven el foco al elemento activo. El puntero solo lo mueve cuando se desplaza, no cuando un elemento pasa bajo él.
 - `MenuItem`: `label`, `icon`, `danger`, `hint`, `divider`, `disabled`, `checked`, `action`.
 - El menú se abre escalando desde `(x, y)`, se recoloca dentro del viewport y se navega con flechas, Enter y Esc.
 

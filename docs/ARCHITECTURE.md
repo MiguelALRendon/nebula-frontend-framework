@@ -33,6 +33,7 @@ Principios de diseño de la arquitectura:
 | Un componente (por ejemplo, el botón) | `packages/ui/src/components/NButton.vue` |
 | Servicios flotantes | `packages/ui/src/stores/` (`toasts.ts`, `menu.ts`, `theme.ts`) y `components/NebulaProvider.vue` |
 | Carcasa de la librería | `packages/ui/src/components/NebulaAppContainer.vue` (compone `NebulaSidebar`, `NebulaTopbar` y `NebulaTabStrip`), el contexto `utils/shell/context.ts` y la lógica pura `utils/shell/` |
+| Navegación y menús | `packages/ui/src/components/NebulaTabs.vue` (segundo consumidor de `utils/useLiquidIndicator.ts`), `NebulaBreadcrumb.vue` (también pinta las migas de `NebulaTopbar`), `NebulaSteps.vue`, `NebulaAccordion.vue`, `NebulaDropdown.vue`, `NebulaSplitButton.vue`, `NebulaLink.vue`, `NebulaPageHeader.vue` (compone `NebulaBreadcrumb` y `NBadge`; el estado sale de `utils/status.ts`) y `NebulaAnchorNav.vue` (`IntersectionObserver` sobre los ids de las secciones). Migas, desplegable y botón dividido componen `stores/menu.ts` y `GlassMenu` mediante `utils/useAnchoredMenu.ts` |
 | Directivas | `packages/ui/src/utils/tooltip.ts`, `utils/ctx.ts` |
 | Registro de iconos | `packages/ui/src/icons/index.ts` |
 | Pruebas (happy-dom, cobertura v8) | `packages/ui/tests/` y `packages/ui/vitest.config.ts` |

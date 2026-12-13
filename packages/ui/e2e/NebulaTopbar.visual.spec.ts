@@ -5,7 +5,7 @@ import { VARIANTS } from './variants'
 
 const ESTADOS: readonly string[] = VARIANTS.NebulaTopbar
 const GESTOS: Record<string, Gesture> = { hover: 'hover', foco: 'focus', resultados: 'click' }
-const OBJETIVOS: Record<string, string> = { hover: '.tb-crumb', resultados: '.tb-search input' }
+const OBJETIVOS: Record<string, string> = { hover: '.bc-link', resultados: '.tb-search input' }
 
 for (const estado of ESTADOS) {
   for (const combo of buildMatrix()) {

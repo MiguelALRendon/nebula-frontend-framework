@@ -24,6 +24,7 @@ import {
   type TabsState,
 } from '../utils/shell/tabs'
 import { useLiquidIndicator } from '../utils/useLiquidIndicator'
+import { rovingTarget } from '../utils/roving'
 import { vTooltip } from '../utils/tooltip'
 
 const props = withDefaults(
@@ -90,18 +91,8 @@ const pods = computed(() =>
 )
 
 const selector = () => `[data-item="${CSS.escape(current.value)}"]`
-const { style, measure, reduced } = useLiquidIndicator(strip, selector, reveal)
+const { style, measure } = useLiquidIndicator(strip, selector)
 const backwards = ref(false)
-
-function reveal(): void {
-  const target = strip.value?.querySelector<HTMLElement>(selector())
-  if (!target) return
-  const frame = strip.value!.getBoundingClientRect()
-  const box = target.getBoundingClientRect()
-  const behavior = reduced.value ? 'auto' : 'smooth'
-  if (box.left < frame.left) strip.value!.scrollBy({ left: box.left - frame.left, behavior })
-  else if (box.right > frame.right) strip.value!.scrollBy({ left: box.right - frame.right, behavior })
-}
 
 watch(
   () => duplicatedIds(list.value).join(', '),
@@ -205,7 +196,7 @@ function menuFor(tab: ShellTab): { title: string; items: MenuItem[] } {
 function openTabMenu(tab: ShellTab, anchor: HTMLElement): void {
   const rect = anchor.getBoundingClientRect()
   const menu = menuFor(tab)
-  openMenu(menu.items, rect.left, rect.bottom, { title: menu.title })
+  openMenu(menu.items, rect.left, rect.bottom, { title: menu.title, anchorTop: rect.top })
 }
 
 function openAll(event: MouseEvent): void {
@@ -220,7 +211,7 @@ function openAll(event: MouseEvent): void {
     })),
     rect.right,
     rect.bottom,
-    { align: 'right', title: i18n.t(total === 1 ? 'nebula.tabstrip.openOne' : 'nebula.tabstrip.openMany', { n: total }) },
+    { align: 'right', anchorTop: rect.top, title: i18n.t(total === 1 ? 'nebula.tabstrip.openOne' : 'nebula.tabstrip.openMany', { n: total }) },
   )
 }
 
@@ -234,19 +225,10 @@ function move(id: string): void {
   void focusTab(id)
 }
 
-const KEYS: Record<string, (at: number, length: number) => number> = {
-  ArrowRight: (at, length) => (at + 1) % length,
-  ArrowLeft: (at, length) => (at - 1 + length) % length,
-  Home: () => 0,
-  End: (_, length) => length - 1,
-}
-
 function keydown(tab: ShellTab, event: KeyboardEvent): void {
-  const target = KEYS[event.key]
-  if (target) {
-    const at = visible.value.findIndex((other) => other.id === tab.id)
-    move(visible.value[target(at, visible.value.length)].id)
-  } else if (event.key === 'Delete') close(tab.id)
+  const next = rovingTarget(visible.value, tab.id, event.key, 'horizontal')
+  if (next) move(next.id)
+  else if (event.key === 'Delete') close(tab.id)
   else if (event.key === 'ContextMenu' || (event.key === 'F10' && event.shiftKey)) openTabMenu(tab, event.currentTarget as HTMLElement)
   else return
   event.preventDefault()

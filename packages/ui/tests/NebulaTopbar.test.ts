@@ -49,11 +49,8 @@ describe('NebulaTopbar', () => {
   it('muestra migas como enlaces y el título como único h1', () => {
     render({ crumbs, title: 'Atlas' })
     const links = view.findAll('ol a')
-    expect(links.map((link) => [link.text(), link.attributes('href')])).toEqual([
-      ['Gestión', '#'],
-      ['Proyectos', '#proyectos'],
-    ])
-    expect(view.find('ol').attributes('aria-label')).toBe('Ruta de navegación')
+    expect(links.map((link) => [link.text(), link.attributes('href')])).toEqual([['Proyectos', '#proyectos']])
+    expect(view.find('nav').attributes('aria-label')).toBe('Ruta de navegación')
     expect(view.find('[aria-current]').exists()).toBe(false)
     expect(view.findAll('h1')).toHaveLength(1)
   })
@@ -66,11 +63,8 @@ describe('NebulaTopbar', () => {
       link.element.dispatchEvent(event)
       prevented.push(event.defaultPrevented)
     }
-    expect(prevented).toEqual([true, false])
-    expect(view.emitted('crumb-click')!.map(([crumb, index]) => [crumb, index])).toEqual([
-      [crumbs[0], 0],
-      [crumbs[1], 1],
-    ])
+    expect(prevented).toEqual([false])
+    expect(view.emitted('crumb-click')!.map(([crumb, index]) => [crumb, index])).toEqual([[crumbs[1], 1]])
   })
 
   it('el slot de título sustituye al h1', () => {
@@ -195,7 +189,7 @@ describe('NebulaTopbar', () => {
   it('usa el diccionario en inglés', async () => {
     setLocale('en')
     render({ crumbs })
-    expect(view.find('ol').attributes('aria-label')).toBe('Breadcrumb')
+    expect(view.find('nav').attributes('aria-label')).toBe('Breadcrumb')
     await view.setProps({ mobile: true })
     expect(view.find('[aria-label="Open navigation"]').exists()).toBe(true)
     expect(input().attributes('aria-label')).toBe('Search')

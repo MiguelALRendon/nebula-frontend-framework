@@ -201,7 +201,7 @@ describe('GlassMenu', () => {
     host()
     openMenu([{ label: 'A', action }], 1, 1)
     await settle()
-    items()[0].dispatchEvent(new Event('pointerenter'))
+    items()[0].dispatchEvent(new Event('pointermove'))
     await nextTick()
     expect(items()[0].classList.contains('act')).toBe(true)
     items()[0].click()

@@ -7,6 +7,7 @@ import { useI18n } from '../utils/i18n'
 import { isIso, parseIso, toIso } from '../utils/date/iso'
 import { monthCells } from '../utils/date/month'
 import { formatDate, useRegion } from '../utils/region'
+import { placeBeside } from '../utils/popoverLayer'
 import { tabStops, trapTab } from '../utils/trapTab'
 
 const props = defineProps<{
@@ -64,20 +65,22 @@ async function show() {
   await nextTick()
   pop.value?.focus()
 }
-async function place() {
-  const width = Math.min(332, window.innerWidth - 16)
-  pos.value = { ...pos.value, width, maxHeight: window.innerHeight - 16 }
+async function place(event?: Event) {
+  if (event && pop.value?.contains(event.target as Node)) return
+  const viewport = { width: window.innerWidth, height: window.innerHeight }
+  const scrolled = pop.value?.scrollTop
+  pos.value = { ...pos.value, width: Math.min(332, viewport.width - 16), maxHeight: viewport.height - 16 }
   await nextTick()
   if (!pop.value) return
-  const r = btn.value!.getBoundingClientRect(),
-    height = pop.value.offsetHeight
-  const below = r.bottom + 8,
-    above = r.top - 8 - height,
-    lowest = window.innerHeight - 8 - height
-  const flip = below > lowest && r.top > window.innerHeight - r.bottom
-  pos.value = { ...pos.value, x: Math.max(8, Math.min(r.left, window.innerWidth - width - 8)), y: Math.max(8, Math.min(flip ? above : below, lowest)), flip }
+  pos.value = placeBeside(btn.value!.getBoundingClientRect(), pop.value.offsetHeight, viewport)
+  if (!scrolled) return
+  await nextTick()
+  if (pop.value) pop.value.scrollTop = scrolled
 }
-watch(() => open.value && cells.value, place)
+watch(
+  () => open.value && cells.value,
+  () => place(),
+)
 function unlisten() {
   document.removeEventListener('pointerdown', away, true)
   document.removeEventListener('scroll', place, true)
@@ -112,6 +115,7 @@ function move(days: number) {
   d.setDate(d.getDate() + days)
   focusDay.value = toIso(d)
   if (d.getMonth() !== view.value.getMonth() || d.getFullYear() !== view.value.getFullYear()) view.value = new Date(d.getFullYear(), d.getMonth(), 1)
+  void nextTick(() => pop.value?.querySelector('.d.foc')?.scrollIntoView?.({ block: 'nearest' }))
 }
 function key(e: KeyboardEvent) {
   if (e.key === 'Tab') return trapTab(e, tabStops(pop.value!), pop.value)

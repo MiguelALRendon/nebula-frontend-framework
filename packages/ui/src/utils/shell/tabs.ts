@@ -26,12 +26,15 @@ export function parentOf(tabs: ShellTab[], tab: ShellTab): string | undefined {
 
 export const childrenOf = (tabs: ShellTab[], id: string): ShellTab[] => tabs.filter((tab) => parentOf(tabs, tab) === id)
 
-export const duplicatedIds = (tabs: ShellTab[]): string[] => [
+export const duplicatedIds = (tabs: { id: string }[]): string[] => [
   ...new Set(tabs.filter((tab, index) => tabs.findIndex((other) => other.id === tab.id) !== index).map((tab) => tab.id)),
 ]
 
+export const uniqueById = <T extends { id: string }>(items: T[]): T[] =>
+  items.filter((item, index) => items.findIndex((other) => other.id === item.id) === index)
+
 export function orderTabs(tabs: ShellTab[]): ShellTab[] {
-  const unique = tabs.filter((tab, index) => tabs.findIndex((other) => other.id === tab.id) === index)
+  const unique = uniqueById(tabs)
   return unique.filter((tab) => !parentOf(unique, tab)).flatMap((root) => [root, ...childrenOf(unique, root.id)])
 }
 

@@ -20,7 +20,6 @@ export interface Viewport {
 export interface LayerOptions {
   takeFocus?: boolean
   field?: Ref<HTMLElement | null>
-  fitSide?: boolean
 }
 
 const GAP = 8
@@ -28,23 +27,9 @@ const MAX_WIDTH = 332
 const MIN_LIST_HEIGHT = 68
 const TIGHT_LIST_HEIGHT = 60
 const POINT_MARGIN = 12
+export const ANCHOR_GAP = 4
 
 const clampX = (anchor: AnchorBox, width: number, viewport: Viewport): number => Math.max(GAP, Math.min(anchor.left, viewport.width - width - GAP))
-
-export function placePopover(anchor: AnchorBox, popHeight: number, viewport: Viewport, preferredWidth = MAX_WIDTH): Placement {
-  const width = Math.min(preferredWidth, viewport.width - 2 * GAP)
-  const below = anchor.bottom + GAP
-  const above = anchor.top - GAP - popHeight
-  const lowest = viewport.height - GAP - popHeight
-  const flip = below > lowest && anchor.top > viewport.height - anchor.bottom
-  return {
-    x: clampX(anchor, width, viewport),
-    y: Math.max(GAP, Math.min(flip ? above : below, lowest)),
-    width,
-    maxHeight: viewport.height - 2 * GAP,
-    flip,
-  }
-}
 
 export function placeBeside(anchor: AnchorBox, popHeight: number, viewport: Viewport, preferredWidth = MAX_WIDTH): Placement {
   const width = Math.min(preferredWidth, viewport.width - 2 * GAP)
@@ -55,19 +40,29 @@ export function placeBeside(anchor: AnchorBox, popHeight: number, viewport: View
   const tight = Math.max(spaceBelow, spaceAbove) < MIN_LIST_HEIGHT
   const gap = tight ? 0 : GAP
   const flip = tight ? roomAbove > roomBelow : popHeight > spaceBelow && spaceAbove > spaceBelow
-  const maxHeight = tight ? Math.max(TIGHT_LIST_HEIGHT, flip ? roomAbove : roomBelow) : Math.max(MIN_LIST_HEIGHT, flip ? spaceAbove : spaceBelow)
+  const room = tight ? Math.max(TIGHT_LIST_HEIGHT, flip ? roomAbove : roomBelow) : Math.max(MIN_LIST_HEIGHT, flip ? spaceAbove : spaceBelow)
+  const maxHeight = Math.min(room, viewport.height - 2 * GAP)
   const height = Math.min(popHeight, maxHeight)
   const y = flip ? anchor.top - gap - height : anchor.bottom + gap
   return { x: clampX(anchor, width, viewport), y: Math.max(gap, Math.min(y, viewport.height - gap - height)), width, maxHeight, flip, tight }
 }
 
+function clearOfAnchor(below: number, anchorTop: number, height: number, viewportHeight: number): { y: number; maxHeight: number } {
+  const roomBelow = viewportHeight - POINT_MARGIN - below
+  const roomAbove = anchorTop - ANCHOR_GAP - POINT_MARGIN
+  const flip = height > roomBelow && roomAbove > roomBelow
+  const maxHeight = Math.max(TIGHT_LIST_HEIGHT, flip ? roomAbove : roomBelow)
+  return { y: flip ? anchorTop - ANCHOR_GAP - Math.min(height, maxHeight) : below, maxHeight }
+}
+
 export function placeAtPoint(
-  point: { x: number; y: number },
+  point: { x: number; y: number; anchorTop?: number },
   size: { width: number; height: number },
   viewport: Viewport,
   alignRight = false,
-): { x: number; y: number } {
+): { x: number; y: number; maxHeight?: number } {
   const x = Math.max(POINT_MARGIN, Math.min(alignRight ? point.x - size.width : point.x, viewport.width - size.width - POINT_MARGIN))
+  if (point.anchorTop !== undefined) return { x, ...clearOfAnchor(point.y, point.anchorTop, size.height, viewport.height) }
   const overflows = point.y + size.height > viewport.height - POINT_MARGIN
   const y = overflows ? Math.max(POINT_MARGIN, Math.min(point.y - size.height, viewport.height - size.height - POINT_MARGIN)) : point.y
   return { x, y }
@@ -90,7 +85,6 @@ export function usePopoverLayer(
   options: LayerOptions = {},
 ) {
   const takeFocus = options.takeFocus ?? true
-  const position = options.fitSide ? placeBeside : placePopover
   const open = ref(false)
   const widthOf = (): number => (typeof preferredWidth === 'function' ? preferredWidth() : preferredWidth)
   const placement = ref<Placement>({ x: 0, y: 0, width: widthOf(), maxHeight: 0, flip: false })
@@ -103,11 +97,15 @@ export function usePopoverLayer(
 
   async function place(): Promise<void> {
     const viewport = { width: window.innerWidth, height: window.innerHeight }
+    const scrolled = pop.value?.scrollTop
     placement.value = { ...placement.value, width: Math.min(widthOf(), viewport.width - 2 * GAP), maxHeight: viewport.height - 2 * GAP }
     await nextTick()
     if (!pop.value || !anchor.value) return
-    if (options.fitSide) makeRoom(anchor.value, viewport.height)
-    placement.value = position(anchor.value.getBoundingClientRect(), pop.value.offsetHeight, viewport, widthOf())
+    makeRoom(anchor.value, viewport.height)
+    placement.value = placeBeside(anchor.value.getBoundingClientRect(), pop.value.offsetHeight, viewport, widthOf())
+    if (!scrolled) return
+    await nextTick()
+    if (pop.value) pop.value.scrollTop = scrolled
   }
 
   const onField = (node: Node): boolean => !!anchor.value?.contains(node) || !!options.field?.value?.contains(node)
@@ -159,6 +157,7 @@ export function usePopoverLayer(
   }
 
   let watched: HTMLElement | null = null
+  let growth: ResizeObserver | undefined
   let watchedAnchor: HTMLElement | null = null
 
   function unlisten(): void {
@@ -168,6 +167,7 @@ export function usePopoverLayer(
     watched?.removeEventListener('focusout', onFocusOut)
     watched?.removeEventListener('keydown', onKeydown)
     watchedAnchor?.removeEventListener('focusout', onAnchorFocusOut)
+    growth?.disconnect()
     watched = null
     watchedAnchor = null
     tabbing = false
@@ -184,6 +184,8 @@ export function usePopoverLayer(
     watched = pop.value
     watched?.addEventListener('focusout', onFocusOut)
     watched?.addEventListener('keydown', onKeydown)
+    growth = new ResizeObserver(() => placement.value.flip && void place())
+    if (watched) growth.observe(watched)
     if (!takeFocus) {
       watchedAnchor = anchor.value
       watchedAnchor?.addEventListener('focusout', onAnchorFocusOut)

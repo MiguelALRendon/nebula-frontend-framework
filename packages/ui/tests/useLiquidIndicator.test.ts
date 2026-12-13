@@ -64,7 +64,6 @@ describe('useLiquidIndicator', () => {
     theme.motion = 'reduce'
     await flushPromises()
     expect(api().style.value.transition).toBe('none')
-    expect(api().reduced.value).toBe(true)
     theme.motion = 'full'
     expect(api().style.value.transition).toBeUndefined()
     view.unmount()

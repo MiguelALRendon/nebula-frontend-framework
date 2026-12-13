@@ -352,26 +352,26 @@ describe('NDatePicker comportamiento', () => {
   })
 
   it.each([
-    [{ left: 100, top: 500, bottom: 700 }, '100px', '78px', 'bottom left'],
-    [{ left: 5000, top: 100, bottom: 140 }, `${1024 - 340}px`, '148px', 'top left'],
-    [{ left: 10, top: 200, bottom: 244 }, '10px', '252px', 'top left'],
-    [{ left: 10, top: 420, bottom: 464 }, '10px', '8px', 'bottom left'],
-    [{ left: 10, top: 300, bottom: 344 }, '10px', '346px', 'top left'],
-    [{ left: 10, top: -300, bottom: -256 }, '10px', '8px', 'top left'],
-    [{ left: 10, top: 900, bottom: 944 }, '10px', '346px', 'bottom left'],
-  ])('coloca el calendario dentro del viewport según su altura real %j', async (rect, left, top, origin) => {
+    [{ left: 100, top: 500, bottom: 700 }, '100px', '78px', 'bottom left', '484px'],
+    [{ left: 5000, top: 100, bottom: 140 }, `${1024 - 340}px`, '148px', 'top left', '612px'],
+    [{ left: 10, top: 200, bottom: 244 }, '10px', '252px', 'top left', '508px'],
+    [{ left: 10, top: 420, bottom: 464 }, '10px', '8px', 'bottom left', '404px'],
+    [{ left: 10, top: 300, bottom: 344 }, '10px', '352px', 'top left', '408px'],
+    [{ left: 10, top: -300, bottom: -256 }, '10px', '8px', 'top left', '752px'],
+    [{ left: 10, top: 900, bottom: 944 }, '10px', '346px', 'bottom left', '752px'],
+  ])('coloca el calendario dentro del viewport según su altura real %j', async (rect, left, top, origin, maxHeight) => {
     vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(1024)
     vi.spyOn(window, 'innerHeight', 'get').mockReturnValue(768)
     const wrapper = render()
     placed(wrapper, rect)
     await open(wrapper)
     const style = popStyle(wrapper)
-    expect([style.left, style.top, style.transform, style.transformOrigin, style.maxHeight]).toEqual([left, top, '', origin, '752px'])
+    expect([style.left, style.top, style.transform, style.transformOrigin, style.maxHeight]).toEqual([left, top, '', origin, maxHeight])
   })
 
   it.each([
     ['cabe justo abajo aunque arriba haya más espacio', 1400, { left: 10, top: 926, bottom: 970 }, '978px', 'top left'],
-    ['no cabe abajo y hay el mismo espacio a ambos lados', 768, { left: 10, top: 362, bottom: 406 }, '346px', 'top left'],
+    ['no cabe abajo y hay el mismo espacio a ambos lados', 768, { left: 10, top: 362, bottom: 406 }, '414px', 'top left'],
   ])('cuando %s prefiere colocarse hacia abajo', async (_, height, rect, top, origin) => {
     vi.spyOn(window, 'innerHeight', 'get').mockReturnValue(height)
     const wrapper = render()
@@ -385,7 +385,7 @@ describe('NDatePicker comportamiento', () => {
     const wrapper = render()
     placed(wrapper, { left: 10, top: 100, bottom: 140 })
     await open(wrapper)
-    expect([popStyle(wrapper).top, popStyle(wrapper).maxHeight]).toEqual(['8px', '284px'])
+    expect([popStyle(wrapper).top, popStyle(wrapper).maxHeight]).toEqual(['148px', '144px'])
     expect(declared(dialog(wrapper).element, 'overflow-y')).toBe('auto')
   })
 
@@ -683,5 +683,33 @@ describe('NDatePicker foco tras un día deshabilitado', () => {
     expect(document.activeElement).toBe(dialog(wrapper).element)
     await press(wrapper, 'PageDown', 'Escape')
     expect(dialog(wrapper).exists()).toBe(false)
+  })
+})
+
+describe('NDatePicker nunca cubre su campo', () => {
+  it('sin sitio a ningún lado se recorta y su desplazamiento interno no lo recoloca', async () => {
+    vi.stubGlobal('innerHeight', 500)
+    const wrapper = render()
+    placed(wrapper, { left: 10, top: 200, bottom: 244 })
+    await open(wrapper)
+    expect(popStyle(wrapper).top).toBe('252px')
+    expect(popStyle(wrapper).maxHeight).toBe('240px')
+    const rect = vi.spyOn(trigger(wrapper).element, 'getBoundingClientRect')
+    dialog(wrapper).element.dispatchEvent(new Event('scroll'))
+    await flushPromises()
+    expect(rect).not.toHaveBeenCalled()
+    vi.unstubAllGlobals()
+  })
+
+  it('el teclado mantiene a la vista el día enfocado', async () => {
+    const wrapper = render()
+    await open(wrapper)
+    const seen: string[] = []
+    HTMLElement.prototype.scrollIntoView = function (this: HTMLElement) {
+      seen.push(this.textContent!.trim())
+    }
+    await press(wrapper, 'ArrowDown')
+    await flushPromises()
+    expect(seen).toEqual(['22'])
   })
 })

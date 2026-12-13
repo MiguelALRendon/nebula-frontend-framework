@@ -38,7 +38,7 @@ const input = ref<HTMLInputElement | null>(null)
 const shell = ref<InstanceType<typeof FieldShell> | null>(null)
 const box = computed(() => shell.value?.box ?? null)
 const pop = ref<HTMLElement | null>(null)
-const layer = usePopoverLayer(box, pop, () => box.value?.getBoundingClientRect().width || 0, { takeFocus: false, fitSide: true })
+const layer = usePopoverLayer(box, pop, () => box.value?.getBoundingClientRect().width || 0, { takeFocus: false })
 const query = ref('')
 const announcement = ref('')
 

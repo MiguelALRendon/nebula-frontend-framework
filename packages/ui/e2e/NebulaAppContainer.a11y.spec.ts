@@ -38,7 +38,8 @@ test(`@a11y ${ID} recorre barra lateral, barra superior, pestañas y contenido e
     order.push(await page.evaluate(() => ['.n-sidebar', '.n-topbar', '.n-tabs', 'main'].find((part) => document.activeElement?.closest(part)) ?? ''))
   }
   expect([...new Set(order.filter(Boolean))]).toEqual(['.n-sidebar', '.n-topbar', '.n-tabs', 'main'])
-  await expect(root.getByRole('navigation')).toHaveCount(1)
+  await expect(root.getByRole('navigation')).toHaveCount(2)
+  await expect(root.getByRole('navigation', { name: 'Ruta de navegación' })).toHaveCount(1)
   await expect(root.getByRole('banner')).toHaveCount(1)
   await expect(root.getByRole('main', { name: 'Contenido' })).toHaveCount(1)
 })

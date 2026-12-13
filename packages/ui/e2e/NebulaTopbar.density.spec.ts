@@ -1,7 +1,7 @@
 import { densityShrinksSuite, densitySuite } from './suites'
 
 densitySuite({ storyId: 'nebulatopbar', variants: ['default'] }, [
-  { selector: '.tb-crumb', count: 2 },
+  { selector: '.bc-link', count: 1 },
   { selector: '.tb-search .n-field-box', count: 1 },
 ])
 densitySuite({ storyId: 'nebulatopbar', variants: ['movil'] }, [

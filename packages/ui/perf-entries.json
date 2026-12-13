@@ -48,5 +48,14 @@
   "NebulaSidebar": "src/components/NebulaSidebar.vue",
   "NebulaTopbar": "src/components/NebulaTopbar.vue",
   "NebulaTabStrip": "src/components/NebulaTabStrip.vue",
-  "NebulaAppContainer": "src/components/NebulaAppContainer.vue"
+  "NebulaAppContainer": "src/components/NebulaAppContainer.vue",
+  "NebulaTabs": "src/components/NebulaTabs.vue",
+  "NebulaBreadcrumb": "src/components/NebulaBreadcrumb.vue",
+  "NebulaSteps": "src/components/NebulaSteps.vue",
+  "NebulaAccordion": "src/components/NebulaAccordion.vue",
+  "NebulaDropdown": "src/components/NebulaDropdown.vue",
+  "NebulaSplitButton": "src/components/NebulaSplitButton.vue",
+  "NebulaLink": "src/components/NebulaLink.vue",
+  "NebulaPageHeader": "src/components/NebulaPageHeader.vue",
+  "NebulaAnchorNav": "src/components/NebulaAnchorNav.vue"
 }

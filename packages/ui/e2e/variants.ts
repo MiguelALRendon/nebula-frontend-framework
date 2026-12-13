@@ -75,4 +75,13 @@ export const VARIANTS = {
   NebulaTopbar: ['default', 'resultados', 'acciones', 'movil', 'hover', 'foco'],
   NebulaTabStrip: ['una', 'grupo', 'colapsado', 'desbordado', 'hover', 'foco'],
   NebulaAppContainer: ['default', 'colapsado', 'movil', 'panel'],
+  NebulaTabs: ['default', 'iconos', 'deshabilitado', 'desbordado', 'hover', 'foco'],
+  NebulaBreadcrumb: ['default', 'larga', 'sin-actual', 'hover', 'foco'],
+  NebulaSteps: ['inicio', 'medio', 'error', 'completado'],
+  NebulaAccordion: ['cerrado', 'abierto', 'multiple', 'deshabilitado', 'hover', 'foco'],
+  NebulaDropdown: ['reposo', 'solo-icono', 'abierto', 'deshabilitado', 'hover', 'foco'],
+  NebulaSplitButton: ['reposo', 'delineado', 'abierto', 'deshabilitado', 'hover', 'foco'],
+  NebulaLink: ['default', 'externo', 'pestana-nueva', 'texto', 'hover', 'foco'],
+  NebulaPageHeader: ['default', 'sin-estado', 'solo-titulo', 'larga', 'hover', 'foco'],
+  NebulaAnchorNav: ['default', 'hover', 'foco'],
 } as const

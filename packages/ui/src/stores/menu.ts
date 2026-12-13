@@ -17,16 +17,18 @@ export function createMenuStore() {
     open: false,
     x: 0,
     y: 0,
+    anchorTop: undefined as number | undefined,
     items: [] as MenuItem[],
     title: '' as string,
     align: 'left' as 'left' | 'right',
     returnFocus: null as HTMLElement | null,
   })
 
-  function openMenu(items: MenuItem[], x: number, y: number, opts: { title?: string; align?: 'left' | 'right' } = {}) {
+  function openMenu(items: MenuItem[], x: number, y: number, opts: { title?: string; align?: 'left' | 'right'; anchorTop?: number } = {}) {
     menu.items = items
     menu.x = x
     menu.y = y
+    menu.anchorTop = opts.anchorTop
     menu.title = opts.title ?? ''
     menu.align = opts.align ?? 'left'
     menu.returnFocus = document.activeElement as HTMLElement

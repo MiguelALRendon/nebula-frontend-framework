@@ -3,8 +3,10 @@ import { inject, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { NEBULA_MENU, menuStore, type MenuItem } from '../stores/menu'
 import NIcon from './NIcon.vue'
 import { outsidePress, placeAtPoint } from '../utils/popoverLayer'
+import { useI18n } from '../utils/i18n'
 
 const { menu, closeMenu } = inject(NEBULA_MENU, menuStore)
+const i18n = useI18n()
 const el = ref<HTMLElement>()
 const style = ref<Record<string, string>>({})
 const idx = ref(-1)
@@ -23,8 +25,14 @@ watch(
     await nextTick()
     if (stale(mine)) return
     const r = { width: el.value!.offsetWidth, height: Math.min(el.value!.scrollHeight, window.innerHeight - 24) }
-    const { x, y } = placeAtPoint(menu, r, { width: window.innerWidth, height: window.innerHeight }, menu.align === 'right')
-    style.value = { left: x + 'px', top: y + 'px', transformOrigin: `${menu.x - x}px ${menu.y - y}px` }
+    const { x, y, maxHeight } = placeAtPoint(menu, r, { width: window.innerWidth, height: window.innerHeight }, menu.align === 'right')
+    const pivot = menu.anchorTop !== undefined && y < menu.y ? menu.anchorTop : menu.y
+    style.value = {
+      left: x + 'px',
+      top: y + 'px',
+      transformOrigin: `${menu.x - x}px ${pivot - y}px`,
+      ...(maxHeight === undefined ? {} : { maxHeight: maxHeight + 'px' }),
+    }
     idx.value = -1
     await nextTick()
     if (stale(mine)) return
@@ -45,14 +53,24 @@ function run(it: MenuItem) {
   dismiss()
   it.action?.()
 }
+const entry = (i: number) => el.value?.querySelector<HTMLElement>(`[data-index="${i}"]`)
+function activate(i: number) {
+  idx.value = i
+  entry(i)?.focus()
+}
+function hover(i: number) {
+  if (menu.items[i].disabled) return
+  idx.value = i
+  if (document.activeElement?.getAttribute('role') === 'menuitem') entry(i)?.focus()
+}
 function key(e: KeyboardEvent) {
   const en = enabled()
   const pos = en.indexOf(idx.value)
   if (e.key === 'ArrowDown') {
-    idx.value = en[(pos + 1) % en.length]
+    activate(en[(pos + 1) % en.length])
     e.preventDefault()
   } else if (e.key === 'ArrowUp') {
-    idx.value = en[(pos - 1 + en.length) % en.length]
+    activate(en[(pos - 1 + en.length) % en.length])
     e.preventDefault()
   } else if (e.key === 'Enter' && idx.value >= 0) {
     run(menu.items[idx.value])
@@ -73,7 +91,7 @@ function key(e: KeyboardEvent) {
         class="glass gmenu"
         role="menu"
         tabindex="-1"
-        :aria-label="menu.title || 'Menú'"
+        :aria-label="menu.title || i18n.t('nebula.glassmenu.label')"
         :style="style"
         @keydown="key"
         @contextmenu.prevent
@@ -87,7 +105,8 @@ function key(e: KeyboardEvent) {
             class="mi"
             :class="{ danger: it.danger, act: idx === i }"
             :disabled="it.disabled"
-            @pointerenter="idx = i"
+            :data-index="i"
+            @pointermove="hover(i)"
             @click="run(it)"
           >
             <NIcon v-if="it.icon" :name="it.icon" :size="17" />
@@ -140,8 +159,10 @@ function key(e: KeyboardEvent) {
 .mi .n-icon {
   color: var(--text-2);
 }
-.mi.act,
-.mi:hover:not(:disabled) {
+.mi:focus-visible {
+  outline-offset: calc(var(--focus-w) * -1);
+}
+.mi.act {
   background: var(--glass-hover);
 }
 .mi:active:not(:disabled) {

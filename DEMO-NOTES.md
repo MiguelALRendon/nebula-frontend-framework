@@ -174,7 +174,7 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 - Resuelto: el foco entra en `GlassMenu`; `NSelect` sin opciones no falla y Tab no deja el foco en el documento; `NebulaCascader` vuelve con ← desde un nivel deshabilitado; `NebulaRating` apaga las estrellas al limpiar.
 - Resuelto en `NebulaFileUpload`: textos largos sin espacios se parten, el foco pasa a la fila vecina al quitar o cancelar y los valores no numéricos se muestran como cero. Sus reglas viven en `utils/fileRules.ts` y el tamaño en `formatSize` (`utils/region.ts`).
 - `NProgress` pasa a relleno sólido con contorno `--ring-primary` (tonos `-ic`), y `NebulaFileUpload` lo reutiliza. Afecta a las barras de la demo.
-- Las listas flotantes garantizan alto para una opción. Con menos de 68 px libres pasan a modo ajustado (sin separación y relleno vertical `--sp-1`, 60 px): a 1280x200 `NebulaMultiSelect` con etiquetas (campo de 51.5 a 139.5 px, 60.5 px libres debajo) ya no tapa el campo. Si ningún lado tiene 60 px pero el campo y una opción caben en la ventana, el campo se desplaza al borde superior antes de colocar la lista; solo en una ventana más baja que esa suma la lista se superpone al campo.
+- Las listas flotantes y los selectores (decisión de HITO-010) garantizan alto para una opción. Con menos de 68 px libres pasan a modo ajustado (sin separación y relleno vertical `--sp-1`, 60 px): a 1280x200 `NebulaMultiSelect` con etiquetas (campo de 51.5 a 139.5 px, 60.5 px libres debajo) ya no tapa el campo. Si ningún lado tiene 60 px pero el campo y una opción caben en la ventana, el campo se desplaza al borde superior antes de colocar la lista; solo en una ventana más baja que esa suma la superficie se superpone al campo.
 
 ## Separación del modal (TD-22, 2026-12-12)
 
@@ -220,7 +220,7 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 - Decisión del responsable: un cuarto nivel de la barra lateral no se pinta y deja aviso en consola.
 - Decisión del responsable: aprobado el resto de «Preguntas abiertas» del diseño con su recomendación: `provide`/`inject` con piezas utilizables sueltas, nombres del contrato mínimo, `NavNode` interno, tokens `--z-drawer*`, elegir un ítem abre la pestaña con `resolveTab` como escape, sin atajo global en la librería, barra contraída en `BP.tablet`, botones del `tablist` fuera del árbol accesible y `overflow: hidden` de `base.css` sin tocar. Capturas de referencia y lector de pantalla quedan pendientes.
 - Decisión del responsable: las capas de los paneles encajan en la escala existente de `tokens.css` (`--z-drawer`), no en los 850/851 del plan.
-- Forma de las migas: `{ label, href? }`. Sin `href` el enlace apunta a `#`, cancela la navegación y solo avisa.
+- Forma de las migas: `{ id?, label, href? }`. Con `interactive`, una miga con `id` y sin `href` enlaza a `#`, cancela la navegación y solo avisa; sin `id` ni `href` (grupo) es texto.
 - Interpretación conservadora: un elemento deshabilitado de `NebulaSidebar` ni se elige ni se expande. `NebulaTree` sí expande sus nodos deshabilitados.
 - Decisión del responsable: `NebulaTopbar` admite `searchPlaceholder` para el texto de ejemplo del buscador; sin la prop sale del diccionario.
 - El anillo de foco de los botones internos de campo (`.n-field-action`: contraseña, número, hora, búsqueda, combobox y árbol) va por dentro del botón (`styles/field-shell.css`): por fuera se montaba sobre el contorno del campo (mínimo 1.63:1 en claro y 2.30:1 en oscuro).
@@ -231,3 +231,14 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 - `NebulaAppContainer` reemite `crumb-click` para que la aplicación decida el destino sin sustituir la barra superior.
 - `NebulaTabStrip` no declara `aria-controls`: no es dueña de ningún panel.
 - El panel móvil usa `--z-drawer`; HITO-013 lo migra al servicio de capas.
+
+## Decisiones de HITO-010 (responsable, 2026-12-13)
+
+- El menú desplegable se cierra al hacer scroll; no sigue al botón.
+- El paso «pendiente» de `NebulaSteps` es neutro, sin tono.
+- `NebulaTopbar` pinta sus migas con `NebulaBreadcrumb` (sin duplicado) y conserva `ShellCrumb` y `crumb-click`.
+- Aprobadas las recomendaciones de las preguntas abiertas: nombres de props y eventos, acordeón de una sección con `multiple` opcional, colapso de migas con 720 px o menos, `NebulaLink` como `<a>` con slot de reemplazo, sub-estados `completado`, `en-proceso` y `fallido`, `headingLevel: 2` dentro de la carcasa y presupuesto de peso base.
+
+- Resuelto: el anillo de foco del `NButton` circular relleno medía 2.82:1 en claro por su sombra de reposo; con foco usa `--elev-1` (3.27:1).
+- Decisión del responsable: en `NebulaAnchorNav`, al llegar al final de la página o al elegirla, queda marcada la última sección elegida (no la anterior). Se aplica así: al final del desplazamiento se marca la última sección, y una sección elegida en el índice sigue marcada hasta la siguiente rueda, toque, pulsación de puntero o tecla.
+- Decisión del responsable: los selectores de fecha y hora (incluido `NDatePicker`) y `NebulaCascader` tampoco cubren su campo; cuando no caben ni arriba ni abajo se abren del lado con más sitio, recortados y con desplazamiento interno, igual que los menús. Sustituye al acotado anterior a la ventana (`placePopover`, retirado): todos usan `placeBeside`.

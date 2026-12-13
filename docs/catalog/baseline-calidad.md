@@ -11,7 +11,7 @@ related: [adr-0012]
 
 # Linea base de calidad de los componentes
 
-Generada por `npm run baseline -w @nebula/ui` el 2026-12-13. Umbral exigido al cierre de la epica: 80 % de cobertura y 60 % de mutacion (AC-056.3). Las filas de HITO-006, HITO-007, HITO-008 y HITO-009 se añadieron a mano con la cobertura medida en local; su mutación se mide en CI.
+Generada por `npm run baseline -w @nebula/ui` el 2026-12-13. Umbral exigido al cierre de la epica: 80 % de cobertura y 60 % de mutacion (AC-056.3). Las filas de HITO-006, HITO-007, HITO-008, HITO-009 y HITO-010 se añadieron a mano con la cobertura medida en local; su mutación se mide en CI.
 
 | Componente | Archivo | lines | branches | functions | statements | Mutacion | Auditoria WCAG 2.2 AA |
 |---|---|---|---|---|---|---|---|
@@ -27,7 +27,7 @@ Generada por `npm run baseline -w @nebula/ui` el 2026-12-13. Umbral exigido al c
 | NCard | `packages/ui/src/components/NCard.vue` | 100.00 % | 85.71 % | 100.00 % | 100.00 % | sin mutantes validos | pendiente |
 | NField | `packages/ui/src/components/NField.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 83.33 % | pendiente |
 | NSelect | `packages/ui/src/components/NSelect.vue` | 100.00 % | 91.83 % | 100.00 % | 96.72 % | 70.59 % | pendiente |
-| NDatePicker | `packages/ui/src/components/NDatePicker.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 93.25 % | pendiente |
+| NDatePicker | `packages/ui/src/components/NDatePicker.vue` | 98.00 % | 96.59 % | 100.00 % | 97.54 % | 93.25 % | pendiente |
 | NObjectPicker | `packages/ui/src/components/NObjectPicker.vue` | 97.29 % | 100.00 % | 96.66 % | 98.33 % | 90.38 % | pendiente |
 | NSwitch | `packages/ui/src/components/NSwitch.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | sin mutantes validos | pendiente |
 | NCheckbox | `packages/ui/src/components/NCheckbox.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | sin mutantes validos | pendiente |
@@ -35,7 +35,7 @@ Generada por `npm run baseline -w @nebula/ui` el 2026-12-13. Umbral exigido al c
 | NebulaDialog | `packages/ui/src/components/NebulaDialog.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | sin mutantes validos | pendiente |
 | NebulaFloatingWindow | `packages/ui/src/components/NebulaFloatingWindow.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 80.00 % | pendiente |
 | FloatingBar | `packages/ui/src/components/FloatingBar.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | sin mutantes validos | pendiente |
-| GlassMenu | `packages/ui/src/components/GlassMenu.vue` | 100.00 % | 97.50 % | 93.75 % | 98.33 % | 75.22 % | pendiente |
+| GlassMenu | `packages/ui/src/components/GlassMenu.vue` | 100.00 % | 98.00 % | 94.73 % | 98.59 % | 75.22 % | pendiente |
 | ToastHost | `packages/ui/src/components/ToastHost.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente |
 | TooltipHost | `packages/ui/src/components/TooltipHost.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 83.33 % | pendiente |
 | NebulaRadio | `packages/ui/src/components/NebulaRadio.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 93.48 % | pendiente |
@@ -57,7 +57,7 @@ Generada por `npm run baseline -w @nebula/ui` el 2026-12-13. Umbral exigido al c
 | NebulaCombobox | `packages/ui/src/components/NebulaCombobox.vue` | 100.00 % | 99.06 % | 100.00 % | 99.29 % | 86.64 % | pendiente |
 | NebulaMultiSelect | `packages/ui/src/components/NebulaMultiSelect.vue` | 100.00 % | 98.73 % | 100.00 % | 100.00 % | 88.76 % | pendiente |
 | NebulaTagInput | `packages/ui/src/components/NebulaTagInput.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 94.67 % | pendiente |
-| NebulaCascader | `packages/ui/src/components/NebulaCascader.vue` | 100.00 % | 94.84 % | 100.00 % | 97.12 % | 88.71 % | pendiente |
+| NebulaCascader | `packages/ui/src/components/NebulaCascader.vue` | 100.00 % | 94.79 % | 100.00 % | 97.12 % | 88.71 % | pendiente |
 | NebulaRating | `packages/ui/src/components/NebulaRating.vue` | 100.00 % | 98.33 % | 100.00 % | 100.00 % | 96.49 % | pendiente |
 | NebulaOtpInput | `packages/ui/src/components/NebulaOtpInput.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 86.59 % | pendiente |
 | NebulaFileUpload | `packages/ui/src/components/NebulaFileUpload.vue` | 100.00 % | 96.61 % | 100.00 % | 100.00 % | 90.10 % | pendiente |
@@ -77,14 +77,23 @@ Generada por `npm run baseline -w @nebula/ui` el 2026-12-13. Umbral exigido al c
 | NebulaListItem | `packages/ui/src/components/NebulaListItem.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
 | NebulaDescriptionList | `packages/ui/src/components/NebulaDescriptionList.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
 | NebulaTree | `packages/ui/src/components/NebulaTree.vue` | 100.00 % | 96.25 % | 100.00 % | 98.62 % | pendiente de CI | pendiente |
-| NebulaTreeSelect | `packages/ui/src/components/NebulaTreeSelect.vue` | 97.59 % | 94.66 % | 93.93 % | 96.00 % | pendiente de CI | pendiente |
+| NebulaTreeSelect | `packages/ui/src/components/NebulaTreeSelect.vue` | 97.36 % | 94.20 % | 93.33 % | 95.60 % | pendiente de CI | pendiente |
 | NebulaTransfer | `packages/ui/src/components/NebulaTransfer.vue` | 100.00 % | 96.29 % | 100.00 % | 98.97 % | pendiente de CI | pendiente |
 | NebulaEmptyState | `packages/ui/src/components/NebulaEmptyState.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
 | NebulaSortableList | `packages/ui/src/components/NebulaSortableList.vue` | 100.00 % | 97.18 % | 100.00 % | 99.30 % | pendiente de CI | pendiente |
 | NebulaSidebar | `packages/ui/src/components/NebulaSidebar.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
 | NebulaTopbar | `packages/ui/src/components/NebulaTopbar.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
-| NebulaTabStrip | `packages/ui/src/components/NebulaTabStrip.vue` | 98.37 % | 93.84 % | 95.45 % | 97.26 % | pendiente de CI | pendiente |
+| NebulaTabStrip | `packages/ui/src/components/NebulaTabStrip.vue` | 98.16 % | 96.49 % | 95.00 % | 97.67 % | pendiente de CI | pendiente |
 | NebulaAppContainer | `packages/ui/src/components/NebulaAppContainer.vue` | 100.00 % | 97.14 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaTabs | `packages/ui/src/components/NebulaTabs.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaBreadcrumb | `packages/ui/src/components/NebulaBreadcrumb.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaSteps | `packages/ui/src/components/NebulaSteps.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaAccordion | `packages/ui/src/components/NebulaAccordion.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaDropdown | `packages/ui/src/components/NebulaDropdown.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaSplitButton | `packages/ui/src/components/NebulaSplitButton.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaLink | `packages/ui/src/components/NebulaLink.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaPageHeader | `packages/ui/src/components/NebulaPageHeader.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaAnchorNav | `packages/ui/src/components/NebulaAnchorNav.vue` | 98.27 % | 86.84 % | 100.00 % | 96.15 % | pendiente de CI | pendiente |
 | AreaChart | `packages/ui/src/charts/AreaChart.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 83.02 % | pendiente |
 | BarChart | `packages/ui/src/charts/BarChart.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 75.00 % | pendiente |
 | DonutChart | `packages/ui/src/charts/DonutChart.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente |

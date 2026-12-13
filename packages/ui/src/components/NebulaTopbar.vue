@@ -2,7 +2,7 @@
 import { computed, ref, useSlots, type InputHTMLAttributes } from 'vue'
 import NButton from './NButton.vue'
 import NebulaSearchInput from './NebulaSearchInput.vue'
-import NIcon from './NIcon.vue'
+import NebulaBreadcrumb from './NebulaBreadcrumb.vue'
 import { useI18n } from '../utils/i18n'
 import { useShell } from '../utils/shell/context'
 import { useShellValue } from '../utils/shell/model'
@@ -87,7 +87,6 @@ function openNavigation(): void {
 }
 
 function pickCrumb(crumb: ShellCrumb, index: number, event: MouseEvent): void {
-  if (!crumb.href) event.preventDefault()
   emit('crumb-click', crumb, index, event)
   if (props.crumbs === undefined) shell?.openCrumb(crumb)
 }
@@ -97,12 +96,15 @@ function pickCrumb(crumb: ShellCrumb, index: number, event: MouseEvent): void {
   <header class="n-topbar" :class="{ mobile }">
     <NButton v-if="mobile" class="tb-menu" icon="menu" variant="bordered" :label="i18n.t('nebula.topbar.openNavigation')" @click="openNavigation" />
     <div class="tb-title">
-      <ol v-if="crumbs.length && !mobile" class="tb-crumbs" :aria-label="i18n.t('nebula.topbar.breadcrumb')">
-        <li v-for="(crumb, index) in crumbs" :key="index">
-          <a class="tb-crumb" :href="crumb.href ?? '#'" @click="pickCrumb(crumb, index, $event)">{{ crumb.label }}</a>
-          <NIcon name="right" :size="12" :stroke="3" />
-        </li>
-      </ol>
+      <NebulaBreadcrumb
+        v-if="crumbs.length && !mobile"
+        class="tb-crumbs"
+        :items="crumbs"
+        :label="i18n.t('nebula.topbar.breadcrumb')"
+        interactive
+        :collapse="false"
+        @item-click="pickCrumb"
+      />
       <slot name="title">
         <h1 v-if="title" class="tb-heading">{{ title }}</h1>
       </slot>
@@ -147,37 +149,6 @@ function pickCrumb(crumb: ShellCrumb, index: number, event: MouseEvent): void {
 .tb-title {
   flex: 1 1 var(--shell-title-min);
   min-width: 0;
-}
-.tb-crumbs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-1);
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-medium);
-  color: var(--text-3);
-}
-.tb-crumbs li {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: var(--sp-1);
-}
-.tb-crumb {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: var(--tap);
-  min-height: var(--tap);
-  border-radius: var(--r-pill);
-  overflow-wrap: anywhere;
-  color: var(--link-strong);
-  text-decoration: none;
-}
-.tb-crumb:hover {
-  text-decoration: underline;
-}
-.tb-crumb:active {
-  box-shadow: var(--inset);
 }
 .tb-heading {
   overflow: hidden;

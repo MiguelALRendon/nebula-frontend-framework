@@ -1,64 +1,25 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
 import { defineComponent, h, nextTick, ref } from 'vue'
-import { outsidePress, placeAtPoint, placeBeside, placePopover, usePopoverLayer } from '../src/utils/popoverLayer'
+import { outsidePress, placeAtPoint, placeBeside, usePopoverLayer } from '../src/utils/popoverLayer'
 
 const VIEW = { width: 1000, height: 800 }
 
-describe('placePopover', () => {
-  it('abre debajo del campo cuando hay espacio', () => {
-    const place = placePopover({ left: 100, top: 100, bottom: 144 }, 300, VIEW)
-    expect(place.flip).toBe(false)
-    expect(place.y).toBe(152)
-    expect(place.x).toBe(100)
+describe('placeAtPoint con disparador', () => {
+  const size = { width: 220, height: 300 }
+
+  it('abre debajo cuando cabe', () => {
+    expect(placeAtPoint({ x: 10, y: 144, anchorTop: 100 }, size, VIEW)).toEqual({ x: 12, y: 144, maxHeight: 800 - 12 - 144 })
   })
 
-  it('con el campo al pie de la ventana abre hacia arriba', () => {
-    const place = placePopover({ left: 100, top: 700, bottom: 744 }, 300, VIEW)
-    expect(place.flip).toBe(true)
-    expect(place.y).toBe(700 - 8 - 300)
+  it('sin sitio debajo termina encima del disparador, sin cubrirlo', () => {
+    const place = placeAtPoint({ x: 10, y: 764, anchorTop: 720 }, size, VIEW)
+    expect(place.y + size.height).toBeLessThanOrEqual(720)
   })
 
-  it('si no cabe arriba ni abajo se acota a la ventana', () => {
-    const place = placePopover({ left: 100, top: 20, bottom: 64 }, 900, VIEW)
-    expect(place.y).toBeGreaterThanOrEqual(8)
-    expect(place.maxHeight).toBe(784)
-  })
-
-  it('no se sale por la derecha ni por la izquierda', () => {
-    expect(placePopover({ left: 900, top: 10, bottom: 50 }, 100, VIEW).x).toBe(1000 - 332 - 8)
-    expect(placePopover({ left: -50, top: 10, bottom: 50 }, 100, VIEW).x).toBe(8)
-  })
-
-  it('en pantallas estrechas el ancho se limita', () => {
-    expect(placePopover({ left: 0, top: 10, bottom: 50 }, 100, { width: 320, height: 800 }).width).toBe(304)
-  })
-
-  it('respeta un ancho preferido menor', () => {
-    expect(placePopover({ left: 0, top: 10, bottom: 50 }, 100, VIEW, 240).width).toBe(240)
-  })
-
-  it('sin voltear la superficie baja hasta el límite inferior de la ventana', () => {
-    const place = placePopover({ left: 0, top: 100, bottom: 140 }, 700, VIEW)
-    expect(place.flip).toBe(false)
-    expect(place.y).toBe(92)
-  })
-
-  it('justo en el límite inferior no se voltea', () => {
-    const place = placePopover({ left: 0, top: 450, bottom: 484 }, 300, VIEW)
-    expect(place.flip).toBe(false)
-    expect(place.y).toBe(492)
-  })
-
-  it('con el mismo espacio arriba que abajo no se voltea', () => {
-    const place = placePopover({ left: 0, top: 300, bottom: 500 }, 300, VIEW)
-    expect(place.flip).toBe(false)
-    expect(place.y).toBe(492)
-  })
-
-  it('con más espacio arriba que abajo y sin caber abajo se voltea', () => {
-    expect(placePopover({ left: 0, top: 500, bottom: 540 }, 400, VIEW).flip).toBe(true)
-    expect(placePopover({ left: 0, top: 100, bottom: 140 }, 700, VIEW).flip).toBe(false)
+  it('sin sitio a ningún lado limita el alto al lado mayor', () => {
+    expect(placeAtPoint({ x: 10, y: 244, anchorTop: 200 }, { width: 220, height: 700 }, VIEW)).toMatchObject({ y: 244, maxHeight: 544 })
+    expect(placeAtPoint({ x: 10, y: 644, anchorTop: 600 }, { width: 220, height: 700 }, VIEW)).toMatchObject({ y: 12, maxHeight: 584 })
   })
 })
 
@@ -603,11 +564,10 @@ describe('placeBeside', () => {
 
 describe('usePopoverLayer hace sitio cuando ningún lado admite una opción', () => {
   it.each([
-    ['en el centro de una ventana baja', { top: 55, bottom: 145 }, true, 1],
-    ['con sitio debajo', { top: 10, bottom: 60 }, true, 0],
-    ['cuando el campo más la opción no caben en la ventana', { top: 20, bottom: 180 }, true, 0],
-    ['sin ajuste de lado', { top: 55, bottom: 145 }, false, 0],
-  ])('%s desplaza el campo %s', async (_case, box, fitSide, calls) => {
+    ['en el centro de una ventana baja', { top: 55, bottom: 145 }, 1],
+    ['con sitio debajo', { top: 10, bottom: 60 }, 0],
+    ['cuando el campo más la opción no caben en la ventana', { top: 20, bottom: 180 }, 0],
+  ])('%s desplaza el campo %s', async (_case, box, calls) => {
     const height = window.innerHeight
     Object.defineProperty(window, 'innerHeight', { configurable: true, value: 200 })
     const anchor = document.createElement('button')
@@ -618,7 +578,7 @@ describe('usePopoverLayer hace sitio cuando ningún lado admite una opción', ()
       defineComponent({
         setup() {
           const pop = ref<HTMLElement | null>(null)
-          layer = usePopoverLayer(ref(anchor), pop, 100, { fitSide, takeFocus: false })
+          layer = usePopoverLayer(ref(anchor), pop, 100, { takeFocus: false })
           return () => h('div', { ref: pop })
         },
       }),
@@ -627,6 +587,80 @@ describe('usePopoverLayer hace sitio cuando ningún lado admite una opción', ()
     expect(anchor.scrollIntoView).toHaveBeenCalledTimes(calls)
     host.unmount()
     Object.defineProperty(window, 'innerHeight', { configurable: true, value: height })
+  })
+})
+
+describe('usePopoverLayer nunca cubre su campo', () => {
+  afterEach(() => vi.unstubAllGlobals())
+
+  async function opened(box: { top: number; bottom: number }, height: () => number) {
+    vi.stubGlobal('innerHeight', 600)
+    let resized: () => void = () => {}
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(callback: () => void) {
+          resized = callback
+        }
+        observe(): void {}
+        disconnect(): void {}
+      },
+    )
+    const anchor = document.createElement('button')
+    anchor.getBoundingClientRect = () => ({ left: 0, width: 100, right: 100, ...box }) as DOMRect
+    let layer!: ReturnType<typeof usePopoverLayer>
+    const pop = ref<HTMLElement | null>(null)
+    const view = mount(
+      defineComponent({
+        setup() {
+          layer = usePopoverLayer(ref(anchor), pop, 100, { takeFocus: false })
+          return () => (layer.open.value ? h('div', { ref: pop }) : null)
+        },
+      }),
+      { attachTo: document.body },
+    )
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(height)
+    await layer.show()
+    await flushPromises()
+    const done = () => {
+      view.unmount()
+      vi.restoreAllMocks()
+    }
+    return { layer, pop: () => pop.value!, resized: () => resized(), done }
+  }
+
+  it.each([
+    [{ top: 240, bottom: 284 }, false],
+    [{ top: 320, bottom: 364 }, true],
+  ])('sin sitio a ningún lado se recorta al lado mayor (%o)', async (box, flip) => {
+    const { layer, done } = await opened(box, () => 450)
+    const { y, maxHeight, flip: flipped } = layer.placement.value
+    expect(flipped).toBe(flip)
+    expect(flip ? y + maxHeight <= box.top : y >= box.bottom).toBe(true)
+    expect(maxHeight).toBe(flip ? box.top - 16 : 600 - box.bottom - 16)
+    done()
+  })
+
+  it('recolocar no pierde el desplazamiento interno', async () => {
+    const { layer, pop, done } = await opened({ top: 240, bottom: 284 }, () => 450)
+    pop().scrollTop = 80
+    const assigned: number[] = []
+    Object.defineProperty(pop(), 'scrollTop', { configurable: true, get: () => 80, set: (value: number) => assigned.push(value) })
+    await layer.place()
+    await flushPromises()
+    expect(assigned).toEqual([80])
+    done()
+  })
+
+  it('si crece abierta por encima se recoloca para no bajar sobre el campo', async () => {
+    let height = 200
+    const { layer, resized, done } = await opened({ top: 500, bottom: 544 }, () => height)
+    expect(layer.placement.value.y).toBe(500 - 8 - 200)
+    height = 300
+    resized()
+    await flushPromises()
+    expect(layer.placement.value.y).toBe(500 - 8 - 300)
+    done()
   })
 })
 
