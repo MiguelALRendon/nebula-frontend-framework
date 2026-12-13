@@ -104,6 +104,9 @@ import {
   WifiOff,
   EyeOff,
   File as FileIcon,
+  GripVertical,
+  ChevronsRight,
+  ChevronsLeft,
 } from '@lucide/vue'
 import { shallowRef, type Component } from 'vue'
 
@@ -213,6 +216,9 @@ const baseIcons = {
   'wifi-off': WifiOff,
   'eye-off': EyeOff,
   file: FileIcon,
+  grip: GripVertical,
+  rightall: ChevronsRight,
+  leftall: ChevronsLeft,
 } as const
 
 export interface NebulaIconRegistry {}

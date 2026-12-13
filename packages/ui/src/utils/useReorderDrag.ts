@@ -94,5 +94,5 @@ export function useReorderDrag(rows: () => Element[], drop: (key: string, index:
   }
 
   onBeforeUnmount(cancel)
-  return { dragging, over, start }
+  return { dragging, over, start, cancel }
 }

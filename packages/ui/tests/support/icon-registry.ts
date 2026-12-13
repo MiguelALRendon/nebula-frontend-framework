@@ -14,6 +14,7 @@ calendar-clock:CalendarClock circle-dashed:CircleDashed list-ordered:ListOrdered
 check-check:CheckCheck circle-check-big:CircleCheckBig package-check:PackageCheck git-compare:GitCompare wifi:Wifi
 clock-alert:ClockAlert circle-dot-dashed:CircleDotDashed pause:Pause circle-pause:CirclePause circle-minus:CircleMinus
 ban:Ban octagon-alert:OctagonAlert circle-alert:CircleAlert file-x:FileX wifi-off:WifiOff eye-off:EyeOff file:File
+grip:GripVertical rightall:ChevronsRight leftall:ChevronsLeft
 `
 
 export const BUILT_IN_ICONS: [name: string, glyph: string][] = table

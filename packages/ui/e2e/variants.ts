@@ -63,4 +63,12 @@ export const VARIANTS = {
     'sin-autoajuste',
   ],
   NebulaTimePicker: ['cerrado', 'con-valor', 'hover', 'presionado', 'foco', 'deshabilitado', 'al-pie'],
+  NebulaList: ['basica', 'seleccion-unica', 'multiple', 'seleccionada', 'hover', 'foco', 'deshabilitada', 'estados', 'cargando', 'vacia'],
+  NebulaListItem: ['reposo', 'completa', 'clicable', 'hover', 'presionado', 'foco', 'seleccionada', 'deshabilitada'],
+  NebulaDescriptionList: ['una', 'dos', 'tres', 'ricos'],
+  NebulaTree: ['colapsado', 'expandido', 'seleccionado', 'hover', 'foco', 'deshabilitado', 'diferida', 'cargando', 'error', 'vacio'],
+  NebulaTreeSelect: ['cerrado', 'abierto', 'con-valor', 'hover', 'foco', 'error', 'deshabilitado', 'contenedor'],
+  NebulaTransfer: ['basica', 'con-seleccion', 'hover', 'foco', 'deshabilitado', 'vacio'],
+  NebulaEmptyState: ['vacia', 'sin-resultados', 'error'],
+  NebulaSortableList: ['reposo', 'hover', 'foco', 'arrastrando', 'tomado', 'vacio', 'deshabilitado', 'ampliado'],
 } as const

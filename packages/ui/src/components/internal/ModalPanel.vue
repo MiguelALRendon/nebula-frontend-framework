@@ -1,35 +1,29 @@
 <script setup lang="ts">
 import { onMounted, ref, useId } from 'vue'
-import NButton from '../NButton.vue'
-import { useI18n } from '../../utils/i18n'
 import { useModalFocus } from '../../utils/useModalFocus'
 
 defineProps<{ size: 'full' | 'popup'; title: string }>()
-const emit = defineEmits<{ apply: []; cancel: [] }>()
+const emit = defineEmits<{ close: [] }>()
 
-const i18n = useI18n()
 const titleId = useId()
 const dialog = ref<HTMLElement>()
 
 const { level } = useModalFocus(
   () => true,
   dialog,
-  () => emit('cancel'),
+  () => emit('close'),
 )
 onMounted(() => dialog.value!.focus())
 </script>
 
 <template>
   <Teleport to="body">
-    <div class="query-layer" :class="size" :style="{ zIndex: `calc(var(--z-modal) + ${level * 2 + 1})` }">
+    <div class="panel-layer" :class="size" :style="{ zIndex: `calc(var(--z-modal) + ${level * 2 + 1})` }">
       <Transition name="pop" appear>
-        <div ref="dialog" class="query-panel" role="dialog" aria-modal="true" tabindex="-1" :aria-labelledby="titleId">
+        <div ref="dialog" class="modal-panel" role="dialog" aria-modal="true" tabindex="-1" :aria-labelledby="titleId">
           <h2 :id="titleId" class="title">{{ title }}</h2>
           <div class="body"><slot /></div>
-          <footer class="foot">
-            <NButton class="cancel" variant="bordered" size="sm" @click="emit('cancel')">{{ i18n.t('nebula.common.cancel') }}</NButton>
-            <NButton class="apply" size="sm" @click="emit('apply')">{{ i18n.t('nebula.querybuilder.apply') }}</NButton>
-          </footer>
+          <footer class="foot"><slot name="footer" /></footer>
         </div>
       </Transition>
     </div>
@@ -37,7 +31,7 @@ onMounted(() => dialog.value!.focus())
 </template>
 
 <style scoped>
-.query-layer {
+.panel-layer {
   position: fixed;
   inset: 0;
   display: grid;
@@ -47,7 +41,7 @@ onMounted(() => dialog.value!.focus())
   backdrop-filter: blur(var(--scrim-blur));
   -webkit-backdrop-filter: blur(var(--scrim-blur));
 }
-.query-panel {
+.modal-panel {
   display: flex;
   flex-direction: column;
   max-width: 100%;
@@ -60,12 +54,12 @@ onMounted(() => dialog.value!.focus())
 .popup {
   padding: var(--sp-4);
 }
-.popup .query-panel {
+.popup .modal-panel {
   width: var(--window-w-lg);
   border-radius: var(--r-card);
   box-shadow: var(--modal-shadow);
 }
-.full .query-panel {
+.full .modal-panel {
   width: 100%;
   height: 100%;
 }

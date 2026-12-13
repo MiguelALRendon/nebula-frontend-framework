@@ -28,7 +28,9 @@ createApp(App).use(NebulaUI, { theme: { storageKey: 'mi-app' } }).mount('#app')
 |---|---|
 | Acciones | `NButton` (círculo / cápsula / icono+texto × filled / bordered), `FloatingBar` |
 | Formulario | `NField`, `NSelect`, `NDatePicker`, `NObjectPicker`, `NSwitch`, `NCheckbox`, `NSegmented` |
-| Entrada y selección | `NebulaRadio`, `NebulaRadioGroup`, `NebulaCheckboxGroup`, `NebulaSlider`, `NebulaRangeSlider`, `NebulaNumberInput`, `NebulaCurrencyInput`, `NebulaPercentInput`, `NebulaMaskedInput`, `NebulaPasswordInput`, `NebulaSearchInput`, `NebulaTextarea`, `NebulaTimePicker`, `NebulaDateTimePicker`, `NebulaDateRangePicker`, `NebulaMonthPicker` |
+| Entrada y selección | `NebulaRadio`, `NebulaRadioGroup`, `NebulaCheckboxGroup`, `NebulaSlider`, `NebulaRangeSlider`, `NebulaNumberInput`, `NebulaCurrencyInput`, `NebulaPercentInput`, `NebulaMaskedInput`, `NebulaPasswordInput`, `NebulaSearchInput`, `NebulaTextarea`, `NebulaTimePicker`, `NebulaDateTimePicker`, `NebulaDateRangePicker`, `NebulaMonthPicker`, `NebulaCombobox`, `NebulaMultiSelect`, `NebulaTagInput`, `NebulaCascader`, `NebulaRating`, `NebulaOtpInput`, `NebulaFileUpload` |
+| Formularios declarativos | `NebulaForm`, `NebulaFormSection`, `NebulaFormField`, `NebulaReadonlyField`, `NebulaFormActions`, `NebulaAutosaveIndicator` |
+| Listas y árboles | `NebulaList`, `NebulaListItem`, `NebulaDescriptionList`, `NebulaTree`, `NebulaTreeSelect`, `NebulaTransfer`, `NebulaSortableList`, `NebulaEmptyState` |
 | Tablas | `NebulaTable` (orden, selección, acciones, totales, filas expandibles y tarjetas en móvil), `NebulaPagination`, `NebulaTableToolbar`, `NebulaColumnChooser`, `NebulaFilterChips`, `NebulaQueryBuilder` |
 | Superficies | `NCard` (1–3 columnas), `NebulaDialog` y `NebulaFloatingWindow` (escalan desde el clic; la segunda es arrastrable y redimensionable) |
 | Indicadores | `NBadge`, `NProgress`, `NAvatar`, `NAvatarStack`, `NSkeleton`, `NLoader` (isotipo), `NIcon` |
@@ -55,7 +57,8 @@ npm run build -w @nebula/ui   # dist/nebula-ui.js, dist/style.css, dist/**/*.d.t
 
 Referencia completa de componentes, servicios y tokens en `docs/catalog/` (`ui-components.md`, `ui-services-directives.md`, `design-tokens.md`) y guías en `docs/to-skills/` del repositorio.
 
-## Limitaciones conocidas (v0.1)
-- Textos internos en español (etiquetas de `NDatePicker`, `NObjectPicker`, `ToastHost`); falta i18n.
-- Cobertura de pruebas parcial (12 pruebas, línea base en `docs/catalog/quality-pipeline.md`) y sin auditoría formal de accesibilidad.
-- No incluye aún tabla/lista genérica, constructor de consultas, formulario declarativo ni la carcasa (sidebar/pestañas); viven en `apps/demo` como referencia.
+## Limitaciones conocidas
+- Los textos internos usan el diccionario inyectable (español por defecto, inglés incluido), salvo textos fijos en español en `ToastHost`, `FloatingBar`, `GlassMenu`, `NProgress`, `NLoader`, `AreaChart`, `BarChart` y `DonutChart`.
+- Falta la auditoría formal de accesibilidad. La automática con axe (`e2e/*.a11y.spec.ts`) cubre los componentes `Nebula*` (salvo `NebulaProvider`), `NButton` y `NField`, no el resto.
+- La cobertura y la mutación por componente están en `docs/catalog/baseline-calidad.md`.
+- No incluye la carcasa de aplicación (sidebar, pestañas, barra superior); vive en `apps/demo` como referencia.

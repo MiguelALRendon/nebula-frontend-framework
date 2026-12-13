@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { nextTick, ref, useId, useModel } from 'vue'
+import { ref, useId, useModel } from 'vue'
 import NButton from './NButton.vue'
 import NCheckbox from './NCheckbox.vue'
-import NIcon from './NIcon.vue'
-import { isFixed, moveItem, selectionOf, setVisible, type ColumnChoice, type ColumnSelection } from '../utils/columns'
+import DragGrip from './internal/DragGrip.vue'
+import { isFixed, selectionOf, setVisible, type ColumnChoice, type ColumnSelection } from '../utils/columns'
 import { useI18n } from '../utils/i18n'
+import { moveItem } from '../utils/list'
+import { moveAndRefocus, type MoveWay } from '../utils/moveAndRefocus'
 import { useReorderDrag } from '../utils/useReorderDrag'
 
 const props = defineProps<{ columns: ColumnChoice[] }>()
@@ -39,15 +41,14 @@ function move(key: string, target: number): boolean {
   apply(next)
   return true
 }
-async function step(key: string, direction: 'up' | 'down') {
+function step(key: string, way: MoveWay) {
   const from = columns.value.findIndex((column) => column.key === key)
-  if (!move(key, direction === 'up' ? from - 1 : from + 1)) return
-  await nextTick()
-  const row = items().find((item) => item.dataset.key === key)
-  const button = (way: string) => row?.querySelector<HTMLButtonElement>(`[data-move="${way}"]`)
-  const same = button(direction)
-  const target = same?.disabled ? button(direction === 'up' ? 'down' : 'up') : same
-  target?.focus()
+  const row = () => items().find((item) => item.dataset.key === key)
+  return moveAndRefocus(
+    () => move(key, way === 'up' ? from - 1 : from + 1),
+    way,
+    (target) => row()?.querySelector<HTMLButtonElement>(`[data-move="${target}"]`),
+  )
 }
 </script>
 
@@ -64,9 +65,7 @@ async function step(key: string, direction: 'up' | 'down') {
         :data-key="column.key"
         :class="{ dragging: dragging === column.key, over: over === index && dragging !== column.key }"
       >
-        <span class="grip" aria-hidden="true" @pointerdown="start($event, column.key)">
-          <NIcon name="menu" :size="16" />
-        </span>
+        <DragGrip icon="menu" :dragging="dragging === column.key" @pointerdown="start($event, column.key)" />
         <NCheckbox :model-value="column.visible" :label="column.label" :disabled="isFixed(columns, column)" @update:model-value="show(column.key, $event)" />
         <span class="name" aria-hidden="true">{{ column.label }}</span>
         <NButton
@@ -139,20 +138,6 @@ li.over {
 }
 li.dragging {
   box-shadow: var(--elev-1), var(--ring-primary);
-}
-.grip {
-  display: inline-grid;
-  flex: none;
-  place-items: center;
-  min-width: var(--tap);
-  min-height: var(--tap);
-  color: var(--text-2);
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-}
-li.dragging .grip {
-  cursor: grabbing;
 }
 .name {
   flex: 1;

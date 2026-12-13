@@ -198,3 +198,17 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 - Resuelto: el disparador de `NDatePicker` incluye la fecha elegida en su nombre accesible (axe `label-content-name-mismatch`), igual que `NSelect`.
 - Pendiente de revisión manual: `aria-modal` del panel de `NebulaQueryBuilder` puede ocultar al lector de pantalla los desplegables teletransportados.
 - Resuelto: el panel de `NebulaQueryBuilder` toma su capa de la pila de modales (`--z-modal` más su nivel), así que dentro de `NebulaDialog` queda delante; `--z-query-panel` se retira.
+
+## Decisiones de HITO-008 (2026-12-13)
+
+- Decisión del responsable: la lista seleccionable no tiene acciones por fila (un `option` no admite controles).
+- Decisión del responsable: `NebulaTransfer` permite reordenar la lista de asignados, por teclado y por arrastre reutilizando `utils/useReorderDrag`; amplía el plan.
+- Decisión del responsable: el estado vacío tiene tres ilustraciones SVG propias con tokens (lista vacía, sin resultados y error).
+- Decisión del responsable: aprobados los nombres de API del plan; el selector de árbol usa ventana bajo 480 px de contenedor y pantalla completa con viewport de 720 px o menos; la animación es solo CSS; el estado de negocio es opcional en la lista.
+- Interpretación conservadora (US-019): `activate` solo se emite en listas seleccionables, porque sin selección las filas no reciben foco y el doble clic quedaría sin alternativa de teclado; ahí se opera con las acciones de fila.
+- Interpretación conservadora (US-019): `NebulaListItem` suma el slot `status` para que `NebulaList` pinte el sub-estado.
+- Interpretación conservadora (US-020): un nodo deshabilitado no se selecciona, pero sí se puede expandir.
+- Interpretación conservadora (US-021): el contador «n de m» de `NebulaTransfer` es elementos de esa lista sobre el total; subir y bajar actúan cuando hay exactamente un asignado seleccionado; limpiar `NebulaTreeSelect` emite `null`, como `NebulaCombobox` (decisión del responsable).
+- Interpretación conservadora (US-022): el arrastre de `NebulaSortableList` reutiliza `utils/useReorderDrag` (previsualiza el orden y emite al soltar); «Reordenar lista» no aparece en un contenedor ancho de escritorio, donde basta el desplazamiento; Enter equivale a Espacio en el asa y salir con Tab cancela.
+- Decisión del responsable: aprobadas las interpretaciones conservadoras anteriores.
+- Ids repetidos: `NebulaTree` y `NebulaTransfer` muestran solo la primera aparición; `NebulaSortableList` conserva todos, porque descartarlos perdería datos al reordenar. Los tres avisan en consola.

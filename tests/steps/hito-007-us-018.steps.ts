@@ -39,7 +39,7 @@ const lastQuery = (world: QueryWorld) => world.view!.emitted<[QueryGroup]>('upda
 const shape = (node: QueryNode): string => (isGroup(node) ? `${node.combinator}(${node.children.map(shape).join(',')})` : node.field)
 
 async function inPanel(selector: string) {
-  document.body.querySelector<HTMLElement>(`.query-panel ${selector}`)!.click()
+  document.body.querySelector<HTMLElement>(`.modal-panel ${selector}`)!.click()
   await nextTick()
 }
 
@@ -135,7 +135,7 @@ Then('el constructor de consultas se presenta como {string}', async function (th
   assert.equal(edit.exists(), form !== 'en línea')
   if (form === 'en línea') return
   await edit.trigger('click')
-  const layer = document.body.querySelector('.query-panel')!.closest('.query-layer')!
+  const layer = document.body.querySelector('.modal-panel')!.closest('.panel-layer')!
   assert.ok(layer.classList.contains(form === 'completa' ? 'full' : 'popup'))
 })
 

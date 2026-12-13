@@ -85,8 +85,8 @@ describe('NIcon con nombres que no están registrados', () => {
 })
 
 describe('registro de fábrica, sin AnimateIcons', () => {
-  it('declara exactamente los 104 nombres esperados, sin sobrantes ni faltantes', () => {
-    expect(BUILT_IN_ICONS).toHaveLength(105)
+  it('declara exactamente los 108 nombres esperados, sin sobrantes ni faltantes', () => {
+    expect(BUILT_IN_ICONS).toHaveLength(108)
     expect(Object.keys(registry.icons).sort()).toEqual(BUILT_IN_ICONS.map(([name]) => name).sort())
   })
 

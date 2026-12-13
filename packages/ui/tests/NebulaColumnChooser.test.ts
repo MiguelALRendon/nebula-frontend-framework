@@ -3,7 +3,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { h, nextTick } from 'vue'
 import { NebulaColumnChooser, NebulaDialog } from '../src'
 import type { ColumnChoice } from '../src'
-import { isFixed, moveItem, selectionOf, setVisible } from '../src/utils/columns'
+import { isFixed, selectionOf, setVisible } from '../src/utils/columns'
+import { moveItem } from '../src/utils/list'
 import { setLocale } from '../src/utils/i18n'
 
 const columns = (): ColumnChoice[] => [

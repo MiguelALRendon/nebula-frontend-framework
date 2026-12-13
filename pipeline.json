@@ -10,7 +10,7 @@
     {
       "id": "format",
       "order": 2,
-      "cmd": "npx prettier --check packages apps scripts",
+      "cmd": "npx prettier --check packages apps scripts tests",
       "tier": "local",
       "blocking": "hard",
       "enabled": true

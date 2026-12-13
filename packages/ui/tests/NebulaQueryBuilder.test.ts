@@ -49,7 +49,7 @@ const operators = (wrapper: View) =>
   selects(wrapper, 'operator')[0]
     .props('options')
     .map((option) => option.value)
-const panel = () => document.body.querySelector<HTMLElement>('.query-panel')
+const panel = () => document.body.querySelector<HTMLElement>('.modal-panel')
 const inPanel = async (selector: string) => {
   panel()!.querySelector<HTMLElement>(selector)!.click()
   await nextTick()
@@ -244,7 +244,7 @@ describe('NebulaQueryBuilder en panel', () => {
     const narrow = builder()
     await resize(400)
     await narrow.find('button.edit').trigger('click')
-    expect(panel()!.closest('.query-layer')!.classList.contains('popup')).toBe(true)
+    expect(panel()!.closest('.panel-layer')!.classList.contains('popup')).toBe(true)
     expect(panel()!.getAttribute('role')).toBe('dialog')
     expect(panel()!.getAttribute('aria-modal')).toBe('true')
     expect(document.activeElement).toBe(panel())
@@ -254,7 +254,7 @@ describe('NebulaQueryBuilder en panel', () => {
     const small = builder()
     await resize(400)
     await small.find('button.edit').trigger('click')
-    expect(panel()!.closest('.query-layer')!.classList.contains('full')).toBe(true)
+    expect(panel()!.closest('.panel-layer')!.classList.contains('full')).toBe(true)
   })
 
   it('edita un borrador: Cancelar no emite y Aplicar emite una vez, incluso con valor vacio', async () => {
@@ -298,7 +298,7 @@ describe('NebulaQueryBuilder en panel', () => {
     await resize(400)
     await wrapper.find('button.edit').trigger('click')
     await resize(900)
-    expect(panel()!.closest('.query-layer')!.classList.contains('popup')).toBe(true)
+    expect(panel()!.closest('.panel-layer')!.classList.contains('popup')).toBe(true)
     expect(wrapper.find('.summary').exists()).toBe(true)
     await inPanel('button.cancel')
     expect(wrapper.find('.summary').exists()).toBe(false)
@@ -426,7 +426,7 @@ describe('NebulaQueryBuilder: regresiones', () => {
 
   it('la capa del panel sale de la pila de modales', async () => {
     mobile(true)
-    const layers = () => [...document.body.querySelectorAll<HTMLElement>('.query-layer')].map((layer) => layer.getAttribute('style'))
+    const layers = () => [...document.body.querySelectorAll<HTMLElement>('.panel-layer')].map((layer) => layer.getAttribute('style'))
     for (const wrapper of [builder(), builder()]) await wrapper.find('button.edit').trigger('click')
     expect(layers()).toEqual([expect.stringContaining('var(--z-modal) + 1'), expect.stringContaining('var(--z-modal) + 3')])
   })

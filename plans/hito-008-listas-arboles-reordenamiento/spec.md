@@ -32,6 +32,7 @@ Detener el hito si alguna de estas precondiciones no se comprueba:
 - [ ] AC-020.2 (US-020): Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.
 - [ ] AC-021.1 (US-021): NebulaTreeSelect es un campo que abre un árbol para elegir un nodo.
 - [ ] AC-021.2 (US-021): NebulaTransfer muestra dos listas y permite mover elementos entre «disponibles» y «asignados».
+- [ ] AC-021.4 (US-021, decision del responsable 2026-12-13): NebulaTransfer permite reordenar la lista de asignados con arrastre y con teclado, y anuncia la nueva posicion.
 - [ ] AC-021.3 (US-021): Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.
 - [ ] AC-022.1 (US-022): NebulaEmptyState muestra una ilustración SVG animada, un mensaje y una acción para las listas vacías.
 - [ ] AC-022.2 (US-022): NebulaSortableList permite reordenar elementos con arrastre y ofrece una alternativa por teclado.

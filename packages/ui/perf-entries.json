@@ -36,5 +36,13 @@
   "NebulaTableToolbar": "src/components/NebulaTableToolbar.vue",
   "NebulaColumnChooser": "src/components/NebulaColumnChooser.vue",
   "NebulaFilterChips": "src/components/NebulaFilterChips.vue",
-  "NebulaQueryBuilder": "src/components/NebulaQueryBuilder.vue"
+  "NebulaQueryBuilder": "src/components/NebulaQueryBuilder.vue",
+  "NebulaList": "src/components/NebulaList.vue",
+  "NebulaListItem": "src/components/NebulaListItem.vue",
+  "NebulaDescriptionList": "src/components/NebulaDescriptionList.vue",
+  "NebulaTree": "src/components/NebulaTree.vue",
+  "NebulaTreeSelect": "src/components/NebulaTreeSelect.vue",
+  "NebulaTransfer": "src/components/NebulaTransfer.vue",
+  "NebulaEmptyState": "src/components/NebulaEmptyState.vue",
+  "NebulaSortableList": "src/components/NebulaSortableList.vue"
 }

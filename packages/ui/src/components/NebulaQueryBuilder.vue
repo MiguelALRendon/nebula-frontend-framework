@@ -1,30 +1,22 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, useModel } from 'vue'
+import { computed, nextTick, ref, useModel } from 'vue'
 import QueryGroupEditor from './internal/QueryGroupEditor.vue'
-import QueryPanel from './internal/QueryPanel.vue'
+import ModalPanel from './internal/ModalPanel.vue'
 import NButton from './NButton.vue'
 import { useI18n } from '../utils/i18n'
 import { describeQuery, freshId, type QueryField, type QueryGroup } from '../utils/queryTree'
 import { formatDate, formatNumber } from '../utils/region'
 import { tabStops } from '../utils/trapTab'
-import { BP, useMedia } from '../utils/useMedia'
-
-const NARROW_PX = 480
+import { usePanelSize } from '../utils/usePanelSize'
 
 const props = withDefaults(defineProps<{ modelValue: QueryGroup; fields: QueryField[]; maxDepth?: number; region?: string }>(), { maxDepth: 4 })
 const emit = defineEmits<{ 'update:modelValue': [query: QueryGroup] }>()
 
 const i18n = useI18n()
 const query = useModel(props, 'modelValue')
-const mobile = useMedia(BP.mobile)
 const root = ref<HTMLElement | null>(null)
-const width = ref(Number.POSITIVE_INFINITY)
 const draft = ref<QueryGroup | null>(null)
-
-const panelSize = computed(() => {
-  if (mobile.value) return 'full'
-  return width.value < NARROW_PX ? 'popup' : null
-})
+const panelSize = usePanelSize(root)
 const summary = computed(() =>
   describeQuery(query.value, props.fields, {
     combinator: (combinator) => i18n.t(`nebula.querybuilder.${combinator}`),
@@ -54,13 +46,6 @@ function apply() {
   query.value = draft.value!
   void closePanel()
 }
-
-let observer: ResizeObserver | undefined
-onMounted(() => {
-  observer = new ResizeObserver(([entry]) => (width.value = entry.contentRect.width))
-  observer.observe(root.value!)
-})
-onBeforeUnmount(() => observer?.disconnect())
 </script>
 
 <template>
@@ -81,9 +66,13 @@ onBeforeUnmount(() => observer?.disconnect())
       :create-id="createId"
       @update:group="query = $event"
     />
-    <QueryPanel v-if="draft" :size="panelSize ?? 'popup'" :title="i18n.t('nebula.querybuilder.edit')" @apply="apply" @cancel="closePanel">
+    <ModalPanel v-if="draft" :size="panelSize ?? 'popup'" :title="i18n.t('nebula.querybuilder.edit')" @close="closePanel">
       <QueryGroupEditor :group="draft" path="1" :fields="fields" :max-depth="maxDepth" :region="region" :create-id="createId" @update:group="draft = $event" />
-    </QueryPanel>
+      <template #footer>
+        <NButton class="cancel" variant="bordered" size="sm" @click="closePanel">{{ i18n.t('nebula.common.cancel') }}</NButton>
+        <NButton class="apply" size="sm" @click="apply">{{ i18n.t('nebula.querybuilder.apply') }}</NButton>
+      </template>
+    </ModalPanel>
   </div>
 </template>
 

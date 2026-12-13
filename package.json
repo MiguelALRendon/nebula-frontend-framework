@@ -11,7 +11,7 @@
     "build:lib": "npm run build -w @nebula/ui",
     "build": "npm run build:lib && npm run build -w @nebula/demo",
     "typecheck": "npm run typecheck -w @nebula/ui && npm run typecheck -w @nebula/demo",
-    "format": "prettier --write packages apps scripts",
+    "format": "prettier --write packages apps scripts tests",
     "mutation:changed": "node scripts/mutation-changed.mjs"
   },
   "devDependencies": {
