@@ -21,10 +21,14 @@ const props = defineProps<{
   min?: string
   today?: string
   region?: string
+  id?: string
+  describedBy?: string
+  invalid?: boolean
 }>()
 const emit = defineEmits<{ 'update:modelValue': [v: string]; blur: [] }>()
 
-const id = useId()
+const generatedId = useId()
+const controlId = computed(() => props.id ?? generatedId)
 const i18n = useI18n()
 const open = ref(false)
 const btn = ref<HTMLButtonElement>()
@@ -85,6 +89,9 @@ function hide(refocus = true) {
   emit('blur')
   if (refocus) btn.value?.focus()
 }
+function leaveTrigger() {
+  if (!open.value) emit('blur')
+}
 function away(e: Event) {
   if (!pop.value?.contains(e.target as Node) && !btn.value?.contains(e.target as Node)) hide(false)
 }
@@ -139,7 +146,7 @@ onBeforeUnmount(unlisten)
     :label="label"
     label-class="label"
     label-tag="label"
-    :label-id="`${id}-l`"
+    :label-id="`${controlId}-l`"
     :required="required"
     :error="error"
     :success="success"
@@ -150,23 +157,26 @@ onBeforeUnmount(unlisten)
     success-icon="check"
     :note-icon-size="14"
     class="is-date"
-    :class="{ sunk: !!modelValue || open, err: !!error, ok: !!success && !error }"
+    :class="{ sunk: !!modelValue || open, err: !!error || invalid, ok: !!success && !error && !invalid }"
   >
     <button
+      :id="props.id"
       ref="btn"
       type="button"
       class="control"
       :disabled="disabled"
       aria-haspopup="dialog"
       :aria-expanded="open"
-      :aria-labelledby="label ? `${id}-l` : undefined"
-      :aria-invalid="!!error || undefined"
+      :aria-labelledby="label ? `${controlId}-l` : undefined"
+      :aria-describedby="describedBy"
+      :aria-invalid="!!error || invalid || undefined"
       @click="open ? hide() : show()"
       @keydown.down.prevent="show()"
+      @blur="leaveTrigger"
     >
       <NIcon name="date" :size="18" class="lead" />
       <span class="val" :class="{ ph: !shown }">{{ shown ?? placeholder ?? i18n.t('nebula.datepicker.placeholder') }}</span>
-      <NIcon v-if="error" name="error" :size="18" class="se" filled /><NIcon v-else-if="success" name="success" :size="18" class="ss" filled />
+      <NIcon v-if="error || invalid" name="error" :size="18" class="se" filled /><NIcon v-else-if="success" name="success" :size="18" class="ss" filled />
     </button>
     <template #after>
       <Teleport to="body">

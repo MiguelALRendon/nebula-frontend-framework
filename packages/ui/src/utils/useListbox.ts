@@ -1,4 +1,4 @@
-import { computed, nextTick, ref, type Ref } from 'vue'
+import { computed, nextTick, ref, toValue, type MaybeRefOrGetter, type Ref } from 'vue'
 
 export interface ListboxLayer {
   open: Ref<boolean>
@@ -17,9 +17,15 @@ export interface ListboxOptions {
   refocusOnEscape?: boolean
 }
 
-export function useListbox(id: string, count: () => number, layer: ListboxLayer, container: Ref<HTMLElement | null>, options: ListboxOptions) {
+export function useListbox(
+  id: MaybeRefOrGetter<string>,
+  count: () => number,
+  layer: ListboxLayer,
+  container: Ref<HTMLElement | null>,
+  options: ListboxOptions,
+) {
   const active = ref(-1)
-  const optionId = (index: number): string => `${id}-opt-${index}`
+  const optionId = (index: number): string => `${toValue(id)}-opt-${index}`
   const activeId = computed(() => (layer.open.value && active.value >= 0 ? optionId(active.value) : undefined))
 
   function reveal(): void {

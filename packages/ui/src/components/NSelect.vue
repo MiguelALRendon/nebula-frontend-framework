@@ -2,6 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, ref, useId } from 'vue'
 import FieldShell from './internal/FieldShell.vue'
 import NIcon from './NIcon.vue'
+import { useI18n } from '../utils/i18n'
 import { useListbox } from '../utils/useListbox'
 import type { IconName } from '../icons/index'
 
@@ -21,18 +22,23 @@ const props = defineProps<{
   disabled?: boolean
   icon?: IconName
   hint?: string
+  id?: string
+  describedBy?: string
+  invalid?: boolean
 }>()
 const emit = defineEmits<{ 'update:modelValue': [v: string] }>()
 
 const EDGE = 8
 
-const id = useId()
+const generatedId = useId()
+const i18n = useI18n()
+const controlId = computed(() => props.id ?? generatedId)
 const open = ref(false)
 const btn = ref<HTMLButtonElement>()
 const list = ref<HTMLElement | null>(null)
 const pos = ref({ x: 0, y: 0, w: 0, origin: 'top', maxH: 280 })
 const current = computed(() => props.options.find((o) => o.value === props.modelValue))
-const { active, optionId, handleNavKey } = useListbox(id, () => props.options.length, { open, show, hide }, list, {
+const { active, optionId, handleNavKey } = useListbox(controlId, () => props.options.length, { open, show, hide }, list, {
   refocusOnEscape: true,
   disabled: () => !!props.disabled,
   initial: () =>
@@ -99,7 +105,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', away, true))
     :label="label"
     label-class="label"
     label-tag="label"
-    :label-id="`${id}-l`"
+    :label-id="`${controlId}-l`"
     :required="required"
     :error="error"
     :hint="hint"
@@ -108,22 +114,25 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', away, true))
     error-icon-filled
     :note-icon-size="14"
     class="is-select"
-    :class="{ sunk: open || !!current, err: !!error, dis: disabled }"
+    :class="{ sunk: open || !!current, err: !!error || invalid, dis: disabled }"
   >
     <button
+      :id="props.id"
       ref="btn"
       type="button"
       class="control"
       :disabled="disabled"
       aria-haspopup="listbox"
       :aria-expanded="open"
-      :aria-labelledby="label ? `${id}-l` : undefined"
+      :aria-labelledby="label ? `${controlId}-l` : undefined"
+      :aria-describedby="describedBy"
+      :aria-invalid="invalid || undefined"
       @click="open ? hide() : show()"
       @keydown="handleNavKey"
     >
       <NIcon v-if="icon" :name="icon" :size="18" class="lead" />
       <span class="val" :class="{ ph: !current }">
-        <NIcon v-if="current?.icon" :name="current.icon" :size="17" />{{ current?.label ?? placeholder ?? 'Seleccionar…' }}
+        <NIcon v-if="current?.icon" :name="current.icon" :size="17" />{{ current?.label ?? placeholder ?? i18n.t('nebula.select.placeholder') }}
       </span>
       <NIcon name="down" :size="18" class="chev" :class="{ flip: open }" />
     </button>

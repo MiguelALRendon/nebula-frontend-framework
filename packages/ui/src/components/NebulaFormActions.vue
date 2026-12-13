@@ -1,0 +1,102 @@
+<script lang="ts">
+export interface NebulaFormActionsProps {
+  dirty?: boolean
+  saving?: boolean
+  disabled?: boolean
+}
+</script>
+
+<script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
+import NButton from './NButton.vue'
+import NIcon from './NIcon.vue'
+import { useI18n } from '../utils/i18n'
+import { reserveScrollPadding } from '../utils/scrollPadding'
+
+defineProps<NebulaFormActionsProps>()
+const emit = defineEmits<{ save: []; cancel: [] }>()
+const i18n = useI18n()
+const bar = useTemplateRef<HTMLElement>('bar')
+const barHeight = ref<string>()
+let reservation: ReturnType<typeof reserveScrollPadding> | undefined
+let observer: ResizeObserver | undefined
+
+function scrollersOf(element: HTMLElement): HTMLElement[] {
+  const found = [document.documentElement]
+  for (let node = element.parentElement; node && node !== document.documentElement; node = node.parentElement) {
+    if (/auto|scroll/.test(getComputedStyle(node).overflowY)) found.push(node)
+  }
+  return found
+}
+
+onMounted(() => {
+  reservation = reserveScrollPadding(scrollersOf(bar.value!))
+  observer = new ResizeObserver(() => {
+    barHeight.value = `${bar.value!.offsetHeight}px`
+    reservation!.update(bar.value!.offsetHeight)
+  })
+  observer.observe(bar.value!)
+})
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  reservation?.release()
+})
+</script>
+
+<template>
+  <div class="n-form-actions">
+    <div class="fa-space" aria-hidden="true" :style="{ height: barHeight }" />
+    <div ref="bar" class="glass fa-bar" role="group" :aria-label="i18n.t('nebula.formActions.label')">
+      <p class="fa-notice" role="status">
+        <template v-if="dirty"
+          ><NIcon name="info" :size="16" /><span>{{ i18n.t('nebula.formActions.dirty') }}</span></template
+        >
+      </p>
+      <div class="fa-actions">
+        <slot name="extra" />
+        <NButton class="fa-save" size="sm" :disabled="!dirty || saving || disabled" @click="emit('save')">
+          {{ i18n.t('nebula.formActions.save') }}
+        </NButton>
+        <NButton class="fa-cancel" size="sm" variant="bordered" :disabled="saving || disabled" @click="emit('cancel')">
+          {{ i18n.t('nebula.formActions.cancel') }}
+        </NButton>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.fa-space {
+  min-height: var(--h-row);
+}
+.fa-bar {
+  position: fixed;
+  z-index: var(--z-form-actions);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+  min-height: var(--h-row);
+  padding: var(--sp-1) var(--sp-4);
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  color: var(--text);
+}
+.fa-notice {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+.fa-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-3);
+  margin-left: auto;
+}
+</style>

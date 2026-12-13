@@ -11,7 +11,7 @@ related: [adr-0012]
 
 # Linea base de calidad de los componentes
 
-Generada por `npm run baseline -w @nebula/ui` el 2026-12-13. Umbral exigido al cierre de la epica: 80 % de cobertura y 60 % de mutacion (AC-056.3).
+Generada por `npm run baseline -w @nebula/ui` el 2026-12-13. Umbral exigido al cierre de la epica: 80 % de cobertura y 60 % de mutacion (AC-056.3). Las filas de HITO-006 se añadieron a mano con la cobertura medida en local; su mutación se mide en CI.
 
 | Componente | Archivo | lines | branches | functions | statements | Mutacion | Auditoria WCAG 2.2 AA |
 |---|---|---|---|---|---|---|---|
@@ -61,6 +61,12 @@ Generada por `npm run baseline -w @nebula/ui` el 2026-12-13. Umbral exigido al c
 | NebulaRating | `packages/ui/src/components/NebulaRating.vue` | 100.00 % | 98.33 % | 100.00 % | 100.00 % | 96.49 % | pendiente |
 | NebulaOtpInput | `packages/ui/src/components/NebulaOtpInput.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 86.59 % | pendiente |
 | NebulaFileUpload | `packages/ui/src/components/NebulaFileUpload.vue` | 100.00 % | 96.61 % | 100.00 % | 100.00 % | 90.10 % | pendiente |
+| NebulaFormField | `packages/ui/src/components/NebulaFormField.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaFormSection | `packages/ui/src/components/NebulaFormSection.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaReadonlyField | `packages/ui/src/components/NebulaReadonlyField.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaFormActions | `packages/ui/src/components/NebulaFormActions.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaAutosaveIndicator | `packages/ui/src/components/NebulaAutosaveIndicator.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaForm | `packages/ui/src/components/NebulaForm.vue` | 100.00 % | 98.59 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
 | AreaChart | `packages/ui/src/charts/AreaChart.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 83.02 % | pendiente |
 | BarChart | `packages/ui/src/charts/BarChart.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 75.00 % | pendiente |
 | DonutChart | `packages/ui/src/charts/DonutChart.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente |

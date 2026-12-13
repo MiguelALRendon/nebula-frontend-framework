@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addDays, isIso, pad2, parseIso, toIso } from '../src/utils/date/iso'
+import { addDays, isIso, pad2, parseIso, toIso, dateFrom } from '../src/utils/date/iso'
 import { addMonths, monthCells, monthIso, parseMonth } from '../src/utils/date/month'
 import { clampDateTime, snapTimeToStep, isTimeDisabled, minuteOptions, normalizeTime, splitTime } from '../src/utils/date/time'
 import { isDisabled, orderRange, rangeShortcut } from '../src/utils/date/range'
@@ -243,5 +243,17 @@ describe('snapTimeToStep', () => {
   it('un paso inválido se trata como 1 y un texto que no es hora no cambia', () => {
     expect(snapTimeToStep('10:11', 0)).toBe('10:11')
     expect(snapTimeToStep('mañana', 15)).toBe('mañana')
+  })
+})
+
+describe('dateFrom', () => {
+  it('toma una fecha ISO sin hora como mediodía local y rechaza un día inexistente', () => {
+    expect([dateFrom('2026-03-01').getDate(), dateFrom('2026-03-01').getHours()]).toEqual([1, 12])
+    expect(Number.isNaN(dateFrom('2026-02-30').getTime())).toBe(true)
+  })
+
+  it('deja el resto a Date', () => {
+    expect(dateFrom(0).getTime()).toBe(0)
+    expect(dateFrom('2026-03-01T10:30:00').getHours()).toBe(10)
   })
 })

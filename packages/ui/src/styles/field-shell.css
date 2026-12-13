@@ -5,6 +5,8 @@
   min-width: 0;
 }
 .n-field-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding-left: var(--sp-4);
   font-size: var(--fs-sm);
   font-weight: var(--fw-strong);

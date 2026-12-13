@@ -24,5 +24,11 @@
   "NebulaOtpInput": "src/components/NebulaOtpInput.vue",
   "NebulaFileUpload": "src/components/NebulaFileUpload.vue",
   "NebulaDialog": "src/components/NebulaDialog.vue",
-  "NebulaFloatingWindow": "src/components/NebulaFloatingWindow.vue"
+  "NebulaFloatingWindow": "src/components/NebulaFloatingWindow.vue",
+  "NebulaFormField": "src/components/NebulaFormField.vue",
+  "NebulaFormSection": "src/components/NebulaFormSection.vue",
+  "NebulaReadonlyField": "src/components/NebulaReadonlyField.vue",
+  "NebulaFormActions": "src/components/NebulaFormActions.vue",
+  "NebulaAutosaveIndicator": "src/components/NebulaAutosaveIndicator.vue",
+  "NebulaForm": "src/components/NebulaForm.vue"
 }

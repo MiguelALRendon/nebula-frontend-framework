@@ -1,4 +1,5 @@
 import { reactive } from 'vue'
+import { dateFrom } from './date/iso'
 import { globalLocale, type NebulaLocale } from './i18n'
 
 export type HourCycle = 'h12' | 'h23'
@@ -83,12 +84,6 @@ export function loadRegions(config: string | RegionalFormat[]): void {
   addRegions(list)
 }
 
-function toDate(value: Date | string | number) {
-  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return new Date(value)
-  const exists = new Date(`${value}T00:00:00Z`).getUTCDate() === Number(value.slice(8))
-  return new Date(exists ? `${value}T12:00:00` : Number.NaN)
-}
-
 const hasWords = ({ month, weekday, dateStyle }: Intl.DateTimeFormatOptions) =>
   ['long', 'short', 'narrow'].includes(month as string) || weekday !== undefined || ['long', 'full', 'medium'].includes(dateStyle as string)
 
@@ -103,7 +98,7 @@ const showsHours = ({ hour, timeStyle, hourCycle, hour12 }: Intl.DateTimeFormatO
 
 export function formatDate(value: Date | string | number, options: Intl.DateTimeFormatOptions = {}, context: FormatContext = {}): string {
   const { locale } = useRegion(context.region)
-  const date = toDate(value)
+  const date = dateFrom(value)
   if (Number.isNaN(date.getTime())) return ''
   const tag = hasWords(options) ? wordsTag(locale, context.lang ?? globalLocale()) : locale
   return new Intl.DateTimeFormat(tag, showsHours(options) ? { ...options, hourCycle: getHourCycle(context.region) } : options).format(date)

@@ -4,8 +4,8 @@ title: Componentes de @nebula/ui
 type: reference
 status: current
 source: code
-last_verified: 2026-11-28
-symbols: [NebulaRadio, NebulaRadioGroup, NebulaCheckboxGroup, NebulaSlider, NebulaRangeSlider, NebulaNumberInput, NebulaCurrencyInput, NebulaPercentInput, NebulaMaskedInput, NebulaPasswordInput, NebulaSearchInput, NebulaTextarea, NebulaTimePicker, NebulaDateTimePicker, NebulaDateRangePicker, NebulaMonthPicker, NebulaCombobox, NebulaMultiSelect, NebulaTagInput, NebulaCascader, NebulaRating, NebulaOtpInput, NebulaFileUpload, NButton, NField, NSelect, NDatePicker, NObjectPicker, NebulaDialog, NebulaFloatingWindow, NCard, NBadge, NAvatar, NAvatarStack, NProgress, NSkeleton, NLoader, NIcon, NSwitch, NCheckbox, NSegmented, FloatingBar, NebulaProvider, AreaChart, BarChart, DonutChart, Sparkline]
+last_verified: 2026-12-13
+symbols: [NebulaForm, FormSchema, NebulaFormActions, NebulaAutosaveIndicator, AutosaveStatus, NebulaFormField, NebulaFormSection, NebulaReadonlyField, NebulaRadio, NebulaRadioGroup, NebulaCheckboxGroup, NebulaSlider, NebulaRangeSlider, NebulaNumberInput, NebulaCurrencyInput, NebulaPercentInput, NebulaMaskedInput, NebulaPasswordInput, NebulaSearchInput, NebulaTextarea, NebulaTimePicker, NebulaDateTimePicker, NebulaDateRangePicker, NebulaMonthPicker, NebulaCombobox, NebulaMultiSelect, NebulaTagInput, NebulaCascader, NebulaRating, NebulaOtpInput, NebulaFileUpload, NButton, NField, NSelect, NDatePicker, NObjectPicker, NebulaDialog, NebulaFloatingWindow, NCard, NBadge, NAvatar, NAvatarStack, NProgress, NSkeleton, NLoader, NIcon, NSwitch, NCheckbox, NSegmented, FloatingBar, NebulaProvider, AreaChart, BarChart, DonutChart, Sparkline]
 related: [ref-ui-services, ref-design-tokens, adr-0009, skill-use-nebula]
 ---
 
@@ -24,9 +24,9 @@ Fuente: `packages/ui/src/index.ts` y cada `.vue`. Todos los textos internos est�
 
 | Componente | Props | Eventos |
 |---|---|---|
-| `NField` | `modelValue`, `label`, `type` (`text`\|`number`\|`email`\|`textarea`\|`search`), `placeholder`, `icon`, `required`, `disabled`, `error`, `success`, `hint`, `suffix`, `rows`, `min`, `max`, `mono` | `update:modelValue`, `focus`, `blur` |
-| `NSelect` | `modelValue`, `options` (`{ value, label, icon?, hint? }`), `label`, `placeholder`, `required`, `error`, `disabled`, `icon`, `hint` | `update:modelValue` |
-| `NDatePicker` | `modelValue` (ISO `YYYY-MM-DD`), `label`, `required`, `error`, `success`, `hint`, `disabled`, `placeholder`, `min`, `today`, `region` | `update:modelValue`, `blur` |
+| `NField` | `modelValue`, `label`, `type` (`text`\|`number`\|`email`\|`textarea`\|`search`), `placeholder`, `icon`, `required`, `disabled`, `error`, `success`, `hint`, `suffix`, `rows`, `min`, `max`, `mono`, `id`, `describedBy`, `invalid` | `update:modelValue`, `focus`, `blur` |
+| `NSelect` | `modelValue`, `options` (`{ value, label, icon?, hint? }`), `label`, `placeholder`, `required`, `error`, `disabled`, `icon`, `hint`, `id`, `describedBy`, `invalid` | `update:modelValue` |
+| `NDatePicker` | `modelValue` (ISO `YYYY-MM-DD`), `label`, `required`, `error`, `success`, `hint`, `disabled`, `placeholder`, `min`, `today`, `region`, `id`, `describedBy`, `invalid` | `update:modelValue`, `blur` |
 | `NObjectPicker` | `modelValue` (ids), `items` (`{ id, title, sub?, avatar?, meta? }`), `title`, `label`, `icon`, `placeholder`, `multiple`, `required`, `error`, `filter` (`(item, query) => boolean`) | `update:modelValue`. Slots `item` (`item`, `selected`) y `chip` (`item`) |
 | `NSwitch` | `modelValue`, `label`, `disabled` | `update:modelValue` |
 | `NCheckbox` | `modelValue`, `label`, `indeterminate` | `update:modelValue` |
@@ -88,6 +88,48 @@ Para más de cinco opciones conviene `NSelect`; el límite no se impone en códi
 - `NebulaOtpInput` mantiene el código contiguo: enfocar una casilla posterior a la primera vacía lleva el foco a esa vacía. La primera casilla lleva `autocomplete="one-time-code"`.
 - `NebulaFileUpload` solo muestra estados y avisa con eventos: sin una aplicación que envíe y actualice `files`, la zona y la lista no tienen efecto real. `accept` admite extensiones (`.pdf`, sin mayúsculas, por el final del nombre) y MIME (`image/png`, `image/*`); `maxFiles` cuenta los `files` ya listados más la selección; un archivo de 0 bytes se acepta; el tamaño se escribe con `formatNumber` y unidades de base 1024 según la región activa. Los estados salen de `resolveStatus` (`en-cola`, `subiendo`, `completado`, `fallido`). El registro de iconos suma `file`.
 
+### Campo, sección y solo lectura
+
+| Componente | Props | Slots |
+|---|---|---|
+| `NebulaFormField` | `label`, `id` (se genera si falta), `hint`, `error`, `required` | por defecto, con `{ id, describedBy, invalid }`. El control del slot debe recibir `id`, `aria-describedby` y `aria-invalid` |
+| `NebulaFormSection` | `title`, `description`, `showDescription` (`false`), `columns` (1 a 3, por defecto 1; fuera de rango se limita; una columna por debajo de 640 px) | por defecto (campos) |
+| `NebulaReadonlyField` | `label`, `value` (`string`\|`number`\|`Date`\|`null`) | ninguno. Números y fechas siguen la región activa; `null`, sin valor, cadena vacía o fecha no válida muestran «Sin valor» |
+
+No emiten eventos. Los tipos de props se exportan como `NebulaFormFieldProps`, `NebulaFormSectionProps` y `NebulaReadonlyFieldProps`.
+
+`NField`, `NSelect` y `NDatePicker` generan su propio `id`. Para que una etiqueta externa (la de `NebulaFormField`) quede asociada, se les pasa `id` (sustituye al generado y a sus ids derivados), `describedBy` (`aria-describedby` del control) e `invalid` (`aria-invalid` y aspecto de error, sin mensaje propio). `NCheckbox` y `NSwitch` reciben esos atributos directamente en su botón.
+
+### Acciones del formulario y autoguardado
+
+| Componente | Props | Eventos | Slots |
+|---|---|---|---|
+| `NebulaFormActions` | `dirty`, `saving`, `disabled` (`false`) | `save`, `cancel` | `extra` |
+| `NebulaAutosaveIndicator` | `status` (`AutosaveStatus`: `idle`\|`saving`\|`saved`\|`error`), `savedAt` (`Date`), `enabled` (`true`) | `retry` | ninguno |
+
+- `NebulaFormActions` es una barra de vidrio fija al pie (capa `--z-form-actions`) con un espaciador en flujo de su mismo alto y, mientras está montada, reserva como `scroll-padding-bottom` su alto medido en la raíz y en los contenedores con scroll propio que la contienen, para que no tape el foco. Guardar se deshabilita sin `dirty`, con `saving` o con `disabled`; Cancelar, con `saving` o `disabled`. No envía ni guarda: solo emite.
+- `NebulaAutosaveIndicator` solo muestra el estado y emite `retry` (botón «Reintentar» en `error`); la aplicación guarda y persiste. `saving`, `saved` y `error` usan los sub-estados `guardando`, `guardado` y `fallido` de `resolveStatus`. La hora de `savedAt` aparece solo en `saved` y sigue la región activa. Con `idle` o un valor desconocido quedan vacías las regiones vivas; con `enabled="false"` no pinta nada.
+
+Los tipos se exportan como `NebulaFormActionsProps`, `NebulaAutosaveIndicatorProps` y `AutosaveStatus`.
+
+### Formulario declarativo
+
+| Componente | Props | Eventos | Slots |
+|---|---|---|---|
+| `NebulaForm` | `label` (nombre accesible), `schema` (`FormSchema`), `modelValue`, `sanitize` (`true`), `readonly`, `showActions` (`false`), `saving` | `update:modelValue`, `submit` (modelo normalizado), `cancel`, `invalid` (`FormError[]`) | por defecto, después de las secciones |
+
+Esquema: `{ sections: [{ id, title, description?, showDescription?, columns?, fields: [{ name, label, control, required?, hint?, options?, rules?, visibleWhen? }] }] }`. `control` es `text`, `number`, `email`, `textarea`, `select`, `checkbox`, `switch` o `date` (valor ISO `YYYY-MM-DD`). `options` usa `SelectOption`. `name` identifica el valor en el modelo y no se repite.
+
+Reglas (`rules`): `required` (falla con `undefined`, `null`, cadena vacía o `false`), `minLength`, `maxLength`, `min`, `max`, `pattern` (`RegExp`) y `validate(value, model)`, que devuelve el texto del error o `undefined`. Un campo opcional vacío no evalúa las reglas de longitud, rango ni formato. Un campo con `visibleWhen(model)` falso no se pinta ni se valida; su valor se conserva en el modelo.
+
+Valores: el formulario trabaja sobre una copia de `modelValue`. Si el modelo llega o se recarga después de montar, `dirty` lo sigue comparando con la copia inicial hasta que la aplicación llame a `markPristine()`. Mientras se escribe emite el valor tal cual; al salir del campo y al enviar lo sanea y convierte los `number` (vacío queda `undefined`). `select`, `checkbox` y `switch` validan al cambiar; `date`, al salir del campo, se haya abierto o no el calendario. Un número mal escrito (`1e`) da el error «Escribe un número válido.» y bloquea el envío; Cancelar vacía la caja. Con `saving`, ni Enter ni `requestSubmit()` envían. Con errores no emite `submit`: emite `invalid`, muestra un resumen con un enlace por campo y enfoca el primero.
+
+Saneo: en cadenas quita caracteres de control (salvo salto de línea y tabulación), el marcado HTML y los espacios extremos. Cuenta como marcado, siempre que esté cerrado: comentarios (`-->`) y declaraciones; elementos HTML o SVG conocidos cuyos atributos tienen forma válida; las etiquetas con manejadores `on*` o con `javascript:`; y las de elementos con atributos de URL o de estilo o que absorben el contenido siguiente (`script`, `iframe`, `svg`, entre otros). Ante un `<` sin cierre no se borra nada: se neutraliza con un espacio (`precio<base` queda `precio< base`, `<!-- nota` queda `< !-- nota`) para que el navegador no lo lea como etiqueta ni comentario. El texto cerrado que solo se parece a una etiqueta se conserva (`a<b y c>d`, `<ana@x.com>`). Recorre objetos planos y arreglos. **Al enviar se sanea el modelo completo, incluidas las claves que no están en el esquema** (las que llegan en `modelValue`, por ejemplo identificadores o contenido que edite el slot); si alguna debe conservar HTML, hay que usar `sanitize="false"`. Es de presentación: **no sustituye la validación ni el escape en el servidor**.
+
+`showActions` añade `NebulaFormActions`: Guardar envía el formulario, Cancelar restaura la copia inicial. La copia inicial se toma al montar; la aplicación llama al método expuesto `markPristine()` después de guardar o cargar datos (tras `await nextTick()` si acaba de reasignar `modelValue`). `markPristine()` también limpia los errores y el resumen. Los cambios se comparan ya normalizados, y un valor ausente equivale a `null`, `""` o `false`.
+
+`readonly` muestra cada campo como `NebulaReadonlyField` y no tiene acciones ni envío. Tipos exportados: `NebulaFormProps`, `FormSchema`, `FormSectionDef`, `FormFieldDef`, `FormRules`, `FormControl`, `FormModel` y `FormError`.
+
 ## Superficies
 
 | Componente | Props | Slots |
@@ -128,4 +170,4 @@ Nombres del registro de iconos: los de base son alias cortos en minúsculas seg�
 ## Estado
 
 - Cobertura por pruebas: parcial (`NButton`, `NAvatar`, `NField`); ver @docs/catalog/quality-pipeline.md.
-- Aún no existen: tabla, árbol, formulario declarativo, carcasa, modo compacto, i18n (ADR 0002, 0004, 0008).
+- Aún no existen: tabla, árbol, carcasa, modo compacto, i18n (ADR 0002, 0004, 0008).

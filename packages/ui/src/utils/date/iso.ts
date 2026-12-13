@@ -14,6 +14,11 @@ export function parseIso(text: string | undefined): Date | null {
   return toIso(date) === text ? date : null
 }
 
+export function dateFrom(value: Date | string | number): Date {
+  if (typeof value !== 'string' || !ISO.test(value)) return new Date(value)
+  return parseIso(value) ?? new Date(Number.NaN)
+}
+
 export const isIso = (text: string | undefined): text is string => parseIso(text) !== null
 
 export function addDays(iso: string, days: number): string {

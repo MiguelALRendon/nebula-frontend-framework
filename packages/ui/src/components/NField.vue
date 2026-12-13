@@ -21,15 +21,19 @@ const props = withDefaults(
     min?: number
     max?: number
     mono?: boolean
+    id?: string
+    describedBy?: string
+    invalid?: boolean
   }>(),
   { type: 'text', rows: 4 },
 )
 const emit = defineEmits<{ 'update:modelValue': [v: string]; blur: []; focus: [] }>()
 
-const id = useId()
+const generatedId = useId()
+const controlId = computed(() => props.id ?? generatedId)
 const focused = ref(false)
 const filled = computed(() => String(props.modelValue ?? '') !== '')
-const state = computed(() => (props.error ? 'error' : props.success ? 'success' : ''))
+const state = computed(() => (props.error || props.invalid ? 'error' : props.success ? 'success' : ''))
 const sunk = computed(() => focused.value || filled.value)
 const onInput = (e: Event) => emit('update:modelValue', (e.target as HTMLInputElement).value)
 const onFocus = () => {
@@ -48,10 +52,10 @@ const onBlur = () => {
     :box="false"
     :label="label"
     label-class="label"
-    :label-for="id"
+    :label-for="controlId"
     :required="required"
     required-note="(obligatorio)"
-    :message-id="`${id}-m`"
+    :message-id="`${controlId}-m`"
     :error="error"
     :success="success"
     :hint="hint"
@@ -68,21 +72,21 @@ const onBlur = () => {
       <NIcon v-if="icon" :name="icon" :size="18" class="lead" />
       <textarea
         v-if="type === 'textarea'"
-        :id="id"
+        :id="controlId"
         :value="modelValue"
         :rows="rows"
         :placeholder="placeholder"
         :disabled="disabled"
         :required="required"
-        :aria-invalid="!!error || undefined"
-        :aria-describedby="`${id}-m`"
+        :aria-invalid="!!error || invalid || undefined"
+        :aria-describedby="describedBy ?? `${controlId}-m`"
         @input="onInput"
         @focus="onFocus"
         @blur="onBlur"
       />
       <input
         v-else
-        :id="id"
+        :id="controlId"
         :type="type"
         :value="modelValue"
         :placeholder="placeholder"
@@ -91,8 +95,8 @@ const onBlur = () => {
         :min="min"
         :max="max"
         :class="{ mono }"
-        :aria-invalid="!!error || undefined"
-        :aria-describedby="`${id}-m`"
+        :aria-invalid="!!error || invalid || undefined"
+        :aria-describedby="describedBy ?? `${controlId}-m`"
         @input="onInput"
         @focus="onFocus"
         @blur="onBlur"
