@@ -37,5 +37,10 @@ const valores = ref<Record<string, string>>(Object.fromEntries(estados.map((esta
 </template>
 
 <style scoped>
-.story-root { width: min(100vw, 24rem); padding: var(--sp-6); background: var(--bg); color: var(--text); }
+.story-root {
+  width: min(100vw, 24rem);
+  padding: var(--sp-6);
+  background: var(--bg);
+  color: var(--text);
+}
 </style>

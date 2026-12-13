@@ -31,12 +31,22 @@ describe('NAvatarStack', () => {
     expect(w.findAllComponents(NAvatar)).toHaveLength(5)
     expect(w.findAllComponents(NAvatar)[0].props('size')).toBe(20)
     expect(w.find('.more').exists()).toBe(false)
-    expect(mount(NAvatarStack, { props: { people: PEOPLE.slice(0, 3) } }).find('.more').exists()).toBe(false)
+    expect(
+      mount(NAvatarStack, { props: { people: PEOPLE.slice(0, 3) } })
+        .find('.more')
+        .exists(),
+    ).toBe(false)
   })
 })
 
 describe('NBadge', () => {
-  it.each([['success', 'success'], ['info', 'info'], ['warning', 'warning'], ['error', 'error'], ['neutral', 'clock']])('tono %s usa el icono %s, texto y clase', (tone, icon) => {
+  it.each([
+    ['success', 'success'],
+    ['info', 'info'],
+    ['warning', 'warning'],
+    ['error', 'error'],
+    ['neutral', 'clock'],
+  ])('tono %s usa el icono %s, texto y clase', (tone, icon) => {
     const w = mount(NBadge, { props: { tone }, slots: { default: 'Estado' } })
     expect(w.classes()).toEqual(expect.arrayContaining([`t-${tone}`, 's-md']))
     expect(w.findComponent(NIcon).props()).toMatchObject({ name: icon, size: 15, stroke: 2.5, filled: true })
@@ -77,7 +87,10 @@ describe('NCard', () => {
 })
 
 describe('NSegmented', () => {
-  const OPTIONS = [{ value: 'a', label: 'Lista', icon: 'rows' as const, textLabel: 'Lista' }, { value: 'b', label: 'Tablero' }]
+  const OPTIONS = [
+    { value: 'a', label: 'Lista', icon: 'rows' as const, textLabel: 'Lista' },
+    { value: 'b', label: 'Tablero' },
+  ]
 
   it('es un grupo de radios con nombre y marca el elegido', () => {
     const w = mount(NSegmented, { props: { modelValue: 'a', options: OPTIONS, label: 'Vista' } })
@@ -214,7 +227,11 @@ describe('NField', () => {
     expect(plain.find('.suffix').text()).toBe('kg')
     expect(plain.findComponent(NIcon).props('name')).toBe('search')
     expect(mount(NField).find('textarea').exists()).toBe(false)
-    expect(mount(NField, { props: { type: 'textarea' } }).find('textarea').attributes('rows')).toBe('4')
+    expect(
+      mount(NField, { props: { type: 'textarea' } })
+        .find('textarea')
+        .attributes('rows'),
+    ).toBe('4')
   })
 })
 

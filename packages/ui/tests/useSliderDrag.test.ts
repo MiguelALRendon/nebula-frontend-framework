@@ -118,7 +118,12 @@ describe('useSliderDrag', () => {
   it('si el navegador rechaza la captura el arrastre sigue funcionando', () => {
     const { wrapper, drag, el, moves } = setup()
     cleanup = () => wrapper.unmount()
-    Object.assign(el, { setPointerCapture: () => { throw new Error('NotFoundError') }, releasePointerCapture: vi.fn() })
+    Object.assign(el, {
+      setPointerCapture: () => {
+        throw new Error('NotFoundError')
+      },
+      releasePointerCapture: vi.fn(),
+    })
     drag.start(down(el, 3))
     pointer('pointermove', 20)
     expect(moves).toEqual([10])
@@ -128,7 +133,12 @@ describe('useSliderDrag', () => {
   it('si liberar la captura falla no truena', () => {
     const { wrapper, drag, el, ends } = setup()
     cleanup = () => wrapper.unmount()
-    Object.assign(el, { setPointerCapture: vi.fn(), releasePointerCapture: () => { throw new Error('x') } })
+    Object.assign(el, {
+      setPointerCapture: vi.fn(),
+      releasePointerCapture: () => {
+        throw new Error('x')
+      },
+    })
     drag.start(down(el, 3))
     expect(() => pointer('pointerup')).not.toThrow()
     expect(ends()).toBe(1)

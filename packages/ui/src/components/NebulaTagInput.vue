@@ -6,24 +6,30 @@ import TagChip from './internal/TagChip.vue'
 import { useI18n } from '../utils/i18n'
 import { caselessKey } from '../utils/textFilter'
 
-export interface TagRejection { tag: string; reason: string }
+export interface TagRejection {
+  tag: string
+  reason: string
+}
 
 const BUILT_IN = ['empty', 'too-long', 'duplicate', 'max']
 const graphemes = new Intl.Segmenter(undefined, { granularity: 'grapheme' })
 const lengthOf = (text: string): number => [...graphemes.segment(text)].length
 
-const props = withDefaults(defineProps<{
-  modelValue?: string[]
-  validate?: (tag: string) => string | null
-  max?: number
-  maxLength?: number
-  allowDuplicates?: boolean
-  separators?: string[]
-  label: string
-  placeholder?: string
-  hint?: string
-  disabled?: boolean
-}>(), { modelValue: () => [], allowDuplicates: false, separators: () => [',', ';', '\n'] })
+const props = withDefaults(
+  defineProps<{
+    modelValue?: string[]
+    validate?: (tag: string) => string | null
+    max?: number
+    maxLength?: number
+    allowDuplicates?: boolean
+    separators?: string[]
+    label: string
+    placeholder?: string
+    hint?: string
+    disabled?: boolean
+  }>(),
+  { modelValue: () => [], allowDuplicates: false, separators: () => [',', ';', '\n'] },
+)
 const emit = defineEmits<{ 'update:modelValue': [v: string[]]; invalid: [rejection: TagRejection] }>()
 
 const i18n = useI18n()
@@ -33,7 +39,11 @@ const text = ref('')
 const reason = ref<string | null>(null)
 const announcement = ref('')
 
-const message = computed(() => (reason.value === null ? '' : i18n.t(BUILT_IN.includes(reason.value) ? `nebula.tagInput.${reason.value}` : reason.value, { maxLength: props.maxLength ?? 0, max: props.max ?? 0 })))
+const message = computed(() =>
+  reason.value === null
+    ? ''
+    : i18n.t(BUILT_IN.includes(reason.value) ? `nebula.tagInput.${reason.value}` : reason.value, { maxLength: props.maxLength ?? 0, max: props.max ?? 0 }),
+)
 const describedBy = computed(() => (reason.value !== null || props.hint ? `${id}-note` : undefined))
 
 function repeated(tag: string, current: string[]): boolean {
@@ -108,7 +118,10 @@ function onInput(event: Event): void {
 function drop(index: number): void {
   reason.value = null
   announcement.value = i18n.t('nebula.tagInput.removed', { tag: props.modelValue[index] })
-  emit('update:modelValue', props.modelValue.filter((_, position) => position !== index))
+  emit(
+    'update:modelValue',
+    props.modelValue.filter((_, position) => position !== index),
+  )
 }
 
 function remove(index: number): void {
@@ -133,31 +146,31 @@ function remove(index: number): void {
     :hint="hint"
     @box-click="input?.focus()"
   >
-      <ul v-if="modelValue.length > 0" class="n-field-tags tg-tags">
-        <TagChip
-          v-for="(tag, index) in modelValue"
-          :key="`${index}-${tag}`"
-          :label="tag"
-          :remove-label="i18n.t('nebula.tagInput.remove', { tag })"
-          :disabled="disabled"
-          @remove="remove(index)"
-        />
-      </ul>
-      <input
-        :id="id"
-        ref="input"
-        class="n-field-input tg-input"
-        type="text"
-        autocomplete="off"
-        :aria-invalid="reason !== null ? true : undefined"
-        :aria-describedby="describedBy"
-        :value="text"
-        :placeholder="modelValue.length === 0 ? placeholder : undefined"
+    <ul v-if="modelValue.length > 0" class="n-field-tags tg-tags">
+      <TagChip
+        v-for="(tag, index) in modelValue"
+        :key="`${index}-${tag}`"
+        :label="tag"
+        :remove-label="i18n.t('nebula.tagInput.remove', { tag })"
         :disabled="disabled"
-        @input="onInput"
-        @keydown="onKeydown"
-        @paste="onPaste"
+        @remove="remove(index)"
       />
+    </ul>
+    <input
+      :id="id"
+      ref="input"
+      class="n-field-input tg-input"
+      type="text"
+      autocomplete="off"
+      :aria-invalid="reason !== null ? true : undefined"
+      :aria-describedby="describedBy"
+      :value="text"
+      :placeholder="modelValue.length === 0 ? placeholder : undefined"
+      :disabled="disabled"
+      @input="onInput"
+      @keydown="onKeydown"
+      @paste="onPaste"
+    />
     <template #after>
       <span class="sr-only tg-live" aria-live="polite" aria-atomic="true">{{ announcement }}</span>
     </template>
@@ -167,9 +180,25 @@ function remove(index: number): void {
 <style src="../styles/field-listbox.css"></style>
 
 <style scoped>
-.n-field :deep(.tg-field) { flex-wrap: wrap; padding: var(--sp-1) var(--sp-3) var(--sp-1) var(--sp-4); cursor: text; }
-.n-field.is-disabled :deep(.tg-field) { opacity: 1; cursor: not-allowed; box-shadow: var(--inset); }
-.n-field :deep(.tg-field:has(.tag-chip-remove:focus-visible)) { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
-.tg-input { min-width: 6rem; height: calc(var(--h-control) - var(--sp-2)); }
-.tg.is-disabled .tg-input { opacity: var(--op-disabled); }
+.n-field :deep(.tg-field) {
+  flex-wrap: wrap;
+  padding: var(--sp-1) var(--sp-3) var(--sp-1) var(--sp-4);
+  cursor: text;
+}
+.n-field.is-disabled :deep(.tg-field) {
+  opacity: 1;
+  cursor: not-allowed;
+  box-shadow: var(--inset);
+}
+.n-field :deep(.tg-field:has(.tag-chip-remove:focus-visible)) {
+  outline: var(--focus-w) solid var(--focus);
+  outline-offset: var(--focus-off);
+}
+.tg-input {
+  min-width: 6rem;
+  height: calc(var(--h-control) - var(--sp-2));
+}
+.tg.is-disabled .tg-input {
+  opacity: var(--op-disabled);
+}
 </style>

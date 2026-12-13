@@ -29,10 +29,12 @@ export async function expectFocusRing(page: Page, focused: Locator): Promise<voi
 export async function expectNoTransitions(locators: Locator): Promise<void> {
   const durations = await locators.evaluateAll((elements) =>
     elements.flatMap((element) =>
-      getComputedStyle(element).transitionDuration.split(',').map((value) => {
-        const text = value.trim()
-        return text.endsWith('ms') ? parseFloat(text) : parseFloat(text) * 1000
-      }),
+      getComputedStyle(element)
+        .transitionDuration.split(',')
+        .map((value) => {
+          const text = value.trim()
+          return text.endsWith('ms') ? parseFloat(text) : parseFloat(text) * 1000
+        }),
     ),
   )
   expect(durations.length).toBeGreaterThan(0)
@@ -71,8 +73,10 @@ export async function expectDialogClean(page: Page, dialog: Locator): Promise<vo
   expect(results.violations.map((violation) => `${violation.id} (${violation.nodes.length})`)).toEqual([])
 }
 
-
-export interface RingMeasure { ring: Rgb; outer: number }
+export interface RingMeasure {
+  ring: Rgb
+  outer: number
+}
 
 type Layer = [number, number, number, number]
 const toRgba = ([r, g, b, a]: Layer) => ({ r, g, b, a })

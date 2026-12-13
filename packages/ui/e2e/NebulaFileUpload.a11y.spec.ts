@@ -9,7 +9,15 @@ const VARIANTES: readonly string[] = VARIANTS.NebulaFileUpload
 
 axeSuite({ storyId: ID, variants: VARIANTES })
 ringSuite(ID, [
-  { variant: 'lista', targets: [{ selector: '.fu-zone', count: 1 }, { selector: '.fu-choose', count: 1 }, { selector: '.fu-action', count: 7 }, { selector: '.fu-bar', count: 1 }] },
+  {
+    variant: 'lista',
+    targets: [
+      { selector: '.fu-zone', count: 1 },
+      { selector: '.fu-choose', count: 1 },
+      { selector: '.fu-action', count: 7 },
+      { selector: '.fu-bar', count: 1 },
+    ],
+  },
   { variant: 'sin-arrastre', targets: [{ selector: '.fu-choose', count: 1 }] },
 ])
 

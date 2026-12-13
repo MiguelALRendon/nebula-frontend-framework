@@ -4,13 +4,16 @@ import NCheckbox from './NCheckbox.vue'
 import { useI18n } from '../utils/i18n'
 import { allState, toggleAll, toggleValue, type ChoiceValue, type NebulaCheckboxOption } from '../utils/choice'
 
-const props = withDefaults(defineProps<{
-  legend: string
-  options: NebulaCheckboxOption[]
-  modelValue?: ChoiceValue[]
-  selectAll?: boolean
-  disabled?: boolean
-}>(), { selectAll: true, modelValue: () => [] })
+const props = withDefaults(
+  defineProps<{
+    legend: string
+    options: NebulaCheckboxOption[]
+    modelValue?: ChoiceValue[]
+    selectAll?: boolean
+    disabled?: boolean
+  }>(),
+  { selectAll: true, modelValue: () => [] },
+)
 const emit = defineEmits<{ 'update:modelValue': [v: ChoiceValue[]] }>()
 
 const i18n = useI18n()
@@ -51,14 +54,57 @@ const onToggleAll = (on: boolean): void => emit('update:modelValue', toggleAll(p
 </template>
 
 <style scoped>
-.cg { border: 0; margin: 0; padding: 0; min-width: 0; }
-.cg-legend { padding: 0; margin-bottom: var(--sp-3); font-size: var(--fs-md); font-weight: var(--fw-medium); color: var(--text); }
-.cg-items { display: flex; flex-direction: column; gap: var(--sp-2); }
-.cg-row { display: inline-flex; align-items: center; gap: var(--sp-3); min-height: max(var(--tap), calc(var(--h-control) * 0.6)); min-width: var(--tap); cursor: pointer; color: var(--text); }
-.cg-all { font-weight: var(--fw-medium); }
-.cg-text { font-size: var(--fs-md); line-height: var(--lh-ui); user-select: none; }
-.cg-row.is-disabled { cursor: not-allowed; }
-.cg-row.is-disabled .cg-text { color: var(--text-3); }
-.cg-row.is-disabled :deep(.cb) { opacity: var(--op-disabled); cursor: not-allowed; box-shadow: var(--elev-1); transform: none; }
-.cg-count { margin-top: var(--sp-3); font-size: var(--fs-sm); color: var(--text-2); text-align: left; }
+.cg {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.cg-legend {
+  padding: 0;
+  margin-bottom: var(--sp-3);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+  color: var(--text);
+}
+.cg-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.cg-row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: max(var(--tap), calc(var(--h-control) * 0.6));
+  min-width: var(--tap);
+  cursor: pointer;
+  color: var(--text);
+}
+.cg-all {
+  font-weight: var(--fw-medium);
+}
+.cg-text {
+  font-size: var(--fs-md);
+  line-height: var(--lh-ui);
+  user-select: none;
+}
+.cg-row.is-disabled {
+  cursor: not-allowed;
+}
+.cg-row.is-disabled .cg-text {
+  color: var(--text-3);
+}
+.cg-row.is-disabled :deep(.cb) {
+  opacity: var(--op-disabled);
+  cursor: not-allowed;
+  box-shadow: var(--elev-1);
+  transform: none;
+}
+.cg-count {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+  text-align: left;
+}
 </style>

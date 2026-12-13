@@ -9,16 +9,19 @@ import { pad2, parseIso, toIso } from '../utils/date/iso'
 import { useI18n } from '../utils/i18n'
 import { formatDate } from '../utils/region'
 
-const props = withDefaults(defineProps<{
-  label: string
-  modelValue?: string
-  min?: string
-  max?: string
-  minuteStep?: number
-  today?: string
-  region?: string
-  disabled?: boolean
-}>(), { modelValue: '', minuteStep: 1 })
+const props = withDefaults(
+  defineProps<{
+    label: string
+    modelValue?: string
+    min?: string
+    max?: string
+    minuteStep?: number
+    today?: string
+    region?: string
+    disabled?: boolean
+  }>(),
+  { modelValue: '', minuteStep: 1 },
+)
 const emit = defineEmits<{ 'update:modelValue': [v: string] }>()
 
 const i18n = useI18n()
@@ -128,6 +131,16 @@ function onKeydown(event: KeyboardEvent): void {
       :region="region"
       @select="onSelect"
     />
-    <TimeColumns :region="region" :hour="hour" :minute="minute" :minute-step="minuteStep" :min="minTime" :max="maxTime" @update:hour="onHour" @update:minute="onMinute" @confirm="picker?.hide()" />
+    <TimeColumns
+      :region="region"
+      :hour="hour"
+      :minute="minute"
+      :minute-step="minuteStep"
+      :min="minTime"
+      :max="maxTime"
+      @update:hour="onHour"
+      @update:minute="onMinute"
+      @confirm="picker?.hide()"
+    />
   </PickerField>
 </template>

@@ -52,9 +52,12 @@ describe('radios literales', () => {
     expect(rules(sfc(`.a { border-radius: ${value}; }`))).toEqual(['border-radius'])
   })
 
-  it.each(['border-top-left-radius', 'border-bottom-right-radius', 'border-start-start-radius', 'border-end-end-radius'])('marca la propiedad %s', (property) => {
-    expect(rules(sfc(`.a { ${property}: 4px; }`))).toEqual(['border-radius'])
-  })
+  it.each(['border-top-left-radius', 'border-bottom-right-radius', 'border-start-start-radius', 'border-end-end-radius'])(
+    'marca la propiedad %s',
+    (property) => {
+      expect(rules(sfc(`.a { ${property}: 4px; }`))).toEqual(['border-radius'])
+    },
+  )
 
   it('marca un radio literal mezclado con var()', () => {
     expect(rules(sfc('.a { border-radius: var(--r-md) 6px; }'))).toEqual(['border-radius'])
@@ -109,7 +112,11 @@ describe('atributos style', () => {
   })
 
   it('marca un :style de objeto con propiedades en camelCase', () => {
-    expect(rules(sfc('', `<div :style="{ borderRadius: '8px', boxShadow: '0 2px 4px var(--c)', color: '#fff' }" />`))).toEqual(['border-radius', 'box-shadow', 'color'])
+    expect(rules(sfc('', `<div :style="{ borderRadius: '8px', boxShadow: '0 2px 4px var(--c)', color: '#fff' }" />`))).toEqual([
+      'border-radius',
+      'box-shadow',
+      'color',
+    ])
   })
 
   it('acepta un :style dinamico con numeros calculados y variables', () => {
@@ -140,7 +147,9 @@ describe('estructura del archivo', () => {
   })
 
   it('un script con literales fuera de style no se revisa', () => {
-    expect(checkVueStyles(`<script setup lang="ts">\nconst a = { borderRadius: '8px', color: '#fff' }\n</script>\n${sfc('.a { color: var(--text); }')}`)).toEqual([])
+    expect(
+      checkVueStyles(`<script setup lang="ts">\nconst a = { borderRadius: '8px', color: '#fff' }\n</script>\n${sfc('.a { color: var(--text); }')}`),
+    ).toEqual([])
   })
 
   it('revisa varios bloques style', () => {
@@ -150,7 +159,10 @@ describe('estructura del archivo', () => {
 
   it('reporta la linea real de cada hallazgo, ordenados', () => {
     const source = '<template><div /></template>\n<style scoped>\n.a { color: var(--text); }\n.b {\n  border-radius: 8px;\n  color: #fff;\n}\n</style>\n'
-    expect(checkVueStyles(source).map((finding) => [finding.line, finding.rule])).toEqual([[5, 'border-radius'], [6, 'color']])
+    expect(checkVueStyles(source).map((finding) => [finding.line, finding.rule])).toEqual([
+      [5, 'border-radius'],
+      [6, 'color'],
+    ])
   })
 
   it('reporta la linea de un style en la plantilla', () => {
@@ -184,16 +196,23 @@ describe('lineas y orden', () => {
 
   it('cuenta las lineas dentro de un style estatico multilinea', () => {
     const source = '<template>\n  <p\n    style="\n      color: #fff;\n      border-radius: 4px"\n  />\n</template>\n'
-    expect(checkVueStyles(source).map((finding) => [finding.line, finding.rule])).toEqual([[4, 'color'], [5, 'border-radius']])
+    expect(checkVueStyles(source).map((finding) => [finding.line, finding.rule])).toEqual([
+      [4, 'color'],
+      [5, 'border-radius'],
+    ])
   })
 
   it('cuenta las lineas de las entradas de un :style multilinea', () => {
     const source = `<template>\n  <p :style="{\n    left: x + 'px',\n    borderRadius: '8px',\n    color: '#fff',\n  }" />\n</template>\n`
-    expect(checkVueStyles(source).map((finding) => [finding.line, finding.rule])).toEqual([[4, 'border-radius'], [5, 'color']])
+    expect(checkVueStyles(source).map((finding) => [finding.line, finding.rule])).toEqual([
+      [4, 'border-radius'],
+      [5, 'color'],
+    ])
   })
 
   it('ordena por linea los hallazgos de la plantilla y de los bloques', () => {
-    const source = '<template>\n  <p style="color: #fff" />\n  <p style="color: #eee" />\n</template>\n<style>\n.a { color: #111; }\n.b { color: #222; }\n</style>\n<template>\n  <p style="color: #000" />\n</template>\n'
+    const source =
+      '<template>\n  <p style="color: #fff" />\n  <p style="color: #eee" />\n</template>\n<style>\n.a { color: #111; }\n.b { color: #222; }\n</style>\n<template>\n  <p style="color: #000" />\n</template>\n'
     expect(checkVueStyles(source).map((finding) => finding.line)).toEqual([2, 3, 6, 7, 10])
   })
 })
@@ -233,10 +252,10 @@ describe('formas de escribir las declaraciones', () => {
   })
 
   it.each([
-    ["<p style = \"color: #fff\" />"],
-    ["<p :style = \"{ color: '#fff' }\" />"],
-    ["<p :style=\"{color:'#fff'}\" />"],
-    ["<p :style='{ color : \"#fff\" }' />"],
+    ['<p style = "color: #fff" />'],
+    ['<p :style = "{ color: \'#fff\' }" />'],
+    ['<p :style="{color:\'#fff\'}" />'],
+    ['<p :style=\'{ color : "#fff" }\' />'],
     ['<p style="color:#fff" />'],
   ])('marca el style de %s', (template) => {
     expect(rules(sfc('', template))).toEqual(['color'])

@@ -2,10 +2,21 @@ import type { InjectionKey } from 'vue'
 
 export type ChoiceValue = string | number
 
-export interface NebulaRadioOption { value: ChoiceValue; label: string; disabled?: boolean }
-export interface NebulaCheckboxOption { value: ChoiceValue; label: string; disabled?: boolean }
+export interface NebulaRadioOption {
+  value: ChoiceValue
+  label: string
+  disabled?: boolean
+}
+export interface NebulaCheckboxOption {
+  value: ChoiceValue
+  label: string
+  disabled?: boolean
+}
 
-export interface RadioEntry { value: ChoiceValue; disabled: boolean }
+export interface RadioEntry {
+  value: ChoiceValue
+  disabled: boolean
+}
 
 export interface RadioGroupContext {
   selected: () => ChoiceValue | undefined
@@ -41,7 +52,12 @@ export function toggleValue(model: ChoiceValue[], value: ChoiceValue, on: boolea
   return on ? [...rest, value] : rest
 }
 
-export interface AllState { enabled: ChoiceValue[]; checked: boolean; mixed: boolean; count: number }
+export interface AllState {
+  enabled: ChoiceValue[]
+  checked: boolean
+  mixed: boolean
+  count: number
+}
 
 export function allState(model: ChoiceValue[], options: NebulaCheckboxOption[], groupDisabled: boolean): AllState {
   const values = new Set(options.map((option) => option.value))

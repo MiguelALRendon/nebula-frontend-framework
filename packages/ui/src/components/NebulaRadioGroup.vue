@@ -3,14 +3,17 @@ import { computed, provide, reactive, ref, useId, useSlots } from 'vue'
 import NebulaRadio from './NebulaRadio.vue'
 import { RADIO_GROUP, radioTarget, resolveTabStop, type ChoiceValue, type NebulaRadioOption, type RadioEntry } from '../utils/choice'
 
-const props = withDefaults(defineProps<{
-  legend: string
-  modelValue?: ChoiceValue
-  options?: NebulaRadioOption[]
-  name?: string
-  orientation?: 'vertical' | 'horizontal'
-  disabled?: boolean
-}>(), { orientation: 'vertical' })
+const props = withDefaults(
+  defineProps<{
+    legend: string
+    modelValue?: ChoiceValue
+    options?: NebulaRadioOption[]
+    name?: string
+    orientation?: 'vertical' | 'horizontal'
+    disabled?: boolean
+  }>(),
+  { orientation: 'vertical' },
+)
 const emit = defineEmits<{ 'update:modelValue': [v: ChoiceValue] }>()
 
 const root = ref<HTMLElement | null>(null)
@@ -67,8 +70,27 @@ function onKeydown(event: KeyboardEvent): void {
 </template>
 
 <style scoped>
-.ng { border: 0; margin: 0; padding: 0; min-width: 0; }
-.ng-legend { padding: 0; margin-bottom: var(--sp-3); font-size: var(--fs-md); font-weight: var(--fw-medium); color: var(--text); }
-.ng-items { display: flex; flex-direction: column; gap: var(--sp-2); }
-.ng.is-horizontal .ng-items { flex-direction: row; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); }
+.ng {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.ng-legend {
+  padding: 0;
+  margin-bottom: var(--sp-3);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+  color: var(--text);
+}
+.ng-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.ng.is-horizontal .ng-items {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+}
 </style>

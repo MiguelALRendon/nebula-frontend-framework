@@ -11,8 +11,13 @@ const DETECTED_STATUSES = new Set(['Killed', 'Timeout'])
 
 type Metric = (typeof COVERAGE_METRICS)[number]
 export type CoverageSummary = Record<string, Partial<Record<Metric, { pct: unknown }>>>
-export interface MutationReport { files: Record<string, { mutants: { status: string }[] }> }
-export interface MutationEvaluation { failures: string[]; scores: Record<string, number | null> }
+export interface MutationReport {
+  files: Record<string, { mutants: { status: string }[] }>
+}
+export interface MutationEvaluation {
+  failures: string[]
+  scores: Record<string, number | null>
+}
 
 const normalize = (path: string): string => path.replace(/\\/g, '/').replace(/^\.\//, '')
 
@@ -24,7 +29,10 @@ export function isTrackedSource(path: string): boolean {
 }
 
 export function parseLines(output: string): string[] {
-  return output.split(/\r?\n/).map((line) => line.trim()).filter((line) => line !== '')
+  return output
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line !== '')
 }
 
 export function selectChangedFiles(...lists: string[][]): string[] {

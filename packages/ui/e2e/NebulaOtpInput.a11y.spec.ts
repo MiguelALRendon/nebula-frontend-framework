@@ -8,7 +8,10 @@ const ID = 'nebulaotpinput'
 const VARIANTES: readonly string[] = VARIANTS.NebulaOtpInput
 
 axeSuite({ storyId: ID, variants: VARIANTES })
-ringSuite(ID, [{ variant: 'parcial', targets: [{ selector: '.otp-box', count: 6 }] }, { variant: 'error', targets: [{ selector: '.otp-box', count: 6 }] }])
+ringSuite(ID, [
+  { variant: 'parcial', targets: [{ selector: '.otp-box', count: 6 }] },
+  { variant: 'error', targets: [{ selector: '.otp-box', count: 6 }] },
+])
 
 for (const combo of buildMatrix()) {
   test(`@a11y ${ID} contraste de etiqueta, dígitos y error ${combo.id}`, async ({ page }) => {
@@ -58,7 +61,10 @@ for (const variant of ['vacio', 'parcial', 'completo']) {
   test(`@a11y ${ID}-${variant} Tab y Shift+Tab salen del grupo de casillas`, async ({ page }) => {
     const root = await openVariant(page, ID, `${ID}-${variant}`)
     await root.evaluate((element) => {
-      for (const [id, place] of [['antes', 'afterbegin'], ['despues', 'beforeend']] as const) {
+      for (const [id, place] of [
+        ['antes', 'afterbegin'],
+        ['despues', 'beforeend'],
+      ] as const) {
         const button = document.createElement('button')
         button.id = id
         button.textContent = id

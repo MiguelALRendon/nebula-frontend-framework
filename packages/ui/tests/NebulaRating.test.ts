@@ -35,7 +35,12 @@ const press = async (w: VueWrapper, index: number, key: string) => {
 }
 
 describe('NebulaRating valores fuera de rango', () => {
-  it.each([[-3, 0], [9, 5], [2.6, 3], [Number.NaN, 0]])('modelValue %s se muestra como %s', (value, shown) => {
+  it.each([
+    [-3, 0],
+    [9, 5],
+    [2.6, 3],
+    [Number.NaN, 0],
+  ])('modelValue %s se muestra como %s', (value, shown) => {
     const w = rating({ modelValue: value })
     expect(checked(w).filter((state) => state === 'true')).toHaveLength(shown === 0 ? 0 : 1)
     if (shown > 0) expect(steps(w)[shown - 1].attributes('aria-checked')).toBe('true')
@@ -109,7 +114,9 @@ describe('NebulaRating estrellas', () => {
   })
 
   it('la estrella encendida se rellena y la apagada no', () => {
-    const icons = rating({ modelValue: 2 }).findAllComponents(NIcon).filter((icon) => icon.props('name') === 'star')
+    const icons = rating({ modelValue: 2 })
+      .findAllComponents(NIcon)
+      .filter((icon) => icon.props('name') === 'star')
     expect(icons.map((icon) => icon.props('filled'))).toEqual([true, true, false, false, false])
   })
 
@@ -168,7 +175,14 @@ describe('NebulaRating teclado y ARIA', () => {
     expect(steps(rating()).map((step) => step.attributes('tabindex'))[0]).toBe('0')
   })
 
-  it.each([['ArrowRight', 2, 4], ['ArrowUp', 2, 4], ['ArrowLeft', 2, 2], ['ArrowDown', 2, 2], ['Home', 2, 1], ['End', 2, 5]])('%s desde 3 fija %s', async (key, index, expected) => {
+  it.each([
+    ['ArrowRight', 2, 4],
+    ['ArrowUp', 2, 4],
+    ['ArrowLeft', 2, 2],
+    ['ArrowDown', 2, 2],
+    ['Home', 2, 1],
+    ['End', 2, 5],
+  ])('%s desde 3 fija %s', async (key, index, expected) => {
     const w = rating({ modelValue: 3 })
     await press(w, index, key)
     expect(models(w)).toEqual([expected])
@@ -218,7 +232,11 @@ describe('NebulaRating textos e iconos', () => {
     expect(steps(w)[0].attributes('aria-label')).toBe('⟦nebula.rating.value {"n":1,"max":5}⟧')
     expect(w.find('.rt-clear').attributes('aria-label')).toBe('⟦nebula.rating.clear⟧')
     wrapper!.unmount()
-    expect(rating({}, { provide: provideI18n(echoI18n) }).find('.rt-value').text()).toBe('⟦nebula.rating.none⟧')
+    expect(
+      rating({}, { provide: provideI18n(echoI18n) })
+        .find('.rt-value')
+        .text(),
+    ).toBe('⟦nebula.rating.none⟧')
     wrapper!.unmount()
     expect(steps(rating({ mode: 'levels', max: 2 }, { provide: provideI18n(echoI18n) }))[1].attributes('aria-label')).toBe('⟦nebula.rating.level {"n":2}⟧')
   })
@@ -235,7 +253,11 @@ describe('NebulaRating textos e iconos', () => {
   })
 
   it('usa la estrella del registro y no Lucide directo', () => {
-    expect(rating().findAllComponents(NIcon).every((icon) => icon.props('name') === 'star')).toBe(true)
+    expect(
+      rating()
+        .findAllComponents(NIcon)
+        .every((icon) => icon.props('name') === 'star'),
+    ).toBe(true)
     expect(readFileSync(resolve(import.meta.dirname, '../src/components/NebulaRating.vue'), 'utf8')).not.toMatch(/lucide/)
   })
 })

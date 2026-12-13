@@ -1,13 +1,18 @@
 <script setup lang="ts">
 import NIcon from '../NIcon.vue'
 
-withDefaults(defineProps<{ label: string; removeLabel: string; disabled?: boolean; as?: 'li' | 'span'; tinted?: boolean; iconSize?: number; iconStroke?: number }>(), { as: 'li', iconSize: 14, iconStroke: undefined })
+withDefaults(
+  defineProps<{ label: string; removeLabel: string; disabled?: boolean; as?: 'li' | 'span'; tinted?: boolean; iconSize?: number; iconStroke?: number }>(),
+  { as: 'li', iconSize: 14, iconStroke: undefined },
+)
 const emit = defineEmits<{ remove: []; keydown: [event: KeyboardEvent] }>()
 </script>
 
 <template>
   <component :is="as" class="tag-chip" :class="{ 'is-disabled': disabled, 'is-tinted': tinted }">
-    <slot><span class="tag-chip-text">{{ label }}</span></slot>
+    <slot
+      ><span class="tag-chip-text">{{ label }}</span></slot
+    >
     <button
       class="tag-chip-remove"
       type="button"
@@ -22,16 +27,75 @@ const emit = defineEmits<{ remove: []; keydown: [event: KeyboardEvent] }>()
 </template>
 
 <style scoped>
-.tag-chip { display: inline-flex; align-items: center; gap: var(--sp-1); min-height: var(--h-control-sm); padding: 0 var(--sp-1) 0 var(--sp-3); border-radius: var(--r-pill); color: var(--link); background: var(--card-sunken); box-shadow: var(--ring-control); }
-.tag-chip-text { font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--text); }
-.tag-chip-remove { display: inline-grid; place-items: center; min-width: var(--tap); min-height: var(--tap); border-radius: var(--r-pill); color: var(--text); transition: box-shadow var(--dur); }
-.tag-chip-remove:hover:not(:disabled) { box-shadow: var(--elev-1); }
-.tag-chip-remove:focus-visible { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
-.tag-chip.is-disabled { box-shadow: none; }
-.tag-chip.is-disabled .tag-chip-text { color: var(--text-2); }
-.tag-chip.is-disabled .tag-chip-remove { opacity: var(--op-disabled); }
-.tag-chip.is-tinted { min-width: 0; max-width: 100%; min-height: auto; gap: 6px; padding: 3px 6px 3px 4px; color: inherit; background: var(--primary-tint); box-shadow: none; font-size: var(--fs-sm); font-weight: var(--fw-medium); animation: pop var(--dur-spring) var(--ease-spring); }
-.tag-chip.is-tinted:not(:has(.avatar)) { padding-left: 12px; }
-.tag-chip.is-tinted .tag-chip-remove { flex: none; width: var(--tap); height: var(--tap); display: grid; border-radius: 50%; color: var(--text-2); transition: none; }
-.tag-chip.is-tinted .tag-chip-remove:hover { background: var(--glass-hover); color: var(--error-ic); box-shadow: none; }
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-height: var(--h-control-sm);
+  padding: 0 var(--sp-1) 0 var(--sp-3);
+  border-radius: var(--r-pill);
+  color: var(--link);
+  background: var(--card-sunken);
+  box-shadow: var(--ring-control);
+}
+.tag-chip-text {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text);
+}
+.tag-chip-remove {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  border-radius: var(--r-pill);
+  color: var(--text);
+  transition: box-shadow var(--dur);
+}
+.tag-chip-remove:hover:not(:disabled) {
+  box-shadow: var(--elev-1);
+}
+.tag-chip-remove:focus-visible {
+  outline: var(--focus-w) solid var(--focus);
+  outline-offset: var(--focus-off);
+}
+.tag-chip.is-disabled {
+  box-shadow: none;
+}
+.tag-chip.is-disabled .tag-chip-text {
+  color: var(--text-2);
+}
+.tag-chip.is-disabled .tag-chip-remove {
+  opacity: var(--op-disabled);
+}
+.tag-chip.is-tinted {
+  min-width: 0;
+  max-width: 100%;
+  min-height: auto;
+  gap: 6px;
+  padding: 3px 6px 3px 4px;
+  color: inherit;
+  background: var(--primary-tint);
+  box-shadow: none;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  animation: pop var(--dur-spring) var(--ease-spring);
+}
+.tag-chip.is-tinted:not(:has(.avatar)) {
+  padding-left: 12px;
+}
+.tag-chip.is-tinted .tag-chip-remove {
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  display: grid;
+  border-radius: 50%;
+  color: var(--text-2);
+  transition: none;
+}
+.tag-chip.is-tinted .tag-chip-remove:hover {
+  background: var(--glass-hover);
+  color: var(--error-ic);
+  box-shadow: none;
+}
 </style>

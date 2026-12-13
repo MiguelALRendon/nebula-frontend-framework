@@ -4,7 +4,12 @@ import { longestTransitionMs, openVariant, perform, REDUCED_MS, type Gesture } f
 import { VARIANTS } from './variants'
 
 const ESTADOS: readonly string[] = VARIANTS.NebulaPasswordInput
-const GESTOS: Record<string, [Gesture, string]> = {'visible': ['click', '.pw-eye'], 'presionado': ['press', '.pw-eye'], 'hover': ['hover', '.pw-eye'], 'foco': ['focus', '']}
+const GESTOS: Record<string, [Gesture, string]> = {
+  visible: ['click', '.pw-eye'],
+  presionado: ['press', '.pw-eye'],
+  hover: ['hover', '.pw-eye'],
+  foco: ['focus', ''],
+}
 
 for (const estado of ESTADOS) {
   for (const combo of buildMatrix()) {

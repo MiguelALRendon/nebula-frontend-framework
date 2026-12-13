@@ -271,7 +271,6 @@ describe('NebulaMaskedInput camino feliz', () => {
   })
 })
 
-
 describe('NebulaMaskedInput aria-readonly', () => {
   it('en solo lectura declara aria-readonly y si no, no lo declara', () => {
     const on = masked({ modelValue: '5', readonly: true })

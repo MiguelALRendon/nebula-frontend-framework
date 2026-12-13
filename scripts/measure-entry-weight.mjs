@@ -9,9 +9,8 @@ register()
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const uiRoot = resolve(root, 'packages/ui')
-const { detectHeavy, evaluateBudget, heavyMarkers, parsePerfArgs, selectEntries, splitChunks, validateBudget } = await import(
-  '../packages/ui/src/utils/quality/budget.ts'
-)
+const { detectHeavy, evaluateBudget, heavyMarkers, parsePerfArgs, selectEntries, splitChunks, validateBudget } =
+  await import('../packages/ui/src/utils/quality/budget.ts')
 const { build } = await import('vite')
 
 const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'))
@@ -69,7 +68,10 @@ for (const [name, path] of Object.entries(entries)) {
   const js = round(initial.reduce((sum, chunk) => sum + gzipKb(chunk.code), 0))
   const cssKb = round(css.reduce((sum, asset) => sum + gzipKb(asset.source), 0))
   const evaluation = evaluateBudget(name, { js, css: cssKb }, budget)
-  const heavy = detectHeavy(initial.flatMap((chunk) => chunk.moduleIds), markers)
+  const heavy = detectHeavy(
+    initial.flatMap((chunk) => chunk.moduleIds),
+    markers,
+  )
   console.log(`${name}: JS ${js} kB gzip (limite ${evaluation.limit.js}), CSS ${cssKb} kB gzip (limite ${evaluation.limit.css})`)
   for (const chunk of deferred) console.log(`  diferido ${chunk.fileName}: ${round(gzipKb(chunk.code))} kB gzip`)
   for (const failure of evaluation.failures) console.error(`  ${failure}`)

@@ -5,18 +5,21 @@ import NIcon from './NIcon.vue'
 import { useI18n } from '../utils/i18n'
 import { clipText, limitLevel, normalizeLimit } from '../utils/textLimit'
 
-const props = withDefaults(defineProps<{
-  label: string
-  modelValue?: string
-  maxlength?: number
-  showCounter?: boolean
-  autosize?: boolean
-  minRows?: number
-  maxRows?: number
-  disabled?: boolean
-  error?: string
-  hint?: string
-}>(), { modelValue: '', showCounter: true, autosize: true, minRows: 3 })
+const props = withDefaults(
+  defineProps<{
+    label: string
+    modelValue?: string
+    maxlength?: number
+    showCounter?: boolean
+    autosize?: boolean
+    minRows?: number
+    maxRows?: number
+    disabled?: boolean
+    error?: string
+    hint?: string
+  }>(),
+  { modelValue: '', showCounter: true, autosize: true, minRows: 3 },
+)
 const emit = defineEmits<{ 'update:modelValue': [v: string] }>()
 
 const i18n = useI18n()
@@ -73,18 +76,18 @@ onBeforeUnmount(() => observer?.disconnect())
 
 <template>
   <FieldShell prefix="ta" :label="label" :label-for="inputId" :disabled="disabled" :invalid="!!error">
-      <textarea
-        :id="inputId"
-        ref="area"
-        class="n-field-input ta-input"
-        :rows="minRows"
-        :value="shown"
-        :maxlength="limit"
-        :disabled="disabled"
-        :aria-invalid="error ? 'true' : undefined"
-        :aria-describedby="describedBy"
-        @input="onInput"
-      />
+    <textarea
+      :id="inputId"
+      ref="area"
+      class="n-field-input ta-input"
+      :rows="minRows"
+      :value="shown"
+      :maxlength="limit"
+      :disabled="disabled"
+      :aria-invalid="error ? 'true' : undefined"
+      :aria-describedby="describedBy"
+      @input="onInput"
+    />
     <template #footer>
       <div v-if="error || hint || showCount" :id="describeId" class="ta-foot">
         <p v-if="error" class="ta-msg" role="alert"><NIcon name="error" :size="16" />{{ error }}</p>
@@ -99,19 +102,75 @@ onBeforeUnmount(() => observer?.disconnect())
 </template>
 
 <style scoped>
-.n-field :deep(.ta-field) { display: block; min-height: 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); }
-.ta-input { display: block; width: 100%; height: auto; resize: none; font-family: inherit; line-height: var(--lh-ui); }
-.ta-foot { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-3); padding: 0 var(--sp-4); font-size: var(--fs-xs); color: var(--text-2); }
-.ta-msg, .ta-hint { display: flex; align-items: center; gap: var(--sp-2); }
-.ta-msg { color: var(--error-fg); font-weight: var(--fw-medium); }
-.ta-msg .n-icon { color: var(--error-ic); }
-.ta-count { margin-left: auto; white-space: nowrap; }
-.ta-count.is-warning { color: var(--warning-fg); font-weight: var(--fw-medium); }
-.ta-count.is-error { color: var(--error-fg); font-weight: var(--fw-medium); }
-.ta-limit { display: flex; align-items: center; gap: var(--sp-2); padding: 0 var(--sp-4); font-size: var(--fs-xs); font-weight: var(--fw-medium); }
-.ta-limit:empty { display: none; }
-.ta-limit.is-warning { color: var(--warning-fg); }
-.ta-limit.is-warning .n-icon { color: var(--warning-ic); }
-.ta-limit.is-error { color: var(--error-fg); }
-.ta-limit.is-error .n-icon { color: var(--error-ic); }
+.n-field :deep(.ta-field) {
+  display: block;
+  min-height: 0;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-md);
+}
+.ta-input {
+  display: block;
+  width: 100%;
+  height: auto;
+  resize: none;
+  font-family: inherit;
+  line-height: var(--lh-ui);
+}
+.ta-foot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: 0 var(--sp-4);
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+}
+.ta-msg,
+.ta-hint {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.ta-msg {
+  color: var(--error-fg);
+  font-weight: var(--fw-medium);
+}
+.ta-msg .n-icon {
+  color: var(--error-ic);
+}
+.ta-count {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.ta-count.is-warning {
+  color: var(--warning-fg);
+  font-weight: var(--fw-medium);
+}
+.ta-count.is-error {
+  color: var(--error-fg);
+  font-weight: var(--fw-medium);
+}
+.ta-limit {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-4);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+}
+.ta-limit:empty {
+  display: none;
+}
+.ta-limit.is-warning {
+  color: var(--warning-fg);
+}
+.ta-limit.is-warning .n-icon {
+  color: var(--warning-ic);
+}
+.ta-limit.is-error {
+  color: var(--error-fg);
+}
+.ta-limit.is-error .n-icon {
+  color: var(--error-ic);
+}
 </style>

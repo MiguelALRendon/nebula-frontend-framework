@@ -7,7 +7,10 @@ import { isDisabled, orderRange } from '../../utils/date/range'
 import { useI18n } from '../../utils/i18n'
 import { formatDate, useRegion } from '../../utils/region'
 
-export interface CalendarView { year: number; month: number }
+export interface CalendarView {
+  year: number
+  month: number
+}
 
 const props = defineProps<{
   view: CalendarView
@@ -29,7 +32,9 @@ const regional = computed(() => ({ region: props.region, lang: i18n.locale }))
 const weekStart = computed(() => useRegion(props.region).firstDayOfWeek)
 const monthLabel = computed(() => formatDate(new Date(props.view.year, props.view.month, 1, 12), { month: 'long', year: 'numeric' }, regional.value))
 const dayName = (iso: string): string => formatDate(iso, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }, regional.value)
-const weekdays = computed(() => Array.from({ length: 7 }, (_, index) => formatDate(addDays('2023-01-01', weekStart.value + index), { weekday: 'narrow' }, regional.value)))
+const weekdays = computed(() =>
+  Array.from({ length: 7 }, (_, index) => formatDate(addDays('2023-01-01', weekStart.value + index), { weekday: 'narrow' }, regional.value)),
+)
 const weeks = computed(() => {
   const cells = monthCells(props.view.year, props.view.month, weekStart.value)
   return Array.from({ length: cells.length / 7 }, (_, index) => cells.slice(index * 7, index * 7 + 7))
@@ -118,7 +123,8 @@ defineExpose({ focus: () => focusCell(props.focusDay) })
             @click="pick(cell)"
             @pointerenter="emit('hover', cell)"
             @pointerleave="emit('hover', null)"
-          ><span class="cg-num">{{ Number(cell.slice(8)) }}</span></button>
+            ><span class="cg-num">{{ Number(cell.slice(8)) }}</span></button
+          >
         </template>
       </div>
     </div>
@@ -126,18 +132,77 @@ defineExpose({ focus: () => focusCell(props.focusDay) })
 </template>
 
 <style scoped>
-.cg { display: flex; flex-direction: column; gap: var(--sp-3); min-width: min(calc(var(--h-control) * 7), calc(100vw - var(--sp-1) * 18)); }
-.cg-head { display: flex; align-items: center; justify-content: space-between; }
-.cg-month { font-family: var(--font-display); }
-.cg-month::first-letter { text-transform: uppercase; }
-.cg-grid { display: flex; flex-direction: column; gap: var(--sp-1); }
-.cg-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--sp-1); justify-items: center; }
-.cg-dow { font-size: var(--fs-xs); font-weight: var(--fw-bold); color: var(--text-2); padding: var(--sp-1) 0; }
-.cg-day { width: 100%; max-width: var(--h-control); min-width: var(--tap); min-height: var(--tap); aspect-ratio: 1; border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--text); font-variant-numeric: tabular-nums; transition: box-shadow var(--dur), transform var(--dur-spring) var(--ease-spring), background var(--dur); }
-.cg-day:hover:not(.is-off) { box-shadow: var(--elev-1); }
-.cg-day:active:not(.is-off) { box-shadow: var(--inset); }
-.cg-day.is-today { color: var(--link-strong); box-shadow: var(--ring-primary); }
-.cg-day.is-in { background: var(--primary-tint); box-shadow: var(--ring-primary); }
-.cg-day.is-edge { background: var(--filled-bg); color: var(--text-on-primary); box-shadow: var(--filled-shadow), var(--ring-primary); }
-.cg-day.is-off { opacity: var(--op-disabled-cell); cursor: not-allowed; }
+.cg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: min(calc(var(--h-control) * 7), calc(100vw - var(--sp-1) * 18));
+}
+.cg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cg-month {
+  font-family: var(--font-display);
+}
+.cg-month::first-letter {
+  text-transform: uppercase;
+}
+.cg-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+.cg-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--sp-1);
+  justify-items: center;
+}
+.cg-dow {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  color: var(--text-2);
+  padding: var(--sp-1) 0;
+}
+.cg-day {
+  width: 100%;
+  max-width: var(--h-control);
+  min-width: var(--tap);
+  min-height: var(--tap);
+  aspect-ratio: 1;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  transition:
+    box-shadow var(--dur),
+    transform var(--dur-spring) var(--ease-spring),
+    background var(--dur);
+}
+.cg-day:hover:not(.is-off) {
+  box-shadow: var(--elev-1);
+}
+.cg-day:active:not(.is-off) {
+  box-shadow: var(--inset);
+}
+.cg-day.is-today {
+  color: var(--link-strong);
+  box-shadow: var(--ring-primary);
+}
+.cg-day.is-in {
+  background: var(--primary-tint);
+  box-shadow: var(--ring-primary);
+}
+.cg-day.is-edge {
+  background: var(--filled-bg);
+  color: var(--text-on-primary);
+  box-shadow: var(--filled-shadow), var(--ring-primary);
+}
+.cg-day.is-off {
+  opacity: var(--op-disabled-cell);
+  cursor: not-allowed;
+}
 </style>

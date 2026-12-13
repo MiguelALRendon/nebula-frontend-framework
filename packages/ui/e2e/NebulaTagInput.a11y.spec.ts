@@ -8,7 +8,15 @@ const ID = 'nebulataginput'
 const VARIANTES: readonly string[] = VARIANTS.NebulaTagInput
 
 axeSuite({ storyId: ID, variants: VARIANTES })
-ringSuite(ID, [{ variant: 'con-etiquetas', targets: [{ selector: '.tg-field', count: 1 }, { selector: '.tag-chip', count: 3 }] }])
+ringSuite(ID, [
+  {
+    variant: 'con-etiquetas',
+    targets: [
+      { selector: '.tg-field', count: 1 },
+      { selector: '.tag-chip', count: 3 },
+    ],
+  },
+])
 
 for (const combo of buildMatrix()) {
   test(`@a11y ${ID} el mensaje de rechazo no tiene violaciones axe y mide contraste ${combo.id}`, async ({ page }) => {

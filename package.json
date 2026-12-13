@@ -11,6 +11,7 @@
     "build:lib": "npm run build -w @nebula/ui",
     "build": "npm run build:lib && npm run build -w @nebula/demo",
     "typecheck": "npm run typecheck -w @nebula/ui && npm run typecheck -w @nebula/demo",
+    "format": "prettier --write packages apps scripts",
     "mutation:changed": "node scripts/mutation-changed.mjs"
   },
   "devDependencies": {
@@ -24,6 +25,7 @@
     "dependency-cruiser": "^18.9.1",
     "esbuild": "^0.28.2",
     "happy-dom": "^21.0.4",
+    "prettier": "3.10.2",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "vite": "^8.3.8",

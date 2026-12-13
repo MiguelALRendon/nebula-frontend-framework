@@ -10,8 +10,13 @@ import { echoI18n, provideI18n } from './support/echo-i18n'
 
 enableAutoUnmount(afterEach)
 
-beforeEach(() => { setLocale('es') })
-afterEach(() => { vi.restoreAllMocks(); setLocale('es') })
+beforeEach(() => {
+  setLocale('es')
+})
+afterEach(() => {
+  vi.restoreAllMocks()
+  setLocale('es')
+})
 
 const items = [
   { id: 'a', title: 'Alfa', sub: 'Primero', avatar: { name: 'Ana Ruiz' }, meta: 'm1' },
@@ -29,8 +34,12 @@ const search = (wrapper: VueWrapper) => wrapper.find('input[type=search]')
 const listed = (wrapper: VueWrapper) => wrapper.findAll('[role=option] b').map((node) => node.text())
 const footer = (wrapper: VueWrapper) => wrapper.findAll('.df button').map((node) => node.text())
 const texts = (wrapper: VueWrapper) => [
-  wrapper.find('.ph').text(), chooser(wrapper).attributes('aria-label'), search(wrapper).attributes('placeholder'), search(wrapper).attributes('aria-label'),
-  wrapper.find('.foot').text(), ...footer(wrapper),
+  wrapper.find('.ph').text(),
+  chooser(wrapper).attributes('aria-label'),
+  search(wrapper).attributes('placeholder'),
+  search(wrapper).attributes('aria-label'),
+  wrapper.find('.foot').text(),
+  ...footer(wrapper),
 ]
 
 describe('NObjectPicker', () => {
@@ -126,10 +135,26 @@ describe('NObjectPicker textos', () => {
   it('cambiar de idioma con la ventana abierta actualiza todos sus textos', async () => {
     const wrapper = render()
     await open(wrapper)
-    expect(texts(wrapper)).toEqual(['Sin selección', 'Elegir: Elementos', 'Buscar…', 'Buscar en la lista', '0 seleccionados · arrastra la cabecera para mover o la esquina para redimensionar', 'Cancelar', 'Aplicar selección'])
+    expect(texts(wrapper)).toEqual([
+      'Sin selección',
+      'Elegir: Elementos',
+      'Buscar…',
+      'Buscar en la lista',
+      '0 seleccionados · arrastra la cabecera para mover o la esquina para redimensionar',
+      'Cancelar',
+      'Aplicar selección',
+    ])
     setLocale('en')
     await nextTick()
-    expect(texts(wrapper)).toEqual(['No selection', 'Choose: Elementos', 'Search…', 'Search the list', '0 selected · drag the header to move or the corner to resize', 'Cancel', 'Apply selection'])
+    expect(texts(wrapper)).toEqual([
+      'No selection',
+      'Choose: Elementos',
+      'Search…',
+      'Search the list',
+      '0 selected · drag the header to move or the corner to resize',
+      'Cancel',
+      'Apply selection',
+    ])
   })
 
   it.each([
@@ -180,8 +205,13 @@ describe('NObjectPicker textos', () => {
     await chooser(empty).trigger('click')
     await search(empty).setValue('q')
     expect(texts(empty)).toEqual([
-      '⟦nebula.objectpicker.none⟧', '⟦nebula.objectpicker.choose {"label":"Elementos"}⟧', '⟦nebula.objectpicker.search⟧', '⟦nebula.objectpicker.searchLabel⟧',
-      '⟦nebula.objectpicker.selectedMany {"count":0}⟧', '⟦nebula.common.cancel⟧', '⟦nebula.objectpicker.apply⟧',
+      '⟦nebula.objectpicker.none⟧',
+      '⟦nebula.objectpicker.choose {"label":"Elementos"}⟧',
+      '⟦nebula.objectpicker.search⟧',
+      '⟦nebula.objectpicker.searchLabel⟧',
+      '⟦nebula.objectpicker.selectedMany {"count":0}⟧',
+      '⟦nebula.common.cancel⟧',
+      '⟦nebula.objectpicker.apply⟧',
     ])
     expect(empty.find('.none').text()).toBe('⟦nebula.objectpicker.noMatches {"query":"q"}⟧')
     const filled = render({ modelValue: ['a'] }, provideI18n(echoI18n))
@@ -192,7 +222,12 @@ describe('NObjectPicker textos', () => {
 })
 
 describe('NObjectPicker búsqueda', () => {
-  it.each([['PRIMERO', ['Alfa']], ['c', ['Gama']], ['BET', ['Beta']], ['', ['Alfa', 'Beta', 'Gama']]])('buscar %j filtra por título, detalle o identificador', async (query, expected) => {
+  it.each([
+    ['PRIMERO', ['Alfa']],
+    ['c', ['Gama']],
+    ['BET', ['Beta']],
+    ['', ['Alfa', 'Beta', 'Gama']],
+  ])('buscar %j filtra por título, detalle o identificador', async (query, expected) => {
     const wrapper = render()
     await open(wrapper)
     await search(wrapper).setValue(query)
@@ -203,7 +238,12 @@ describe('NObjectPicker búsqueda', () => {
 
 describe('NObjectPicker búsqueda con matchesText', () => {
   it('busca sin distinguir mayúsculas ni acentos en título, subtítulo e identificador', async () => {
-    const wrapper = render({ items: [{ id: 'x1', title: 'Álvaro', sub: 'Ingeniería' }, { id: 'zz', title: 'Beta' }] })
+    const wrapper = render({
+      items: [
+        { id: 'x1', title: 'Álvaro', sub: 'Ingeniería' },
+        { id: 'zz', title: 'Beta' },
+      ],
+    })
     await open(wrapper)
     await search(wrapper).setValue('ALVARO')
     expect(listed(wrapper)).toEqual(['Álvaro'])
@@ -248,10 +288,14 @@ describe('NObjectPicker foco, filtro y contenido propio', () => {
   })
 
   it('los slots chip e item sustituyen el contenido y reciben el elemento', async () => {
-    const wrapper = controlled(['b'], {}, {
-      chip: '<template #chip="{ item }"><em class="propio">{{ item.title }}!</em></template>',
-      item: '<template #item="{ item, selected }"><u class="fila">{{ item.id }}:{{ selected }}</u></template>',
-    })
+    const wrapper = controlled(
+      ['b'],
+      {},
+      {
+        chip: '<template #chip="{ item }"><em class="propio">{{ item.title }}!</em></template>',
+        item: '<template #item="{ item, selected }"><u class="fila">{{ item.id }}:{{ selected }}</u></template>',
+      },
+    )
     expect(wrapper.find('.chip .propio').text()).toBe('Beta!')
     await open(wrapper)
     expect(wrapper.findAll('.fila').map((node) => node.text())).toEqual(['a:false', 'b:true', 'c:false'])
@@ -268,7 +312,11 @@ describe('NObjectPicker error y cierre', () => {
   })
 
   it.each(['Cancelar', 'Aplicar selección'])('tras «%s» el foco vuelve al botón que abrió', async (label) => {
-    const wrapper: VueWrapper = mount(NObjectPicker, { props: { title: 'Elementos', items, modelValue: [] }, global: { stubs: { teleport: true } }, attachTo: document.body })
+    const wrapper: VueWrapper = mount(NObjectPicker, {
+      props: { title: 'Elementos', items, modelValue: [] },
+      global: { stubs: { teleport: true } },
+      attachTo: document.body,
+    })
     ;(chooser(wrapper).element as HTMLElement).focus()
     await open(wrapper)
     ;(button(wrapper, label).element as HTMLElement).focus()

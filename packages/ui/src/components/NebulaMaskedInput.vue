@@ -5,15 +5,18 @@ import NIcon from './NIcon.vue'
 import { useI18n } from '../utils/i18n'
 import { engineFor, type MaskReason } from '../utils/maskPresets'
 
-const props = withDefaults(defineProps<{
-  label: string
-  mask: string
-  modelValue?: string
-  region?: string
-  disabled?: boolean
-  readonly?: boolean
-  hint?: string
-}>(), { modelValue: '' })
+const props = withDefaults(
+  defineProps<{
+    label: string
+    mask: string
+    modelValue?: string
+    region?: string
+    disabled?: boolean
+    readonly?: boolean
+    hint?: string
+  }>(),
+  { modelValue: '' },
+)
 const emit = defineEmits<{ 'update:modelValue': [v: string]; validate: [v: { valid: boolean; reason: MaskReason | null }] }>()
 
 const i18n = useI18n()
@@ -70,24 +73,26 @@ defineExpose({ validate })
     :success="showSuccess ? successText : ''"
     :hint="hint"
   >
-      <input
-        :id="inputId"
-        ref="input"
-        class="n-field-input mi-input"
-        type="text"
-        autocomplete="off"
-        :value="modelValue"
-        :disabled="disabled"
-        :readonly="readonly"
-        :aria-readonly="readonly ? 'true' : undefined"
-        :aria-invalid="messageText !== '' ? 'true' : undefined"
-        :aria-describedby="messageText || showSuccess || hint ? describeId : undefined"
-        @input="onInput"
-        @blur="validate"
-      />
+    <input
+      :id="inputId"
+      ref="input"
+      class="n-field-input mi-input"
+      type="text"
+      autocomplete="off"
+      :value="modelValue"
+      :disabled="disabled"
+      :readonly="readonly"
+      :aria-readonly="readonly ? 'true' : undefined"
+      :aria-invalid="messageText !== '' ? 'true' : undefined"
+      :aria-describedby="messageText || showSuccess || hint ? describeId : undefined"
+      @input="onInput"
+      @blur="validate"
+    />
   </FieldShell>
 </template>
 
 <style scoped>
-.mi-input { font-variant-numeric: tabular-nums; }
+.mi-input {
+  font-variant-numeric: tabular-nums;
+}
 </style>

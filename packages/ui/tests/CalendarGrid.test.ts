@@ -38,14 +38,22 @@ describe('CalendarGrid estructura', () => {
 
   it('solo el día enfocado está en el orden de tabulación', () => {
     const w = grid()
-    expect(days(w).filter((cell) => cell.attributes('tabindex') === '0').map((cell) => cell.attributes('data-iso'))).toEqual(['2026-03-15'])
+    expect(
+      days(w)
+        .filter((cell) => cell.attributes('tabindex') === '0')
+        .map((cell) => cell.attributes('data-iso')),
+    ).toEqual(['2026-03-15'])
   })
 
   it('en México la semana empieza en lunes y en Estados Unidos en domingo', () => {
-    const mx = grid().findAll('[role=columnheader]').map((cell) => cell.text())
+    const mx = grid()
+      .findAll('[role=columnheader]')
+      .map((cell) => cell.text())
     expect(mx[0]).toBe('L')
     wrapper!.unmount()
-    const us = grid({ region: 'us' }).findAll('[role=columnheader]').map((cell) => cell.text())
+    const us = grid({ region: 'us' })
+      .findAll('[role=columnheader]')
+      .map((cell) => cell.text())
     expect(us[0]).toBe('D')
     expect(us).toHaveLength(7)
   })

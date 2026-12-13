@@ -210,7 +210,6 @@ describe('NebulaCurrencyInput camino feliz', () => {
   })
 })
 
-
 describe('NebulaCurrencyInput spinbutton, solo lectura y foco', () => {
   it('se declara como spinbutton con límites y valor', () => {
     const w = currency({ modelValue: 12, min: 0, max: 50 })
@@ -236,7 +235,6 @@ describe('NebulaCurrencyInput spinbutton, solo lectura y foco', () => {
     expect(models(w)).toBeUndefined()
   })
 })
-
 
 describe('NebulaCurrencyInput aria-readonly', () => {
   it('en solo lectura declara aria-readonly y si no, no lo declara', () => {

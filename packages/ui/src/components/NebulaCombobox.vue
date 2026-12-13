@@ -8,27 +8,34 @@ import { usePopoverLayer } from '../utils/popoverLayer'
 import { useListbox } from '../utils/useListbox'
 import { caselessKey, matchesText } from '../utils/textFilter'
 
-export interface ComboboxOption { value: string; label: string; hint?: string }
+export interface ComboboxOption {
+  value: string
+  label: string
+  hint?: string
+}
 
 const LOAD_MORE_THRESHOLD_PX = 24
 
-const props = withDefaults(defineProps<{
-  modelValue?: string | null
-  options?: ComboboxOption[]
-  loading?: boolean
-  error?: string
-  hasMore?: boolean
-  search?: boolean
-  creatable?: boolean
-  debounceMs?: number
-  minChars?: number
-  selectedLabel?: string
-  label: string
-  placeholder?: string
-  hint?: string
-  required?: boolean
-  disabled?: boolean
-}>(), { modelValue: null, options: () => [], search: true, creatable: true, debounceMs: 250, minChars: 0 })
+const props = withDefaults(
+  defineProps<{
+    modelValue?: string | null
+    options?: ComboboxOption[]
+    loading?: boolean
+    error?: string
+    hasMore?: boolean
+    search?: boolean
+    creatable?: boolean
+    debounceMs?: number
+    minChars?: number
+    selectedLabel?: string
+    label: string
+    placeholder?: string
+    hint?: string
+    required?: boolean
+    disabled?: boolean
+  }>(),
+  { modelValue: null, options: () => [], search: true, creatable: true, debounceMs: 250, minChars: 0 },
+)
 const emit = defineEmits<{ 'update:modelValue': [v: string | null]; search: [query: string]; 'load-more': []; create: [query: string] }>()
 
 const i18n = useI18n()
@@ -49,7 +56,12 @@ let filledAt = -1
 
 const visible = computed(() => (props.search ? props.options : props.options.filter((option) => matchesText(option.label, query.value))))
 const typed = computed(() => query.value.trim())
-const offersCreate = computed(() => props.creatable && typed.value !== '' && !props.options.some((option) => caselessKey(option.label.trim(), i18n.locale) === caselessKey(typed.value, i18n.locale)))
+const offersCreate = computed(
+  () =>
+    props.creatable &&
+    typed.value !== '' &&
+    !props.options.some((option) => caselessKey(option.label.trim(), i18n.locale) === caselessKey(typed.value, i18n.locale)),
+)
 const total = computed(() => visible.value.length + (offersCreate.value ? 1 : 0))
 const selectedText = computed(() => {
   if (props.modelValue === null) return ''
@@ -75,9 +87,13 @@ const { active, optionId, activeId, clamp, openList, handleNavKey, onFieldClick 
 const showEmpty = computed(() => !props.loading && !props.error && total.value === 0)
 const clearable = computed(() => !props.disabled && (props.modelValue !== null || text.value !== ''))
 
-watch(selectedText, (value) => {
-  if (!layer.open.value) text.value = value
-}, { immediate: true })
+watch(
+  selectedText,
+  (value) => {
+    if (!layer.open.value) text.value = value
+  },
+  { immediate: true },
+)
 
 watch(layer.open, (isOpen) => {
   if (isOpen) return
@@ -194,31 +210,31 @@ onBeforeUnmount(cancel)
     :hint="hint"
     @box-click="onFieldClick"
   >
-      <NIcon name="search" :size="18" class="cb-lead" />
-      <input
-        :id="id"
-        ref="input"
-        class="n-field-input cb-input"
-        type="text"
-        role="combobox"
-        autocomplete="off"
-        aria-autocomplete="list"
-        :aria-expanded="layer.open.value"
-        :aria-controls="layer.open.value ? listId : undefined"
-        :aria-activedescendant="activeId"
-        :aria-required="required || undefined"
-        :aria-invalid="error ? true : undefined"
-        :aria-describedby="hint || (error && !layer.open.value) ? `${id}-note` : undefined"
-        :value="text"
-        :placeholder="placeholder"
-        :disabled="disabled"
-        @input="onInput"
-        @keydown="onKeydown"
-      />
-      <button v-if="clearable" class="n-field-action cb-clear" type="button" :aria-label="i18n.t('nebula.combobox.clear')" @click="clear">
-        <NIcon name="close" :size="16" />
-      </button>
-      <NIcon name="down" :size="18" class="cb-chev" />
+    <NIcon name="search" :size="18" class="cb-lead" />
+    <input
+      :id="id"
+      ref="input"
+      class="n-field-input cb-input"
+      type="text"
+      role="combobox"
+      autocomplete="off"
+      aria-autocomplete="list"
+      :aria-expanded="layer.open.value"
+      :aria-controls="layer.open.value ? listId : undefined"
+      :aria-activedescendant="activeId"
+      :aria-required="required || undefined"
+      :aria-invalid="error ? true : undefined"
+      :aria-describedby="hint || (error && !layer.open.value) ? `${id}-note` : undefined"
+      :value="text"
+      :placeholder="placeholder"
+      :disabled="disabled"
+      @input="onInput"
+      @keydown="onKeydown"
+    />
+    <button v-if="clearable" class="n-field-action cb-clear" type="button" :aria-label="i18n.t('nebula.combobox.clear')" @click="clear">
+      <NIcon name="close" :size="16" />
+    </button>
+    <NIcon name="down" :size="18" class="cb-chev" />
     <template #after>
       <Teleport to="body">
         <div
@@ -227,10 +243,24 @@ onBeforeUnmount(cancel)
           ref="pop"
           class="glass n-popover n-popover-list cb-pop"
           :class="{ 'is-tight': layer.placement.value.tight }"
-          :style="{ left: `${layer.placement.value.x}px`, top: `${layer.placement.value.y}px`, width: `${layer.placement.value.width}px`, maxHeight: `${layer.placement.value.maxHeight}px` }"
+          :style="{
+            left: `${layer.placement.value.x}px`,
+            top: `${layer.placement.value.y}px`,
+            width: `${layer.placement.value.width}px`,
+            maxHeight: `${layer.placement.value.maxHeight}px`,
+          }"
           @mousedown.prevent
         >
-          <ul :id="listId" ref="list" class="n-listbox cb-list" role="listbox" :aria-labelledby="`${id}-label`" :aria-busy="loading ? 'true' : undefined" :hidden="total === 0" @scroll="onScroll">
+          <ul
+            :id="listId"
+            ref="list"
+            class="n-listbox cb-list"
+            role="listbox"
+            :aria-labelledby="`${id}-label`"
+            :aria-busy="loading ? 'true' : undefined"
+            :hidden="total === 0"
+            @scroll="onScroll"
+          >
             <li
               v-for="(option, index) in visible"
               :id="optionId(index)"
@@ -276,13 +306,37 @@ onBeforeUnmount(cancel)
 <style src="../styles/field-listbox.css"></style>
 
 <style scoped>
-.n-field :deep(.cb-field) { padding: 0 var(--sp-2) 0 var(--sp-4); cursor: text; }
-.cb-lead { flex: none; color: var(--text-2); }
-.cb-chev { flex: none; margin-right: var(--sp-2); color: var(--text-2); transition: transform var(--dur); }
-.cb.is-open .cb-chev { transform: rotate(180deg); }
-.cb-hint { font-size: var(--fs-sm); color: var(--text-2); }
-.cb-create { color: var(--link-strong); }
-.cb-status.is-info { color: var(--info-fg); }
-.cb-status.is-error { color: var(--error-fg); }
-.cb-status.is-error .n-icon { color: var(--error-ic); }
+.n-field :deep(.cb-field) {
+  padding: 0 var(--sp-2) 0 var(--sp-4);
+  cursor: text;
+}
+.cb-lead {
+  flex: none;
+  color: var(--text-2);
+}
+.cb-chev {
+  flex: none;
+  margin-right: var(--sp-2);
+  color: var(--text-2);
+  transition: transform var(--dur);
+}
+.cb.is-open .cb-chev {
+  transform: rotate(180deg);
+}
+.cb-hint {
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+.cb-create {
+  color: var(--link-strong);
+}
+.cb-status.is-info {
+  color: var(--info-fg);
+}
+.cb-status.is-error {
+  color: var(--error-fg);
+}
+.cb-status.is-error .n-icon {
+  color: var(--error-ic);
+}
 </style>

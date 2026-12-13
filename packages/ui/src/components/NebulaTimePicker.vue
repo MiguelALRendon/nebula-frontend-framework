@@ -8,15 +8,18 @@ import { pad2 } from '../utils/date/iso'
 import { useI18n } from '../utils/i18n'
 import { formatDate, getHourCycle } from '../utils/region'
 
-const props = withDefaults(defineProps<{
-  label: string
-  modelValue?: string
-  minuteStep?: number
-  min?: string
-  max?: string
-  region?: string
-  disabled?: boolean
-}>(), { modelValue: '', minuteStep: 1 })
+const props = withDefaults(
+  defineProps<{
+    label: string
+    modelValue?: string
+    minuteStep?: number
+    min?: string
+    max?: string
+    region?: string
+    disabled?: boolean
+  }>(),
+  { modelValue: '', minuteStep: 1 },
+)
 const emit = defineEmits<{ 'update:modelValue': [v: string] }>()
 
 const i18n = useI18n()
@@ -34,9 +37,18 @@ const twelve = computed(() => hourCycle.value === 'h12')
 const shown = computed(() => {
   const parts = splitTime(props.modelValue)
   if (!parts) return ''
-  return formatDate(new Date(2000, 0, 1, parts.hour, parts.minute), { hour: '2-digit', minute: '2-digit', hourCycle: hourCycle.value }, { region: props.region, lang: i18n.locale })
+  return formatDate(
+    new Date(2000, 0, 1, parts.hour, parts.minute),
+    { hour: '2-digit', minute: '2-digit', hourCycle: hourCycle.value },
+    { region: props.region, lang: i18n.locale },
+  )
 })
 const text = computed(() => draft.value ?? shown.value)
+
+function onTextInput(event: Event): void {
+  draft.value = (event.target as HTMLInputElement).value
+  problem.value = null
+}
 
 function commitText(): void {
   if (draft.value === null) return
@@ -126,35 +138,61 @@ function onHour(value: number): void {
     @keydown="onDialogKeydown"
   >
     <template #field="{ open, dialogId, setAnchor }">
-        <input
-          :id="id"
-          :ref="(element) => { input = element as HTMLInputElement | null; setAnchor(element) }"
-          class="n-field-input tp-input"
-          type="text"
-          role="combobox"
-          inputmode="numeric"
-          autocomplete="off"
-          aria-haspopup="dialog"
-          :aria-expanded="open"
-          :aria-controls="open ? dialogId : undefined"
-          :aria-invalid="problem ? 'true' : undefined"
-          :aria-describedby="problem ? messageId : undefined"
-          :value="text"
-          :placeholder="i18n.t(twelve ? 'nebula.timepicker.placeholder12' : 'nebula.timepicker.placeholder')"
-          :disabled="disabled"
-          @input="draft = ($event.target as HTMLInputElement).value; problem = null"
-          @blur="commitText"
-          @keydown="onKeydown"
-        />
-        <button class="n-field-action tp-open" type="button" tabindex="-1" :aria-label="i18n.t('nebula.timepicker.open')" :disabled="disabled" @click="picker?.toggle()">
-          <NIcon name="clock" :size="18" />
-        </button>
+      <input
+        :id="id"
+        :ref="
+          (element) => {
+            input = element as HTMLInputElement | null
+            setAnchor(element)
+          }
+        "
+        class="n-field-input tp-input"
+        type="text"
+        role="combobox"
+        inputmode="numeric"
+        autocomplete="off"
+        aria-haspopup="dialog"
+        :aria-expanded="open"
+        :aria-controls="open ? dialogId : undefined"
+        :aria-invalid="problem ? 'true' : undefined"
+        :aria-describedby="problem ? messageId : undefined"
+        :value="text"
+        :placeholder="i18n.t(twelve ? 'nebula.timepicker.placeholder12' : 'nebula.timepicker.placeholder')"
+        :disabled="disabled"
+        @input="onTextInput"
+        @blur="commitText"
+        @keydown="onKeydown"
+      />
+      <button
+        class="n-field-action tp-open"
+        type="button"
+        tabindex="-1"
+        :aria-label="i18n.t('nebula.timepicker.open')"
+        :disabled="disabled"
+        @click="picker?.toggle()"
+      >
+        <NIcon name="clock" :size="18" />
+      </button>
     </template>
-    <TimeColumns :region="region" :hour="hour" :minute="minute" :minute-step="minuteStep" :min="min" :max="max" @update:hour="onHour" @update:minute="minute = $event" @confirm="commitPicker" />
+    <TimeColumns
+      :region="region"
+      :hour="hour"
+      :minute="minute"
+      :minute-step="minuteStep"
+      :min="min"
+      :max="max"
+      @update:hour="onHour"
+      @update:minute="minute = $event"
+      @confirm="commitPicker"
+    />
   </PickerField>
 </template>
 
 <style scoped>
-.n-field :deep(.tp-field) { padding: 0 var(--sp-2) 0 var(--sp-4); }
-.tp-input { font-variant-numeric: tabular-nums; }
+.n-field :deep(.tp-field) {
+  padding: 0 var(--sp-2) 0 var(--sp-4);
+}
+.tp-input {
+  font-variant-numeric: tabular-nums;
+}
 </style>

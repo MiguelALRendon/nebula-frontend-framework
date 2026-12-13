@@ -2,7 +2,13 @@
 import { reactive, ref } from 'vue'
 import NebulaTagInput, { type TagRejection } from './NebulaTagInput.vue'
 
-interface Estado { id: string; value: string[]; max?: number; maxLength?: number; disabled?: boolean }
+interface Estado {
+  id: string
+  value: string[]
+  max?: number
+  maxLength?: number
+  disabled?: boolean
+}
 
 const estados: Estado[] = [
   { id: 'vacio', value: [], max: 5, maxLength: 20 },
@@ -47,6 +53,17 @@ const rechazo = (id: string, motivo: TagRejection): void => anota(id, `invalid:$
 </template>
 
 <style scoped>
-.story-root { width: min(100vw, 24rem); padding: var(--sp-6); background: var(--bg); color: var(--text); }
-.event-log { margin: var(--sp-4) 0 0; padding: 0; list-style: none; font-size: var(--fs-xs); color: var(--text-2); }
+.story-root {
+  width: min(100vw, 24rem);
+  padding: var(--sp-6);
+  background: var(--bg);
+  color: var(--text);
+}
+.event-log {
+  margin: var(--sp-4) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+}
 </style>

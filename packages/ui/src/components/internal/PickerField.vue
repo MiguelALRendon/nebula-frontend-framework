@@ -5,22 +5,25 @@ import NIcon from '../NIcon.vue'
 import type { IconName } from '../../icons/index'
 import { usePopoverLayer } from '../../utils/popoverLayer'
 
-const props = withDefaults(defineProps<{
-  prefix: string
-  label: string
-  dialogLabel: string
-  width: number
-  sized?: boolean
-  disabled?: boolean
-  invalid?: boolean
-  icon?: IconName
-  value?: string
-  placeholder?: string
-  custom?: boolean
-  inputId?: string
-  messageId?: string
-  error?: string
-}>(), { sized: true, custom: false })
+const props = withDefaults(
+  defineProps<{
+    prefix: string
+    label: string
+    dialogLabel: string
+    width: number
+    sized?: boolean
+    disabled?: boolean
+    invalid?: boolean
+    icon?: IconName
+    value?: string
+    placeholder?: string
+    custom?: boolean
+    inputId?: string
+    messageId?: string
+    error?: string
+  }>(),
+  { sized: true, custom: false },
+)
 const emit = defineEmits<{ keydown: [event: KeyboardEvent]; request: [] }>()
 
 const uid = useId()
@@ -69,7 +72,12 @@ defineExpose({ open: layer.open, show, hide: layer.hide, toggle, pop, button })
     <button
       v-else
       :id="uid"
-      :ref="(element) => { button = element as HTMLElement | null; setAnchor(element) }"
+      :ref="
+        (element) => {
+          button = element as HTMLElement | null
+          setAnchor(element)
+        }
+      "
       class="n-picker-field"
       :class="`${prefix}-field`"
       type="button"
@@ -96,7 +104,12 @@ defineExpose({ open: layer.open, show, hide: layer.hide, toggle, pop, button })
           role="dialog"
           tabindex="-1"
           :aria-label="dialogLabel"
-          :style="{ left: `${layer.placement.value.x}px`, top: `${layer.placement.value.y}px`, width: sized ? `${layer.placement.value.width}px` : undefined, maxHeight: `${layer.placement.value.maxHeight}px` }"
+          :style="{
+            left: `${layer.placement.value.x}px`,
+            top: `${layer.placement.value.y}px`,
+            width: sized ? `${layer.placement.value.width}px` : undefined,
+            maxHeight: `${layer.placement.value.maxHeight}px`,
+          }"
           @keydown="emit('keydown', $event)"
         >
           <slot />

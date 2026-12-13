@@ -15,10 +15,18 @@ export function installAppContextMenu(): () => void {
       { label: 'Actividad reciente', icon: 'activity', action: () => openView('activity') },
       { divider: true },
       { label: theme.mode === 'dark' ? 'Tema claro' : 'Tema oscuro', icon: theme.mode === 'dark' ? 'sun' : 'moon', hint: 'T', action: toggleTheme },
-      { label: ui.sidebarCollapsed ? 'Expandir barra lateral' : 'Contraer barra lateral', icon: ui.sidebarCollapsed ? 'expand' : 'collapse', action: () => (ui.sidebarCollapsed = !ui.sidebarCollapsed) },
+      {
+        label: ui.sidebarCollapsed ? 'Expandir barra lateral' : 'Contraer barra lateral',
+        icon: ui.sidebarCollapsed ? 'expand' : 'collapse',
+        action: () => (ui.sidebarCollapsed = !ui.sidebarCollapsed),
+      },
       { label: 'Preferencias', icon: 'settings', action: () => openView('prefs') },
       { divider: true },
-      { label: 'Actualizar esta vista', icon: 'refresh', action: () => notify('success', 'Vista actualizada', `«${t.title}» muestra los datos más recientes.`) },
+      {
+        label: 'Actualizar esta vista',
+        icon: 'refresh',
+        action: () => notify('success', 'Vista actualizada', `«${t.title}» muestra los datos más recientes.`),
+      },
       { label: 'Cerrar esta pestaña', icon: 'close', disabled: ws.active === 'home', action: () => closeTab(ws.active) },
     ]
     openMenu(items, e.clientX, e.clientY, { title: 'Nébula · ' + t.title })

@@ -4,7 +4,11 @@ import { openVariant, perform, type Gesture } from './helpers'
 import { VARIANTS } from './variants'
 
 const ESTADOS: readonly string[] = VARIANTS.NebulaRating
-const GESTOS: Record<string, [Gesture, string]> = { hover: ['hover', '.rt-step:nth-child(4)'], presionado: ['press', '.rt-step:nth-child(2)'], foco: ['focus', ''] }
+const GESTOS: Record<string, [Gesture, string]> = {
+  hover: ['hover', '.rt-step:nth-child(4)'],
+  presionado: ['press', '.rt-step:nth-child(2)'],
+  foco: ['focus', ''],
+}
 
 for (const estado of ESTADOS) {
   for (const combo of buildMatrix()) {

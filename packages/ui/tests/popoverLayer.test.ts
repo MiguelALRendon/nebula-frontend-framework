@@ -80,7 +80,9 @@ describe('usePopoverLayer', () => {
           h('div', [
             h('button', { ref: anchor, id: 'anchor' }, 'abrir'),
             h('button', { id: 'outside' }, 'fuera'),
-            exposed.layer!.open.value ? h('div', { ref: pop, id: 'pop', tabindex: -1 }, [h('button', { id: 'inside' }, 'dentro'), h('div', { id: 'list', style: 'overflow:auto' })]) : null,
+            exposed.layer!.open.value
+              ? h('div', { ref: pop, id: 'pop', tabindex: -1 }, [h('button', { id: 'inside' }, 'dentro'), h('div', { id: 'list', style: 'overflow:auto' })])
+              : null,
           ])
       },
     })
@@ -212,7 +214,17 @@ describe('usePopoverLayer', () => {
 
   it('al abrir calcula la posición y voltea con el ancla al pie', async () => {
     const { layer } = host()
-    anchor().getBoundingClientRect = () => ({ left: 10, top: window.innerHeight - 50, bottom: window.innerHeight - 10, right: 100, width: 90, height: 40, x: 10, y: 0, toJSON: () => ({}) })
+    anchor().getBoundingClientRect = () => ({
+      left: 10,
+      top: window.innerHeight - 50,
+      bottom: window.innerHeight - 10,
+      right: 100,
+      width: 90,
+      height: 40,
+      x: 10,
+      y: 0,
+      toJSON: () => ({}),
+    })
     await layer.show()
     await nextTick()
     Object.defineProperty(document.getElementById('pop')!, 'offsetHeight', { configurable: true, value: 300 })
@@ -602,13 +614,15 @@ describe('usePopoverLayer hace sitio cuando ningún lado admite una opción', ()
     anchor.getBoundingClientRect = () => ({ left: 0, width: 100, right: 100, height: box.bottom - box.top, ...box }) as DOMRect
     anchor.scrollIntoView = vi.fn()
     let layer!: ReturnType<typeof usePopoverLayer>
-    const host = mount(defineComponent({
-      setup() {
-        const pop = ref<HTMLElement | null>(null)
-        layer = usePopoverLayer(ref(anchor), pop, 100, { fitSide, takeFocus: false })
-        return () => h('div', { ref: pop })
-      },
-    }))
+    const host = mount(
+      defineComponent({
+        setup() {
+          const pop = ref<HTMLElement | null>(null)
+          layer = usePopoverLayer(ref(anchor), pop, 100, { fitSide, takeFocus: false })
+          return () => h('div', { ref: pop })
+        },
+      }),
+    )
     await layer.show()
     expect(anchor.scrollIntoView).toHaveBeenCalledTimes(calls)
     host.unmount()

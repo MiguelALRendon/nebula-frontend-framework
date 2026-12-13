@@ -1,5 +1,12 @@
-export interface UploadRejection { file: File; reason: 'type' | 'size' | 'count' }
-export interface FileLimits { accept?: string[]; maxSize?: number; capacity: number }
+export interface UploadRejection {
+  file: File
+  reason: 'type' | 'size' | 'count'
+}
+export interface FileLimits {
+  accept?: string[]
+  maxSize?: number
+  capacity: number
+}
 
 export function acceptsFile(file: File, accept?: string[]): boolean {
   if (!accept?.length) return true

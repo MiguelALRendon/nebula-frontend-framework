@@ -113,7 +113,11 @@ describe('NSelect teclado, capa y presentación', () => {
 
   it('H8: sin opciones, abrir con flecha y confirmar no falla ni emite', async () => {
     const errors: unknown[] = []
-    wrapper = mount(NSelect, { props: { options: [], label: 'Vacío' }, global: { config: { errorHandler: (error) => errors.push(error) } }, attachTo: document.body })
+    wrapper = mount(NSelect, {
+      props: { options: [], label: 'Vacío' },
+      global: { config: { errorHandler: (error) => errors.push(error) } },
+      attachTo: document.body,
+    })
     await wrapper.find('button').trigger('keydown', { key: 'ArrowDown' })
     await nextTick()
     await key('Enter')

@@ -63,7 +63,10 @@ export function currencyDigits(locale: string, currency: string): number {
 
 export function currencySymbol(locale: string, currency: string): string {
   const parts = new Intl.NumberFormat(locale, { style: 'currency', currency, currencySign: 'standard' }).formatToParts(0)
-  return parts.filter((part) => part.type === 'currency').map((part) => part.value).join('')
+  return parts
+    .filter((part) => part.type === 'currency')
+    .map((part) => part.value)
+    .join('')
 }
 
 export function useNumericField(spec: () => NumericSpec) {
@@ -101,8 +104,7 @@ export function useNumericField(spec: () => NumericSpec) {
     return new Intl.NumberFormat(region().locale, { style: 'currency', currency: currency(), currencySign: 'standard' }).format(value)
   }
 
-  const formatEdit = (value: number): string =>
-    formatNumber(value, { useGrouping: false, maximumFractionDigits: fractionDigits() }, { region: spec().region })
+  const formatEdit = (value: number): string => formatNumber(value, { useGrouping: false, maximumFractionDigits: fractionDigits() }, { region: spec().region })
 
   const clamp = (value: number): number => clampNumber(value, bounds().min, bounds().max)
   const stepFrom = (base: number, direction: 1 | -1, times = 1): number => clamp(stepNumber(base, direction, stepOf(spec().step), digits(), times))
@@ -228,5 +230,23 @@ export function useNumericEditor(spec: () => NumericSpec, model: () => number | 
     stepBy(event.deltaY < 0 ? 1 : -1)
   }
 
-  return { field, text, value, message, messageText, describedBy, aria, atMin, atMax, onFocus, onBlur, onInput, onInputEvent, commit, stepBy, onKeydown, onWheel }
+  return {
+    field,
+    text,
+    value,
+    message,
+    messageText,
+    describedBy,
+    aria,
+    atMin,
+    atMax,
+    onFocus,
+    onBlur,
+    onInput,
+    onInputEvent,
+    commit,
+    stepBy,
+    onKeydown,
+    onWheel,
+  }
 }

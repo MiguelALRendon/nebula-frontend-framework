@@ -10,7 +10,8 @@ export function createCtxDirective(open: MenuStore['openMenu']): Directive<HTMLE
       const listener = (event: MouseEvent) => {
         const target = event.target as HTMLElement
         if (target.closest('input,textarea,[contenteditable]')) return
-        event.preventDefault(); event.stopPropagation()
+        event.preventDefault()
+        event.stopPropagation()
         const spec = bound.get(el)!.spec()
         const items = Array.isArray(spec) ? spec : spec.items
         const rect = el.getBoundingClientRect()

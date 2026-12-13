@@ -33,7 +33,7 @@ for (const combo of buildMatrix()) {
     await expectContrast(page, root.locator('.tp-open .n-icon'), 'icono', 1)
     await root.locator('.tp-input').click()
     await page.keyboard.press('ArrowDown')
-    const dialog = (await dialogFor(root.locator('.tp-input')))
+    const dialog = await dialogFor(root.locator('.tp-input'))
     await expect(dialog).toBeVisible()
     await expectContrast(page, dialog.locator('[aria-selected="true"] .tc-text'), 'texto', 2)
     await expectContrast(page, dialog.locator('[data-list="hour"][data-value="15"] .tc-text'), 'texto', 1)
@@ -51,7 +51,7 @@ test(`@a11y ${ID} abrir con teclado, bajar a 14 y a 30 y confirmar con Enter mue
   const root = await openVariant(page, ID, `${ID}-cerrado`)
   await page.keyboard.press('Tab')
   await page.keyboard.press('ArrowDown')
-  const dialog = (await dialogFor(root.locator('.tp-input')))
+  const dialog = await dialogFor(root.locator('.tp-input'))
   await expect(dialog).toBeVisible()
   await expect(dialog).toHaveAttribute('aria-label', 'Elegir hora')
   await expect(root.locator('.tp-input')).toHaveAttribute('aria-expanded', 'true')
@@ -99,4 +99,13 @@ for (const combo of buildMatrix().filter((item) => item.motion === 'reduce')) {
     await expectNoTransitions(root.locator('.tp-open'))
   })
 }
-ringSuite('nebulatimepicker', [{ variant: 'con-valor', targets: [{ selector: '.tp-field', count: 1 }, { selector: '.tp-open', count: 1 }] }, { variant: 'con-valor', open: '.tp-open', targets: [{ selector: ".tc-opt[aria-selected='true']", count: 2 }] }])
+ringSuite('nebulatimepicker', [
+  {
+    variant: 'con-valor',
+    targets: [
+      { selector: '.tp-field', count: 1 },
+      { selector: '.tp-open', count: 1 },
+    ],
+  },
+  { variant: 'con-valor', open: '.tp-open', targets: [{ selector: ".tc-opt[aria-selected='true']", count: 2 }] },
+])

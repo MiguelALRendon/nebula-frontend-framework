@@ -7,4 +7,6 @@ import regions from './nebula.regions.json'
 
 loadRegions(regions as RegionalFormat[])
 
-createApp(App).use(NebulaUI, { theme: { storageKey: 'nebula-demo' } }).mount('#app')
+createApp(App)
+  .use(NebulaUI, { theme: { storageKey: 'nebula-demo' } })
+  .mount('#app')

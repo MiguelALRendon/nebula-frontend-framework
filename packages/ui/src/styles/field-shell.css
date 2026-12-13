@@ -1,56 +1,268 @@
-.n-field { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
-.n-field-label { padding-left: var(--sp-4); font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--text-2); }
-.n-field-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-2); padding: 0 var(--sp-4); }
-.n-field-head .n-field-label { padding-left: 0; }
-.n-field-count { font-size: var(--fs-sm); color: var(--text-2); }
-.n-field-box { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--h-control); padding: 0 var(--sp-4); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--inset), var(--ring-primary); }
-.n-field-box:has(.n-field-input:focus-visible) { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
-.n-field-input { flex: 1; min-width: 0; height: calc(var(--h-control) - var(--sp-1)); border: 0; outline: 0; background: transparent; font-size: var(--fs-md); color: var(--text); appearance: none; }
-.n-field-input::placeholder { color: var(--text-2); }
-.n-field-input:disabled { cursor: not-allowed; }
-.n-field-action { flex: none; display: inline-grid; place-items: center; min-width: var(--tap); min-height: var(--tap); width: calc(var(--h-control) - var(--sp-2)); height: calc(var(--h-control) - var(--sp-2)); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--elev-2), var(--ring-primary); color: var(--text); transition: box-shadow var(--dur), transform var(--dur-spring) var(--ease-spring); }
-.n-field-action:hover:not(:disabled) { box-shadow: var(--elev-2-hover), var(--ring-primary); }
-.n-field-action:active:not(:disabled) { box-shadow: var(--inset), var(--ring-primary); transform: scale(var(--press-scale)); }
-.n-field-action:disabled { opacity: var(--op-disabled); cursor: not-allowed; box-shadow: var(--elev-1), var(--ring-primary); }
-.n-field-note { display: flex; align-items: center; gap: var(--sp-2); margin: 0; padding-left: var(--sp-4); font-size: var(--fs-sm); color: var(--text-2); overflow-wrap: anywhere; }
-.n-field-note.is-small { font-size: var(--fs-xs); }
-.n-field-note.is-error { color: var(--error-fg); font-weight: var(--fw-medium); }
-.n-field-note.is-error .n-icon { color: var(--error-ic); }
-.n-field-note.is-success { color: var(--success-fg); font-weight: var(--fw-medium); }
-.n-field-note.is-success .n-icon { color: var(--success-ic); }
-.n-field.is-error .n-field-box { box-shadow: var(--inset), var(--ring-error); }
-.n-field.is-disabled .n-field-label, .n-field.is-disabled .n-field-count { color: var(--text-3); }
-.n-field.is-disabled .n-field-box { opacity: var(--op-disabled); cursor: not-allowed; }
-.n-picker-field { display: flex; align-items: center; gap: var(--sp-2); width: 100%; min-height: var(--h-control); padding: 0 var(--sp-4); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--elev-1), var(--ring-primary); text-align: left; transition: box-shadow var(--dur); }
-.n-picker-field:hover:not(:disabled) { box-shadow: var(--elev-2), var(--ring-primary); }
-.n-field.is-open .n-picker-field { box-shadow: var(--inset), var(--ring-primary); }
-.n-field.is-disabled .n-picker-field { opacity: var(--op-disabled); cursor: not-allowed; }
-.n-picker-lead { flex: none; color: var(--text-2); }
-.n-picker-value { flex: 1; min-width: 0; text-align: left; color: var(--text); }
-.n-picker-value.is-empty { color: var(--text-2); }
-.n-picker-pop { position: fixed; z-index: var(--z-popover); max-width: calc(100vw - var(--sp-1) * 4); overflow-y: auto; padding: var(--sp-4); border-radius: var(--r-card); outline: 0; background: var(--glass-bg-strong); }
-.n-picker-pop.dt-pop { display: flex; flex-wrap: wrap; gap: var(--sp-4); }
-.n-picker-pop.dr-pop { display: flex; flex-direction: column; gap: var(--sp-3); }
-.n-field.field .req { color: var(--error-ic); }
-.n-field.field .n-field-note { gap: calc(var(--sp-1) * 1.5); margin-top: calc(var(--sp-1) / -2); }
-.n-field.field .n-field-note:not(.is-error, .is-success) { color: var(--text-3); }
-.n-field.field.is-input .n-field-note { min-height: calc(var(--sp-1) * 4.5); }
-.n-field.field.is-input .n-field-note:empty { min-height: 0; }
-.n-field.field .control { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--h-control); padding: 0 var(--sp-4); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--elev-1); transition: box-shadow var(--dur) var(--ease-out); }
-.n-field.field:where(.is-input) .control { transition: box-shadow var(--dur) var(--ease-out), transform var(--dur-spring) var(--ease-spring); }
-.n-field.field:where(.is-object) .control { padding: var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-4); border-radius: var(--r-md); transition: box-shadow var(--dur); }
-.n-field.field:where(.is-select, .is-date) .control { width: 100%; text-align: left; }
-.n-field.field:where(.is-input) .control:hover { box-shadow: var(--elev-2); }
-.n-field.field.is-input .control:has(:is(input, textarea):focus-visible) { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
-.n-field.field:where(.is-select, .is-date) .control:hover:not(:disabled) { box-shadow: var(--elev-2); }
-.n-field.field.ta .control { align-items: flex-start; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); }
-.n-field.field.sunk .control { box-shadow: var(--inset); }
-.n-field.field.focus .control, .n-field.field .control[aria-expanded='true'] { box-shadow: var(--inset), var(--halo-focus); }
-.n-field.field:is(.err, .is-error) .control { box-shadow: var(--inset), var(--halo-error); }
-.n-field.field:where(:not(.is-select)):is(.err, .is-error) .control { animation: shake var(--dur-shake) var(--ease-out); }
-.n-field.field.is-error.focus .control { box-shadow: var(--inset), var(--halo-error-strong); }
-.n-field.field:is(.ok, .is-success) .control { box-shadow: var(--inset), var(--halo-success); }
-.n-field.field.is-success.focus .control { box-shadow: var(--inset), var(--halo-success-strong); }
-.n-field.field:is(.disabled, .dis) .control { background: var(--card-sunken); box-shadow: none; cursor: not-allowed; }
-.n-field.field.disabled .control { opacity: var(--op-disabled-input); }
-.n-field.field.dis .control { opacity: var(--op-disabled-control); }
+.n-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.n-field-label {
+  padding-left: var(--sp-4);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-strong);
+  color: var(--text-2);
+}
+.n-field-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-4);
+}
+.n-field-head .n-field-label {
+  padding-left: 0;
+}
+.n-field-count {
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+.n-field-box {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--h-control);
+  padding: 0 var(--sp-4);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  box-shadow: var(--inset), var(--ring-primary);
+}
+.n-field-box:has(.n-field-input:focus-visible) {
+  outline: var(--focus-w) solid var(--focus);
+  outline-offset: var(--focus-off);
+}
+.n-field-input {
+  flex: 1;
+  min-width: 0;
+  height: calc(var(--h-control) - var(--sp-1));
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: var(--fs-md);
+  color: var(--text);
+  appearance: none;
+}
+.n-field-input::placeholder {
+  color: var(--text-2);
+}
+.n-field-input:disabled {
+  cursor: not-allowed;
+}
+.n-field-action {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  width: calc(var(--h-control) - var(--sp-2));
+  height: calc(var(--h-control) - var(--sp-2));
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  box-shadow: var(--elev-2), var(--ring-primary);
+  color: var(--text);
+  transition:
+    box-shadow var(--dur),
+    transform var(--dur-spring) var(--ease-spring);
+}
+.n-field-action:hover:not(:disabled) {
+  box-shadow: var(--elev-2-hover), var(--ring-primary);
+}
+.n-field-action:active:not(:disabled) {
+  box-shadow: var(--inset), var(--ring-primary);
+  transform: scale(var(--press-scale));
+}
+.n-field-action:disabled {
+  opacity: var(--op-disabled);
+  cursor: not-allowed;
+  box-shadow: var(--elev-1), var(--ring-primary);
+}
+.n-field-note {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+  padding-left: var(--sp-4);
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+.n-field-note.is-small {
+  font-size: var(--fs-xs);
+}
+.n-field-note.is-error {
+  color: var(--error-fg);
+  font-weight: var(--fw-medium);
+}
+.n-field-note.is-error .n-icon {
+  color: var(--error-ic);
+}
+.n-field-note.is-success {
+  color: var(--success-fg);
+  font-weight: var(--fw-medium);
+}
+.n-field-note.is-success .n-icon {
+  color: var(--success-ic);
+}
+.n-field.is-error .n-field-box {
+  box-shadow: var(--inset), var(--ring-error);
+}
+.n-field.is-disabled .n-field-label,
+.n-field.is-disabled .n-field-count {
+  color: var(--text-3);
+}
+.n-field.is-disabled .n-field-box {
+  opacity: var(--op-disabled);
+  cursor: not-allowed;
+}
+.n-picker-field {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  width: 100%;
+  min-height: var(--h-control);
+  padding: 0 var(--sp-4);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  box-shadow: var(--elev-1), var(--ring-primary);
+  text-align: left;
+  transition: box-shadow var(--dur);
+}
+.n-picker-field:hover:not(:disabled) {
+  box-shadow: var(--elev-2), var(--ring-primary);
+}
+.n-field.is-open .n-picker-field {
+  box-shadow: var(--inset), var(--ring-primary);
+}
+.n-field.is-disabled .n-picker-field {
+  opacity: var(--op-disabled);
+  cursor: not-allowed;
+}
+.n-picker-lead {
+  flex: none;
+  color: var(--text-2);
+}
+.n-picker-value {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  color: var(--text);
+}
+.n-picker-value.is-empty {
+  color: var(--text-2);
+}
+.n-picker-pop {
+  position: fixed;
+  z-index: var(--z-popover);
+  max-width: calc(100vw - var(--sp-1) * 4);
+  overflow-y: auto;
+  padding: var(--sp-4);
+  border-radius: var(--r-card);
+  outline: 0;
+  background: var(--glass-bg-strong);
+}
+.n-picker-pop.dt-pop {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+}
+.n-picker-pop.dr-pop {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.n-field.field .req {
+  color: var(--error-ic);
+}
+.n-field.field .n-field-note {
+  gap: calc(var(--sp-1) * 1.5);
+  margin-top: calc(var(--sp-1) / -2);
+}
+.n-field.field .n-field-note:not(.is-error, .is-success) {
+  color: var(--text-3);
+}
+.n-field.field.is-input .n-field-note {
+  min-height: calc(var(--sp-1) * 4.5);
+}
+.n-field.field.is-input .n-field-note:empty {
+  min-height: 0;
+}
+.n-field.field .control {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--h-control);
+  padding: 0 var(--sp-4);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  box-shadow: var(--elev-1);
+  transition: box-shadow var(--dur) var(--ease-out);
+}
+.n-field.field:where(.is-input) .control {
+  transition:
+    box-shadow var(--dur) var(--ease-out),
+    transform var(--dur-spring) var(--ease-spring);
+}
+.n-field.field:where(.is-object) .control {
+  padding: var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-4);
+  border-radius: var(--r-md);
+  transition: box-shadow var(--dur);
+}
+.n-field.field:where(.is-select, .is-date) .control {
+  width: 100%;
+  text-align: left;
+}
+.n-field.field:where(.is-input) .control:hover {
+  box-shadow: var(--elev-2);
+}
+.n-field.field.is-input .control:has(:is(input, textarea):focus-visible) {
+  outline: var(--focus-w) solid var(--focus);
+  outline-offset: var(--focus-off);
+}
+.n-field.field:where(.is-select, .is-date) .control:hover:not(:disabled) {
+  box-shadow: var(--elev-2);
+}
+.n-field.field.ta .control {
+  align-items: flex-start;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-md);
+}
+.n-field.field.sunk .control {
+  box-shadow: var(--inset);
+}
+.n-field.field.focus .control,
+.n-field.field .control[aria-expanded='true'] {
+  box-shadow: var(--inset), var(--halo-focus);
+}
+.n-field.field:is(.err, .is-error) .control {
+  box-shadow: var(--inset), var(--halo-error);
+}
+.n-field.field:where(:not(.is-select)):is(.err, .is-error) .control {
+  animation: shake var(--dur-shake) var(--ease-out);
+}
+.n-field.field.is-error.focus .control {
+  box-shadow: var(--inset), var(--halo-error-strong);
+}
+.n-field.field:is(.ok, .is-success) .control {
+  box-shadow: var(--inset), var(--halo-success);
+}
+.n-field.field.is-success.focus .control {
+  box-shadow: var(--inset), var(--halo-success-strong);
+}
+.n-field.field:is(.disabled, .dis) .control {
+  background: var(--card-sunken);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.n-field.field.disabled .control {
+  opacity: var(--op-disabled-input);
+}
+.n-field.field.dis .control {
+  opacity: var(--op-disabled-control);
+}

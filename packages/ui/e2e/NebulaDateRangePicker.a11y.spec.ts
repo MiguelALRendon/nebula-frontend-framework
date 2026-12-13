@@ -31,7 +31,7 @@ for (const combo of buildMatrix()) {
     await expectContrast(page, root.locator('.dr-label'), 'texto', 1)
     await expectContrast(page, root.locator('.dr-value'), 'texto', 1)
     await root.locator('button.dr-field').click()
-    const dialog = (await dialogFor(root.locator('button.dr-field')))
+    const dialog = await dialogFor(root.locator('button.dr-field'))
     await expect(dialog).toBeVisible()
     await expectContrast(page, dialog.locator('.cg-day.is-edge .cg-num'), 'texto', 2)
     await expectContrast(page, dialog.locator('.cg-day.is-in .cg-num').first(), 'texto', 1)
@@ -43,12 +43,18 @@ for (const combo of buildMatrix()) {
     const root = await openVariant(page, ID, `${ID}-con-rango`)
     await applyCombo(page, combo)
     await root.locator('button.dr-field').click()
-    const dialog = (await dialogFor(root.locator('button.dr-field')))
-    const inside = await dialog.locator('.cg-day.is-in').first().evaluate((element) => getComputedStyle(element).boxShadow)
+    const dialog = await dialogFor(root.locator('button.dr-field'))
+    const inside = await dialog
+      .locator('.cg-day.is-in')
+      .first()
+      .evaluate((element) => getComputedStyle(element).boxShadow)
     const outside = await dialog.locator('[data-iso="2026-03-20"]').evaluate((element) => getComputedStyle(element).boxShadow)
     expect(inside).not.toBe('none')
     expect(inside).not.toBe(outside)
-    const edge = await dialog.locator('.cg-day.is-edge').first().evaluate((element) => getComputedStyle(element).boxShadow)
+    const edge = await dialog
+      .locator('.cg-day.is-edge')
+      .first()
+      .evaluate((element) => getComputedStyle(element).boxShadow)
     expect(edge).not.toBe(inside)
   })
 
@@ -94,7 +100,7 @@ test(`@a11y ${ID} clic en este mes fija el primer y el ultimo dia del mes`, asyn
 test(`@a11y ${ID} dos clics definen el rango y la vista previa aparece tras el primero`, async ({ page }) => {
   const root = await openVariant(page, ID, `${ID}-cerrado`)
   await root.locator('button.dr-field').click()
-  const dialog = (await dialogFor(root.locator('button.dr-field')))
+  const dialog = await dialogFor(root.locator('button.dr-field'))
   await dialog.locator('[data-iso="2026-03-10"]').click()
   await dialog.locator('[data-iso="2026-03-13"]').hover()
   await expect(dialog.locator('[data-iso="2026-03-12"]')).toHaveClass(/is-in/)
@@ -116,4 +122,14 @@ for (const combo of buildMatrix().filter((item) => item.motion === 'reduce')) {
     await expectNoTransitions(root.locator('button.dr-field'))
   })
 }
-ringSuite('nebuladaterangepicker', [{ variant: 'con-rango', targets: [{ selector: '.dr-field', count: 1 }] }, { variant: 'con-rango', open: 'button.dr-field', targets: [{ selector: '.cg-day.is-edge', count: 2 }, { selector: '.dr-shortcuts button', count: 2 }] }])
+ringSuite('nebuladaterangepicker', [
+  { variant: 'con-rango', targets: [{ selector: '.dr-field', count: 1 }] },
+  {
+    variant: 'con-rango',
+    open: 'button.dr-field',
+    targets: [
+      { selector: '.cg-day.is-edge', count: 2 },
+      { selector: '.dr-shortcuts button', count: 2 },
+    ],
+  },
+])

@@ -1,12 +1,39 @@
 import { parseFlags } from './flags'
 
-export interface Weight { js: number; css: number }
-export interface EntryLimit extends Partial<Weight> { reason?: string }
-export interface Budget { base: Weight; cap: Weight; entries?: Record<string, EntryLimit> }
-export interface BudgetEvaluation { exitCode: 0 | 1 | 2; failures: string[]; limit: Weight }
-export interface ChunkInfo { fileName: string; isEntry: boolean; imports: string[]; dynamicImports: string[]; moduleIds: string[] }
-export interface ChunkSplit { initial: ChunkInfo[]; deferred: ChunkInfo[] }
-export interface PerfArgs { names: string[]; heavy: string[]; entries?: string; budget?: string }
+export interface Weight {
+  js: number
+  css: number
+}
+export interface EntryLimit extends Partial<Weight> {
+  reason?: string
+}
+export interface Budget {
+  base: Weight
+  cap: Weight
+  entries?: Record<string, EntryLimit>
+}
+export interface BudgetEvaluation {
+  exitCode: 0 | 1 | 2
+  failures: string[]
+  limit: Weight
+}
+export interface ChunkInfo {
+  fileName: string
+  isEntry: boolean
+  imports: string[]
+  dynamicImports: string[]
+  moduleIds: string[]
+}
+export interface ChunkSplit {
+  initial: ChunkInfo[]
+  deferred: ChunkInfo[]
+}
+export interface PerfArgs {
+  names: string[]
+  heavy: string[]
+  entries?: string
+  budget?: string
+}
 
 const DIMENSIONS = ['js', 'css'] as const
 const VALUE_FLAGS = ['--heavy', '--entries', '--budget'] as const

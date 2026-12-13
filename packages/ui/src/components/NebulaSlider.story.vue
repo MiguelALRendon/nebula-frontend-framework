@@ -2,7 +2,13 @@
 import { ref } from 'vue'
 import NebulaSlider from './NebulaSlider.vue'
 
-const marcas = [{ value: 0, label: '0 %' }, { value: 25, label: '25 %' }, { value: 50, label: '50 %' }, { value: 75, label: '75 %' }, { value: 100, label: '100 %' }]
+const marcas = [
+  { value: 0, label: '0 %' },
+  { value: 25, label: '25 %' },
+  { value: 50, label: '50 %' },
+  { value: 75, label: '75 %' },
+  { value: 100, label: '100 %' },
+]
 const estados = [
   { id: 'reposo', value: 40 },
   { id: 'hover', value: 40 },
@@ -19,19 +25,17 @@ const valores = ref<Record<string, number>>(Object.fromEntries(estados.map((esta
   <Story id="nebulaslider" title="NebulaSlider">
     <Variant v-for="estado in estados" :id="`nebulaslider-${estado.id}`" :key="estado.id" :title="estado.id">
       <div data-testid="story-root" class="story-root">
-        <NebulaSlider
-          v-model="valores[estado.id]"
-          label="Descuento"
-          show-value
-          :marks="estado.marks"
-          :step="estado.step"
-          :disabled="estado.disabled"
-        />
+        <NebulaSlider v-model="valores[estado.id]" label="Descuento" show-value :marks="estado.marks" :step="estado.step" :disabled="estado.disabled" />
       </div>
     </Variant>
   </Story>
 </template>
 
 <style scoped>
-.story-root { width: min(100vw, 28rem); padding: var(--sp-6); background: var(--bg); color: var(--text); }
+.story-root {
+  width: min(100vw, 28rem);
+  padding: var(--sp-6);
+  background: var(--bg);
+  color: var(--text);
+}
 </style>

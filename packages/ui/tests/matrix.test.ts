@@ -1,16 +1,7 @@
 import { readdirSync, readFileSync, existsSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import {
-  buildMatrix,
-  DENSITIES,
-  isCompleteMatrix,
-  missingMatrixSpecs,
-  MOTIONS,
-  specPathFor,
-  THEMES,
-  type Combo,
-} from '../src/utils/quality/matrix'
+import { buildMatrix, DENSITIES, isCompleteMatrix, missingMatrixSpecs, MOTIONS, specPathFor, THEMES, type Combo } from '../src/utils/quality/matrix'
 
 const UI_ROOT = resolve(__dirname, '..')
 const GOOD_SPEC = "import { buildMatrix } from './matrix'\nfor (const combo of buildMatrix()) { test(combo.id) }"
@@ -147,9 +138,7 @@ describe('missingMatrixSpecs', () => {
   })
 
   it('senala un spec vacio', () => {
-    expect(missingMatrixSpecs(['e2e/NCard.visual.spec.ts'], new Map([['e2e/NCard.visual.spec.ts', '']]))).toEqual([
-      'e2e/NCard.visual.spec.ts',
-    ])
+    expect(missingMatrixSpecs(['e2e/NCard.visual.spec.ts'], new Map([['e2e/NCard.visual.spec.ts', '']]))).toEqual(['e2e/NCard.visual.spec.ts'])
   })
 
   it('devuelve solo las historias incumplidas entre varias', () => {
@@ -192,9 +181,7 @@ describe('regla AC-054.3 sobre el repositorio', () => {
 
   it('cada historia tiene su spec visual y este usa buildMatrix', () => {
     const specPaths = stories.map((story) => specPathFor(story))
-    const specs = new Map(
-      specPaths.map((path) => [path, existsSync(join(UI_ROOT, path)) ? readFileSync(join(UI_ROOT, path), 'utf8') : undefined]),
-    )
+    const specs = new Map(specPaths.map((path) => [path, existsSync(join(UI_ROOT, path)) ? readFileSync(join(UI_ROOT, path), 'utf8') : undefined]))
     expect(missingMatrixSpecs(specPaths, specs)).toEqual([])
   })
 })

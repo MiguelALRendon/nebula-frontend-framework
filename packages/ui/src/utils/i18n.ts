@@ -5,7 +5,10 @@ import { es } from './i18n/es'
 export type NebulaLocale = 'es' | 'en'
 export type Dictionary = Record<string, string>
 export type TranslateParams = Record<string, string | number>
-export interface NebulaI18n { readonly locale: NebulaLocale; t(key: string, params?: TranslateParams): string }
+export interface NebulaI18n {
+  readonly locale: NebulaLocale
+  t(key: string, params?: TranslateParams): string
+}
 
 type Dictionaries = Record<NebulaLocale, Dictionary>
 
@@ -22,7 +25,9 @@ const active = reactive({ locale: 'es' as NebulaLocale })
 
 function buildI18n(state: { locale: NebulaLocale }, own: Dictionaries): NebulaI18n {
   return {
-    get locale() { return state.locale },
+    get locale() {
+      return state.locale
+    },
     t(key, params = {}) {
       const source = [own[state.locale], shared[state.locale], own.es, shared.es].find((entries) => key in entries)
       return source ? interpolate(source[key], params) : key

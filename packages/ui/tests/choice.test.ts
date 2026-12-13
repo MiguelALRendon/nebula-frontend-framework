@@ -129,7 +129,10 @@ describe('allState y toggleAll', () => {
   })
 
   it('una opción repetida cuenta una sola vez', () => {
-    const duplicated: NebulaCheckboxOption[] = [{ value: 'a', label: 'A' }, { value: 'a', label: 'A2' }]
+    const duplicated: NebulaCheckboxOption[] = [
+      { value: 'a', label: 'A' },
+      { value: 'a', label: 'A2' },
+    ]
     expect(allState(['a'], duplicated, false)).toEqual({ enabled: ['a'], checked: true, mixed: false, count: 1 })
   })
 

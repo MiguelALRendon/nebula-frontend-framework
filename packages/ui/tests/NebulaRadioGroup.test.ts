@@ -177,10 +177,17 @@ describe('NebulaRadioGroup con radios en la ranura', () => {
   it('al quitar un radio de la ranura la parada de tabulación se recalcula', async () => {
     const visible = ref(true)
     const Host = defineComponent({
-      setup: () => () => h(NebulaRadioGroup, { legend: 'G' }, { default: () => [
-        ...(visible.value ? [h(NebulaRadio, { value: 'a', label: 'A', key: 'a' })] : []),
-        h(NebulaRadio, { value: 'b', label: 'B', key: 'b' }),
-      ] }),
+      setup: () => () =>
+        h(
+          NebulaRadioGroup,
+          { legend: 'G' },
+          {
+            default: () => [
+              ...(visible.value ? [h(NebulaRadio, { value: 'a', label: 'A', key: 'a' })] : []),
+              h(NebulaRadio, { value: 'b', label: 'B', key: 'b' }),
+            ],
+          },
+        ),
     })
     const host = mount(Host, { attachTo: document.body })
     await nextTick()

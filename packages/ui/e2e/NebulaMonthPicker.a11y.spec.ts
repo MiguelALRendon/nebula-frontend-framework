@@ -31,7 +31,7 @@ for (const combo of buildMatrix()) {
     await expectContrast(page, root.locator('.mp-label'), 'texto', 1)
     await expectContrast(page, root.locator('.mp-value'), 'texto', 1)
     await root.locator('button.mp-field').click()
-    const dialog = (await dialogFor(root.locator('button.mp-field')))
+    const dialog = await dialogFor(root.locator('button.mp-field'))
     await expect(dialog).toBeVisible()
     await expectContrast(page, dialog.locator('.mp-year'), 'texto', 1)
     await expectContrast(page, dialog.locator('.mp-month.is-selected .mp-name'), 'texto', 1)
@@ -49,7 +49,7 @@ for (const combo of buildMatrix()) {
 test(`@a11y ${ID} cambiar de año con la flecha derecha y elegir un mes`, async ({ page }) => {
   const root = await openVariant(page, ID, `${ID}-con-valor`)
   await root.locator('button.mp-field').click()
-  const dialog = (await dialogFor(root.locator('button.mp-field')))
+  const dialog = await dialogFor(root.locator('button.mp-field'))
   await dialog.getByRole('button', { name: 'Año siguiente' }).click()
   await expect(dialog.locator('.mp-year')).toHaveText('2027')
   await dialog.locator('[data-month="5"]').click()
@@ -61,7 +61,7 @@ test(`@a11y ${ID} con teclado las flechas mueven los meses y PageDown cambia de 
   const root = await openVariant(page, ID, `${ID}-con-valor`)
   await page.keyboard.press('Tab')
   await page.keyboard.press('ArrowDown')
-  const dialog = (await dialogFor(root.locator('button.mp-field')))
+  const dialog = await dialogFor(root.locator('button.mp-field'))
   await expect(dialog.locator('[data-month="2"]')).toBeFocused()
   await page.keyboard.press('ArrowRight')
   await expect(dialog.locator('[data-month="3"]')).toBeFocused()
@@ -76,7 +76,7 @@ test(`@a11y ${ID} con teclado las flechas mueven los meses y PageDown cambia de 
 test(`@a11y ${ID} un mes fuera de los limites no se puede elegir`, async ({ page }) => {
   const root = await openVariant(page, ID, `${ID}-abierto-con-limites`)
   await root.locator('button.mp-field').click()
-  const dialog = (await dialogFor(root.locator('button.mp-field')))
+  const dialog = await dialogFor(root.locator('button.mp-field'))
   await expect(dialog.locator('[data-month="0"]')).toHaveAttribute('aria-disabled', 'true')
   await dialog.locator('[data-month="0"]').click({ force: true })
   await expect(dialog).toBeVisible()
@@ -96,4 +96,14 @@ for (const combo of buildMatrix().filter((item) => item.motion === 'reduce')) {
     await expectNoTransitions(root.locator('button.mp-field'))
   })
 }
-ringSuite('nebulamonthpicker', [{ variant: 'con-valor', targets: [{ selector: '.mp-field', count: 1 }] }, { variant: 'con-valor', open: 'button.mp-field', targets: [{ selector: '.mp-month.is-selected', count: 1 }, { selector: '.mp-head button', count: 2 }] }])
+ringSuite('nebulamonthpicker', [
+  { variant: 'con-valor', targets: [{ selector: '.mp-field', count: 1 }] },
+  {
+    variant: 'con-valor',
+    open: 'button.mp-field',
+    targets: [
+      { selector: '.mp-month.is-selected', count: 1 },
+      { selector: '.mp-head button', count: 2 },
+    ],
+  },
+])

@@ -12,7 +12,9 @@ const largo = 'Supercalifragilisticoespialidoso'.repeat(3)
   <Story id="ventanatextolargo" title="VentanaTextoLargo">
     <Variant id="ventanatextolargo-dialogo" title="dialogo">
       <div data-testid="story-root" class="story-root">
-        <NebulaDialog v-model="dialogo" :title="largo"><p>{{ largo }}</p></NebulaDialog>
+        <NebulaDialog v-model="dialogo" :title="largo"
+          ><p>{{ largo }}</p></NebulaDialog
+        >
       </div>
     </Variant>
     <Variant id="ventanatextolargo-flotante" title="flotante">
@@ -24,5 +26,9 @@ const largo = 'Supercalifragilisticoespialidoso'.repeat(3)
 </template>
 
 <style scoped>
-.story-root { min-height: 16rem; background: var(--bg); color: var(--text); }
+.story-root {
+  min-height: 16rem;
+  background: var(--bg);
+  color: var(--text);
+}
 </style>

@@ -181,7 +181,6 @@ describe('TimeColumns desplazamiento', () => {
   })
 })
 
-
 describe('TimeColumns parada de tabulación con valor fuera del paso', () => {
   it('con 10:07 y paso 15 la parada de minutos es la opción más cercana', () => {
     const w = columns({ hour: 10, minute: 7, minuteStep: 15 })
@@ -189,9 +188,17 @@ describe('TimeColumns parada de tabulación con valor fuera del paso', () => {
   })
 
   it('con 10:08 la más cercana es 15 y con 10:53 es 45', () => {
-    expect(columns({ hour: 10, minute: 8, minuteStep: 15 }).findAll('[data-list=minute][tabindex="0"]').map((o) => o.text())).toEqual(['15'])
+    expect(
+      columns({ hour: 10, minute: 8, minuteStep: 15 })
+        .findAll('[data-list=minute][tabindex="0"]')
+        .map((o) => o.text()),
+    ).toEqual(['15'])
     wrapper!.unmount()
-    expect(columns({ hour: 10, minute: 53, minuteStep: 15 }).findAll('[data-list=minute][tabindex="0"]').map((o) => o.text())).toEqual(['45'])
+    expect(
+      columns({ hour: 10, minute: 53, minuteStep: 15 })
+        .findAll('[data-list=minute][tabindex="0"]')
+        .map((o) => o.text()),
+    ).toEqual(['45'])
   })
 
   it('siempre hay exactamente una parada por lista', () => {

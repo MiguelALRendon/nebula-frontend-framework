@@ -6,7 +6,10 @@ const file = (name: string, size = 1, type = '') => {
   Object.defineProperty(value, 'size', { value: size })
   return value
 }
-const summary = (result: ReturnType<typeof partitionFiles>) => ({ ok: result.accepted.map((item) => item.name), no: result.refused.map((item) => `${item.file.name}:${item.reason}`) })
+const summary = (result: ReturnType<typeof partitionFiles>) => ({
+  ok: result.accepted.map((item) => item.name),
+  no: result.refused.map((item) => `${item.file.name}:${item.reason}`),
+})
 
 describe('acceptsFile', () => {
   it('sin reglas acepta todo', () => {

@@ -6,14 +6,17 @@ import { monthIso, parseMonth } from '../utils/date/month'
 import { useI18n } from '../utils/i18n'
 import { formatDate } from '../utils/region'
 
-const props = withDefaults(defineProps<{
-  label: string
-  modelValue?: string
-  min?: string
-  max?: string
-  region?: string
-  disabled?: boolean
-}>(), { modelValue: '' })
+const props = withDefaults(
+  defineProps<{
+    label: string
+    modelValue?: string
+    min?: string
+    max?: string
+    region?: string
+    disabled?: boolean
+  }>(),
+  { modelValue: '' },
+)
 const emit = defineEmits<{ 'update:modelValue': [v: string] }>()
 
 const i18n = useI18n()
@@ -32,7 +35,8 @@ const shown = computed(() => {
 const fullName = (y: number, index: number): string => capitalize(formatDate(month(index, y), { month: 'long', year: 'numeric' }, regional.value))
 const rows = computed(() => Array.from({ length: 4 }, (_, row) => [0, 1, 2].map((column) => row * 3 + column)))
 const iso = (index: number): string => monthIso(year.value, index)
-const blocked = (index: number): boolean => (parseMonth(props.min) !== null && iso(index) < props.min!) || (parseMonth(props.max) !== null && iso(index) > props.max!)
+const blocked = (index: number): boolean =>
+  (parseMonth(props.min) !== null && iso(index) < props.min!) || (parseMonth(props.max) !== null && iso(index) > props.max!)
 const selected = (index: number): boolean => iso(index) === props.modelValue
 
 function focusCell(): void {
@@ -131,19 +135,53 @@ function onKeydown(event: KeyboardEvent): void {
           :aria-disabled="blocked(cell) || undefined"
           :tabindex="cell === focus ? 0 : -1"
           @click="pick(cell)"
-        ><span class="mp-name">{{ nameOf(cell) }}</span></button>
+          ><span class="mp-name">{{ nameOf(cell) }}</span></button
+        >
       </div>
     </div>
   </PickerField>
 </template>
 
 <style scoped>
-.mp-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--sp-3); }
-.mp-year { font-family: var(--font-display); }
-.mp-grid { display: flex; flex-direction: column; gap: var(--sp-2); }
-.mp-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); }
-.mp-month { min-height: max(var(--tap), var(--h-control-sm)); border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--text); transition: box-shadow var(--dur), background var(--dur); }
-.mp-month:hover:not(.is-off) { box-shadow: var(--elev-1); }
-.mp-month.is-selected { background: var(--filled-bg); color: var(--text-on-primary); box-shadow: var(--filled-shadow), var(--ring-primary); }
-.mp-month.is-off { opacity: var(--op-disabled-cell); cursor: not-allowed; }
+.mp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--sp-3);
+}
+.mp-year {
+  font-family: var(--font-display);
+}
+.mp-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.mp-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+.mp-month {
+  min-height: max(var(--tap), var(--h-control-sm));
+  border-radius: var(--r-pill);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text);
+  transition:
+    box-shadow var(--dur),
+    background var(--dur);
+}
+.mp-month:hover:not(.is-off) {
+  box-shadow: var(--elev-1);
+}
+.mp-month.is-selected {
+  background: var(--filled-bg);
+  color: var(--text-on-primary);
+  box-shadow: var(--filled-shadow), var(--ring-primary);
+}
+.mp-month.is-off {
+  opacity: var(--op-disabled-cell);
+  cursor: not-allowed;
+}
 </style>

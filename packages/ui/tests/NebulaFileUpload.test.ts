@@ -42,10 +42,11 @@ const choose = async (w: VueWrapper, files: File[]) => {
   await input.trigger('change')
 }
 const selected = (w: VueWrapper) => w.emitted('select')?.map((args) => (args[0] as File[]).map((item) => item.name))
-const rejects = (w: VueWrapper) => w.emitted('reject')?.map((args) => {
-  const rejection = args[0] as { file: File; reason: string }
-  return [rejection.file.name, rejection.reason]
-})
+const rejects = (w: VueWrapper) =>
+  w.emitted('reject')?.map((args) => {
+    const rejection = args[0] as { file: File; reason: string }
+    return [rejection.file.name, rejection.reason]
+  })
 const LIST: UploadFile[] = [
   { id: 'q', name: 'cola.pdf', size: 1024, status: 'en-cola' },
   { id: 's', name: 'sube.pdf', size: 2048, status: 'subiendo', progress: 50 },
@@ -99,7 +100,11 @@ describe('NebulaFileUpload límites y rechazo', () => {
   it('el orden de rechazo es tipo, tamaño y cantidad', async () => {
     const w = upload({ accept: ['.pdf'], maxSize: 5, maxFiles: 0 })
     await drop(w, [file('a.png', 50), file('b.pdf', 50), file('c.pdf', 1)])
-    expect(rejects(w)).toEqual([['a.png', 'type'], ['b.pdf', 'size'], ['c.pdf', 'count']])
+    expect(rejects(w)).toEqual([
+      ['a.png', 'type'],
+      ['b.pdf', 'size'],
+      ['c.pdf', 'count'],
+    ])
   })
 
   it('una nueva selección reemplaza los avisos de rechazo anteriores', async () => {
@@ -116,7 +121,11 @@ describe('NebulaFileUpload límites y rechazo', () => {
   })
 
   it('sin accept dice cualquier tipo y sin tamaño ni cantidad no los menciona', () => {
-    expect(upload().findAll('.fu-limit').map((part) => part.text())).toEqual(['Cualquier tipo de archivo'])
+    expect(
+      upload()
+        .findAll('.fu-limit')
+        .map((part) => part.text()),
+    ).toEqual(['Cualquier tipo de archivo'])
   })
 })
 
@@ -232,7 +241,13 @@ describe('NebulaFileUpload lista, progreso y estados', () => {
     expect(w.find('.fu-status').text()).toBe(createI18n().t(definition.labelKey))
   })
 
-  it.each([[0, '0'], [50, '50'], [100, '100'], [140, '100'], [-5, '0']])('subiendo con progreso %s marca aria-valuenow %s', (progress, now) => {
+  it.each([
+    [0, '0'],
+    [50, '50'],
+    [100, '100'],
+    [140, '100'],
+    [-5, '0'],
+  ])('subiendo con progreso %s marca aria-valuenow %s', (progress, now) => {
     const w = upload({ files: [{ id: 's', name: 's', size: 1, status: 'subiendo', progress }] })
     const bar = w.find('[role=progressbar]')
     expect(bar.attributes('aria-valuenow')).toBe(now)
@@ -242,7 +257,11 @@ describe('NebulaFileUpload lista, progreso y estados', () => {
   })
 
   it('subiendo sin progreso marca cero', () => {
-    expect(upload({ files: [{ id: 's', name: 's', size: 1, status: 'subiendo' }] }).find('[role=progressbar]').attributes('aria-valuenow')).toBe('0')
+    expect(
+      upload({ files: [{ id: 's', name: 's', size: 1, status: 'subiendo' }] })
+        .find('[role=progressbar]')
+        .attributes('aria-valuenow'),
+    ).toBe('0')
   })
 
   it('cada botón emite su evento con el id y solo aparece en su estado', async () => {
@@ -277,7 +296,12 @@ describe('NebulaFileUpload lista, progreso y estados', () => {
 })
 
 describe('NebulaFileUpload formato regional del tamaño', () => {
-  it.each([[512, 'byte', 512], [1536, 'kilobyte', 1.5], [1572864, 'megabyte', 1.5], [2469606195, 'gigabyte', 2.3]])('%s bytes se escriben en %s', (bytes, unit, value) => {
+  it.each([
+    [512, 'byte', 512],
+    [1536, 'kilobyte', 1.5],
+    [1572864, 'megabyte', 1.5],
+    [2469606195, 'gigabyte', 2.3],
+  ])('%s bytes se escriben en %s', (bytes, unit, value) => {
     const w = upload({ files: [{ id: 'x', name: 'x', size: bytes, status: 'completado' }] })
     expect(w.find('.fu-size').text()).toBe(formatNumber(value, { style: 'unit', unit, maximumFractionDigits: 1 }))
     expect(w.find('.fu-size').classes()).toContain('n-num')
@@ -423,7 +447,11 @@ describe('NebulaFileUpload regresiones de la segunda auditoría', () => {
   })
 
   it('el progreso usa NProgress', () => {
-    expect(upload({ files: [LIST[1]] }).findComponent(NProgress).props('value')).toBe(50)
+    expect(
+      upload({ files: [LIST[1]] })
+        .findComponent(NProgress)
+        .props('value'),
+    ).toBe(50)
   })
 })
 

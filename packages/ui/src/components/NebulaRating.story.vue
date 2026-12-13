@@ -2,7 +2,15 @@
 import { reactive, ref } from 'vue'
 import NebulaRating from './NebulaRating.vue'
 
-interface Estado { id: string; value: number; mode?: 'stars' | 'levels'; levelLabels?: string[]; max?: number; readonly?: boolean; disabled?: boolean }
+interface Estado {
+  id: string
+  value: number
+  mode?: 'stars' | 'levels'
+  levelLabels?: string[]
+  max?: number
+  readonly?: boolean
+  disabled?: boolean
+}
 
 const estados: Estado[] = [
   { id: 'cero', value: 0 },
@@ -46,6 +54,17 @@ const anota = (id: string, valor: number): void => {
 </template>
 
 <style scoped>
-.story-root { width: min(100vw, 24rem); padding: var(--sp-6); background: var(--bg); color: var(--text); }
-.event-log { margin: var(--sp-4) 0 0; padding: 0; list-style: none; font-size: var(--fs-xs); color: var(--text-2); }
+.story-root {
+  width: min(100vw, 24rem);
+  padding: var(--sp-6);
+  background: var(--bg);
+  color: var(--text);
+}
+.event-log {
+  margin: var(--sp-4) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+}
 </style>

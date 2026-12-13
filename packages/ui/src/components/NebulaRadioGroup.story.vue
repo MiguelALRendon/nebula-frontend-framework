@@ -39,5 +39,9 @@ const elegido = ref<Record<string, string | undefined>>(Object.fromEntries(estad
 </template>
 
 <style scoped>
-.story-root { padding: var(--sp-6); background: var(--bg); color: var(--text); }
+.story-root {
+  padding: var(--sp-6);
+  background: var(--bg);
+  color: var(--text);
+}
 </style>

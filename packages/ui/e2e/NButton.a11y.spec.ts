@@ -35,7 +35,14 @@ for (const estado of ESTADOS_MEDIDOS) {
     test(`@a11y nbutton-${estado} ${combo.id} contraste`, async ({ page }) => {
       const root = await openVariant(page, 'nbutton', `nbutton-${estado}`)
       await applyCombo(page, combo)
-      await page.evaluate(() => Promise.allSettled(document.getAnimations().filter((animation) => animation instanceof CSSTransition).map((animation) => animation.finished)))
+      await page.evaluate(() =>
+        Promise.allSettled(
+          document
+            .getAnimations()
+            .filter((animation) => animation instanceof CSSTransition)
+            .map((animation) => animation.finished),
+        ),
+      )
       expectAll(await ratiosOf(page, root.locator('.btn-label'), 'texto'), 'texto', 8)
       if (estado !== 'cargando') expectAll(await ratiosOf(page, root.locator('.btn-icon'), 'icono'), 'icono', 2)
       if (estado === 'foco') expectAll(await ratiosOf(page, root.locator('.btn.f-focus'), 'foco'), 'foco', 10)
@@ -96,10 +103,12 @@ for (const combo of buildMatrix().filter((item) => item.motion === 'reduce')) {
     await applyCombo(page, combo)
     const durations = await root.locator('.btn, .btn-icon').evaluateAll((elements) =>
       elements.flatMap((element) =>
-        getComputedStyle(element).transitionDuration.split(',').map((value) => {
-          const text = value.trim()
-          return text.endsWith('ms') ? parseFloat(text) : parseFloat(text) * 1000
-        }),
+        getComputedStyle(element)
+          .transitionDuration.split(',')
+          .map((value) => {
+            const text = value.trim()
+            return text.endsWith('ms') ? parseFloat(text) : parseFloat(text) * 1000
+          }),
       ),
     )
     expect(durations.length).toBeGreaterThan(0)
@@ -134,7 +143,20 @@ test('@a11y boton sobre blur con transparencia excesiva incumple en claro', asyn
 })
 
 ringSuite('nbutton', [
-  { variant: 'reposo', targets: [{ selector: '.v-bordered:not(.danger)', count: 4 }, { selector: '.v-bordered.danger', count: 1 }, { selector: '.v-filled:not(.danger)', count: 4 }] },
-  { variant: 'presionado', targets: [{ selector: '.v-bordered:not(.danger)', count: 4 }, { selector: '.v-filled:not(.danger)', count: 4 }] },
+  {
+    variant: 'reposo',
+    targets: [
+      { selector: '.v-bordered:not(.danger)', count: 4 },
+      { selector: '.v-bordered.danger', count: 1 },
+      { selector: '.v-filled:not(.danger)', count: 4 },
+    ],
+  },
+  {
+    variant: 'presionado',
+    targets: [
+      { selector: '.v-bordered:not(.danger)', count: 4 },
+      { selector: '.v-filled:not(.danger)', count: 4 },
+    ],
+  },
   { variant: 'cargando', targets: [{ selector: '.v-filled:not(.danger)', count: 4 }] },
 ])

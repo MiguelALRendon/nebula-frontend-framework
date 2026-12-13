@@ -11,7 +11,9 @@ beforeEach(async () => {
   i18n = await import('../src/utils/i18n')
 })
 
-afterEach(() => { vi.restoreAllMocks() })
+afterEach(() => {
+  vi.restoreAllMocks()
+})
 
 const silence = () => vi.spyOn(console, 'warn').mockImplementation(() => {})
 const spaces = (text: string) => text.replace(/\s/g, ' ')
@@ -39,7 +41,11 @@ describe('regiones base y región desconocida', () => {
 
   it('avisa una sola vez por id aunque se consulte y se fije muchas veces', () => {
     const warn = silence()
-    for (let round = 0; round < 5; round++) { region.useRegion('xx'); region.setRegion('xx'); region.formatNumber(1, undefined, { region: 'xx' }) }
+    for (let round = 0; round < 5; round++) {
+      region.useRegion('xx')
+      region.setRegion('xx')
+      region.formatNumber(1, undefined, { region: 'xx' })
+    }
     region.useRegion('yy')
     expect(warn.mock.calls.map(([text]) => String(text).includes('xx'))).toEqual([true, false])
   })
@@ -66,7 +72,9 @@ describe('regiones base y región desconocida', () => {
   })
 
   it('una definición devuelta no se puede alterar para contaminar a los demás', () => {
-    expect(() => { region.useRegion('mx').currency = 'USD' }).toThrow(TypeError)
+    expect(() => {
+      region.useRegion('mx').currency = 'USD'
+    }).toThrow(TypeError)
     expect(region.useRegion('mx').currency).toBe('MXN')
   })
 
@@ -131,7 +139,9 @@ describe('registerRegion', () => {
     region.registerRegion(source)
     source.currency = 'USD'
     expect(region.useRegion('co')).toStrictEqual({ ...valid, phoneMask: undefined, postalMask: undefined })
-    expect(() => { region.useRegion('co').firstDayOfWeek = 0 }).toThrow(TypeError)
+    expect(() => {
+      region.useRegion('co').firstDayOfWeek = 0
+    }).toThrow(TypeError)
   })
 
   it('un id que ya había caído a México funciona en cuanto se registra', () => {
@@ -194,7 +204,10 @@ describe('loadRegions', () => {
     expect(region.regionState.active).toBe('mx')
   })
 
-  it.each([['texto', JSON.stringify([valid])], ['arreglo', [valid]]])('carga la configuración recibida como %s', (_, config) => {
+  it.each([
+    ['texto', JSON.stringify([valid])],
+    ['arreglo', [valid]],
+  ])('carga la configuración recibida como %s', (_, config) => {
     region.loadRegions(config)
     expect(region.formatMoney(1234567.8, undefined, { region: 'co' })).toMatch(/^\$\s1\.234\.568$/)
   })
@@ -221,7 +234,13 @@ describe('formatDate', () => {
     expect([region.formatDate(value), region.formatDate(value, long)]).toEqual(['', ''])
   })
 
-  it.each([['2028-02-29', '29/2/2028'], ['2000-02-29', '29/2/2000'], ['2026-12-31', '31/12/2026'], ['2027-01-01', '1/1/2027'], ['2026-11-20', '20/11/2026']])('la cadena %s conserva su día', (value, expected) => {
+  it.each([
+    ['2028-02-29', '29/2/2028'],
+    ['2000-02-29', '29/2/2000'],
+    ['2026-12-31', '31/12/2026'],
+    ['2027-01-01', '1/1/2027'],
+    ['2026-11-20', '20/11/2026'],
+  ])('la cadena %s conserva su día', (value, expected) => {
     expect(region.formatDate(value)).toBe(expected)
   })
 
@@ -229,7 +248,10 @@ describe('formatDate', () => {
     expect(region.formatDate('2026-11-20', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })).toBe('12:00')
   })
 
-  it.each([['mx', /^15:05$/], ['us', /^03:05\sPM$/]])('en %s aplica el ciclo horario de la región', (id, expected) => {
+  it.each([
+    ['mx', /^15:05$/],
+    ['us', /^03:05\sPM$/],
+  ])('en %s aplica el ciclo horario de la región', (id, expected) => {
     expect(region.formatDate('2026-11-20T15:05:00', { hour: '2-digit', minute: '2-digit' }, { region: id })).toMatch(expected)
     expect(region.formatDate('2026-11-20T15:05:00', { timeStyle: 'short' }, { region: id })).toMatch(id === 'mx' ? /^15:05$/ : /^3:05\sPM$/)
   })
@@ -261,8 +283,15 @@ describe('formatDate', () => {
     expect(date.getTime()).toBe(new Date(2026, 10, 20, 23, 59).getTime())
   })
 
-  it.each([['mx', '20/11/2026'], ['us', '11/20/2026'], ['ca', '2026-11-20']])('sin partes textuales %s usa su propio orden, sea cual sea el idioma', (id, expected) => {
-    expect([region.formatDate('2026-11-20', {}, { region: id, lang: 'es' }), region.formatDate('2026-11-20', {}, { region: id, lang: 'en' })]).toEqual([expected, expected])
+  it.each([
+    ['mx', '20/11/2026'],
+    ['us', '11/20/2026'],
+    ['ca', '2026-11-20'],
+  ])('sin partes textuales %s usa su propio orden, sea cual sea el idioma', (id, expected) => {
+    expect([region.formatDate('2026-11-20', {}, { region: id, lang: 'es' }), region.formatDate('2026-11-20', {}, { region: id, lang: 'en' })]).toEqual([
+      expected,
+      expected,
+    ])
   })
 
   it.each<[Intl.DateTimeFormatOptions, string]>([
@@ -306,7 +335,10 @@ describe('formatDate', () => {
     expect(region.formatDate('2026-11-20', { month: 'long', year: 'numeric' }, { region: 'bud', lang: 'en' })).toBe('November 2026')
   })
 
-  it.each([['en', 'November 2026'], ['es', 'noviembre de 2026']] as const)('un locale sin país formatea palabras en %s sin lanzar', (lang, expected) => {
+  it.each([
+    ['en', 'November 2026'],
+    ['es', 'noviembre de 2026'],
+  ] as const)('un locale sin país formatea palabras en %s sin lanzar', (lang, expected) => {
     region.registerRegion({ ...valid, id: 'fr', locale: 'fr', currency: 'EUR' })
     expect(region.formatDate('2026-11-20', { month: 'long', year: 'numeric' }, { region: 'fr', lang })).toBe(expected)
   })
@@ -356,7 +388,12 @@ describe.skipIf(!isMainThread)('formatDate en distintas zonas horarias', () => {
   ])('en %s la cadena de solo fecha no se desplaza aunque un instante sí', (zone, instant) => {
     process.env.TZ = zone
     expect(region.formatDate(new Date('2026-01-01T00:30:00Z'))).toBe(instant)
-    expect([region.formatDate('2026-01-01'), region.formatDate('2026-12-31'), region.formatDate('2028-02-29'), region.formatDate('2026-02-29')]).toEqual(['1/1/2026', '31/12/2026', '29/2/2028', ''])
+    expect([region.formatDate('2026-01-01'), region.formatDate('2026-12-31'), region.formatDate('2028-02-29'), region.formatDate('2026-02-29')]).toEqual([
+      '1/1/2026',
+      '31/12/2026',
+      '29/2/2028',
+      '',
+    ])
   })
 })
 
@@ -373,11 +410,21 @@ describe('formatNumber y formatMoney', () => {
     expect(region.formatNumber(value)).toBe(expected)
   })
 
-  it.each([[Number.NaN, '$NaN'], [Number.POSITIVE_INFINITY, '$∞'], [-0, '-$0.00'], [1e21, '$1,000,000,000,000,000,000,000.00'], [1234.5, '$1,234.50']])('el importe límite %s se formatea como %s', (value, expected) => {
+  it.each([
+    [Number.NaN, '$NaN'],
+    [Number.POSITIVE_INFINITY, '$∞'],
+    [-0, '-$0.00'],
+    [1e21, '$1,000,000,000,000,000,000,000.00'],
+    [1234.5, '$1,234.50'],
+  ])('el importe límite %s se formatea como %s', (value, expected) => {
     expect(region.formatMoney(value)).toBe(expected)
   })
 
-  it.each([['mx', 'MXN'], ['us', 'USD'], ['ca', 'CAD']])('en %s la moneda es %s aunque las opciones pidan otra', (id, code) => {
+  it.each([
+    ['mx', 'MXN'],
+    ['us', 'USD'],
+    ['ca', 'CAD'],
+  ])('en %s la moneda es %s aunque las opciones pidan otra', (id, code) => {
     const options = { currency: 'EUR', style: 'decimal', currencyDisplay: 'code' } as const
     expect(spaces(region.formatMoney(1234.5, options, { region: id }))).toBe(`${code} 1,234.50`)
   })
@@ -434,13 +481,31 @@ describe('getNumberSeparators', () => {
 describe('API pública', () => {
   it('la librería exporta las mismas funciones y estado', async () => {
     const library = await import('../src/index')
-    const names = ['regionState', 'setRegion', 'useRegion', 'registerRegion', 'loadRegions', 'formatDate', 'formatNumber', 'formatMoney', 'getNumberSeparators'] as const
+    const names = [
+      'regionState',
+      'setRegion',
+      'useRegion',
+      'registerRegion',
+      'loadRegions',
+      'formatDate',
+      'formatNumber',
+      'formatMoney',
+      'getNumberSeparators',
+    ] as const
     expect(names.map((name) => library[name] === region[name])).toEqual(names.map(() => true))
   })
 })
 
 describe('formatSize', () => {
-  it.each([[0, 'byte', 0], [1023, 'byte', 1023], [1024, 'kilobyte', 1], [1536, 'kilobyte', 1.5], [1048576, 'megabyte', 1], [1073741824, 'gigabyte', 1], [1099511627776, 'gigabyte', 1024]])('%s bytes se escriben en %s', async (bytes, unit, value) => {
+  it.each([
+    [0, 'byte', 0],
+    [1023, 'byte', 1023],
+    [1024, 'kilobyte', 1],
+    [1536, 'kilobyte', 1.5],
+    [1048576, 'megabyte', 1],
+    [1073741824, 'gigabyte', 1],
+    [1099511627776, 'gigabyte', 1024],
+  ])('%s bytes se escriben en %s', async (bytes, unit, value) => {
     const { formatNumber, formatSize } = await import('../src/utils/region')
     expect(formatSize(bytes)).toBe(formatNumber(value, { style: 'unit', unit, maximumFractionDigits: 1 }))
   })
@@ -458,7 +523,11 @@ describe('formatSize', () => {
 })
 
 describe('ciclo horario y porcentaje por región', () => {
-  it.each([['mx', 'h23'], ['us', 'h12'], ['ca', 'h12']])('%s usa %s', (id, cycle) => {
+  it.each([
+    ['mx', 'h23'],
+    ['us', 'h12'],
+    ['ca', 'h12'],
+  ])('%s usa %s', (id, cycle) => {
     expect(region.getHourCycle(id)).toBe(cycle)
   })
 
@@ -467,7 +536,9 @@ describe('ciclo horario y porcentaje por región', () => {
     region.registerRegion({ id: 'ph-h', locale: 'en-PH', currency: 'PHP', firstDayOfWeek: 0 })
     region.registerRegion({ id: 'us-24', locale: 'en-US', currency: 'USD', firstDayOfWeek: 0, hourCycle: 'h23' })
     expect([region.getHourCycle('de-h'), region.getHourCycle('ph-h'), region.getHourCycle('us-24')]).toEqual(['h23', 'h12', 'h23'])
-    expect(() => region.registerRegion({ id: 'mal-ciclo', locale: 'es-MX', currency: 'MXN', firstDayOfWeek: 1, hourCycle: 'h24' as never })).toThrow('Ciclo horario no válido')
+    expect(() => region.registerRegion({ id: 'mal-ciclo', locale: 'es-MX', currency: 'MXN', firstDayOfWeek: 1, hourCycle: 'h24' as never })).toThrow(
+      'Ciclo horario no válido',
+    )
   })
 
   it('el signo de porcentaje y su posición salen del locale', () => {

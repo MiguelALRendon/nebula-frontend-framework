@@ -29,7 +29,9 @@ beforeEach(async () => {
   }
 })
 
-afterEach(() => { vi.restoreAllMocks() })
+afterEach(() => {
+  vi.restoreAllMocks()
+})
 
 const install = (options?: Parameters<Modules['NebulaUI']['install']>[1]) => {
   const app = createApp({ render: () => null })
@@ -80,7 +82,13 @@ describe('NebulaUI.install', () => {
   it('sin opciones deja cómodo, español y el tema claro', () => {
     install()
     const { dataset } = document.documentElement
-    expect([m.density.mode, dataset.density, m.i18n.useI18n().locale, dataset.theme, m.region.regionState.active]).toEqual(['comfortable', 'comfortable', 'es', 'light', 'mx'])
+    expect([m.density.mode, dataset.density, m.i18n.useI18n().locale, dataset.theme, m.region.regionState.active]).toEqual([
+      'comfortable',
+      'comfortable',
+      'es',
+      'light',
+      'mx',
+    ])
   })
 
   it('la densidad guardada prevalece sobre la opción', () => {

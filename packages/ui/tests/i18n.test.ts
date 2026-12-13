@@ -18,7 +18,12 @@ const dictionariesOf = async () => ({
 const placeholders = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort()
 const resolveInside = (provide: Record<symbol, unknown> = {}) => {
   let found: unknown
-  const Probe = defineComponent({ setup() { found = i18n.useI18n(); return () => h('i') } })
+  const Probe = defineComponent({
+    setup() {
+      found = i18n.useI18n()
+      return () => h('i')
+    },
+  })
   mount(Probe, { global: { provide } }).unmount()
   return found
 }
@@ -28,10 +33,13 @@ describe('t con claves desconocidas', () => {
     expect(i18n.useI18n().t('nebula.no.existe', { label: 'x' })).toBe('nebula.no.existe')
   })
 
-  it.each(['toString', 'constructor', '__proto__', 'hasOwnProperty', 'valueOf', '__v_raw', '__v_isReactive', ''])('la clave heredada o interna %j no se resuelve desde el prototipo', (key) => {
-    expect(i18n.createI18n({ locale: 'en' }).t(key)).toBe(key)
-    expect(i18n.useI18n().t(key)).toBe(key)
-  })
+  it.each(['toString', 'constructor', '__proto__', 'hasOwnProperty', 'valueOf', '__v_raw', '__v_isReactive', ''])(
+    'la clave heredada o interna %j no se resuelve desde el prototipo',
+    (key) => {
+      expect(i18n.createI18n({ locale: 'en' }).t(key)).toBe(key)
+      expect(i18n.useI18n().t(key)).toBe(key)
+    },
+  )
 
   it('una traducción vacía se respeta y no se confunde con clave ausente', () => {
     i18n.extendDictionary('es', { 'erp.vacio': '' })
@@ -77,7 +85,10 @@ describe('interpolación de parámetros', () => {
     expect(translate('n={n}', { n: value as never })).toBe('n={n}')
   })
 
-  it.each([[0, 'n=0'], ['', 'n=']])('el valor límite %j sí se inserta', (value, expected) => {
+  it.each([
+    [0, 'n=0'],
+    ['', 'n='],
+  ])('el valor límite %j sí se inserta', (value, expected) => {
     expect(translate('n={n}', { n: value })).toBe(expected)
   })
 })
@@ -121,7 +132,11 @@ describe('diccionarios de instancia y extensiones', () => {
   it('dos instancias no comparten sus textos propios ni los filtran a la global', () => {
     const first = i18n.createI18n({ dictionaries: { es: { 'nebula.datepicker.today': 'Uno' } } })
     const second = i18n.createI18n({ dictionaries: { es: { 'nebula.datepicker.today': 'Dos' } } })
-    expect([first.t('nebula.datepicker.today'), second.t('nebula.datepicker.today'), i18n.useI18n().t('nebula.datepicker.today')]).toEqual(['Uno', 'Dos', 'Hoy'])
+    expect([first.t('nebula.datepicker.today'), second.t('nebula.datepicker.today'), i18n.useI18n().t('nebula.datepicker.today')]).toEqual([
+      'Uno',
+      'Dos',
+      'Hoy',
+    ])
   })
 
   it('modificar el objeto entregado después de crear no altera la instancia', () => {
@@ -164,7 +179,10 @@ describe('diccionarios de instancia y extensiones', () => {
 
   it('un texto ya calculado reacciona a cambios repetidos de idioma', () => {
     const text = computed(() => i18n.useI18n().t('nebula.datepicker.today'))
-    const seen = (['es', 'en', 'es', 'en'] as const).map((locale) => { i18n.setLocale(locale); return text.value })
+    const seen = (['es', 'en', 'es', 'en'] as const).map((locale) => {
+      i18n.setLocale(locale)
+      return text.value
+    })
     expect(seen).toEqual(['Hoy', 'Today', 'Hoy', 'Today'])
   })
 })
@@ -238,8 +256,16 @@ describe('contenido de los diccionarios (AC-052.2)', () => {
     ['nebula.objectpicker.search', 'Buscar…', 'Search…'],
     ['nebula.objectpicker.searchLabel', 'Buscar en la lista', 'Search the list'],
     ['nebula.objectpicker.noMatches', 'Sin coincidencias para «{query}».', 'No matches for “{query}”.'],
-    ['nebula.objectpicker.selectedOne', '{count} seleccionado · arrastra la cabecera para mover o la esquina para redimensionar', '{count} selected · drag the header to move or the corner to resize'],
-    ['nebula.objectpicker.selectedMany', '{count} seleccionados · arrastra la cabecera para mover o la esquina para redimensionar', '{count} selected · drag the header to move or the corner to resize'],
+    [
+      'nebula.objectpicker.selectedOne',
+      '{count} seleccionado · arrastra la cabecera para mover o la esquina para redimensionar',
+      '{count} selected · drag the header to move or the corner to resize',
+    ],
+    [
+      'nebula.objectpicker.selectedMany',
+      '{count} seleccionados · arrastra la cabecera para mover o la esquina para redimensionar',
+      '{count} selected · drag the header to move or the corner to resize',
+    ],
     ['nebula.objectpicker.apply', 'Aplicar selección', 'Apply selection'],
     ['nebula.common.cancel', 'Cancelar', 'Cancel'],
   ])('publica el texto acordado de %s', (key, spanish, english) => {
@@ -272,7 +298,12 @@ describe('plugin y API pública', () => {
 
   it('la librería exporta el servicio de textos', async () => {
     const library = await import('../src/index')
-    expect([library.useI18n, library.createI18n, library.setLocale, library.extendDictionary, library.NEBULA_I18N])
-      .toEqual([i18n.useI18n, i18n.createI18n, i18n.setLocale, i18n.extendDictionary, i18n.NEBULA_I18N])
+    expect([library.useI18n, library.createI18n, library.setLocale, library.extendDictionary, library.NEBULA_I18N]).toEqual([
+      i18n.useI18n,
+      i18n.createI18n,
+      i18n.setLocale,
+      i18n.extendDictionary,
+      i18n.NEBULA_I18N,
+    ])
   })
 })

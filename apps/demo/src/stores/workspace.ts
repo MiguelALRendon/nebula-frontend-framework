@@ -1,7 +1,14 @@
 import { reactive, computed } from 'vue'
 import { type IconName } from '@nebula/ui'
 
-export interface Tab { id: string; view: string; title: string; icon: IconName; parent?: string; params?: Record<string, unknown> }
+export interface Tab {
+  id: string
+  view: string
+  title: string
+  icon: IconName
+  parent?: string
+  params?: Record<string, unknown>
+}
 
 export const viewMeta: Record<string, { title: string; icon: IconName; crumbs: string[] }> = {
   home: { title: 'Inicio', icon: 'home', crumbs: ['General'] },
@@ -29,7 +36,8 @@ export const childrenOf = (id: string) => ws.tabs.filter((t) => t.parent === id)
 
 export function activate(id: string) {
   if (ws.active === id) return
-  const from = ws.tabs.findIndex((t) => t.id === ws.active), to = ws.tabs.findIndex((t) => t.id === id)
+  const from = ws.tabs.findIndex((t) => t.id === ws.active),
+    to = ws.tabs.findIndex((t) => t.id === id)
   ws.order = to > from ? 1 : -1
   ws.active = id
   const t = ws.tabs.find((x) => x.id === id)
@@ -73,8 +81,14 @@ export function visibleTabs() {
 }
 
 export function closeOthers(id: string) {
-  const keep = new Set(['home', id, ...childrenOf(id).map((c) => c.id), ...(ws.tabs.find((t) => t.id === id)?.parent ? [ws.tabs.find((t) => t.id === id)!.parent!] : [])])
-  ws.tabs = ws.tabs.filter((t) => keep.has(t.id)); ws.active = id
+  const keep = new Set([
+    'home',
+    id,
+    ...childrenOf(id).map((c) => c.id),
+    ...(ws.tabs.find((t) => t.id === id)?.parent ? [ws.tabs.find((t) => t.id === id)!.parent!] : []),
+  ])
+  ws.tabs = ws.tabs.filter((t) => keep.has(t.id))
+  ws.active = id
 }
 export function closeRight(id: string) {
   const i = ws.tabs.findIndex((t) => t.id === id)

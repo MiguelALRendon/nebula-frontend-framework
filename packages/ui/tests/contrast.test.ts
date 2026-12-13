@@ -1,14 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  compositeOver,
-  contrastRatio,
-  meetsContrast,
-  parseRgb,
-  relativeLuminance,
-  requiredRatio,
-  worstContrast,
-  type Rgb,
-} from '../src/utils/quality/contrast'
+import { compositeOver, contrastRatio, meetsContrast, parseRgb, relativeLuminance, requiredRatio, worstContrast, type Rgb } from '../src/utils/quality/contrast'
 
 const WHITE: Rgb = [255, 255, 255]
 const BLACK: Rgb = [0, 0, 0]

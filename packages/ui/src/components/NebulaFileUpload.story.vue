@@ -9,7 +9,12 @@ const LISTA: UploadFile[] = [
   { id: 'f4', name: 'respaldo.zip', size: 3221225472, status: 'fallido', error: 'Se perdió la conexión' },
 ]
 
-interface Estado { id: string; files: UploadFile[]; dragDrop?: boolean; disabled?: boolean }
+interface Estado {
+  id: string
+  files: UploadFile[]
+  dragDrop?: boolean
+  disabled?: boolean
+}
 
 const estados: Estado[] = [
   { id: 'vacio', files: [] },
@@ -33,7 +38,10 @@ const anota = (id: string, texto: string): void => {
 let siguiente = 0
 function alElegir(id: string, nuevos: File[]): void {
   anota(id, `select:${nuevos.map((archivo) => archivo.name).join(',')}`)
-  archivos[id] = [...archivos[id], ...nuevos.map((archivo) => ({ id: `n${(siguiente += 1)}`, name: archivo.name, size: archivo.size, status: 'en-cola' as const }))]
+  archivos[id] = [
+    ...archivos[id],
+    ...nuevos.map((archivo) => ({ id: `n${(siguiente += 1)}`, name: archivo.name, size: archivo.size, status: 'en-cola' as const })),
+  ]
 }
 const alRechazar = (id: string, rechazo: UploadRejection): void => anota(id, `reject:${rechazo.file.name}:${rechazo.reason}`)
 function alQuitar(id: string, archivo: string): void {
@@ -69,6 +77,18 @@ function alQuitar(id: string, archivo: string): void {
 </template>
 
 <style scoped>
-.story-root { width: min(100vw, 30rem); padding: var(--sp-6); background: var(--bg); color: var(--text); }
-.event-log { margin: var(--sp-4) 0 0; padding: 0; list-style: none; overflow-wrap: anywhere; font-size: var(--fs-xs); color: var(--text-2); }
+.story-root {
+  width: min(100vw, 30rem);
+  padding: var(--sp-6);
+  background: var(--bg);
+  color: var(--text);
+}
+.event-log {
+  margin: var(--sp-4) 0 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+}
 </style>

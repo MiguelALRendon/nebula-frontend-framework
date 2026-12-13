@@ -10,10 +10,10 @@
     {
       "id": "format",
       "order": 2,
-      "cmd": "npx prettier --check .",
+      "cmd": "npx prettier --check packages apps scripts",
       "tier": "local",
       "blocking": "hard",
-      "enabled": false
+      "enabled": true
     },
     {
       "id": "theme-check",

@@ -211,7 +211,9 @@ describe('NebulaDateRangePicker atajos', () => {
 
 describe('NebulaDateRangePicker formato regional y textos', () => {
   it('muestra el rango con fechas cortas de la región', () => {
-    const text = picker({ modelValue: { start: '2026-03-01', end: '2026-03-31' } }).find('.dr-value').text()
+    const text = picker({ modelValue: { start: '2026-03-01', end: '2026-03-31' } })
+      .find('.dr-value')
+      .text()
     expect(text).toContain('–')
     expect(text).toContain('2026')
   })
@@ -222,7 +224,9 @@ describe('NebulaDateRangePicker formato regional y textos', () => {
   })
 
   it('en inglés los meses salen en inglés', () => {
-    const text = picker({ modelValue: { start: '2026-03-01', end: '2026-03-31' }, region: 'us' }, { provide: provideI18n(createI18n({ locale: 'en' })) }).find('.dr-value').text()
+    const text = picker({ modelValue: { start: '2026-03-01', end: '2026-03-31' }, region: 'us' }, { provide: provideI18n(createI18n({ locale: 'en' })) })
+      .find('.dr-value')
+      .text()
     expect(text).toContain('Mar')
   })
 
@@ -261,7 +265,6 @@ describe('NebulaDateRangePicker camino feliz', () => {
   })
 })
 
-
 describe('NebulaDateRangePicker foco y aria-controls', () => {
   it('el campo apunta a su superficie con aria-controls solo mientras está abierta', async () => {
     const w = picker()
@@ -295,7 +298,6 @@ describe('NebulaDateRangePicker foco y aria-controls', () => {
     expect(dialog()).not.toBeNull()
   })
 })
-
 
 describe('NebulaDateRangePicker apertura repetida', () => {
   it('un ArrowDown con la superficie abierta no descarta el primer clic del rango', async () => {

@@ -75,6 +75,7 @@ Given("las reglas de movimiento reducido de {string}", function (this: A11yWorld
 });
 
 const durationOf = (css: string, selector: string): string | undefined => {
+  css = css.replace(/\s+/g, " ");
   const start = css.indexOf(selector);
   if (start < 0) return undefined;
   const block = css.slice(start, css.indexOf("}", start));

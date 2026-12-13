@@ -2,8 +2,12 @@
 import { ref } from 'vue'
 import NebulaMaskedInput from './NebulaMaskedInput.vue'
 
-interface Exposed { validate: () => void }
-interface Mounted { component: { exposed: Exposed | null } | null }
+interface Exposed {
+  validate: () => void
+}
+interface Mounted {
+  component: { exposed: Exposed | null } | null
+}
 
 const estados = [
   { id: 'vacio', value: '' },
@@ -40,5 +44,10 @@ const onMounted = (vnode: Mounted, validate?: boolean): void => {
 </template>
 
 <style scoped>
-.story-root { width: min(100vw, 24rem); padding: var(--sp-6); background: var(--bg); color: var(--text); }
+.story-root {
+  width: min(100vw, 24rem);
+  padding: var(--sp-6);
+  background: var(--bg);
+  color: var(--text);
+}
 </style>

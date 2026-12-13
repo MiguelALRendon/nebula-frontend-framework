@@ -1,7 +1,8 @@
 import { onBeforeUnmount, ref } from 'vue'
 export const BP = { mobile: '(max-width: 720px)', tablet: '(max-width: 1100px)' }
 export function useMedia(q: string) {
-  const m = window.matchMedia(q), v = ref(m.matches)
+  const m = window.matchMedia(q),
+    v = ref(m.matches)
   const f = () => (v.value = m.matches)
   m.addEventListener('change', f)
   onBeforeUnmount(() => m.removeEventListener('change', f))

@@ -7,7 +7,7 @@ test(`@layer ${ID} con el selector al pie de la ventana abre hacia arriba`, asyn
   const root = await openVariant(page, ID, `${ID}-al-pie`)
   await root.locator('.tp-input').click()
   await page.keyboard.press('ArrowDown')
-  const dialog = (await dialogFor(root.locator('.tp-input')))
+  const dialog = await dialogFor(root.locator('.tp-input'))
   await expect(dialog).toBeVisible()
   const field = (await root.locator('.tp-field').boundingBox())!
   const box = (await dialog.boundingBox())!
@@ -19,7 +19,7 @@ test(`@layer ${ID} con espacio abajo abre hacia abajo`, async ({ page }) => {
   const root = await openVariant(page, ID, `${ID}-cerrado`)
   await root.locator('.tp-input').click()
   await page.keyboard.press('ArrowDown')
-  const dialog = (await dialogFor(root.locator('.tp-input')))
+  const dialog = await dialogFor(root.locator('.tp-input'))
   await expect(dialog).toBeVisible()
   const field = (await root.locator('.tp-field').boundingBox())!
   const box = (await dialog.boundingBox())!
@@ -30,7 +30,7 @@ test(`@layer ${ID} la superficie queda por encima del contenido con el token de 
   const root = await openVariant(page, ID, `${ID}-cerrado`)
   await root.locator('.tp-input').click()
   await page.keyboard.press('ArrowDown')
-  const dialog = (await dialogFor(root.locator('.tp-input')))
+  const dialog = await dialogFor(root.locator('.tp-input'))
   await expect(dialog).toBeVisible()
   expect(await dialog.evaluate((element) => getComputedStyle(element).zIndex)).toBe('1200')
   expect(await dialog.evaluate((element) => getComputedStyle(element).position)).toBe('fixed')

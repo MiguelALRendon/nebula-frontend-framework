@@ -8,21 +8,31 @@ import { partitionFiles, type UploadRejection } from '../utils/fileRules'
 import { resolveStatus } from '../utils/status'
 
 export type UploadStatus = 'en-cola' | 'subiendo' | 'completado' | 'fallido'
-export interface UploadFile { id: string; name: string; size: number; status: UploadStatus; progress?: number; error?: string }
+export interface UploadFile {
+  id: string
+  name: string
+  size: number
+  status: UploadStatus
+  progress?: number
+  error?: string
+}
 export type { UploadRejection }
 
-const props = withDefaults(defineProps<{
-  files?: UploadFile[]
-  accept?: string[]
-  maxSize?: number
-  maxFiles?: number
-  multiple?: boolean
-  dragDrop?: boolean
-  showList?: boolean
-  showProgress?: boolean
-  label?: string
-  disabled?: boolean
-}>(), { files: () => [], multiple: true, dragDrop: true, showList: true, showProgress: true })
+const props = withDefaults(
+  defineProps<{
+    files?: UploadFile[]
+    accept?: string[]
+    maxSize?: number
+    maxFiles?: number
+    multiple?: boolean
+    dragDrop?: boolean
+    showList?: boolean
+    showProgress?: boolean
+    label?: string
+    disabled?: boolean
+  }>(),
+  { files: () => [], multiple: true, dragDrop: true, showList: true, showProgress: true },
+)
 const emit = defineEmits<{ select: [files: File[]]; reject: [rejection: UploadRejection]; remove: [id: string]; retry: [id: string]; cancel: [id: string] }>()
 
 const i18n = useI18n()
@@ -55,15 +65,19 @@ function discard(action: 'remove' | 'cancel', file: UploadFile, index: number): 
   else emit('cancel', file.id)
 }
 
-watch(() => props.files.map((file) => `${file.id}:${file.status}`).join(), () => {
-  if (pendingFocus === null) return
-  const index = pendingFocus
-  pendingFocus = null
-  if (document.activeElement && document.activeElement !== document.body) return
-  const buttons = root.value?.querySelectorAll<HTMLElement>('.fu-remove') ?? []
-  const target = buttons[Math.min(index, buttons.length - 1)] ?? root.value?.querySelector<HTMLElement>('.fu-choose')
-  target?.focus()
-}, { flush: 'post' })
+watch(
+  () => props.files.map((file) => `${file.id}:${file.status}`).join(),
+  () => {
+    if (pendingFocus === null) return
+    const index = pendingFocus
+    pendingFocus = null
+    if (document.activeElement && document.activeElement !== document.body) return
+    const buttons = root.value?.querySelectorAll<HTMLElement>('.fu-remove') ?? []
+    const target = buttons[Math.min(index, buttons.length - 1)] ?? root.value?.querySelector<HTMLElement>('.fu-choose')
+    target?.focus()
+  },
+  { flush: 'post' },
+)
 
 function pickFiles(): void {
   if (!props.disabled) picker.value?.click()
@@ -112,7 +126,9 @@ const statusOf = (file: UploadFile) => resolveStatus(file.status)
     >
       <NIcon name="upload" :size="24" class="fu-zone-icon" />
       <span class="fu-drop">{{ over ? i18n.t('nebula.fileUpload.release') : i18n.t('nebula.fileUpload.drop') }}</span>
-      <button class="fu-choose" type="button" :disabled="disabled" :aria-describedby="`${id}-limits`" @click="pickFiles"><span class="fu-choose-text">{{ i18n.t('nebula.fileUpload.choose') }}</span></button>
+      <button class="fu-choose" type="button" :disabled="disabled" :aria-describedby="`${id}-limits`" @click="pickFiles"
+        ><span class="fu-choose-text">{{ i18n.t('nebula.fileUpload.choose') }}</span></button
+      >
     </div>
     <button v-else class="fu-choose fu-choose-solo" type="button" :disabled="disabled" :aria-describedby="`${id}-limits`" @click="pickFiles">
       <NIcon name="upload" :size="18" />
@@ -147,13 +163,33 @@ const statusOf = (file: UploadFile) => resolveStatus(file.status)
           </span>
         </div>
         <div class="fu-actions">
-          <button v-if="file.status === 'en-cola' || file.status === 'subiendo'" class="fu-action fu-cancel" type="button" :aria-label="i18n.t('nebula.fileUpload.cancel', { name: file.name })" :disabled="disabled" @click="discard('cancel', file, index)">
+          <button
+            v-if="file.status === 'en-cola' || file.status === 'subiendo'"
+            class="fu-action fu-cancel"
+            type="button"
+            :aria-label="i18n.t('nebula.fileUpload.cancel', { name: file.name })"
+            :disabled="disabled"
+            @click="discard('cancel', file, index)"
+          >
             <NIcon name="close" :size="16" />
           </button>
-          <button v-if="file.status === 'fallido'" class="fu-action" type="button" :aria-label="i18n.t('nebula.fileUpload.retry', { name: file.name })" :disabled="disabled" @click="emit('retry', file.id)">
+          <button
+            v-if="file.status === 'fallido'"
+            class="fu-action"
+            type="button"
+            :aria-label="i18n.t('nebula.fileUpload.retry', { name: file.name })"
+            :disabled="disabled"
+            @click="emit('retry', file.id)"
+          >
             <NIcon name="refresh" :size="16" />
           </button>
-          <button class="fu-action fu-remove" type="button" :aria-label="i18n.t('nebula.fileUpload.remove', { name: file.name })" :disabled="disabled" @click="discard('remove', file, index)">
+          <button
+            class="fu-action fu-remove"
+            type="button"
+            :aria-label="i18n.t('nebula.fileUpload.remove', { name: file.name })"
+            :disabled="disabled"
+            @click="discard('remove', file, index)"
+          >
             <NIcon name="trash" :size="16" />
           </button>
         </div>
@@ -166,42 +202,214 @@ const statusOf = (file: UploadFile) => resolveStatus(file.status)
 <style src="../styles/field-listbox.css"></style>
 
 <style scoped>
-.fu { display: flex; flex-direction: column; gap: var(--sp-3); min-width: 0; }
-.fu-zone { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-2); padding: var(--sp-6) var(--sp-4); border-radius: var(--r-card); background: var(--card-sunken); box-shadow: var(--inset), var(--ring-primary); text-align: center; color: var(--text); transition: background var(--dur), box-shadow var(--dur); }
-.fu-zone.is-over { background: var(--selected-bg); box-shadow: var(--inset-deep), var(--ring-control); color: var(--link-strong); }
-.fu-zone-icon { color: var(--link); }
-.fu-drop { font-size: var(--fs-md); font-weight: var(--fw-medium); color: var(--text); }
-.fu-choose { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); min-width: var(--tap); min-height: max(var(--tap), var(--h-control-sm)); padding: 0 var(--sp-4); border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--link-strong); background: var(--surface); box-shadow: var(--elev-1), var(--ring-primary); transition: box-shadow var(--dur), transform var(--dur-spring) var(--ease-spring); }
-.fu-choose:hover:not(:disabled) { box-shadow: var(--elev-2), var(--ring-primary); }
-.fu-choose:active:not(:disabled) { box-shadow: var(--inset), var(--ring-primary); transform: scale(var(--press-scale)); }
-.fu-choose:focus-visible, .fu-action:focus-visible { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
-.fu-choose-solo { align-self: flex-start; }
-.fu-limits { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); margin: 0; padding-left: var(--sp-4); font-size: var(--fs-xs); color: var(--text-2); }
-.fu-limit { text-align: left; }
-.fu-rejected { min-width: 0; }
-.fu-reasons { min-width: 0; margin: 0; padding: 0; list-style: none; overflow-wrap: anywhere; }
-.fu-list { display: flex; flex-direction: column; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
-.fu-row { display: flex; align-items: center; gap: var(--sp-3); min-height: var(--h-row); padding: var(--sp-2) var(--sp-3) var(--sp-2) var(--sp-4); border-radius: var(--r-md); background: var(--card); box-shadow: var(--card-shadow); }
-.fu-file { flex: none; color: var(--text-2); }
-.fu-main { display: flex; flex-direction: column; gap: var(--sp-1); flex: 1; min-width: 0; }
-.fu-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-md); font-weight: var(--fw-medium); color: var(--text); }
-.fu-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); font-size: var(--fs-xs); color: var(--text-2); }
-.fu-size { text-align: left; }
-.fu-status { display: inline-flex; align-items: center; gap: var(--sp-1); font-weight: var(--fw-medium); }
-.fu-row.is-info .fu-status { color: var(--info-fg); }
-.fu-row.is-info .fu-status .n-icon { color: var(--info-ic); }
-.fu-row.is-success .fu-status { color: var(--success-fg); }
-.fu-row.is-success .fu-status .n-icon { color: var(--success-ic); }
-.fu-row.is-error .fu-status, .fu-error { color: var(--error-fg); }
-.fu-error { min-width: 0; overflow-wrap: anywhere; }
-.fu-row.is-error .fu-status .n-icon { color: var(--error-ic); }
-.fu-progress { display: flex; align-items: center; gap: var(--sp-2); }
-.fu-bar { flex: 1; }
-.fu-percent { min-width: calc(var(--sp-6) * 2); font-size: var(--fs-xs); color: var(--text); }
-.fu-actions { display: flex; gap: var(--sp-1); }
-.fu-action { display: inline-grid; place-items: center; min-width: max(var(--tap), var(--h-control-sm)); min-height: max(var(--tap), var(--h-control-sm)); border-radius: var(--r-pill); color: var(--link-strong); background: var(--surface); box-shadow: var(--elev-1), var(--ring-primary); }
-.fu-action:active:not(:disabled) { box-shadow: var(--inset), var(--ring-primary); transform: scale(var(--press-scale)); }
-.fu.is-disabled .fu-label { color: var(--text-3); }
-.fu.is-disabled .fu-zone-icon, .fu.is-disabled .fu-choose, .fu.is-disabled .fu-action { opacity: var(--op-disabled); cursor: not-allowed; }
-.fu.is-disabled .fu-zone { box-shadow: var(--inset); }
+.fu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+.fu-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding: var(--sp-6) var(--sp-4);
+  border-radius: var(--r-card);
+  background: var(--card-sunken);
+  box-shadow: var(--inset), var(--ring-primary);
+  text-align: center;
+  color: var(--text);
+  transition:
+    background var(--dur),
+    box-shadow var(--dur);
+}
+.fu-zone.is-over {
+  background: var(--selected-bg);
+  box-shadow: var(--inset-deep), var(--ring-control);
+  color: var(--link-strong);
+}
+.fu-zone-icon {
+  color: var(--link);
+}
+.fu-drop {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+  color: var(--text);
+}
+.fu-choose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-width: var(--tap);
+  min-height: max(var(--tap), var(--h-control-sm));
+  padding: 0 var(--sp-4);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--link-strong);
+  background: var(--surface);
+  box-shadow: var(--elev-1), var(--ring-primary);
+  transition:
+    box-shadow var(--dur),
+    transform var(--dur-spring) var(--ease-spring);
+}
+.fu-choose:hover:not(:disabled) {
+  box-shadow: var(--elev-2), var(--ring-primary);
+}
+.fu-choose:active:not(:disabled) {
+  box-shadow: var(--inset), var(--ring-primary);
+  transform: scale(var(--press-scale));
+}
+.fu-choose:focus-visible,
+.fu-action:focus-visible {
+  outline: var(--focus-w) solid var(--focus);
+  outline-offset: var(--focus-off);
+}
+.fu-choose-solo {
+  align-self: flex-start;
+}
+.fu-limits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-3);
+  margin: 0;
+  padding-left: var(--sp-4);
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+}
+.fu-limit {
+  text-align: left;
+}
+.fu-rejected {
+  min-width: 0;
+}
+.fu-reasons {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+.fu-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fu-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: var(--h-row);
+  padding: var(--sp-2) var(--sp-3) var(--sp-2) var(--sp-4);
+  border-radius: var(--r-md);
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+}
+.fu-file {
+  flex: none;
+  color: var(--text-2);
+}
+.fu-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  flex: 1;
+  min-width: 0;
+}
+.fu-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+  color: var(--text);
+}
+.fu-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-3);
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+}
+.fu-size {
+  text-align: left;
+}
+.fu-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  font-weight: var(--fw-medium);
+}
+.fu-row.is-info .fu-status {
+  color: var(--info-fg);
+}
+.fu-row.is-info .fu-status .n-icon {
+  color: var(--info-ic);
+}
+.fu-row.is-success .fu-status {
+  color: var(--success-fg);
+}
+.fu-row.is-success .fu-status .n-icon {
+  color: var(--success-ic);
+}
+.fu-row.is-error .fu-status,
+.fu-error {
+  color: var(--error-fg);
+}
+.fu-error {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.fu-row.is-error .fu-status .n-icon {
+  color: var(--error-ic);
+}
+.fu-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.fu-bar {
+  flex: 1;
+}
+.fu-percent {
+  min-width: calc(var(--sp-6) * 2);
+  font-size: var(--fs-xs);
+  color: var(--text);
+}
+.fu-actions {
+  display: flex;
+  gap: var(--sp-1);
+}
+.fu-action {
+  display: inline-grid;
+  place-items: center;
+  min-width: max(var(--tap), var(--h-control-sm));
+  min-height: max(var(--tap), var(--h-control-sm));
+  border-radius: var(--r-pill);
+  color: var(--link-strong);
+  background: var(--surface);
+  box-shadow: var(--elev-1), var(--ring-primary);
+}
+.fu-action:active:not(:disabled) {
+  box-shadow: var(--inset), var(--ring-primary);
+  transform: scale(var(--press-scale));
+}
+.fu.is-disabled .fu-label {
+  color: var(--text-3);
+}
+.fu.is-disabled .fu-zone-icon,
+.fu.is-disabled .fu-choose,
+.fu.is-disabled .fu-action {
+  opacity: var(--op-disabled);
+  cursor: not-allowed;
+}
+.fu.is-disabled .fu-zone {
+  box-shadow: var(--inset);
+}
 </style>

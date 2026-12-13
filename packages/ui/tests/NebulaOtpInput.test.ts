@@ -24,7 +24,10 @@ function otp(props: Record<string, unknown> = {}, global: Record<string, unknown
   return wrapper
 }
 const cells = (w: VueWrapper) => w.findAll('input')
-const values = (w: VueWrapper) => cells(w).map((cell) => (cell.element as HTMLInputElement).value).join('')
+const values = (w: VueWrapper) =>
+  cells(w)
+    .map((cell) => (cell.element as HTMLInputElement).value)
+    .join('')
 const models = (w: VueWrapper) => w.emitted('update:modelValue')?.map((args) => args[0])
 const completes = (w: VueWrapper) => w.emitted('complete')?.map((args) => args[0])
 const settle = async () => {
@@ -298,7 +301,10 @@ describe('NebulaOtpInput camino feliz', () => {
 })
 
 describe('NebulaOtpInput regresiones de la segunda auditoría', () => {
-  it.each([['482913', '482000'], ['1', '123456']])('H3: el autorrelleno sobre «%s» deja el código «%s»', async (initial, filled) => {
+  it.each([
+    ['482913', '482000'],
+    ['1', '123456'],
+  ])('H3: el autorrelleno sobre «%s» deja el código «%s»', async (initial, filled) => {
     const w = otp({ modelValue: initial })
     await typeAt(w, 0, filled)
     expect(models(w)).toEqual([filled])

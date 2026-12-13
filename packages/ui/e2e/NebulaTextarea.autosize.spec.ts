@@ -2,8 +2,7 @@ import { expect, test } from '@playwright/test'
 import { applyCombo, densityCombos, openVariant } from './helpers'
 
 const ID = 'nebulatextarea'
-const heightOf = async (locator: import('@playwright/test').Locator): Promise<number> =>
-  locator.evaluate((element) => element.getBoundingClientRect().height)
+const heightOf = async (locator: import('@playwright/test').Locator): Promise<number> => locator.evaluate((element) => element.getBoundingClientRect().height)
 const LINES = Array.from({ length: 8 }, (_, index) => `linea ${index + 1}`).join('\n')
 
 test(`@autosize ${ID} escribir 8 lineas aumenta la altura`, async ({ page }) => {
@@ -50,7 +49,10 @@ test(`@autosize ${ID} al cambiar la densidad la altura sigue ajustada al conteni
   const root = await openVariant(page, ID, `${ID}-con-texto`)
   const area = root.locator('.ta-input')
   for (const density of ['comfortable', 'compact'] as const) {
-    await applyCombo(page, densityCombos().find((combo) => combo.density === density)!)
+    await applyCombo(
+      page,
+      densityCombos().find((combo) => combo.density === density)!,
+    )
     await area.fill(LINES)
     const fit = await area.evaluate((element) => ({ height: element.getBoundingClientRect().height, scroll: element.scrollHeight }))
     expect(Math.abs(fit.height - fit.scroll)).toBeLessThanOrEqual(1)

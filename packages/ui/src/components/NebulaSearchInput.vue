@@ -5,14 +5,17 @@ import NIcon from './NIcon.vue'
 import { useI18n } from '../utils/i18n'
 import { shouldFocusSearch } from '../utils/searchShortcut'
 
-const props = withDefaults(defineProps<{
-  label: string
-  modelValue?: string
-  placeholder?: string
-  debounce?: number
-  shortcut?: string
-  disabled?: boolean
-}>(), { modelValue: '', debounce: 300, shortcut: '/' })
+const props = withDefaults(
+  defineProps<{
+    label: string
+    modelValue?: string
+    placeholder?: string
+    debounce?: number
+    shortcut?: string
+    disabled?: boolean
+  }>(),
+  { modelValue: '', debounce: 300, shortcut: '/' },
+)
 const emit = defineEmits<{ 'update:modelValue': [v: string]; search: [v: string]; clear: [] }>()
 
 const i18n = useI18n()
@@ -76,31 +79,59 @@ onBeforeUnmount(() => {
 
 <template>
   <FieldShell prefix="si" :disabled="disabled" role="search" :aria-label="label">
-      <NIcon name="search" :size="18" class="si-lead" />
-      <input
-        :id="inputId"
-        ref="input"
-        class="n-field-input si-input"
-        type="search"
-        autocomplete="off"
-        :value="modelValue"
-        :placeholder="placeholder ?? i18n.t('nebula.searchinput.placeholder')"
-        :disabled="disabled"
-        :aria-label="label"
-        :aria-keyshortcuts="shortcut || undefined"
-        @input="onInput"
-        @keydown="onKeydown"
-      />
-      <button v-if="modelValue !== ''" class="n-field-action si-clear" type="button" :aria-label="i18n.t('nebula.searchinput.clear')" :disabled="disabled" @click="clear">
-        <NIcon name="close" :size="16" />
-      </button>
-      <kbd v-else-if="shortcut && !disabled" class="si-key" :title="i18n.t('nebula.searchinput.shortcut', { key: shortcut })">{{ shortcut }}</kbd>
+    <NIcon name="search" :size="18" class="si-lead" />
+    <input
+      :id="inputId"
+      ref="input"
+      class="n-field-input si-input"
+      type="search"
+      autocomplete="off"
+      :value="modelValue"
+      :placeholder="placeholder ?? i18n.t('nebula.searchinput.placeholder')"
+      :disabled="disabled"
+      :aria-label="label"
+      :aria-keyshortcuts="shortcut || undefined"
+      @input="onInput"
+      @keydown="onKeydown"
+    />
+    <button
+      v-if="modelValue !== ''"
+      class="n-field-action si-clear"
+      type="button"
+      :aria-label="i18n.t('nebula.searchinput.clear')"
+      :disabled="disabled"
+      @click="clear"
+    >
+      <NIcon name="close" :size="16" />
+    </button>
+    <kbd v-else-if="shortcut && !disabled" class="si-key" :title="i18n.t('nebula.searchinput.shortcut', { key: shortcut })">{{ shortcut }}</kbd>
   </FieldShell>
 </template>
 
 <style scoped>
-.n-field :deep(.si-field) { padding: 0 var(--sp-2) 0 var(--sp-4); }
-.si-lead { flex: none; color: var(--text-2); }
-.si-input::-webkit-search-cancel-button { appearance: none; }
-.si-key { flex: none; display: inline-grid; place-items: center; min-width: var(--tap); min-height: var(--tap); padding: 0 var(--sp-2); margin-right: var(--sp-2); border-radius: var(--r-sm); background: var(--surface); box-shadow: var(--elev-1); font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--text); }
+.n-field :deep(.si-field) {
+  padding: 0 var(--sp-2) 0 var(--sp-4);
+}
+.si-lead {
+  flex: none;
+  color: var(--text-2);
+}
+.si-input::-webkit-search-cancel-button {
+  appearance: none;
+}
+.si-key {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0 var(--sp-2);
+  margin-right: var(--sp-2);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  box-shadow: var(--elev-1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--text);
+}
 </style>

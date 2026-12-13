@@ -88,4 +88,12 @@ for (const combo of buildMatrix().filter((item) => item.motion === 'reduce')) {
     await expectNoTransitions(root.locator('.ni-btn'))
   })
 }
-ringSuite('nebulanumberinput', [{ variant: 'reposo', targets: [{ selector: '.ni-field', count: 1 }, { selector: '.ni-btn', count: 2 }] }])
+ringSuite('nebulanumberinput', [
+  {
+    variant: 'reposo',
+    targets: [
+      { selector: '.ni-field', count: 1 },
+      { selector: '.ni-btn', count: 2 },
+    ],
+  },
+])

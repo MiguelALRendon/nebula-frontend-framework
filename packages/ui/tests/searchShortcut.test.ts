@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { shouldFocusSearch, type ShortcutEvent } from '../src/utils/searchShortcut'
 
-const event = (overrides: Partial<ShortcutEvent> = {}): ShortcutEvent => ({ key: '/', ctrlKey: false, metaKey: false, altKey: false, target: document.body, ...overrides })
+const event = (overrides: Partial<ShortcutEvent> = {}): ShortcutEvent => ({
+  key: '/',
+  ctrlKey: false,
+  metaKey: false,
+  altKey: false,
+  target: document.body,
+  ...overrides,
+})
 
 describe('shouldFocusSearch', () => {
   it('con la tecla del atajo fuera de un campo enfoca', () => {

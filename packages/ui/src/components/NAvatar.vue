@@ -11,7 +11,23 @@ const shown = computed(() => initials(props.name))
 </template>
 
 <style scoped>
-.avatar { display: inline-grid; place-items: center; width: var(--s); height: var(--s); border-radius: 50%; flex: none; font-size: calc(var(--s) * 0.36); font-weight: var(--fw-bold); letter-spacing: 0.01em;
-  background: linear-gradient(145deg, hsl(var(--h) 55% 84%), hsl(var(--h) 45% 72%)); color: hsl(var(--h) 55% 17%); box-shadow: var(--elev-1); user-select: none; }
-[data-theme='dark'] .avatar { background: linear-gradient(145deg, hsl(var(--h) 45% 42%), hsl(var(--h) 45% 30%)); color: hsl(var(--h) 60% 94%); }
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  flex: none;
+  font-size: calc(var(--s) * 0.36);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.01em;
+  background: linear-gradient(145deg, hsl(var(--h) 55% 84%), hsl(var(--h) 45% 72%));
+  color: hsl(var(--h) 55% 17%);
+  box-shadow: var(--elev-1);
+  user-select: none;
+}
+[data-theme='dark'] .avatar {
+  background: linear-gradient(145deg, hsl(var(--h) 45% 42%), hsl(var(--h) 45% 30%));
+  color: hsl(var(--h) 60% 94%);
+}
 </style>

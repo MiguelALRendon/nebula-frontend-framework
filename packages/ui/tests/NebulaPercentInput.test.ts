@@ -201,7 +201,6 @@ describe('NebulaPercentInput camino feliz', () => {
   })
 })
 
-
 describe('NebulaPercentInput spinbutton, solo lectura y foco', () => {
   it('se declara como spinbutton con límites y valor', () => {
     const w = percent({ modelValue: 12, min: 0, max: 50 })
@@ -227,7 +226,6 @@ describe('NebulaPercentInput spinbutton, solo lectura y foco', () => {
     expect(models(w)).toBeUndefined()
   })
 })
-
 
 describe('NebulaPercentInput aria-readonly', () => {
   it('en solo lectura declara aria-readonly y si no, no lo declara', () => {

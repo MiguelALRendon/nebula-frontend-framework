@@ -143,7 +143,11 @@ describe('NButton variantes y estados', () => {
   })
 
   it('sin clase de muestra no fuerza ningun estado', () => {
-    expect(render({}, 'Guardar').classes().filter((name) => name.startsWith('f-'))).toEqual([])
+    expect(
+      render({}, 'Guardar')
+        .classes()
+        .filter((name) => name.startsWith('f-')),
+    ).toEqual([])
   })
 
   it('type submit llega al elemento', () => {
@@ -164,7 +168,11 @@ describe('NButton textos e iconos del registro', () => {
   it('el nombre del cargador sale del diccionario en español e inglés', async () => {
     const { createI18n, NEBULA_I18N } = await import('../src/utils/i18n')
     expect(render({ loading: true }, 'Enviar').findComponent(NLoader).props('label')).toBe('Cargando')
-    const english = mount(NButton, { props: { loading: true }, slots: { default: 'Send' }, global: { provide: { [NEBULA_I18N as symbol]: createI18n({ locale: 'en' }) } } })
+    const english = mount(NButton, {
+      props: { loading: true },
+      slots: { default: 'Send' },
+      global: { provide: { [NEBULA_I18N as symbol]: createI18n({ locale: 'en' }) } },
+    })
     expect(english.findComponent(NLoader).props('label')).toBe('Loading')
     expect(english.find('svg.loader').attributes('aria-label')).toBe('Loading')
   })

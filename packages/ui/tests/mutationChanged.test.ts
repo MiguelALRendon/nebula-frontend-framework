@@ -47,7 +47,9 @@ describe('planMutation', () => {
 })
 
 describe('mutationOutcome', () => {
-  const report = (statuses: Record<string, string[]>) => ({ files: Object.fromEntries(Object.entries(statuses).map(([file, list]) => [file, { mutants: list.map((status) => ({ status })) }])) })
+  const report = (statuses: Record<string, string[]>) => ({
+    files: Object.fromEntries(Object.entries(statuses).map(([file, list]) => [file, { mutants: list.map((status) => ({ status })) }])),
+  })
 
   it('un archivo con mutación alta pasa y se imprime su puntaje', () => {
     const outcome = mutationOutcome(evaluateMutation(['packages/ui/src/a.ts'], report({ 'packages/ui/src/a.ts': ['Killed', 'Killed', 'Killed', 'Survived'] })))
@@ -57,7 +59,12 @@ describe('mutationOutcome', () => {
   })
 
   it('un archivo cambiado con mutación baja hace fallar la etapa', () => {
-    const outcome = mutationOutcome(evaluateMutation(['packages/ui/src/a.ts', 'packages/ui/src/b.ts'], report({ 'packages/ui/src/a.ts': ['Killed', 'Killed'], 'packages/ui/src/b.ts': ['Killed', 'Survived', 'Survived', 'NoCoverage'] })))
+    const outcome = mutationOutcome(
+      evaluateMutation(
+        ['packages/ui/src/a.ts', 'packages/ui/src/b.ts'],
+        report({ 'packages/ui/src/a.ts': ['Killed', 'Killed'], 'packages/ui/src/b.ts': ['Killed', 'Survived', 'Survived', 'NoCoverage'] }),
+      ),
+    )
     expect(outcome.ok).toBe(false)
     expect(outcome.lines.join('\n')).toContain('packages/ui/src/b.ts: mutacion 25.00% < 60%')
     expect(outcome.lines.join('\n')).not.toContain('a.ts: mutacion')

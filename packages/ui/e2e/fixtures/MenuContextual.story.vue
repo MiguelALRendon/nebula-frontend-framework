@@ -6,7 +6,15 @@ import { openMenu } from '../../src/stores/menu'
 const elegido = ref('')
 function abrir(event: MouseEvent): void {
   const caja = (event.currentTarget as HTMLElement).getBoundingClientRect()
-  openMenu([{ label: 'Editar', action: () => (elegido.value = 'editar') }, { label: 'Duplicar', action: () => (elegido.value = 'duplicar') }], caja.left, caja.bottom, { title: 'Acciones' })
+  openMenu(
+    [
+      { label: 'Editar', action: () => (elegido.value = 'editar') },
+      { label: 'Duplicar', action: () => (elegido.value = 'duplicar') },
+    ],
+    caja.left,
+    caja.bottom,
+    { title: 'Acciones' },
+  )
 }
 </script>
 
@@ -23,5 +31,11 @@ function abrir(event: MouseEvent): void {
 </template>
 
 <style scoped>
-.story-root { width: 20rem; min-height: 16rem; padding: var(--sp-6); background: var(--bg); color: var(--text); }
+.story-root {
+  width: 20rem;
+  min-height: 16rem;
+  padding: var(--sp-6);
+  background: var(--bg);
+  color: var(--text);
+}
 </style>

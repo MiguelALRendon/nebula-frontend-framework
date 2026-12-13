@@ -349,7 +349,6 @@ describe('NebulaNumberInput enfocar sin escribir', () => {
   })
 })
 
-
 describe('NebulaNumberInput aria-readonly', () => {
   it('en solo lectura declara aria-readonly y si no, no lo declara', () => {
     const on = numberInput({ modelValue: 5, readonly: true })
@@ -361,13 +360,22 @@ describe('NebulaNumberInput aria-readonly', () => {
 })
 
 describe('NebulaNumberInput saltos y precisión', () => {
-  it.each([[0.07, null, 'PageUp', 0.7], [0.14, 1, 'PageUp', 2.4], [0.07, null, 'PageDown', -0.7]])('step %s desde %s con %s da %s', async (step, modelValue, pressed, expected) => {
+  it.each([
+    [0.07, null, 'PageUp', 0.7],
+    [0.14, 1, 'PageUp', 2.4],
+    [0.07, null, 'PageDown', -0.7],
+  ])('step %s desde %s con %s da %s', async (step, modelValue, pressed, expected) => {
     const w = numberInput({ step, modelValue })
     await field(w).trigger('keydown', { key: pressed })
     expect(models(w)).toEqual([expected])
   })
 
-  it.each([[-1, '2'], [-30, '2'], [Number.NaN, '1.5'], [200, '1.5']])('precision %s se acota y muestra %s', (precision, shown) => {
+  it.each([
+    [-1, '2'],
+    [-30, '2'],
+    [Number.NaN, '1.5'],
+    [200, '1.5'],
+  ])('precision %s se acota y muestra %s', (precision, shown) => {
     const w = numberInput({ precision, modelValue: 1.5 })
     expect(field(w).element.value).toBe(shown)
   })

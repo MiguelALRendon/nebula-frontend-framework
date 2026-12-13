@@ -85,7 +85,10 @@ describe('NebulaRadio dentro de un grupo', () => {
   }
 
   it('un radio deshabilitado del grupo no se elige', async () => {
-    const w = inGroup({}, [{ value: 'a', label: 'A' }, { value: 'b', label: 'B', disabled: true }])
+    const w = inGroup({}, [
+      { value: 'a', label: 'A' },
+      { value: 'b', label: 'B', disabled: true },
+    ])
     await w.findAll('button')[1].trigger('click')
     expect(w.emitted('update:modelValue')).toBeUndefined()
   })
@@ -98,7 +101,10 @@ describe('NebulaRadio dentro de un grupo', () => {
   })
 
   it('el name del grupo llega al campo oculto del elegido', () => {
-    const w = inGroup({ modelValue: 'b', name: 'g' }, [{ value: 'a', label: 'A' }, { value: 'b', label: 'B' }])
+    const w = inGroup({ modelValue: 'b', name: 'g' }, [
+      { value: 'a', label: 'A' },
+      { value: 'b', label: 'B' },
+    ])
     expect(w.findAll('input')).toHaveLength(1)
     expect(w.find('input').attributes('name')).toBe('g')
   })
@@ -109,7 +115,16 @@ describe('NebulaRadio dentro de un grupo', () => {
   })
 
   it('al desmontar un radio ya no cuenta para la parada de tabulación', async () => {
-    const w = mount(NebulaRadioGroup, { props: { legend: 'G', options: [{ value: 'a', label: 'A' }, { value: 'b', label: 'B' }] }, attachTo: document.body })
+    const w = mount(NebulaRadioGroup, {
+      props: {
+        legend: 'G',
+        options: [
+          { value: 'a', label: 'A' },
+          { value: 'b', label: 'B' },
+        ],
+      },
+      attachTo: document.body,
+    })
     wrapper = w
     expect(w.findAll('button').map((b) => b.attributes('tabindex'))).toEqual(['0', '-1'])
     await w.setProps({ options: [{ value: 'b', label: 'B' }] })
@@ -117,7 +132,10 @@ describe('NebulaRadio dentro de un grupo', () => {
   })
 
   it('un radio elegido en el grupo se hunde', () => {
-    const w = inGroup({ modelValue: 'a' }, [{ value: 'a', label: 'A' }, { value: 'b', label: 'B' }])
+    const w = inGroup({ modelValue: 'a' }, [
+      { value: 'a', label: 'A' },
+      { value: 'b', label: 'B' },
+    ])
     expect(w.findAll('label').map((l) => l.classes('is-selected'))).toEqual([true, false])
   })
 })

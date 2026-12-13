@@ -1,5 +1,12 @@
-export interface FlagSpec { missing: string; spaced?: boolean; allowEmpty?: boolean }
-export interface Argument { flag: string | null; value: string }
+export interface FlagSpec {
+  missing: string
+  spaced?: boolean
+  allowEmpty?: boolean
+}
+export interface Argument {
+  flag: string | null
+  value: string
+}
 
 export function parseFlags(argv: string[], specs: Record<string, FlagSpec>): Argument[] {
   const result: Argument[] = []

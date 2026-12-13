@@ -5,19 +5,22 @@ import NIcon from './NIcon.vue'
 import { useI18n } from '../utils/i18n'
 import { useNumericEditor } from '../utils/useNumericField'
 
-const props = withDefaults(defineProps<{
-  label: string
-  modelValue?: number | null
-  min?: number
-  max?: number
-  step?: number
-  precision?: number
-  region?: string
-  disabled?: boolean
-  readonly?: boolean
-  error?: string
-  hint?: string
-}>(), { modelValue: null, step: 1 })
+const props = withDefaults(
+  defineProps<{
+    label: string
+    modelValue?: number | null
+    min?: number
+    max?: number
+    step?: number
+    precision?: number
+    region?: string
+    disabled?: boolean
+    readonly?: boolean
+    error?: string
+    hint?: string
+  }>(),
+  { modelValue: null, step: 1 },
+)
 const emit = defineEmits<{ 'update:modelValue': [v: number | null] }>()
 
 const i18n = useI18n()
@@ -48,49 +51,53 @@ const onWheel = (event: WheelEvent): void => editor.onWheel(event, document.acti
     :error="editor.messageText.value"
     :hint="hint"
   >
-      <button
-        class="n-field-action ni-btn"
-        type="button"
-        tabindex="-1"
-        :aria-label="i18n.t('nebula.numberinput.decrease')"
-        :disabled="!editable || editor.atMin.value"
-        @click="editor.stepBy(-1)"
-      >
-        <NIcon name="minus" :size="18" />
-      </button>
-      <input
-        :id="inputId"
-        ref="input"
-        class="n-field-input ni-input n-num"
-        type="text"
-        role="spinbutton"
-        inputmode="decimal"
-        autocomplete="off"
-        :value="editor.text.value"
-        :disabled="disabled"
-        :readonly="readonly"
-        :aria-readonly="readonly ? 'true' : undefined"
-        v-bind="editor.aria.value"
-        @focus="editor.onFocus"
-        @input="editor.onInputEvent"
-        @blur="editor.onBlur"
-        @keydown="editor.onKeydown"
-        @wheel="onWheel"
-      />
-      <button
-        class="n-field-action ni-btn"
-        type="button"
-        tabindex="-1"
-        :aria-label="i18n.t('nebula.numberinput.increase')"
-        :disabled="!editable || editor.atMax.value"
-        @click="editor.stepBy(1)"
-      >
-        <NIcon name="plus" :size="18" />
-      </button>
+    <button
+      class="n-field-action ni-btn"
+      type="button"
+      tabindex="-1"
+      :aria-label="i18n.t('nebula.numberinput.decrease')"
+      :disabled="!editable || editor.atMin.value"
+      @click="editor.stepBy(-1)"
+    >
+      <NIcon name="minus" :size="18" />
+    </button>
+    <input
+      :id="inputId"
+      ref="input"
+      class="n-field-input ni-input n-num"
+      type="text"
+      role="spinbutton"
+      inputmode="decimal"
+      autocomplete="off"
+      :value="editor.text.value"
+      :disabled="disabled"
+      :readonly="readonly"
+      :aria-readonly="readonly ? 'true' : undefined"
+      v-bind="editor.aria.value"
+      @focus="editor.onFocus"
+      @input="editor.onInputEvent"
+      @blur="editor.onBlur"
+      @keydown="editor.onKeydown"
+      @wheel="onWheel"
+    />
+    <button
+      class="n-field-action ni-btn"
+      type="button"
+      tabindex="-1"
+      :aria-label="i18n.t('nebula.numberinput.increase')"
+      :disabled="!editable || editor.atMax.value"
+      @click="editor.stepBy(1)"
+    >
+      <NIcon name="plus" :size="18" />
+    </button>
   </FieldShell>
 </template>
 
 <style scoped>
-.n-field :deep(.ni-field) { padding: 0 var(--sp-2); }
-.ni-input { padding: 0 var(--sp-2); }
+.n-field :deep(.ni-field) {
+  padding: 0 var(--sp-2);
+}
+.ni-input {
+  padding: 0 var(--sp-2);
+}
 </style>

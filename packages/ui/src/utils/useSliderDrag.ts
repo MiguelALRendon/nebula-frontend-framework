@@ -1,8 +1,15 @@
 import { onBeforeUnmount, type Ref } from 'vue'
 import { positionToValue } from './slider'
 
-export interface DragBounds { min: number; max: number; step: number }
-export interface DragHandlers { move: (value: number) => void; end: () => void }
+export interface DragBounds {
+  min: number
+  max: number
+  step: number
+}
+export interface DragHandlers {
+  move: (value: number) => void
+  end: () => void
+}
 
 export function useSliderDrag(lane: Ref<HTMLElement | null>, bounds: () => DragBounds, handlers: DragHandlers) {
   let capture: { element: Element; id: number } | null = null

@@ -49,7 +49,12 @@ describe('NebulaTimePicker escritura', () => {
     expect(field(w).element.value).toBe('14:30')
   })
 
-  it.each([['930', '09:30'], ['9:05', '09:05'], ['0000', '00:00'], ['2359', '23:59']])('%j da %s', async (text, expected) => {
+  it.each([
+    ['930', '09:30'],
+    ['9:05', '09:05'],
+    ['0000', '00:00'],
+    ['2359', '23:59'],
+  ])('%j da %s', async (text, expected) => {
     const w = picker()
     await type(w, text)
     expect(models(w)).toEqual([expected])

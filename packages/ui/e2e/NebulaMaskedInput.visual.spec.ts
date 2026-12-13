@@ -4,7 +4,7 @@ import { openVariant, perform, type Gesture } from './helpers'
 import { VARIANTS } from './variants'
 
 const ESTADOS: readonly string[] = VARIANTS.NebulaMaskedInput
-const GESTOS: Record<string, [Gesture, string]> = {'presionado': ['press', '.mi-input'], 'hover': ['hover', '.mi-input'], 'foco': ['focus', '']}
+const GESTOS: Record<string, [Gesture, string]> = { presionado: ['press', '.mi-input'], hover: ['hover', '.mi-input'], foco: ['focus', ''] }
 
 for (const estado of ESTADOS) {
   for (const combo of buildMatrix()) {

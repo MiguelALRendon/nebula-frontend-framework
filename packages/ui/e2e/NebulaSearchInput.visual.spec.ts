@@ -5,7 +5,7 @@ import { VARIANTS } from './variants'
 
 const ESTADOS: readonly string[] = VARIANTS.NebulaSearchInput
 const CON_BOTON = ['con-texto', 'presionado']
-const GESTOS: Record<string, [Gesture, string]> = {'hover': ['hover', '.si-input'], 'presionado': ['press', '.si-clear'], 'foco': ['focus', '']}
+const GESTOS: Record<string, [Gesture, string]> = { hover: ['hover', '.si-input'], presionado: ['press', '.si-clear'], foco: ['focus', ''] }
 
 for (const estado of ESTADOS) {
   for (const combo of buildMatrix()) {

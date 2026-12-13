@@ -2,8 +2,19 @@ import { reactive } from 'vue'
 import { globalLocale, type NebulaLocale } from './i18n'
 
 export type HourCycle = 'h12' | 'h23'
-export interface RegionalFormat { id: string; locale: string; currency: string; firstDayOfWeek: 0 | 1; phoneMask?: string; postalMask?: string; hourCycle?: HourCycle }
-export interface FormatContext { region?: string; lang?: NebulaLocale }
+export interface RegionalFormat {
+  id: string
+  locale: string
+  currency: string
+  firstDayOfWeek: 0 | 1
+  phoneMask?: string
+  postalMask?: string
+  hourCycle?: HourCycle
+}
+export interface FormatContext {
+  region?: string
+  lang?: NebulaLocale
+}
 
 const fallback = 'mx'
 const base: RegionalFormat[] = [
@@ -35,7 +46,11 @@ export function useRegion(id?: string): RegionalFormat {
 
 const isLocale = (value: unknown) => {
   if (typeof value !== 'string') return false
-  try { return Intl.DateTimeFormat.supportedLocalesOf(value).length > 0 } catch { return false }
+  try {
+    return Intl.DateTimeFormat.supportedLocalesOf(value).length > 0
+  } catch {
+    return false
+  }
 }
 
 function checked(entry: RegionalFormat): RegionalFormat {

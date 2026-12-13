@@ -20,7 +20,22 @@ describe('characterClasses', () => {
 })
 
 describe('passwordStrength', () => {
-  it.each(['', '1234', 'Password1', 'PASSWORD', 'Contraseña', 'ADMIN', '123456', 'qwerty', 'abc123', '12345678', '123456789', '111111', 'password', 'password1'])('%j da 0', (text) => {
+  it.each([
+    '',
+    '1234',
+    'Password1',
+    'PASSWORD',
+    'Contraseña',
+    'ADMIN',
+    '123456',
+    'qwerty',
+    'abc123',
+    '12345678',
+    '123456789',
+    '111111',
+    'password',
+    'password1',
+  ])('%j da 0', (text) => {
     expect(passwordStrength(text)).toBe(0)
   })
 

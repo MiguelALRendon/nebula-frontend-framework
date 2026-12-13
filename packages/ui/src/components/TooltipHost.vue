@@ -14,6 +14,20 @@ const placement = computed(() => ({ below: tip.below }))
   </Teleport>
 </template>
 <style scoped>
-.tip { position: fixed; z-index: var(--z-tooltip); transform: translate(-50%, -100%); padding: 7px 14px; border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: var(--fw-medium); pointer-events: none; white-space: nowrap; transform-origin: 50% 100%; }
-.tip.below { transform: translate(-50%, 0); transform-origin: 50% 0; }
+.tip {
+  position: fixed;
+  z-index: var(--z-tooltip);
+  transform: translate(-50%, -100%);
+  padding: 7px 14px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  pointer-events: none;
+  white-space: nowrap;
+  transform-origin: 50% 100%;
+}
+.tip.below {
+  transform: translate(-50%, 0);
+  transform-origin: 50% 0;
+}
 </style>

@@ -4,11 +4,14 @@ import { openVariant } from './helpers'
 const ID = 'nebulafileupload'
 
 async function dropFile(zone: Locator, name: string, size: number, type: string): Promise<void> {
-  await zone.evaluate((element, spec) => {
-    const data = new DataTransfer()
-    data.items.add(new File([new Uint8Array(spec.size)], spec.name, { type: spec.type }))
-    element.dispatchEvent(new DragEvent('drop', { dataTransfer: data, bubbles: true, cancelable: true }))
-  }, { name, size, type })
+  await zone.evaluate(
+    (element, spec) => {
+      const data = new DataTransfer()
+      data.items.add(new File([new Uint8Array(spec.size)], spec.name, { type: spec.type }))
+      element.dispatchEvent(new DragEvent('drop', { dataTransfer: data, bubbles: true, cancelable: true }))
+    },
+    { name, size, type },
+  )
 }
 
 test(`@flow ${ID} soltar un archivo permitido agrega la fila y registra select`, async ({ page }) => {
@@ -49,7 +52,9 @@ test(`@flow ${ID} nombres y errores largos sin espacios no desbordan a 390 px`, 
   await expect(root.getByRole('alert')).toBeVisible()
   await expect(root.locator('.fu-error')).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
-  const rights = await root.locator('.fu-reasons, .fu-error, .fu-actions').evaluateAll((elements) => elements.map((element) => element.getBoundingClientRect().right))
+  const rights = await root
+    .locator('.fu-reasons, .fu-error, .fu-actions')
+    .evaluateAll((elements) => elements.map((element) => element.getBoundingClientRect().right))
   expect(rights).toHaveLength(3)
   for (const right of rights) expect(right).toBeLessThanOrEqual(390)
 })

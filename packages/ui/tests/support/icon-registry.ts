@@ -16,4 +16,7 @@ clock-alert:ClockAlert circle-dot-dashed:CircleDotDashed pause:Pause circle-paus
 ban:Ban octagon-alert:OctagonAlert circle-alert:CircleAlert file-x:FileX wifi-off:WifiOff eye-off:EyeOff file:File
 `
 
-export const BUILT_IN_ICONS: [name: string, glyph: string][] = table.trim().split(/\s+/).map((pair) => pair.split(':') as [string, string])
+export const BUILT_IN_ICONS: [name: string, glyph: string][] = table
+  .trim()
+  .split(/\s+/)
+  .map((pair) => pair.split(':') as [string, string])

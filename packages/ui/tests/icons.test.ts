@@ -24,13 +24,16 @@ beforeEach(async () => {
   NIcon = (await import('../src/components/NIcon.vue')).default
 })
 
-afterEach(() => { vi.restoreAllMocks() })
-
-const probe = (name: string) => defineComponent({
-  name,
-  props: { size: Number, strokeWidth: Number },
-  setup: (props) => () => h('i', { 'data-probe': name, 'data-size': props.size, 'data-stroke': props.strokeWidth }),
+afterEach(() => {
+  vi.restoreAllMocks()
 })
+
+const probe = (name: string) =>
+  defineComponent({
+    name,
+    props: { size: Number, strokeWidth: Number },
+    setup: (props) => () => h('i', { 'data-probe': name, 'data-size': props.size, 'data-stroke': props.strokeWidth }),
+  })
 const draw = (name: string, props: Record<string, unknown> = {}) => mount(NIcon, { props: { name, ...props } })
 const probeOf = (name: string) => draw(name).find('[data-probe]')
 
@@ -151,7 +154,10 @@ describe('registerIcons', () => {
     expect(probeOf('erp-x').attributes('data-probe')).toBe('Original')
   })
 
-  it.each([[undefined, undefined, '20', '2.5'], [32, 1, '32', '1']])('un icono animado registrado recibe size %s y stroke %s de NIcon', (size, stroke, expectedSize, expectedStroke) => {
+  it.each([
+    [undefined, undefined, '20', '2.5'],
+    [32, 1, '32', '1'],
+  ])('un icono animado registrado recibe size %s y stroke %s de NIcon', (size, stroke, expectedSize, expectedStroke) => {
     registry.registerIcons({ 'erp-animado': probe('Animado') })
     const painted = draw('erp-animado', { size, stroke }).find('[data-probe]')
     expect([painted.attributes('data-size'), painted.attributes('data-stroke')]).toEqual([expectedSize, expectedStroke])

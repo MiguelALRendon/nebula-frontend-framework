@@ -1,6 +1,9 @@
 import { expect, test } from '@playwright/test'
 
-for (const [width, height] of [[320, 640], [414, 800]] as const) {
+for (const [width, height] of [
+  [320, 640],
+  [414, 800],
+] as const) {
   test(`el panel de notificaciones cabe a ${width}x${height} y se recorre hasta el fondo`, async ({ page }) => {
     await page.setViewportSize({ width, height })
     await page.goto('/')
@@ -24,7 +27,11 @@ test('arrastrar al borde desplaza el tablero hasta la última columna', async ({
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/')
   await page.getByRole('button', { name: 'Abrir navegación' }).click()
-  await page.getByRole('button', { name: 'Tareas', exact: true }).or(page.getByRole('treeitem', { name: 'Tareas' })).first().click()
+  await page
+    .getByRole('button', { name: 'Tareas', exact: true })
+    .or(page.getByRole('treeitem', { name: 'Tareas' }))
+    .first()
+    .click()
   const board = page.locator('.board')
   const columns = board.locator('[data-column]')
   const card = columns.first().locator('.tc').first()

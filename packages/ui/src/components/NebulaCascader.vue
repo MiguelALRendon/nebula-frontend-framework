@@ -6,19 +6,27 @@ import { useI18n } from '../utils/i18n'
 import { usePopoverLayer } from '../utils/popoverLayer'
 import { BP, useMedia } from '../utils/useMedia'
 
-export interface CascaderNode { value: string; label: string; children?: CascaderNode[]; disabled?: boolean }
+export interface CascaderNode {
+  value: string
+  label: string
+  children?: CascaderNode[]
+  disabled?: boolean
+}
 
 const COLUMN_WIDTH = 200
 
-const props = withDefaults(defineProps<{
-  modelValue?: string[]
-  options?: CascaderNode[]
-  label: string
-  placeholder?: string
-  error?: string
-  required?: boolean
-  disabled?: boolean
-}>(), { modelValue: () => [], options: () => [] })
+const props = withDefaults(
+  defineProps<{
+    modelValue?: string[]
+    options?: CascaderNode[]
+    label: string
+    placeholder?: string
+    error?: string
+    required?: boolean
+    disabled?: boolean
+  }>(),
+  { modelValue: () => [], options: () => [] },
+)
 const emit = defineEmits<{ 'update:modelValue': [v: string[]] }>()
 
 const i18n = useI18n()
@@ -48,9 +56,12 @@ const shown = computed(() => columns.value.slice(firstShown.value))
 
 const layer = usePopoverLayer(button, pop, () => Math.max(button.value?.getBoundingClientRect().width || 0, shown.value.length * COLUMN_WIDTH))
 
-watch(() => shown.value.length, () => {
-  if (layer.open.value) void layer.place()
-})
+watch(
+  () => shown.value.length,
+  () => {
+    if (layer.open.value) void layer.place()
+  },
+)
 
 const route = computed(() => {
   const nodes: CascaderNode[] = []
@@ -190,7 +201,9 @@ const expanded = (level: number, node: CascaderNode): boolean => trail.value[lev
       @click="layer.open.value ? layer.hide() : open()"
       @keydown.down.prevent="open"
     >
-      <span :id="`${id}-value`" class="cs-value" :class="{ 'is-empty': !shownRoute }">{{ shownRoute || placeholder || i18n.t('nebula.cascader.placeholder') }}</span>
+      <span :id="`${id}-value`" class="cs-value" :class="{ 'is-empty': !shownRoute }">{{
+        shownRoute || placeholder || i18n.t('nebula.cascader.placeholder')
+      }}</span>
       <NIcon name="down" :size="18" class="cs-chev" />
     </button>
     <template #after>
@@ -204,7 +217,16 @@ const expanded = (level: number, node: CascaderNode): boolean => trail.value[lev
           role="dialog"
           tabindex="-1"
           :aria-label="i18n.t('nebula.cascader.dialog')"
-          :style="mobile ? undefined : { left: `${layer.placement.value.x}px`, top: `${layer.placement.value.y}px`, width: `${layer.placement.value.width}px`, maxHeight: `${layer.placement.value.maxHeight}px` }"
+          :style="
+            mobile
+              ? undefined
+              : {
+                  left: `${layer.placement.value.x}px`,
+                  top: `${layer.placement.value.y}px`,
+                  width: `${layer.placement.value.width}px`,
+                  maxHeight: `${layer.placement.value.maxHeight}px`,
+                }
+          "
           @keydown="onKeydown"
         >
           <div v-if="mobile" class="cs-head">
@@ -256,24 +278,108 @@ const expanded = (level: number, node: CascaderNode): boolean => trail.value[lev
 <style src="../styles/field-listbox.css"></style>
 
 <style scoped>
-.cs-field { display: flex; align-items: center; gap: var(--sp-2); width: 100%; min-height: var(--h-control); padding: 0 var(--sp-4); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--elev-1), var(--ring-primary); text-align: left; transition: box-shadow var(--dur); }
-.cs-field:hover:not(:disabled) { box-shadow: var(--elev-2), var(--ring-primary); }
-.cs.is-open .cs-field { box-shadow: var(--inset), var(--ring-primary); }
-.cs.is-error .cs-field { box-shadow: var(--elev-1), var(--ring-error); }
-.cs-value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
-.cs-value.is-empty { color: var(--text-2); }
-.cs-chev { flex: none; color: var(--text-2); transition: transform var(--dur); }
-.cs.is-open .cs-chev { transform: rotate(180deg); }
-.cs.is-disabled .cs-field { opacity: var(--op-disabled); cursor: not-allowed; }
-.cs-pop { overflow: auto; }
-.cs-pop.is-mobile { inset: 0; width: 100%; height: 100%; max-height: none; border-radius: 0; }
-.cs-head { display: flex; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-2); }
-.cs-back, .cs-close { display: inline-flex; align-items: center; gap: var(--sp-2); min-width: var(--tap); min-height: max(var(--tap), var(--h-control-sm)); padding: 0 var(--sp-3); border-radius: var(--r-pill); color: var(--text); box-shadow: var(--ring-primary); }
-.cs-close { margin-left: auto; }
-.cs-back:focus-visible, .cs-close:focus-visible { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
-.cs-cols { display: flex; gap: var(--sp-2); }
-.cs-col { flex: 1; min-width: 0; margin: 0; padding: 0; list-style: none; }
-.cs-pop:not(.is-mobile) .cs-col + .cs-col { padding-left: var(--sp-2); }
-.cs-node.is-open, .cs-node.is-selected { background: var(--selected-bg); box-shadow: var(--ring-primary); }
-.cs-node:focus-visible { outline: var(--focus-w) solid var(--focus); outline-offset: calc(var(--focus-off) * -1); }
+.cs-field {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  width: 100%;
+  min-height: var(--h-control);
+  padding: 0 var(--sp-4);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  box-shadow: var(--elev-1), var(--ring-primary);
+  text-align: left;
+  transition: box-shadow var(--dur);
+}
+.cs-field:hover:not(:disabled) {
+  box-shadow: var(--elev-2), var(--ring-primary);
+}
+.cs.is-open .cs-field {
+  box-shadow: var(--inset), var(--ring-primary);
+}
+.cs.is-error .cs-field {
+  box-shadow: var(--elev-1), var(--ring-error);
+}
+.cs-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+.cs-value.is-empty {
+  color: var(--text-2);
+}
+.cs-chev {
+  flex: none;
+  color: var(--text-2);
+  transition: transform var(--dur);
+}
+.cs.is-open .cs-chev {
+  transform: rotate(180deg);
+}
+.cs.is-disabled .cs-field {
+  opacity: var(--op-disabled);
+  cursor: not-allowed;
+}
+.cs-pop {
+  overflow: auto;
+}
+.cs-pop.is-mobile {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  border-radius: 0;
+}
+.cs-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-2);
+}
+.cs-back,
+.cs-close {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: var(--tap);
+  min-height: max(var(--tap), var(--h-control-sm));
+  padding: 0 var(--sp-3);
+  border-radius: var(--r-pill);
+  color: var(--text);
+  box-shadow: var(--ring-primary);
+}
+.cs-close {
+  margin-left: auto;
+}
+.cs-back:focus-visible,
+.cs-close:focus-visible {
+  outline: var(--focus-w) solid var(--focus);
+  outline-offset: var(--focus-off);
+}
+.cs-cols {
+  display: flex;
+  gap: var(--sp-2);
+}
+.cs-col {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-pop:not(.is-mobile) .cs-col + .cs-col {
+  padding-left: var(--sp-2);
+}
+.cs-node.is-open,
+.cs-node.is-selected {
+  background: var(--selected-bg);
+  box-shadow: var(--ring-primary);
+}
+.cs-node:focus-visible {
+  outline: var(--focus-w) solid var(--focus);
+  outline-offset: calc(var(--focus-off) * -1);
+}
 </style>

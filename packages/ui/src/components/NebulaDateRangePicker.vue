@@ -8,19 +8,26 @@ import { parseIso, toIso } from '../utils/date/iso'
 import { useI18n } from '../utils/i18n'
 import { formatDate } from '../utils/region'
 
-export interface NebulaRangeShortcut { id: string; label: string; range: IsoRange | ((today: string) => IsoRange) }
+export interface NebulaRangeShortcut {
+  id: string
+  label: string
+  range: IsoRange | ((today: string) => IsoRange)
+}
 export type NebulaDateRange = IsoRange
 
-const props = withDefaults(defineProps<{
-  label: string
-  modelValue?: NebulaDateRange | null
-  min?: string
-  max?: string
-  shortcuts?: NebulaRangeShortcut[]
-  today?: string
-  region?: string
-  disabled?: boolean
-}>(), { modelValue: null })
+const props = withDefaults(
+  defineProps<{
+    label: string
+    modelValue?: NebulaDateRange | null
+    min?: string
+    max?: string
+    shortcuts?: NebulaRangeShortcut[]
+    today?: string
+    region?: string
+    disabled?: boolean
+  }>(),
+  { modelValue: null },
+)
 const emit = defineEmits<{ 'update:modelValue': [v: NebulaDateRange] }>()
 
 const i18n = useI18n()
@@ -46,7 +53,11 @@ const blocked = (shortcut: NebulaRangeShortcut): boolean => {
 }
 const regional = computed(() => ({ region: props.region, lang: i18n.locale }))
 const short = (iso: string): string => formatDate(iso, { day: 'numeric', month: 'short', year: 'numeric' }, regional.value)
-const shown = computed(() => (props.modelValue && parseIso(props.modelValue.start) && parseIso(props.modelValue.end) ? `${short(props.modelValue.start)} – ${short(props.modelValue.end)}` : ''))
+const shown = computed(() =>
+  props.modelValue && parseIso(props.modelValue.start) && parseIso(props.modelValue.end)
+    ? `${short(props.modelValue.start)} – ${short(props.modelValue.end)}`
+    : '',
+)
 const rangeStart = computed(() => pending.value ?? props.modelValue?.start)
 const rangeEnd = computed(() => (pending.value === null ? props.modelValue?.end : undefined))
 const preview = computed(() => (pending.value === null ? null : (hovered.value ?? focusDay.value)))
@@ -104,7 +115,9 @@ function onKeydown(event: KeyboardEvent): void {
     @keydown="onKeydown"
   >
     <div class="dr-shortcuts" role="group" :aria-label="i18n.t('nebula.daterangepicker.shortcuts')">
-      <NButton v-for="shortcut in list" :key="shortcut.id" size="sm" variant="bordered" :disabled="blocked(shortcut)" @click="applyShortcut(shortcut)">{{ shortcut.label }}</NButton>
+      <NButton v-for="shortcut in list" :key="shortcut.id" size="sm" variant="bordered" :disabled="blocked(shortcut)" @click="applyShortcut(shortcut)">{{
+        shortcut.label
+      }}</NButton>
     </div>
     <CalendarGrid
       ref="grid"
@@ -124,5 +137,9 @@ function onKeydown(event: KeyboardEvent): void {
 </template>
 
 <style scoped>
-.dr-shortcuts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.dr-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
 </style>

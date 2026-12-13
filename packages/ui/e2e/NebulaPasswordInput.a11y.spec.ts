@@ -80,4 +80,13 @@ for (const combo of buildMatrix().filter((item) => item.motion === 'reduce')) {
     await expectNoTransitions(root.locator('.pw-eye'))
   })
 }
-ringSuite('nebulapasswordinput', [{ variant: 'oculta', targets: [{ selector: '.pw-field', count: 1 }, { selector: '.pw-eye', count: 1 }] }, { variant: 'visible', targets: [{ selector: '.pw-eye', count: 1 }] }])
+ringSuite('nebulapasswordinput', [
+  {
+    variant: 'oculta',
+    targets: [
+      { selector: '.pw-field', count: 1 },
+      { selector: '.pw-eye', count: 1 },
+    ],
+  },
+  { variant: 'visible', targets: [{ selector: '.pw-eye', count: 1 }] },
+])

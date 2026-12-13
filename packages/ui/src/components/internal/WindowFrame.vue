@@ -16,11 +16,15 @@ const origin = ref('50% 50%')
 
 function onEnter(el: Element) {
   const d = el as HTMLElement
-  const left = (window.innerWidth - d.offsetWidth) / 2, top = (window.innerHeight - d.offsetHeight) / 2
+  const left = (window.innerWidth - d.offsetWidth) / 2,
+    top = (window.innerHeight - d.offsetHeight) / 2
   origin.value = `${lastPointer.x - left}px ${lastPointer.y - top}px`
   d.style.transformOrigin = origin.value
 }
-async function afterEnter() { await nextTick(); (dlg.value?.querySelector('[data-autofocus]') as HTMLElement ?? dlg.value?.querySelector('input,button,textarea'))?.focus() }
+async function afterEnter() {
+  await nextTick()
+  ;((dlg.value?.querySelector('[data-autofocus]') as HTMLElement) ?? dlg.value?.querySelector('input,button,textarea'))?.focus()
+}
 const close = () => emit('close')
 const { level } = useModalFocus(() => props.modelValue, dlg, close)
 </script>
@@ -32,8 +36,17 @@ const { level } = useModalFocus(() => props.modelValue, dlg, close)
     </Transition>
     <div class="layer" :class="{ on: modelValue }" :style="{ zIndex: `calc(var(--z-modal) + ${level * 2 + 1})` }">
       <Transition name="pop" appear @enter="onEnter" @after-enter="afterEnter">
-        <div v-if="modelValue" ref="dlg" class="glass dlg" :class="[`s-${size}`, { floating }]" role="dialog" aria-modal="true" tabindex="-1" :aria-label="title"
-          :style="{ transformOrigin: origin, translate: offset ? `${offset.x}px ${offset.y}px` : undefined }">
+        <div
+          v-if="modelValue"
+          ref="dlg"
+          class="glass dlg"
+          :class="[`s-${size}`, { floating }]"
+          role="dialog"
+          aria-modal="true"
+          tabindex="-1"
+          :aria-label="title"
+          :style="{ transformOrigin: origin, translate: offset ? `${offset.x}px ${offset.y}px` : undefined }"
+        >
           <header class="dh" :class="{ grab: floating }" @pointerdown="emit('grab', $event)">
             <h3>{{ title }}</h3>
             <NButton icon="close" variant="bordered" size="sm" :label="i18n.t('nebula.window.close')" @click="close" />
@@ -47,17 +60,95 @@ const { level } = useModalFocus(() => props.modelValue, dlg, close)
 </template>
 
 <style scoped>
-.scrim { position: fixed; inset: 0; background: var(--scrim); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-.layer { position: fixed; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: var(--sp-4); pointer-events: none; }
-.dlg { pointer-events: auto; outline: 0; max-width: 100%; max-height: calc(100vh - 32px); overflow-wrap: anywhere; display: flex; flex-direction: column; border-radius: var(--r-card); background: var(--glass-bg-strong); box-shadow: var(--modal-shadow), var(--glass-edge); }
-.s-sm { width: var(--window-w-sm); }
-.s-md { width: var(--window-w-md); }
-.s-lg { width: var(--window-w-lg); }
-.dlg.floating { resize: both; overflow: hidden; min-width: min(var(--window-min-w), 100%); min-height: min(var(--window-min-h), calc(100vh - 32px)); max-width: min(96vw, 100%); }
-.dh { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-5) var(--sp-5) var(--sp-3) var(--sp-7); }
-.dh.grab { cursor: grab; touch-action: none; } .dh.grab:active { cursor: grabbing; }
-.dh h3 { flex: 1; min-width: 0; font-size: var(--fs-xl); }
-.db { padding: var(--sp-2) var(--sp-7) var(--sp-6); overflow: auto; flex: 1; }
-.df { display: flex; justify-content: flex-end; gap: var(--sp-3); padding: var(--sp-4) var(--sp-7) var(--sp-6); flex-wrap: wrap; }
-@media (max-width: 640px) { .dlg { width: 100%; } .dh { padding-left: var(--sp-5); } .db, .df { padding-left: var(--sp-5); padding-right: var(--sp-5); } .dlg.floating { min-width: 0; } }
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: var(--scrim);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.layer {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: var(--sp-4);
+  pointer-events: none;
+}
+.dlg {
+  pointer-events: auto;
+  outline: 0;
+  max-width: 100%;
+  max-height: calc(100vh - 32px);
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-card);
+  background: var(--glass-bg-strong);
+  box-shadow: var(--modal-shadow), var(--glass-edge);
+}
+.s-sm {
+  width: var(--window-w-sm);
+}
+.s-md {
+  width: var(--window-w-md);
+}
+.s-lg {
+  width: var(--window-w-lg);
+}
+.dlg.floating {
+  resize: both;
+  overflow: hidden;
+  min-width: min(var(--window-min-w), 100%);
+  min-height: min(var(--window-min-h), calc(100vh - 32px));
+  max-width: min(96vw, 100%);
+}
+.dh {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-5) var(--sp-5) var(--sp-3) var(--sp-7);
+}
+.dh.grab {
+  cursor: grab;
+  touch-action: none;
+}
+.dh.grab:active {
+  cursor: grabbing;
+}
+.dh h3 {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-xl);
+}
+.db {
+  padding: var(--sp-2) var(--sp-7) var(--sp-6);
+  overflow: auto;
+  flex: 1;
+}
+.df {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-7) var(--sp-6);
+  flex-wrap: wrap;
+}
+@media (max-width: 640px) {
+  .dlg {
+    width: 100%;
+  }
+  .dh {
+    padding-left: var(--sp-5);
+  }
+  .db,
+  .df {
+    padding-left: var(--sp-5);
+    padding-right: var(--sp-5);
+  }
+  .dlg.floating {
+    min-width: 0;
+  }
+}
 </style>

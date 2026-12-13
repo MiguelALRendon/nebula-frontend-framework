@@ -3,7 +3,17 @@ import { ref } from 'vue'
 import { createI18n } from '../src/utils/i18n'
 import { registerRegion } from '../src/utils/region'
 import {
-  currencyDigits, currencySymbol, parseNumber, rangeMessageKey, roundTo, stepNumber, stepOf, useNumericEditor, useNumericField, type NumericSpec, type NumericUi,
+  currencyDigits,
+  currencySymbol,
+  parseNumber,
+  rangeMessageKey,
+  roundTo,
+  stepNumber,
+  stepOf,
+  useNumericEditor,
+  useNumericField,
+  type NumericSpec,
+  type NumericUi,
 } from '../src/utils/useNumericField'
 import { clamp } from '../src/utils/number'
 
@@ -17,7 +27,33 @@ const FR = { decimal: ',', group: ' ' }
 const NONE = { decimal: '.', group: '' }
 
 describe('parseNumber inválidos', () => {
-  it.each(['', '   ', 'abc', '1e9', '1E9', '1,23', '1,2345', '12,34.5', '--5', '+5', '1.2.3', '-', '.', ',', '1 000', '1.234,5', 'Infinity', 'NaN', '٣٤', '5-', '1,234,', ',234', '$5', '5%', '0x10'])('%j se rechaza en México', (text) => {
+  it.each([
+    '',
+    '   ',
+    'abc',
+    '1e9',
+    '1E9',
+    '1,23',
+    '1,2345',
+    '12,34.5',
+    '--5',
+    '+5',
+    '1.2.3',
+    '-',
+    '.',
+    ',',
+    '1 000',
+    '1.234,5',
+    'Infinity',
+    'NaN',
+    '٣٤',
+    '5-',
+    '1,234,',
+    ',234',
+    '$5',
+    '5%',
+    '0x10',
+  ])('%j se rechaza en México', (text) => {
     expect(parseNumber(text, MX)).toBeNull()
   })
 
@@ -367,14 +403,19 @@ describe('useNumericEditor foco, solo lectura y avisos', () => {
   const build = (initial: number | null, spec: Partial<NumericSpec> = {}, ui: Partial<NumericUi> = {}) => {
     const model = ref<number | null>(initial)
     const emitted: (number | null)[] = []
-    const api = useNumericEditor(() => ({ kind: 'number', region: 'mx', ...spec }), () => model.value, (value) => emitted.push(value), {
-      i18n: createI18n(),
-      describeId: 'desc',
-      error: () => undefined,
-      hint: () => undefined,
-      editable: () => true,
-      ...ui,
-    })
+    const api = useNumericEditor(
+      () => ({ kind: 'number', region: 'mx', ...spec }),
+      () => model.value,
+      (value) => emitted.push(value),
+      {
+        i18n: createI18n(),
+        describeId: 'desc',
+        error: () => undefined,
+        hint: () => undefined,
+        editable: () => true,
+        ...ui,
+      },
+    )
     return { ...api, emitted }
   }
 
@@ -475,7 +516,11 @@ describe('useNumericEditor', () => {
   }
 
   it.each([Number.NaN, Number.POSITIVE_INFINITY, undefined])('un modelo %s se trata como vacío', (value) => {
-    const e = useNumericEditor(() => ({ kind: 'number' }), () => value as number, () => undefined)
+    const e = useNumericEditor(
+      () => ({ kind: 'number' }),
+      () => value as number,
+      () => undefined,
+    )
     expect(e.value.value).toBeNull()
     expect(e.text.value).toBe('')
   })

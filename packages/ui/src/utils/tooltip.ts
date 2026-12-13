@@ -10,14 +10,19 @@ export function createTooltipStore() {
   let timer = 0
   let owner: HTMLElement | null = null
 
-  const close = () => { window.clearTimeout(timer); tip.show = false; owner = null }
+  const close = () => {
+    window.clearTimeout(timer)
+    tip.show = false
+    owner = null
+  }
 
   function open(el: HTMLElement) {
     window.clearTimeout(timer)
     owner = el
     timer = window.setTimeout(() => {
       const r = el.getBoundingClientRect()
-      tip.text = bound.get(el)!.text; tip.x = r.left + r.width / 2
+      tip.text = bound.get(el)!.text
+      tip.x = r.left + r.width / 2
       tip.below = r.top < FLIP_BELOW_TOP_PX
       tip.y = tip.below ? r.bottom + GAP_PX : r.top - GAP_PX
       tip.show = true
@@ -25,7 +30,8 @@ export function createTooltipStore() {
   }
 
   const events = (el: HTMLElement, handler: () => void, method: 'addEventListener' | 'removeEventListener') => {
-    el[method]('mouseenter', handler); el[method]('focus', handler)
+    el[method]('mouseenter', handler)
+    el[method]('focus', handler)
     for (const type of ['mouseleave', 'blur', 'pointerdown']) el[method](type, close)
   }
 

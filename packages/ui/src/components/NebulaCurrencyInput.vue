@@ -5,19 +5,22 @@ import NIcon from './NIcon.vue'
 import { useI18n } from '../utils/i18n'
 import { useNumericEditor } from '../utils/useNumericField'
 
-const props = withDefaults(defineProps<{
-  label: string
-  modelValue?: number | null
-  currency?: string
-  region?: string
-  allowNegative?: boolean
-  min?: number
-  max?: number
-  disabled?: boolean
-  readonly?: boolean
-  error?: string
-  hint?: string
-}>(), { modelValue: null, allowNegative: true })
+const props = withDefaults(
+  defineProps<{
+    label: string
+    modelValue?: number | null
+    currency?: string
+    region?: string
+    allowNegative?: boolean
+    min?: number
+    max?: number
+    disabled?: boolean
+    readonly?: boolean
+    error?: string
+    hint?: string
+  }>(),
+  { modelValue: null, allowNegative: true },
+)
 const emit = defineEmits<{ 'update:modelValue': [v: number | null] }>()
 
 const i18n = useI18n()
@@ -45,23 +48,22 @@ const editor = useNumericEditor(
     :error="editor.messageText.value"
     :hint="hint"
   >
-      <input
-        :id="inputId"
-        class="n-field-input ci-input n-num"
-        type="text"
-        inputmode="decimal"
-        autocomplete="off"
-        :value="editor.text.value"
-        role="spinbutton"
-        :disabled="disabled"
-        :readonly="readonly"
-        :aria-readonly="readonly ? 'true' : undefined"
-        v-bind="editor.aria.value"
-        @focus="editor.onFocus"
-        @input="editor.onInputEvent"
-        @blur="editor.onBlur"
-        @keydown="editor.onKeydown"
-      />
+    <input
+      :id="inputId"
+      class="n-field-input ci-input n-num"
+      type="text"
+      inputmode="decimal"
+      autocomplete="off"
+      :value="editor.text.value"
+      role="spinbutton"
+      :disabled="disabled"
+      :readonly="readonly"
+      :aria-readonly="readonly ? 'true' : undefined"
+      v-bind="editor.aria.value"
+      @focus="editor.onFocus"
+      @input="editor.onInputEvent"
+      @blur="editor.onBlur"
+      @keydown="editor.onKeydown"
+    />
   </FieldShell>
 </template>
-

@@ -3,16 +3,19 @@ import { computed, nextTick, ref, useId } from 'vue'
 import NIcon from './NIcon.vue'
 import { useI18n } from '../utils/i18n'
 
-const props = withDefaults(defineProps<{
-  modelValue?: number
-  max?: number
-  mode?: 'stars' | 'levels'
-  levelLabels?: string[]
-  label: string
-  readonly?: boolean
-  disabled?: boolean
-  clearable?: boolean
-}>(), { modelValue: 0, max: 5, mode: 'stars', clearable: true })
+const props = withDefaults(
+  defineProps<{
+    modelValue?: number
+    max?: number
+    mode?: 'stars' | 'levels'
+    levelLabels?: string[]
+    label: string
+    readonly?: boolean
+    disabled?: boolean
+    clearable?: boolean
+  }>(),
+  { modelValue: 0, max: 5, mode: 'stars', clearable: true },
+)
 const emit = defineEmits<{ 'update:modelValue': [v: number] }>()
 
 const i18n = useI18n()
@@ -24,8 +27,17 @@ const total = computed(() => Math.max(1, Math.floor(props.max)))
 const value = computed(() => Math.min(total.value, Math.max(0, Math.round(Number.isFinite(props.modelValue) ? props.modelValue : 0))))
 const steps = computed(() => Array.from({ length: total.value }, (_, index) => index + 1))
 const labels = computed(() => (props.levelLabels && props.levelLabels.length === total.value ? props.levelLabels : null))
-const stepName = (step: number): string => (props.mode === 'levels' ? labels.value?.[step - 1] ?? i18n.t('nebula.rating.level', { n: step }) : i18n.t('nebula.rating.value', { n: step, max: total.value }))
-const shownValue = computed(() => (value.value === 0 ? i18n.t('nebula.rating.none') : props.mode === 'levels' ? stepName(value.value) : i18n.t('nebula.rating.value', { n: value.value, max: total.value })))
+const stepName = (step: number): string =>
+  props.mode === 'levels'
+    ? (labels.value?.[step - 1] ?? i18n.t('nebula.rating.level', { n: step }))
+    : i18n.t('nebula.rating.value', { n: step, max: total.value })
+const shownValue = computed(() =>
+  value.value === 0
+    ? i18n.t('nebula.rating.none')
+    : props.mode === 'levels'
+      ? stepName(value.value)
+      : i18n.t('nebula.rating.value', { n: value.value, max: total.value }),
+)
 const lit = (step: number): boolean => step <= (hover.value ?? value.value)
 const editable = computed(() => !props.readonly && !props.disabled)
 const focusStep = computed(() => (value.value > 0 ? value.value : 1))
@@ -117,24 +129,97 @@ function clear(): void {
 <style src="../styles/field-listbox.css"></style>
 
 <style scoped>
-.rt { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
-.rt-row { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; padding-left: var(--sp-2); }
-.rt-steps { display: inline-flex; align-items: center; gap: var(--sp-1); }
-.rt-step { display: inline-grid; place-items: center; min-width: max(var(--tap), var(--h-control-sm)); min-height: max(var(--tap), var(--h-control-sm)); border-radius: var(--r-pill); color: var(--text-2); transition: transform var(--dur-spring) var(--ease-spring), color var(--dur); }
-.rt-step:focus-visible { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
-.rt-step.is-on { color: var(--link); }
-.rt-step.is-on .n-icon { fill: currentColor; }
-.rt-step:hover:not(:disabled) { transform: scale(var(--hover-scale)); }
-.rt-step:active:not(:disabled) { transform: scale(var(--press-scale)); }
-.rt-bar { display: block; width: calc(var(--h-control-sm) - var(--sp-2)); height: var(--sp-2); border-radius: var(--r-pill); background: var(--card-sunken); box-shadow: var(--ring-primary); }
-.rt-step.is-on .rt-bar { background: var(--link); }
-.rt-value { font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--text); }
-.rt-clear { display: inline-grid; place-items: center; width: max(var(--tap), var(--h-control-sm)); height: max(var(--tap), var(--h-control-sm)); border-radius: var(--r-pill); color: var(--link); background: var(--surface); box-shadow: var(--elev-1), var(--ring-primary); }
-.rt-clear:focus-visible { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
-.rt.is-readonly .rt-step { cursor: default; }
-.rt.is-readonly .rt-step:hover { transform: none; }
-.rt.is-disabled .rt-label { color: var(--text-3); }
-.rt.is-disabled .rt-steps { opacity: var(--op-disabled); }
-.rt.is-disabled .rt-value { color: var(--text-2); }
-.rt.is-disabled .rt-step { cursor: not-allowed; }
+.rt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.rt-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  padding-left: var(--sp-2);
+}
+.rt-steps {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+.rt-step {
+  display: inline-grid;
+  place-items: center;
+  min-width: max(var(--tap), var(--h-control-sm));
+  min-height: max(var(--tap), var(--h-control-sm));
+  border-radius: var(--r-pill);
+  color: var(--text-2);
+  transition:
+    transform var(--dur-spring) var(--ease-spring),
+    color var(--dur);
+}
+.rt-step:focus-visible {
+  outline: var(--focus-w) solid var(--focus);
+  outline-offset: var(--focus-off);
+}
+.rt-step.is-on {
+  color: var(--link);
+}
+.rt-step.is-on .n-icon {
+  fill: currentColor;
+}
+.rt-step:hover:not(:disabled) {
+  transform: scale(var(--hover-scale));
+}
+.rt-step:active:not(:disabled) {
+  transform: scale(var(--press-scale));
+}
+.rt-bar {
+  display: block;
+  width: calc(var(--h-control-sm) - var(--sp-2));
+  height: var(--sp-2);
+  border-radius: var(--r-pill);
+  background: var(--card-sunken);
+  box-shadow: var(--ring-primary);
+}
+.rt-step.is-on .rt-bar {
+  background: var(--link);
+}
+.rt-value {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text);
+}
+.rt-clear {
+  display: inline-grid;
+  place-items: center;
+  width: max(var(--tap), var(--h-control-sm));
+  height: max(var(--tap), var(--h-control-sm));
+  border-radius: var(--r-pill);
+  color: var(--link);
+  background: var(--surface);
+  box-shadow: var(--elev-1), var(--ring-primary);
+}
+.rt-clear:focus-visible {
+  outline: var(--focus-w) solid var(--focus);
+  outline-offset: var(--focus-off);
+}
+.rt.is-readonly .rt-step {
+  cursor: default;
+}
+.rt.is-readonly .rt-step:hover {
+  transform: none;
+}
+.rt.is-disabled .rt-label {
+  color: var(--text-3);
+}
+.rt.is-disabled .rt-steps {
+  opacity: var(--op-disabled);
+}
+.rt.is-disabled .rt-value {
+  color: var(--text-2);
+}
+.rt.is-disabled .rt-step {
+  cursor: not-allowed;
+}
 </style>

@@ -33,23 +33,8 @@ const tamanos = ['sm', 'md', 'lg'] as const
           >
             Guardar
           </NButton>
-          <NButton
-            :variant="variant"
-            :class="estado.muestra"
-            :disabled="estado.disabled"
-            :loading="estado.loading"
-            danger
-          >
-            Eliminar
-          </NButton>
-          <NButton
-            :variant="variant"
-            icon="plus"
-            label="Agregar"
-            :class="estado.muestra"
-            :disabled="estado.disabled"
-            :loading="estado.loading"
-          />
+          <NButton :variant="variant" :class="estado.muestra" :disabled="estado.disabled" :loading="estado.loading" danger> Eliminar </NButton>
+          <NButton :variant="variant" icon="plus" label="Agregar" :class="estado.muestra" :disabled="estado.disabled" :loading="estado.loading" />
         </div>
       </div>
     </Variant>

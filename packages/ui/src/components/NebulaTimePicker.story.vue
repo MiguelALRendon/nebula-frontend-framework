@@ -20,13 +20,30 @@ const valores = ref<Record<string, string>>(Object.fromEntries(estados.map((esta
   <Story id="nebulatimepicker" title="NebulaTimePicker">
     <Variant v-for="estado in estados" :id="`nebulatimepicker-${estado.id}`" :key="estado.id" :title="estado.id">
       <div data-testid="story-root" class="story-root" :class="{ 'is-bottom': estado.bottom }">
-        <NebulaTimePicker v-model="valores[estado.id]" label="Hora de entrega" region="mx" :min="estado.min" :max="estado.max" :minute-step="estado.step" :disabled="estado.disabled" />
+        <NebulaTimePicker
+          v-model="valores[estado.id]"
+          label="Hora de entrega"
+          region="mx"
+          :min="estado.min"
+          :max="estado.max"
+          :minute-step="estado.step"
+          :disabled="estado.disabled"
+        />
       </div>
     </Variant>
   </Story>
 </template>
 
 <style scoped>
-.story-root { width: min(100vw, 22rem); padding: var(--sp-6); background: var(--bg); color: var(--text); }
-.story-root.is-bottom { position: fixed; left: 0; bottom: 0; }
+.story-root {
+  width: min(100vw, 22rem);
+  padding: var(--sp-6);
+  background: var(--bg);
+  color: var(--text);
+}
+.story-root.is-bottom {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+}
 </style>

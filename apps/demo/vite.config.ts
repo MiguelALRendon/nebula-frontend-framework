@@ -11,10 +11,12 @@ export default defineConfig({
   resolve: {
     alias: [
       { find: '@', replacement: r('./src') },
-      ...(useDist ? [] : [
-        { find: '@nebula/ui/style.css', replacement: r('./empty.css') },
-        { find: '@nebula/ui', replacement: r('../../packages/ui/src/index.ts') },
-      ]),
+      ...(useDist
+        ? []
+        : [
+            { find: '@nebula/ui/style.css', replacement: r('./empty.css') },
+            { find: '@nebula/ui', replacement: r('../../packages/ui/src/index.ts') },
+          ]),
     ],
   },
   server: { port: 5173 },

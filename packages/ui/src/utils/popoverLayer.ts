@@ -1,9 +1,27 @@
 import { nextTick, onBeforeUnmount, ref, type Ref } from 'vue'
 
-export interface Placement { x: number; y: number; width: number; maxHeight: number; flip: boolean; tight?: boolean }
-export interface AnchorBox { left: number; top: number; bottom: number }
-export interface Viewport { width: number; height: number }
-export interface LayerOptions { takeFocus?: boolean; field?: Ref<HTMLElement | null>; fitSide?: boolean }
+export interface Placement {
+  x: number
+  y: number
+  width: number
+  maxHeight: number
+  flip: boolean
+  tight?: boolean
+}
+export interface AnchorBox {
+  left: number
+  top: number
+  bottom: number
+}
+export interface Viewport {
+  width: number
+  height: number
+}
+export interface LayerOptions {
+  takeFocus?: boolean
+  field?: Ref<HTMLElement | null>
+  fitSide?: boolean
+}
 
 const GAP = 8
 const MAX_WIDTH = 332
@@ -43,7 +61,12 @@ export function placeBeside(anchor: AnchorBox, popHeight: number, viewport: View
   return { x: clampX(anchor, width, viewport), y: Math.max(gap, Math.min(y, viewport.height - gap - height)), width, maxHeight, flip, tight }
 }
 
-export function placeAtPoint(point: { x: number; y: number }, size: { width: number; height: number }, viewport: Viewport, alignRight = false): { x: number; y: number } {
+export function placeAtPoint(
+  point: { x: number; y: number },
+  size: { width: number; height: number },
+  viewport: Viewport,
+  alignRight = false,
+): { x: number; y: number } {
   const x = Math.max(POINT_MARGIN, Math.min(alignRight ? point.x - size.width : point.x, viewport.width - size.width - POINT_MARGIN))
   const overflows = point.y + size.height > viewport.height - POINT_MARGIN
   const y = overflows ? Math.max(POINT_MARGIN, Math.min(point.y - size.height, viewport.height - size.height - POINT_MARGIN)) : point.y
@@ -60,7 +83,12 @@ export function outsidePress(inside: (node: Node) => boolean, dismiss: () => voi
   }
 }
 
-export function usePopoverLayer(anchor: Ref<HTMLElement | null>, pop: Ref<HTMLElement | null>, preferredWidth: number | (() => number) = MAX_WIDTH, options: LayerOptions = {}) {
+export function usePopoverLayer(
+  anchor: Ref<HTMLElement | null>,
+  pop: Ref<HTMLElement | null>,
+  preferredWidth: number | (() => number) = MAX_WIDTH,
+  options: LayerOptions = {},
+) {
   const takeFocus = options.takeFocus ?? true
   const position = options.fitSide ? placeBeside : placePopover
   const open = ref(false)

@@ -16,7 +16,10 @@ const flotante = ref(false)
 const fondo = ref(0)
 const opcion = ref('')
 const fecha = ref('2026-03-20')
-const opciones = [{ value: 'a', label: 'Alfa' }, { value: 'b', label: 'Beta' }]
+const opciones = [
+  { value: 'a', label: 'Alfa' },
+  { value: 'b', label: 'Beta' },
+]
 function menu(event: MouseEvent): void {
   const caja = (event.currentTarget as HTMLElement).getBoundingClientRect()
   openMenu([{ label: 'Editar' }, { label: 'Duplicar' }], caja.left, caja.bottom, { title: 'Acciones' })
@@ -61,6 +64,14 @@ function menu(event: MouseEvent): void {
 </template>
 
 <style scoped>
-.story-root { width: 20rem; min-height: 16rem; padding: var(--sp-6); background: var(--bg); color: var(--text); }
-.ancho { width: 22rem; }
+.story-root {
+  width: 20rem;
+  min-height: 16rem;
+  padding: var(--sp-6);
+  background: var(--bg);
+  color: var(--text);
+}
+.ancho {
+  width: 22rem;
+}
 </style>

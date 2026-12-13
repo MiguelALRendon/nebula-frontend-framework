@@ -28,6 +28,14 @@ const comp = computed(() => resolveIcon(props.name))
 </template>
 
 <style>
-.n-icon { flex: none; transition: fill var(--dur) var(--ease-soft), transform var(--dur-spring) var(--ease-spring); fill: transparent; }
-.n-icon.is-filled { fill: color-mix(in srgb, currentColor 24%, transparent); }
+.n-icon {
+  flex: none;
+  transition:
+    fill var(--dur) var(--ease-soft),
+    transform var(--dur-spring) var(--ease-spring);
+  fill: transparent;
+}
+.n-icon.is-filled {
+  fill: color-mix(in srgb, currentColor 24%, transparent);
+}
 </style>

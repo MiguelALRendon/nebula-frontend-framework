@@ -2,7 +2,10 @@ import { expect, test } from '@playwright/test'
 import { densityShrinksSuite, densitySuite } from './suites'
 import { applyCombo, densityCombos, openVariant } from './helpers'
 
-densitySuite({ storyId: 'nebularating', variants: ['parcial'] }, [{ selector: '.rt-step', count: 5 }, { selector: '.rt-clear', count: 1 }])
+densitySuite({ storyId: 'nebularating', variants: ['parcial'] }, [
+  { selector: '.rt-step', count: 5 },
+  { selector: '.rt-clear', count: 1 },
+])
 densitySuite({ storyId: 'nebularating', variants: ['niveles'] }, [{ selector: '.rt-step', count: 3 }])
 densityShrinksSuite({ storyId: 'nebularating', variants: ['parcial'] }, 'parcial', '.rt-step')
 

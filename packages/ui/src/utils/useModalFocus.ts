@@ -38,7 +38,10 @@ export function useModalFocus(open: () => boolean, dialog: Ref<HTMLElement | und
   function release(): void {
     if (!held) return
     held = false
-    stack.splice(stack.findIndex((entry) => entry.id === id), 1)
+    stack.splice(
+      stack.findIndex((entry) => entry.id === id),
+      1,
+    )
     document.removeEventListener('keydown', onKey)
     const active = document.activeElement
     const lost = !active || active === document.body || !!dialog.value?.contains(active)

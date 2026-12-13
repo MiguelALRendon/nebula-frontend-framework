@@ -14,8 +14,7 @@ export function useBoardDrag(drop: (item: string, column: string) => void) {
   const over = ref<string | null>(null)
   let stop: (() => void) | undefined
 
-  const columnAt = (x: number, y: number): string | null =>
-    document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-column]')?.dataset.column ?? null
+  const columnAt = (x: number, y: number): string | null => document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-column]')?.dataset.column ?? null
 
   function start(event: PointerEvent, item: string): void {
     const target = event.target as HTMLElement

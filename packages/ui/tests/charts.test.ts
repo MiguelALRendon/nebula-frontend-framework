@@ -7,7 +7,10 @@ import Sparkline from '../src/charts/Sparkline.vue'
 
 enableAutoUnmount(afterEach)
 
-const SERIES = [{ name: 'Ingresos', data: [10, 34, 20] }, { name: 'Gastos', data: [5, 8, 12] }]
+const SERIES = [
+  { name: 'Ingresos', data: [10, 34, 20] },
+  { name: 'Gastos', data: [5, 8, 12] },
+]
 
 function area(props: Record<string, unknown> = {}) {
   return mount(AreaChart, { props: { labels: ['ene', 'feb', 'mar'], series: SERIES, ...props }, attachTo: document.body })
@@ -19,7 +22,12 @@ describe('AreaChart', () => {
   it('nombra la gráfica con las series y ajusta el máximo a la decena superior', () => {
     const w = area()
     expect(w.find('svg').attributes('aria-label')).toBe('Gráfica de Ingresos y Gastos')
-    expect(w.findAll('.tick').slice(0, 3).map((tick) => tick.text())).toEqual(['0', '20', '40'])
+    expect(
+      w
+        .findAll('.tick')
+        .slice(0, 3)
+        .map((tick) => tick.text()),
+    ).toEqual(['0', '20', '40'])
     expect(w.findAll('.legend li').map((item) => item.text())).toEqual(['Ingresos', 'Gastos'])
   })
 
@@ -39,7 +47,9 @@ describe('AreaChart', () => {
   })
 
   it('la posición vertical sigue el valor', () => {
-    const d = area({ series: [{ name: 'A', data: [0, 40] }], labels: ['a', 'b'] }).find('path.line').attributes('d')!
+    const d = area({ series: [{ name: 'A', data: [0, 40] }], labels: ['a', 'b'] })
+      .find('path.line')
+      .attributes('d')!
     expect(d.startsWith('M34,194')).toBe(true)
     expect(d.endsWith('590,14')).toBe(true)
   })
@@ -98,7 +108,10 @@ describe('BarChart', () => {
 })
 
 describe('DonutChart', () => {
-  const ITEMS = [{ label: 'Activos', value: 30, color: 'var(--p-500)' }, { label: 'Pausados', value: 10, color: 'var(--s-600)' }]
+  const ITEMS = [
+    { label: 'Activos', value: 30, color: 'var(--p-500)' },
+    { label: 'Pausados', value: 10, color: 'var(--s-600)' },
+  ]
 
   it('nombra la distribución y reparte la circunferencia por valor', () => {
     const w = mount(DonutChart, { props: { items: ITEMS, center: '40', sub: 'total' } })
@@ -114,7 +127,15 @@ describe('DonutChart', () => {
   })
 
   it('un segmento muy pequeño no tiene longitud negativa', () => {
-    const w = mount(DonutChart, { props: { items: [{ label: 'a', value: 1000, color: 'x' }, { label: 'b', value: 0.001, color: 'y' }], size: 90 } })
+    const w = mount(DonutChart, {
+      props: {
+        items: [
+          { label: 'a', value: 1000, color: 'x' },
+          { label: 'b', value: 0.001, color: 'y' },
+        ],
+        size: 90,
+      },
+    })
     expect(w.findAll('.seg')[1].attributes('stroke-dasharray')!.startsWith('0 ')).toBe(true)
     expect(w.find('svg').attributes('width')).toBe('90')
   })

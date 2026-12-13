@@ -19,7 +19,14 @@ describe('la demo usa tokens', () => {
     expect(literals(/\b(?:360|380|400)ms\b/g)).toEqual([])
   })
 
-  it.each([['--fw-demi', '580'], ['--fw-strong', '600'], ['--fw-heavy', '700'], ['--dur-spring', '360ms'], ['--dur-lift', '380ms'], ['--dur-settle', '400ms']])('%s conserva el valor %s', (name, value) => {
+  it.each([
+    ['--fw-demi', '580'],
+    ['--fw-strong', '600'],
+    ['--fw-heavy', '700'],
+    ['--dur-spring', '360ms'],
+    ['--dur-lift', '380ms'],
+    ['--dur-settle', '400ms'],
+  ])('%s conserva el valor %s', (name, value) => {
     expect(tokens).toContain(`${name}: ${value};`)
   })
 })

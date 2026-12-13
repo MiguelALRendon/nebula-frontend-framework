@@ -6,17 +6,20 @@ import { clamp } from '../utils/number'
 import { buildMarks, keyToValue, precisionOf, resolveMax, snapToStep, toPercent, type SliderMarks } from '../utils/slider'
 import { useSliderDrag } from '../utils/useSliderDrag'
 
-const props = withDefaults(defineProps<{
-  label: string
-  modelValue?: number
-  min?: number
-  max?: number
-  step?: number
-  marks?: SliderMarks
-  showValue?: boolean
-  disabled?: boolean
-  region?: string
-}>(), { modelValue: 0, min: 0, max: 100, step: 1 })
+const props = withDefaults(
+  defineProps<{
+    label: string
+    modelValue?: number
+    min?: number
+    max?: number
+    step?: number
+    marks?: SliderMarks
+    showValue?: boolean
+    disabled?: boolean
+    region?: string
+  }>(),
+  { modelValue: 0, min: 0, max: 100, step: 1 },
+)
 const emit = defineEmits<{ 'update:modelValue': [v: number]; change: [v: number] }>()
 
 const i18n = useI18n()
@@ -31,7 +34,9 @@ const percent = computed(() => toPercent(current.value, props.min, props.max))
 const show = (value: number): string => formatNumber(value, { maximumFractionDigits: precisionOf(props.min, props.step) }, { region: props.region })
 const shown = computed(() => show(current.value))
 const valueText = computed(() => i18n.t('nebula.slider.valueText', { value: shown.value, min: show(props.min), max: show(top.value) }))
-const markList = computed(() => buildMarks(props.marks, props.min, props.max, props.step).map((mark) => ({ ...mark, percent: toPercent(mark.value, props.min, props.max) })))
+const markList = computed(() =>
+  buildMarks(props.marks, props.min, props.max, props.step).map((mark) => ({ ...mark, percent: toPercent(mark.value, props.min, props.max) })),
+)
 const hasLabels = computed(() => markList.value.some((mark) => mark.label !== undefined))
 
 let latest = 0
@@ -79,7 +84,6 @@ function onKeydown(event: KeyboardEvent): void {
   apply(next)
   emit('change', next)
 }
-
 </script>
 
 <template>
@@ -126,24 +130,129 @@ function onKeydown(event: KeyboardEvent): void {
 </template>
 
 <style scoped>
-.sl { user-select: none; --sl-thumb: max(var(--tap), calc(var(--h-control) * 0.55)); display: flex; flex-direction: column; gap: var(--sp-2); color: var(--text); }
-.sl-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); }
-.sl-label { font-size: var(--fs-md); font-weight: var(--fw-medium); }
-.sl-value { font-size: var(--fs-md); color: var(--text); }
-.sl-track { position: relative; height: var(--sl-thumb); padding: 0 calc(var(--sl-thumb) / 2); touch-action: none; cursor: pointer; }
-.sl.has-labels .sl-track { margin-bottom: var(--sp-7); }
-.sl-lane { position: relative; height: 100%; }
-.sl-rail { position: absolute; left: 0; right: 0; top: 50%; height: var(--sp-2); transform: translateY(-50%); border-radius: var(--r-pill); color: var(--link); background: var(--card-sunken); box-shadow: var(--ring-control); overflow: hidden; }
-.sl-fill { height: 100%; border-radius: var(--r-pill); background: var(--link); }
-.sl-mark { position: absolute; top: 50%; width: var(--tap); height: var(--tap); transform: translate(-50%, -50%); display: grid; place-items: center; cursor: pointer; }
-.sl-tick { display: block; width: calc(var(--sp-1) * 0.75); height: calc(var(--sp-1) * 0.75); border-radius: var(--r-pill); background: var(--text-2); }
-.sl-mark-label { position: absolute; top: calc(100% + var(--sp-3)); left: 50%; transform: translateX(-50%); font-size: var(--fs-xs); color: var(--text-2); white-space: nowrap; text-align: center; }
-.sl-thumb { position: absolute; top: 50%; width: var(--sl-thumb); height: var(--sl-thumb); transform: translate(-50%, -50%); border-radius: var(--r-pill); color: var(--link); background: var(--surface); box-shadow: var(--elev-2), var(--ring-control); cursor: grab; transition: box-shadow var(--dur); }
-.sl-thumb:hover { box-shadow: var(--elev-2-hover), var(--ring-control); }
-.sl-thumb:focus-visible { box-shadow: 0 0 0 calc(var(--focus-off) + var(--focus-w) + var(--sp-1)) var(--surface), var(--ring-control); outline-color: var(--link-strong); }
-.sl-thumb:active { cursor: grabbing; box-shadow: var(--inset), var(--ring-control); }
-.sl.is-disabled .sl-label, .sl.is-disabled .sl-value, .sl.is-disabled .sl-mark-label { color: var(--text-3); }
-.sl.is-disabled .sl-rail, .sl.is-disabled .sl-thumb, .sl.is-disabled .sl-tick { opacity: var(--op-disabled); }
-.sl.is-disabled .sl-track, .sl.is-disabled .sl-mark, .sl.is-disabled .sl-thumb { cursor: not-allowed; }
-.sl.is-disabled .sl-thumb { box-shadow: var(--elev-1), var(--ring-control); }
+.sl {
+  user-select: none;
+  --sl-thumb: max(var(--tap), calc(var(--h-control) * 0.55));
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  color: var(--text);
+}
+.sl-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+.sl-label {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+}
+.sl-value {
+  font-size: var(--fs-md);
+  color: var(--text);
+}
+.sl-track {
+  position: relative;
+  height: var(--sl-thumb);
+  padding: 0 calc(var(--sl-thumb) / 2);
+  touch-action: none;
+  cursor: pointer;
+}
+.sl.has-labels .sl-track {
+  margin-bottom: var(--sp-7);
+}
+.sl-lane {
+  position: relative;
+  height: 100%;
+}
+.sl-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--sp-2);
+  transform: translateY(-50%);
+  border-radius: var(--r-pill);
+  color: var(--link);
+  background: var(--card-sunken);
+  box-shadow: var(--ring-control);
+  overflow: hidden;
+}
+.sl-fill {
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--link);
+}
+.sl-mark {
+  position: absolute;
+  top: 50%;
+  width: var(--tap);
+  height: var(--tap);
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.sl-tick {
+  display: block;
+  width: calc(var(--sp-1) * 0.75);
+  height: calc(var(--sp-1) * 0.75);
+  border-radius: var(--r-pill);
+  background: var(--text-2);
+}
+.sl-mark-label {
+  position: absolute;
+  top: calc(100% + var(--sp-3));
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+  white-space: nowrap;
+  text-align: center;
+}
+.sl-thumb {
+  position: absolute;
+  top: 50%;
+  width: var(--sl-thumb);
+  height: var(--sl-thumb);
+  transform: translate(-50%, -50%);
+  border-radius: var(--r-pill);
+  color: var(--link);
+  background: var(--surface);
+  box-shadow: var(--elev-2), var(--ring-control);
+  cursor: grab;
+  transition: box-shadow var(--dur);
+}
+.sl-thumb:hover {
+  box-shadow: var(--elev-2-hover), var(--ring-control);
+}
+.sl-thumb:focus-visible {
+  box-shadow:
+    0 0 0 calc(var(--focus-off) + var(--focus-w) + var(--sp-1)) var(--surface),
+    var(--ring-control);
+  outline-color: var(--link-strong);
+}
+.sl-thumb:active {
+  cursor: grabbing;
+  box-shadow: var(--inset), var(--ring-control);
+}
+.sl.is-disabled .sl-label,
+.sl.is-disabled .sl-value,
+.sl.is-disabled .sl-mark-label {
+  color: var(--text-3);
+}
+.sl.is-disabled .sl-rail,
+.sl.is-disabled .sl-thumb,
+.sl.is-disabled .sl-tick {
+  opacity: var(--op-disabled);
+}
+.sl.is-disabled .sl-track,
+.sl.is-disabled .sl-mark,
+.sl.is-disabled .sl-thumb {
+  cursor: not-allowed;
+}
+.sl.is-disabled .sl-thumb {
+  box-shadow: var(--elev-1), var(--ring-control);
+}
 </style>

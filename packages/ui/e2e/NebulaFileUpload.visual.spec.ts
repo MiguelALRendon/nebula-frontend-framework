@@ -23,7 +23,14 @@ for (const estado of ESTADOS) {
       }
       const [gesture, target] = GESTOS[estado] ?? ['none', '']
       await perform(page, root, target, gesture)
-      await page.evaluate(() => Promise.allSettled(document.getAnimations().filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity).map((animation) => animation.finished)))
+      await page.evaluate(() =>
+        Promise.allSettled(
+          document
+            .getAnimations()
+            .filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity)
+            .map((animation) => animation.finished),
+        ),
+      )
       await expect(root).toHaveScreenshot(`nebulafileupload-${estado}-${combo.id}.png`)
     })
   }

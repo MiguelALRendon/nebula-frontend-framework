@@ -4,7 +4,7 @@ import { longestTransitionMs, openVariant, perform, REDUCED_MS, type Gesture } f
 import { VARIANTS } from './variants'
 
 const ESTADOS: readonly string[] = VARIANTS.NebulaRadio
-const GESTOS: Record<string, Gesture> = {'hover': 'hover', 'presionado': 'press', 'foco': 'focus'}
+const GESTOS: Record<string, Gesture> = { hover: 'hover', presionado: 'press', foco: 'focus' }
 
 for (const estado of ESTADOS) {
   for (const combo of buildMatrix()) {

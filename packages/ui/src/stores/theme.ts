@@ -2,14 +2,25 @@ import { effectScope, reactive, watch, type EffectScope } from 'vue'
 
 export type ThemeMode = 'light' | 'dark'
 export type MotionMode = 'system' | 'full' | 'reduce'
-export interface ThemeOptions { storageKey?: string; mode?: ThemeMode; hue?: number; motion?: MotionMode }
+export interface ThemeOptions {
+  storageKey?: string
+  mode?: ThemeMode
+  hue?: number
+  motion?: MotionMode
+}
 
 const DEFAULT_HUE = 158
 const TRANSITION_MS = 650
 const MODES: ThemeMode[] = ['light', 'dark']
 const MOTIONS: MotionMode[] = ['system', 'full', 'reduce']
 
-const safe = <T>(fn: () => T, fallback: T): T => { try { return fn() } catch { return fallback } }
+const safe = <T>(fn: () => T, fallback: T): T => {
+  try {
+    return fn()
+  } catch {
+    return fallback
+  }
+}
 const oneOf = <T extends string>(allowed: T[], value: unknown): T | undefined => allowed.find((item) => item === value)
 const asHue = (value: unknown): number | undefined => {
   if (value === null || value === undefined || value === '') return undefined
@@ -32,7 +43,9 @@ export function createThemeStore(target: () => HTMLElement = () => document.docu
     root.style.setProperty('--hue', String(theme.hue))
   }
 
-  function toggleTheme() { theme.mode = theme.mode === 'dark' ? 'light' : 'dark' }
+  function toggleTheme() {
+    theme.mode = theme.mode === 'dark' ? 'light' : 'dark'
+  }
 
   function stopTheme() {
     watchers?.stop()
@@ -51,9 +64,27 @@ export function createThemeStore(target: () => HTMLElement = () => document.docu
     stopTheme()
     watchers = effectScope(true)
     watchers.run(() => {
-      watch(() => theme.mode, (value) => { applyTheme(); save('theme', value) })
-      watch(() => theme.hue, (value) => { applyTheme(false); save('hue', String(value)) })
-      watch(() => theme.motion, (value) => { applyTheme(false); save('motion', value) })
+      watch(
+        () => theme.mode,
+        (value) => {
+          applyTheme()
+          save('theme', value)
+        },
+      )
+      watch(
+        () => theme.hue,
+        (value) => {
+          applyTheme(false)
+          save('hue', String(value))
+        },
+      )
+      watch(
+        () => theme.motion,
+        (value) => {
+          applyTheme(false)
+          save('motion', value)
+        },
+      )
     })
   }
 

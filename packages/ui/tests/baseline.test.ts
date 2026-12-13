@@ -17,7 +17,7 @@ describe('exportedComponents', () => {
   })
 
   it('lee componentes y graficas con comillas simples o dobles', () => {
-    const source = "export { default as NButton } from './components/NButton.vue'\nexport { default as BarChart } from \"./charts/BarChart.vue\"\n"
+    const source = 'export { default as NButton } from \'./components/NButton.vue\'\nexport { default as BarChart } from "./charts/BarChart.vue"\n'
     expect(exportedComponents(source)).toEqual([
       { name: 'NButton', file: 'packages/ui/src/components/NButton.vue' },
       { name: 'BarChart', file: 'packages/ui/src/charts/BarChart.vue' },
@@ -25,7 +25,8 @@ describe('exportedComponents', () => {
   })
 
   it('tolera espacios multiples, saltos de linea y ausencia de espacios', () => {
-    const source = "export  {  default   as   NA  }  from  './components/NA.vue'\nexport{default as NB}from'./charts/NB.vue'\nexport {\n default as NC\n} from './components/NC.vue'\n"
+    const source =
+      "export  {  default   as   NA  }  from  './components/NA.vue'\nexport{default as NB}from'./charts/NB.vue'\nexport {\n default as NC\n} from './components/NC.vue'\n"
     expect(exportedComponents(source).map((component) => component.name)).toEqual(['NA', 'NB', 'NC'])
   })
 
@@ -88,27 +89,29 @@ describe('renderBaseline', () => {
   })
 
   it('produce exactamente el documento esperado', () => {
-    expect(renderBaseline([row('NA', 50, 25)], '2026-12-05')).toBe([
-      '---',
-      'id: ref-baseline-calidad',
-      'title: Linea base de calidad de los componentes',
-      'type: reference',
-      'status: current',
-      'source: code',
-      'last_verified: 2026-12-05',
-      'symbols: [scripts/baseline-report.mjs, stryker-config.json, vitest.config.ts]',
-      'related: [adr-0012]',
-      '---',
-      '',
-      '# Linea base de calidad de los componentes',
-      '',
-      'Generada por `npm run baseline -w @nebula/ui` el 2026-12-05. Umbral exigido al cierre de la epica: 80 % de cobertura y 60 % de mutacion (AC-056.3).',
-      '',
-      '| Componente | Archivo | lines | branches | functions | statements | Mutacion | Auditoria WCAG 2.2 AA |',
-      '|---|---|---|---|---|---|---|---|',
-      '| NA | `packages/ui/src/components/NA.vue` | 50.00 % | 50.00 % | 50.00 % | 50.00 % | 25.00 % | pendiente |',
-      '',
-    ].join('\n'))
+    expect(renderBaseline([row('NA', 50, 25)], '2026-12-05')).toBe(
+      [
+        '---',
+        'id: ref-baseline-calidad',
+        'title: Linea base de calidad de los componentes',
+        'type: reference',
+        'status: current',
+        'source: code',
+        'last_verified: 2026-12-05',
+        'symbols: [scripts/baseline-report.mjs, stryker-config.json, vitest.config.ts]',
+        'related: [adr-0012]',
+        '---',
+        '',
+        '# Linea base de calidad de los componentes',
+        '',
+        'Generada por `npm run baseline -w @nebula/ui` el 2026-12-05. Umbral exigido al cierre de la epica: 80 % de cobertura y 60 % de mutacion (AC-056.3).',
+        '',
+        '| Componente | Archivo | lines | branches | functions | statements | Mutacion | Auditoria WCAG 2.2 AA |',
+        '|---|---|---|---|---|---|---|---|',
+        '| NA | `packages/ui/src/components/NA.vue` | 50.00 % | 50.00 % | 50.00 % | 50.00 % | 25.00 % | pendiente |',
+        '',
+      ].join('\n'),
+    )
   })
 
   it('termina en salto de linea y el separador tiene una columna por celda', () => {

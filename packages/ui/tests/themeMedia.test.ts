@@ -59,9 +59,15 @@ describe('theme', () => {
   })
 
   it('si el almacenamiento falla no se rompe y el sistema claro da tema claro', async () => {
-    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('bloqueado') })
-    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('bloqueado') })
-    vi.spyOn(window, 'matchMedia').mockImplementation(() => { throw new Error('sin media') })
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('bloqueado')
+    })
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('bloqueado')
+    })
+    vi.spyOn(window, 'matchMedia').mockImplementation(() => {
+      throw new Error('sin media')
+    })
     const { theme, initTheme } = await import('../src/stores/theme')
     expect(() => initTheme()).not.toThrow()
     expect(theme.mode).toBe('light')
@@ -74,12 +80,25 @@ describe('theme', () => {
 describe('useMedia', () => {
   it('sigue los cambios de la consulta y deja de escuchar al desmontar', async () => {
     let listener: (() => void) | undefined
-    const query = { matches: false, addEventListener: vi.fn((_: string, fn: () => void) => { listener = fn }), removeEventListener: vi.fn() }
+    const query = {
+      matches: false,
+      addEventListener: vi.fn((_: string, fn: () => void) => {
+        listener = fn
+      }),
+      removeEventListener: vi.fn(),
+    }
     vi.spyOn(window, 'matchMedia').mockReturnValue(query as unknown as MediaQueryList)
     const { useMedia, BP } = await import('../src/utils/useMedia')
     expect(BP).toEqual({ mobile: '(max-width: 720px)', tablet: '(max-width: 1100px)' })
     let value: { value: boolean } | undefined
-    const w = mount(defineComponent({ setup: () => { value = useMedia(BP.mobile); return () => h('i') } }))
+    const w = mount(
+      defineComponent({
+        setup: () => {
+          value = useMedia(BP.mobile)
+          return () => h('i')
+        },
+      }),
+    )
     expect(window.matchMedia).toHaveBeenCalledWith('(max-width: 720px)')
     expect(value!.value).toBe(false)
     query.matches = true

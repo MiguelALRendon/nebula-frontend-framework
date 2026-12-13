@@ -5,21 +5,31 @@ export const REDUCED_TOKENS = ['--h-control', '--h-control-sm', '--h-control-lg'
 export const TARGET_TOKENS = ['--tap', '--h-control-sm', '--h-control', '--h-control-lg', '--h-row']
 export const MIN_TARGET = 24
 
-export interface Block { selectors: string[]; declarations: [string, string][] }
+export interface Block {
+  selectors: string[]
+  declarations: [string, string][]
+}
 
 export function parseBlocks(css: string): Block[] {
   return [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selector, body]) => ({
     selectors: selector.split(',').map((part) => part.trim()),
-    declarations: body.split(';').filter((line) => line.includes(':')).map((line) => {
-      const at = line.indexOf(':')
-      return [line.slice(0, at).trim(), line.slice(at + 1).trim()] as [string, string]
-    }),
+    declarations: body
+      .split(';')
+      .filter((line) => line.includes(':'))
+      .map((line) => {
+        const at = line.indexOf(':')
+        return [line.slice(0, at).trim(), line.slice(at + 1).trim()] as [string, string]
+      }),
   }))
 }
 
 export function tokensFor(css: string, mode: Mode): Map<string, string> {
   const applies = mode === 'compact' ? [':root', "[data-density='compact']"] : [':root']
-  return new Map(parseBlocks(css).filter((block) => block.selectors.some((s) => applies.includes(s))).flatMap((block) => block.declarations))
+  return new Map(
+    parseBlocks(css)
+      .filter((block) => block.selectors.some((s) => applies.includes(s)))
+      .flatMap((block) => block.declarations),
+  )
 }
 
 export function px(tokens: Map<string, string>, name: string): number {

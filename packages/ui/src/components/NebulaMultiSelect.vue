@@ -8,20 +8,27 @@ import { usePopoverLayer } from '../utils/popoverLayer'
 import { useListbox } from '../utils/useListbox'
 import { matchesText } from '../utils/textFilter'
 
-export interface MultiSelectOption { value: string; label: string; disabled?: boolean }
-
-const props = withDefaults(defineProps<{
-  modelValue?: string[]
-  options?: MultiSelectOption[]
-  searchable?: boolean
-  max?: number
+export interface MultiSelectOption {
+  value: string
   label: string
-  placeholder?: string
-  hint?: string
-  error?: string
-  required?: boolean
   disabled?: boolean
-}>(), { modelValue: () => [], options: () => [], searchable: true })
+}
+
+const props = withDefaults(
+  defineProps<{
+    modelValue?: string[]
+    options?: MultiSelectOption[]
+    searchable?: boolean
+    max?: number
+    label: string
+    placeholder?: string
+    hint?: string
+    error?: string
+    required?: boolean
+    disabled?: boolean
+  }>(),
+  { modelValue: () => [], options: () => [], searchable: true },
+)
 const emit = defineEmits<{ 'update:modelValue': [v: string[]] }>()
 
 const i18n = useI18n()
@@ -74,7 +81,10 @@ function toggle(index: number): void {
 
 function drop(value: string): void {
   announcement.value = i18n.t('nebula.multiSelect.removed', { label: labelOf(value) })
-  emit('update:modelValue', props.modelValue.filter((item) => item !== value))
+  emit(
+    'update:modelValue',
+    props.modelValue.filter((item) => item !== value),
+  )
 }
 
 function remove(value: string): void {
@@ -120,7 +130,6 @@ function onChipKeydown(event: KeyboardEvent, value: string): void {
     else input.value?.focus()
   }
 }
-
 </script>
 
 <template>
@@ -142,39 +151,39 @@ function onChipKeydown(event: KeyboardEvent, value: string): void {
     :hint="hint"
     @box-click="onFieldClick"
   >
-      <ul v-if="modelValue.length > 0" class="n-field-tags ms-tags">
-        <TagChip
-          v-for="value in modelValue"
-          :key="value"
-          :label="labelOf(value)"
-          :remove-label="i18n.t('nebula.multiSelect.remove', { label: labelOf(value) })"
-          :disabled="disabled"
-          @remove="remove(value)"
-          @keydown="onChipKeydown($event, value)"
-        />
-      </ul>
-      <input
-        :id="id"
-        ref="input"
-        class="n-field-input ms-input"
-        type="text"
-        role="combobox"
-        autocomplete="off"
-        aria-autocomplete="list"
-        :aria-expanded="layer.open.value"
-        :aria-controls="layer.open.value ? listId : undefined"
-        :aria-activedescendant="activeId"
-        :aria-required="required || undefined"
-        :aria-invalid="error ? true : undefined"
-        :aria-describedby="describedBy"
-        :value="query"
-        :placeholder="modelValue.length === 0 ? placeholder : undefined"
-        :readonly="!searchable"
+    <ul v-if="modelValue.length > 0" class="n-field-tags ms-tags">
+      <TagChip
+        v-for="value in modelValue"
+        :key="value"
+        :label="labelOf(value)"
+        :remove-label="i18n.t('nebula.multiSelect.remove', { label: labelOf(value) })"
         :disabled="disabled"
-        @input="onInput"
-        @keydown="onKeydown"
+        @remove="remove(value)"
+        @keydown="onChipKeydown($event, value)"
       />
-      <NIcon name="down" :size="18" class="ms-chev" />
+    </ul>
+    <input
+      :id="id"
+      ref="input"
+      class="n-field-input ms-input"
+      type="text"
+      role="combobox"
+      autocomplete="off"
+      aria-autocomplete="list"
+      :aria-expanded="layer.open.value"
+      :aria-controls="layer.open.value ? listId : undefined"
+      :aria-activedescendant="activeId"
+      :aria-required="required || undefined"
+      :aria-invalid="error ? true : undefined"
+      :aria-describedby="describedBy"
+      :value="query"
+      :placeholder="modelValue.length === 0 ? placeholder : undefined"
+      :readonly="!searchable"
+      :disabled="disabled"
+      @input="onInput"
+      @keydown="onKeydown"
+    />
+    <NIcon name="down" :size="18" class="ms-chev" />
     <template #after>
       <span class="sr-only ms-live" aria-live="polite" aria-atomic="true">{{ announcement }}</span>
       <Teleport to="body">
@@ -184,7 +193,12 @@ function onChipKeydown(event: KeyboardEvent, value: string): void {
           ref="pop"
           class="glass n-popover n-popover-list ms-pop"
           :class="{ 'is-tight': layer.placement.value.tight }"
-          :style="{ left: `${layer.placement.value.x}px`, top: `${layer.placement.value.y}px`, width: `${layer.placement.value.width}px`, maxHeight: `${layer.placement.value.maxHeight}px` }"
+          :style="{
+            left: `${layer.placement.value.x}px`,
+            top: `${layer.placement.value.y}px`,
+            width: `${layer.placement.value.width}px`,
+            maxHeight: `${layer.placement.value.maxHeight}px`,
+          }"
           @mousedown.prevent
         >
           <ul :id="listId" class="n-listbox ms-list" role="listbox" aria-multiselectable="true" :aria-labelledby="`${id}-label`" :hidden="visible.length === 0">
@@ -213,12 +227,37 @@ function onChipKeydown(event: KeyboardEvent, value: string): void {
 <style src="../styles/field-listbox.css"></style>
 
 <style scoped>
-.n-field :deep(.ms-field) { flex-wrap: wrap; padding: var(--sp-1) var(--sp-3) var(--sp-1) var(--sp-4); cursor: text; }
-.n-field.is-disabled :deep(.ms-field) { opacity: 1; cursor: not-allowed; box-shadow: var(--inset); }
-.n-field :deep(.ms-field:has(.tag-chip-remove:focus-visible)) { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
-.ms-input { min-width: 6rem; height: calc(var(--h-control) - var(--sp-2)); }
-.ms-chev { flex: none; margin-left: auto; color: var(--text-2); transition: transform var(--dur); }
-.ms.is-open .ms-chev { transform: rotate(180deg); }
-.ms.is-disabled .ms-chev { opacity: var(--op-disabled); }
-.ms.is-disabled .ms-input { opacity: var(--op-disabled); }
+.n-field :deep(.ms-field) {
+  flex-wrap: wrap;
+  padding: var(--sp-1) var(--sp-3) var(--sp-1) var(--sp-4);
+  cursor: text;
+}
+.n-field.is-disabled :deep(.ms-field) {
+  opacity: 1;
+  cursor: not-allowed;
+  box-shadow: var(--inset);
+}
+.n-field :deep(.ms-field:has(.tag-chip-remove:focus-visible)) {
+  outline: var(--focus-w) solid var(--focus);
+  outline-offset: var(--focus-off);
+}
+.ms-input {
+  min-width: 6rem;
+  height: calc(var(--h-control) - var(--sp-2));
+}
+.ms-chev {
+  flex: none;
+  margin-left: auto;
+  color: var(--text-2);
+  transition: transform var(--dur);
+}
+.ms.is-open .ms-chev {
+  transform: rotate(180deg);
+}
+.ms.is-disabled .ms-chev {
+  opacity: var(--op-disabled);
+}
+.ms.is-disabled .ms-input {
+  opacity: var(--op-disabled);
+}
 </style>

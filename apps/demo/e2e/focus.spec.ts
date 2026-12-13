@@ -4,7 +4,11 @@ const TYPABLE = 'textarea:visible, input:visible:not([type=checkbox]):not([type=
 const VIEWS = ['Catálogo visual', 'Proyectos', 'Preferencias']
 
 async function open(page: Page, view: string): Promise<void> {
-  await page.getByRole('button', { name: view, exact: true }).or(page.getByRole('treeitem', { name: view })).first().click()
+  await page
+    .getByRole('button', { name: view, exact: true })
+    .or(page.getByRole('treeitem', { name: view }))
+    .first()
+    .click()
   await expect(page.locator('.pane:visible')).toHaveCount(1)
 }
 
@@ -18,7 +22,12 @@ async function doubleRings(fields: Locator): Promise<string[]> {
       const rings = () => wrappers.map((node) => `${getComputedStyle(node).outlineStyle} ${getComputedStyle(node).boxShadow}`)
       const settle = async () => {
         await new Promise((resolve) => setTimeout(resolve, 60))
-        await Promise.allSettled(document.getAnimations().filter((animation) => animation instanceof CSSTransition).map((animation) => animation.finished))
+        await Promise.allSettled(
+          document
+            .getAnimations()
+            .filter((animation) => animation instanceof CSSTransition)
+            .map((animation) => animation.finished),
+        )
       }
       element.blur()
       await settle()
@@ -62,7 +71,10 @@ for (const theme of ['light', 'dark']) {
       const form = page.locator('.pane:visible form')
       await expect(form).toBeVisible()
       expect(await doubleRings(form.locator(TYPABLE))).toEqual([])
-      await form.getByRole('button', { name: /^Elegir/ }).first().click()
+      await form
+        .getByRole('button', { name: /^Elegir/ })
+        .first()
+        .click()
       const picker = page.getByRole('dialog')
       await expect(picker.locator('[data-autofocus]')).toBeFocused()
       expect(await doubleRings(picker.locator(TYPABLE))).toEqual([])

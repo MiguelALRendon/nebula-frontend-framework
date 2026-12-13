@@ -208,7 +208,9 @@ describe('useListbox sin entrada propia y con foco al cerrar', () => {
 
   it('Escape devuelve el foco solo si se pide', async () => {
     const keep = layer()
-    await useListbox('a', () => 1, keep, ref(null), { disabled: () => false, initial: () => 0, select: vi.fn(), refocusOnEscape: true }).handleNavKey(key('Escape'))
+    await useListbox('a', () => 1, keep, ref(null), { disabled: () => false, initial: () => 0, select: vi.fn(), refocusOnEscape: true }).handleNavKey(
+      key('Escape'),
+    )
     expect(keep.hide).toHaveBeenCalledWith(true)
   })
 

@@ -4,7 +4,9 @@ import { enableAutoUnmount, mount } from '@vue/test-utils'
 import { useWindowDrag } from '../src/utils/useWindowDrag'
 
 enableAutoUnmount(afterEach)
-afterEach(() => { document.body.innerHTML = '' })
+afterEach(() => {
+  document.body.innerHTML = ''
+})
 
 const width = window.innerWidth
 const height = window.innerHeight
@@ -12,15 +14,19 @@ const height = window.innerHeight
 function setup() {
   let api!: ReturnType<typeof useWindowDrag>
   const box = { left: 100, right: 300, top: 100 }
-  const wrapper = mount(defineComponent({
-    setup() {
-      api = useWindowDrag()
-      return () => h('header', { onPointerdown: api.drag }, [h('button', 'cerrar'), h('h3', 'título')])
-    },
-  }), { attachTo: document.body })
+  const wrapper = mount(
+    defineComponent({
+      setup() {
+        api = useWindowDrag()
+        return () => h('header', { onPointerdown: api.drag }, [h('button', 'cerrar'), h('h3', 'título')])
+      },
+    }),
+    { attachTo: document.body },
+  )
   const header = wrapper.element as HTMLElement
   header.getBoundingClientRect = () => ({ ...box }) as DOMRect
-  const pointer = (type: string, x = 0, y = 0, target: EventTarget = window) => target.dispatchEvent(new MouseEvent(type, { clientX: x, clientY: y, bubbles: true }))
+  const pointer = (type: string, x = 0, y = 0, target: EventTarget = window) =>
+    target.dispatchEvent(new MouseEvent(type, { clientX: x, clientY: y, bubbles: true }))
   const resize = () => window.dispatchEvent(new Event('resize'))
   return { api, box, header, wrapper, pointer, resize, down: (selector = 'h3') => pointer('pointerdown', 0, 0, header.querySelector(selector)!) }
 }

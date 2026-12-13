@@ -2,7 +2,13 @@
 import { ref } from 'vue'
 import NebulaRangeSlider from './NebulaRangeSlider.vue'
 
-const marcas = [{ value: 0, label: '$0' }, { value: 250, label: '$250' }, { value: 500, label: '$500' }, { value: 750, label: '$750' }, { value: 1000, label: '$1,000' }]
+const marcas = [
+  { value: 0, label: '$0' },
+  { value: 250, label: '$250' },
+  { value: 500, label: '$500' },
+  { value: 750, label: '$750' },
+  { value: 1000, label: '$1,000' },
+]
 type Par = [number, number]
 const estados: { id: string; value: Par; disabled?: boolean; marks?: typeof marcas; step?: number; minGap?: number }[] = [
   { id: 'reposo', value: [200, 700] },
@@ -37,5 +43,10 @@ const valores = ref<Record<string, Par>>(Object.fromEntries(estados.map((estado)
 </template>
 
 <style scoped>
-.story-root { width: min(100vw, 28rem); padding: var(--sp-6); background: var(--bg); color: var(--text); }
+.story-root {
+  width: min(100vw, 28rem);
+  padding: var(--sp-6);
+  background: var(--bg);
+  color: var(--text);
+}
 </style>

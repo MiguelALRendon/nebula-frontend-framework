@@ -1,7 +1,11 @@
 import type { IconName } from '../icons'
 
 export type StatusTone = 'success' | 'info' | 'warning' | 'error'
-export interface StatusDefinition { tone: StatusTone; icon: string; labelKey: string }
+export interface StatusDefinition {
+  tone: StatusTone
+  icon: string
+  labelKey: string
+}
 export type StatusTable = Record<string, StatusDefinition>
 
 const tones: readonly StatusTone[] = ['success', 'info', 'warning', 'error']

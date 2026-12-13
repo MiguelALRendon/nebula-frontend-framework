@@ -66,7 +66,10 @@ test(`@a11y ${ID} el deslizador deshabilitado no recibe foco ni teclas`, async (
   const root = await openVariant(page, ID, `${ID}-deshabilitado`)
   await page.keyboard.press('Tab')
   await expect(root.locator('[role=slider]')).not.toBeFocused()
-  await root.locator('[role=slider]').focus({ timeout: 500 }).catch(() => undefined)
+  await root
+    .locator('[role=slider]')
+    .focus({ timeout: 500 })
+    .catch(() => undefined)
   await page.keyboard.press('ArrowRight')
   await expect(root.locator('[role=slider]')).toHaveAttribute('aria-valuenow', '40')
 })

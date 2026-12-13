@@ -19,7 +19,13 @@ async function addAfter(root: Locator): Promise<void> {
 
 axeSuite({ storyId: ID, variants: CERRADOS })
 ringSuite(ID, [
-  { variant: 'con-etiquetas', targets: [{ selector: '.ms-field', count: 1 }, { selector: '.tag-chip', count: 2 }] },
+  {
+    variant: 'con-etiquetas',
+    targets: [
+      { selector: '.ms-field', count: 1 },
+      { selector: '.tag-chip', count: 2 },
+    ],
+  },
   { variant: 'abierto', open: '.ms-input', keys: ['ArrowDown'], targets: [{ selector: '.ms-option.is-active', count: 1 }] },
 ])
 

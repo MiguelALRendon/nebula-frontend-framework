@@ -1,6 +1,9 @@
 import { PAGE_STEPS, clamp } from './number'
 
-export interface SliderMark { value: number; label?: string }
+export interface SliderMark {
+  value: number
+  label?: string
+}
 export type SliderMarks = boolean | SliderMark[]
 export type Thumb = 'lo' | 'hi'
 

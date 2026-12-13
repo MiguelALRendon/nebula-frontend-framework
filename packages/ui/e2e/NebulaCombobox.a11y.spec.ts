@@ -201,4 +201,13 @@ for (const combo of buildMatrix().filter((item) => item.motion === 'reduce')) {
     await expectNoTransitions(pop(page))
   })
 }
-ringSuite('nebulacombobox', [{ variant: 'con-valor', targets: [{ selector: '.cb-field', count: 1 }, { selector: '.cb-clear', count: 1 }] }, { variant: 'abierto', open: '.cb-input', keys: ['ArrowDown'], targets: [{ selector: '.cb-option.is-active', count: 1 }] }])
+ringSuite('nebulacombobox', [
+  {
+    variant: 'con-valor',
+    targets: [
+      { selector: '.cb-field', count: 1 },
+      { selector: '.cb-clear', count: 1 },
+    ],
+  },
+  { variant: 'abierto', open: '.cb-input', keys: ['ArrowDown'], targets: [{ selector: '.cb-option.is-active', count: 1 }] },
+])

@@ -10,9 +10,7 @@ export interface Combo {
 }
 
 export function buildMatrix(): Combo[] {
-  return THEMES.flatMap((theme) =>
-    DENSITIES.flatMap((density) => MOTIONS.map((motion) => ({ id: `${theme}-${density}-${motion}`, theme, density, motion }))),
-  )
+  return THEMES.flatMap((theme) => DENSITIES.flatMap((density) => MOTIONS.map((motion) => ({ id: `${theme}-${density}-${motion}`, theme, density, motion }))))
 }
 
 export function isCompleteMatrix(combos: readonly Combo[]): boolean {

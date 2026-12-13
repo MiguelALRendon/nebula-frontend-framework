@@ -15,5 +15,12 @@ import NField from '../../src/components/NField.vue'
 </template>
 
 <style scoped>
-.story-root { display: grid; gap: var(--sp-4); width: 20rem; padding: var(--sp-6); background: var(--bg); color: var(--text); }
+.story-root {
+  display: grid;
+  gap: var(--sp-4);
+  width: 20rem;
+  padding: var(--sp-6);
+  background: var(--bg);
+  color: var(--text);
+}
 </style>

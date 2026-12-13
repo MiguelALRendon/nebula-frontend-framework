@@ -5,7 +5,9 @@ import { openMenu, closeMenu, menu, createMenuStore } from '../src/stores/menu'
 import { theme, toggleTheme, applyTheme, createThemeStore } from '../src/stores/theme'
 
 describe('notify', () => {
-  beforeEach(() => { toasts.splice(0) })
+  beforeEach(() => {
+    toasts.splice(0)
+  })
 
   it('agrega una notificación con el icono del tono', () => {
     notify('success', 'Guardado', 'Todo bien')
@@ -20,7 +22,8 @@ describe('notify', () => {
   })
 
   it('dismiss elimina solo la notificación indicada', () => {
-    notify('info', 'a'); notify('error', 'b')
+    notify('info', 'a')
+    notify('error', 'b')
     dismiss(toasts[0].id)
     expect(toasts.map((t) => t.title)).toEqual(['b'])
   })
@@ -83,7 +86,11 @@ describe('fábricas de servicios', () => {
 
   it.each([
     [{ theme: 'morado', hue: '999', motion: 'turbo' }, {}, { mode: 'light', hue: 158, motion: 'system' }],
-    [{ theme: '', hue: 'abc', motion: '' }, { mode: 'dark', hue: 0, motion: 'reduce' }, { mode: 'dark', hue: 0, motion: 'reduce' }],
+    [
+      { theme: '', hue: 'abc', motion: '' },
+      { mode: 'dark', hue: 0, motion: 'reduce' },
+      { mode: 'dark', hue: 0, motion: 'reduce' },
+    ],
     [{ theme: 'dark', hue: '0', motion: 'full' }, { hue: 200 }, { mode: 'dark', hue: 0, motion: 'full' }],
     [{}, { hue: -1 }, { mode: 'light', hue: 158, motion: 'system' }],
   ] as const)('initTheme valida lo guardado %j con opciones %j', (saved, options, expected) => {

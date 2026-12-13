@@ -33,7 +33,9 @@ export function browsersSuite({ storyId, variants }: SuiteSpec, expectedRoot: st
 export function densitySuite({ storyId, variants }: SuiteSpec, targets: { selector: string; count: number }[]): void {
   for (const variant of variants) {
     for (const combo of densityCombos()) {
-      test(`@density ${storyId}-${variant} objetivos tactiles (${targets.map((target) => target.selector).join(' ')}) de ${MIN_TOUCH_PX}px en ${combo.density}`, async ({ page }) => {
+      test(`@density ${storyId}-${variant} objetivos tactiles (${targets.map((target) => target.selector).join(' ')}) de ${MIN_TOUCH_PX}px en ${combo.density}`, async ({
+        page,
+      }) => {
         const root = await openVariant(page, storyId, `${storyId}-${variant}`)
         await applyCombo(page, combo)
         for (const target of targets) {
@@ -132,18 +134,34 @@ export interface RingCase {
 export function ringSuite(storyId: string, cases: RingCase[]): void {
   for (const combo of buildMatrix().filter((item) => item.density === 'comfortable' && item.motion === 'normal')) {
     for (const ringCase of cases) {
-      test(`@a11y ${storyId}-${ringCase.variant}${ringCase.open ? " abierto" : ""} contorno de controles y estados de al menos 3:1 ${combo.id}`, async ({ page }) => {
+      test(`@a11y ${storyId}-${ringCase.variant}${ringCase.open ? ' abierto' : ''} contorno de controles y estados de al menos 3:1 ${combo.id}`, async ({
+        page,
+      }) => {
         const root = await openVariant(page, storyId, `${storyId}-${ringCase.variant}`)
         await applyCombo(page, combo)
         if (ringCase.open) {
           await root.locator(ringCase.open).first().click()
           for (const key of ringCase.keys ?? []) await page.keyboard.press(key)
         }
-        await page.evaluate(() => Promise.allSettled(document.getAnimations().filter((animation) => animation instanceof CSSTransition).map((animation) => animation.finished)))
+        await page.evaluate(() =>
+          Promise.allSettled(
+            document
+              .getAnimations()
+              .filter((animation) => animation instanceof CSSTransition)
+              .map((animation) => animation.finished),
+          ),
+        )
         const scope = ringCase.open ? page.locator('body') : root
         for (const target of ringCase.targets) {
-          const measures = await expectControlRings(scope.locator(target.selector), target.count, `${storyId}-${ringCase.variant} ${target.selector} ${combo.theme}`)
-          test.info().annotations.push({ type: 'contorno', description: `${target.selector}|${combo.theme}|${Math.min(...measures.map((measure) => measure.outer)).toFixed(2)}` })
+          const measures = await expectControlRings(
+            scope.locator(target.selector),
+            target.count,
+            `${storyId}-${ringCase.variant} ${target.selector} ${combo.theme}`,
+          )
+          test.info().annotations.push({
+            type: 'contorno',
+            description: `${target.selector}|${combo.theme}|${Math.min(...measures.map((measure) => measure.outer)).toFixed(2)}`,
+          })
         }
       })
     }

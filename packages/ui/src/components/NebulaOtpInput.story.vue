@@ -2,7 +2,12 @@
 import { reactive, ref } from 'vue'
 import NebulaOtpInput from './NebulaOtpInput.vue'
 
-interface Estado { id: string; value: string; error?: string | boolean; disabled?: boolean }
+interface Estado {
+  id: string
+  value: string
+  error?: string | boolean
+  disabled?: boolean
+}
 
 const estados: Estado[] = [
   { id: 'vacio', value: '' },
@@ -42,6 +47,17 @@ const anota = (id: string, texto: string): void => {
 </template>
 
 <style scoped>
-.story-root { width: min(100vw, 26rem); padding: var(--sp-6); background: var(--bg); color: var(--text); }
-.event-log { margin: var(--sp-4) 0 0; padding: 0; list-style: none; font-size: var(--fs-xs); color: var(--text-2); }
+.story-root {
+  width: min(100vw, 26rem);
+  padding: var(--sp-6);
+  background: var(--bg);
+  color: var(--text);
+}
+.event-log {
+  margin: var(--sp-4) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+}
 </style>

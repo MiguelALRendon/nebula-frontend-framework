@@ -43,14 +43,33 @@ describe('lectura del catálogo aprobado', () => {
   })
 
   it('una fila con una celda vacía detiene la lectura en lugar de ignorarse', () => {
-    expect(() => catalogRows('## Error\n\n| id | tono | icono | texto es | texto en |\n|---|---|---|---|---|\n| roto | error | ban | | Broken |\n')).toThrow('roto')
+    expect(() => catalogRows('## Error\n\n| id | tono | icono | texto es | texto en |\n|---|---|---|---|---|\n| roto | error | ban | | Broken |\n')).toThrow(
+      'roto',
+    )
   })
 })
 
 describe('resolveStatus con ids que no están en el catálogo', () => {
   it.each([
-    'no-existe', '', 'Borrador', 'BORRADOR', ' borrador', 'borrador ', 'borrador\n', 'en revision', 'en_revision', 'en-revisión',
-    'Cancelado', 'nebula.status.borrador', 'success', 'neutral', '__proto__', 'toString', 'constructor', 'hasOwnProperty', 'valueOf',
+    'no-existe',
+    '',
+    'Borrador',
+    'BORRADOR',
+    ' borrador',
+    'borrador ',
+    'borrador\n',
+    'en revision',
+    'en_revision',
+    'en-revisión',
+    'Cancelado',
+    'nebula.status.borrador',
+    'success',
+    'neutral',
+    '__proto__',
+    'toString',
+    'constructor',
+    'hasOwnProperty',
+    'valueOf',
   ])('%j lanza un error que nombra el id y hasStatus lo niega', (id) => {
     expect(status.hasStatus(id)).toBe(false)
     expect(() => status.resolveStatus(id)).toThrow(new Error(`Sub-estado desconocido: ${id}`))
@@ -74,7 +93,7 @@ describe('tabla inicial frente al catálogo, fila por fila', () => {
 
   it.each(rows)('$id pinta el glifo $icon de Lucide a través del registro', async (row) => {
     const { icons } = await import('../src/icons')
-    const library = await import('@lucide/vue') as unknown as Record<string, unknown>
+    const library = (await import('@lucide/vue')) as unknown as Record<string, unknown>
     const expected = library[pascalCase(row.icon)]
     expect(expected).toBeDefined()
     const key = status.resolveStatus(row.id).icon
@@ -90,7 +109,11 @@ describe('tabla inicial frente al catálogo, fila por fila', () => {
 
   it.each(['es', 'en'] as const)('el diccionario %s no tiene textos de estado huérfanos', async (locale) => {
     const dictionary = (await import(`../src/utils/i18n/${locale}.ts`))[locale] as Record<string, string>
-    expect(Object.keys(dictionary).filter((key) => key.startsWith('nebula.status.')).sort()).toEqual(rows.map((row) => `nebula.status.${row.id}`).sort())
+    expect(
+      Object.keys(dictionary)
+        .filter((key) => key.startsWith('nebula.status.'))
+        .sort(),
+    ).toEqual(rows.map((row) => `nebula.status.${row.id}`).sort())
   })
 
   it.each(['es', 'en'] as const)('en %s no hay dos estados con el mismo texto', (locale) => {
@@ -117,7 +140,10 @@ describe('tabla inicial frente al catálogo, fila por fila', () => {
     expect(empty).toEqual([])
   })
 
-  it.each([['borrador', 'info'], ['cancelado', 'error']])('%s pertenece al tono %s', (id, tone) => {
+  it.each([
+    ['borrador', 'info'],
+    ['cancelado', 'error'],
+  ])('%s pertenece al tono %s', (id, tone) => {
     expect(status.resolveStatus(id).tone).toBe(tone)
   })
 
@@ -173,10 +199,13 @@ describe('registerStatuses', () => {
     expect(status.hasStatus('erp-x')).toBe(false)
   })
 
-  it.each(['neutral', 'quinto', 'Success', ' info', 'info ', 'exito', 'informacion', '', undefined, null, '__proto__', 'toString'])('rechaza el tono %j y no registra el estado', (tone) => {
-    expect(() => status.registerStatuses({ 'erp-x': definition(tone as string) })).toThrow('Tono no permitido en erp-x')
-    expect(status.hasStatus('erp-x')).toBe(false)
-  })
+  it.each(['neutral', 'quinto', 'Success', ' info', 'info ', 'exito', 'informacion', '', undefined, null, '__proto__', 'toString'])(
+    'rechaza el tono %j y no registra el estado',
+    (tone) => {
+      expect(() => status.registerStatuses({ 'erp-x': definition(tone as string) })).toThrow('Tono no permitido en erp-x')
+      expect(status.hasStatus('erp-x')).toBe(false)
+    },
+  )
 
   it.each([
     ['después', { 'erp-bueno': 'info', 'erp-malo': 'neutral' }],
@@ -213,7 +242,9 @@ describe('registerStatuses', () => {
   })
 
   it('los ids __proto__ y toString aportados por JSON se guardan como datos sin tocar prototipos', () => {
-    status.registerStatuses(JSON.parse('{"__proto__": {"tone": "info", "icon": "info", "labelKey": "erp.p"}, "toString": {"tone": "error", "icon": "ban", "labelKey": "erp.t"}}'))
+    status.registerStatuses(
+      JSON.parse('{"__proto__": {"tone": "info", "icon": "info", "labelKey": "erp.p"}, "toString": {"tone": "error", "icon": "ban", "labelKey": "erp.t"}}'),
+    )
     expect([status.resolveStatus('__proto__').labelKey, status.resolveStatus('toString').labelKey]).toEqual(['erp.p', 'erp.t'])
     expect(({} as Record<string, unknown>).tone).toBeUndefined()
     expect(Object.getPrototypeOf({})).toBe(Object.prototype)
@@ -226,7 +257,11 @@ describe('registerStatuses', () => {
     const { icon } = status.resolveStatus('erp-x')
     expect(Object.hasOwn(icons, icon)).toBe(false)
     registerIcons({ [icon]: { render: () => null, name: 'ErpGlifo' } })
-    expect(mount(NIcon, { props: { name: icon } }).findComponent({ name: 'ErpGlifo' }).exists()).toBe(true)
+    expect(
+      mount(NIcon, { props: { name: icon } })
+        .findComponent({ name: 'ErpGlifo' })
+        .exists(),
+    ).toBe(true)
   })
 
   it.each(TONES)('el generador añade un estado propio con el tono %s y su texto', async (tone) => {
@@ -243,18 +278,31 @@ describe('el tipo StatusTone', () => {
 
   function typeErrors(tone: string): number[] {
     const code = `import { registerStatuses } from '../src/utils/status'\nregisterStatuses({ x: { tone: '${tone}', icon: 'info', labelKey: 'k' } })\n`
-    const options: ts.CompilerOptions = { strict: true, noEmit: true, skipLibCheck: true, target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, moduleResolution: ts.ModuleResolutionKind.Bundler, types: [] }
+    const options: ts.CompilerOptions = {
+      strict: true,
+      noEmit: true,
+      skipLibCheck: true,
+      target: ts.ScriptTarget.ES2022,
+      module: ts.ModuleKind.ESNext,
+      moduleResolution: ts.ModuleResolutionKind.Bundler,
+      types: [],
+    }
     const host = ts.createCompilerHost(options)
     const original = { getSourceFile: host.getSourceFile.bind(host), fileExists: host.fileExists.bind(host) }
     host.fileExists = (file) => file === probe || original.fileExists(file)
-    host.getSourceFile = (file, language, ...rest) => (file === probe ? ts.createSourceFile(file, code, language) : original.getSourceFile(file, language, ...rest))
+    host.getSourceFile = (file, language, ...rest) =>
+      file === probe ? ts.createSourceFile(file, code, language) : original.getSourceFile(file, language, ...rest)
     const program = ts.createProgram([probe], options, host)
     return program.getSemanticDiagnostics(program.getSourceFile(probe)).map((diagnostic) => diagnostic.code)
   }
 
-  it.each(['neutral', 'quinto'])('no admite el tono %s al compilar', (tone) => {
-    expect(typeErrors(tone)).toEqual([2322])
-  }, 60_000)
+  it.each(['neutral', 'quinto'])(
+    'no admite el tono %s al compilar',
+    (tone) => {
+      expect(typeErrors(tone)).toEqual([2322])
+    },
+    60_000,
+  )
 
   it('admite un tono de los cuatro', () => {
     expect(typeErrors('warning')).toEqual([])

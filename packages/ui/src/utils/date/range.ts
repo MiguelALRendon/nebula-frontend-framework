@@ -1,6 +1,9 @@
 import { addDays, isIso, parseIso, toIso } from './iso'
 
-export interface IsoRange { start: string; end: string }
+export interface IsoRange {
+  start: string
+  end: string
+}
 export type ShortcutId = 'thisMonth' | 'last30Days'
 
 const LAST_DAYS = 29

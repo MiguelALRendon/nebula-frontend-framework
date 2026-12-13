@@ -68,7 +68,12 @@ describe('GlassMenu', () => {
 
   it('al abrir se coloca, toma el foco, muestra título, iconos, marcas y atajos, y se nombra', async () => {
     const w = host()
-    openMenu([{ label: 'Editar', icon: 'edit', hint: 'E' }, { divider: true }, { label: 'Fijado', checked: true }, { label: 'Borrar', danger: true }], 100, 120, { title: 'Proyecto' })
+    openMenu(
+      [{ label: 'Editar', icon: 'edit', hint: 'E' }, { divider: true }, { label: 'Fijado', checked: true }, { label: 'Borrar', danger: true }],
+      100,
+      120,
+      { title: 'Proyecto' },
+    )
     await settle()
     expect(surface()).not.toBeNull()
     expect(document.activeElement).toBe(surface())
@@ -491,7 +496,9 @@ describe('NebulaDialog y NebulaFloatingWindow', () => {
     wrapper = modal({ floating: true })
     await wrapper.setProps({ modelValue: true })
     await settle()
-    document.body.querySelector<HTMLElement>('[aria-label="Cerrar ventana"]')!.dispatchEvent(new PointerEvent('pointerdown', { clientX: 10, clientY: 10, bubbles: true }))
+    document.body
+      .querySelector<HTMLElement>('[aria-label="Cerrar ventana"]')!
+      .dispatchEvent(new PointerEvent('pointerdown', { clientX: 10, clientY: 10, bubbles: true }))
     window.dispatchEvent(new PointerEvent('pointermove', { clientX: 50, clientY: 50 }))
     await nextTick()
     expect(dialog()!.style.translate).toBe('0px 0px')
@@ -541,7 +548,14 @@ describe('useWindowDrag con límites', () => {
     const header = document.createElement('header')
     header.getBoundingClientRect = () => box as DOMRect
     let api!: ReturnType<typeof useWindowDrag>
-    const host = mount(defineComponent({ setup() { api = useWindowDrag(); return () => h('div') } }))
+    const host = mount(
+      defineComponent({
+        setup() {
+          api = useWindowDrag()
+          return () => h('div')
+        },
+      }),
+    )
     api.drag({ clientX: from[0], clientY: from[1], currentTarget: header, target: header } as unknown as PointerEvent)
     window.dispatchEvent(new PointerEvent('pointermove', { clientX: to[0], clientY: to[1] }))
     window.dispatchEvent(new PointerEvent('pointerup'))
@@ -563,7 +577,10 @@ describe('directivas sin escuchas huérfanas', () => {
   it('v-tooltip retira sus escuchas y cierra el aviso al desmontar', () => {
     vi.useFakeTimers()
     const store = createTooltipStore()
-    const host = mount(defineComponent({ template: '<button v-tip="\'ayuda\'">x</button>' }), { global: { directives: { tip: store.directive } }, attachTo: document.body })
+    const host = mount(defineComponent({ template: '<button v-tip="\'ayuda\'">x</button>' }), {
+      global: { directives: { tip: store.directive } },
+      attachTo: document.body,
+    })
     const element = host.element as HTMLElement
     element.dispatchEvent(new Event('mouseenter'))
     vi.advanceTimersByTime(400)
@@ -609,15 +626,27 @@ describe('hosts con un almacén inyectado', () => {
 describe('useModalFocus', () => {
   const host = (open: ReturnType<typeof ref<boolean>>) => {
     const dialog = ref<HTMLElement>()
-    return mount(defineComponent({
-      setup() {
-        useModalFocus(() => !!open.value, dialog, () => { open.value = false })
-        return () => h('div', [h('div', { ref: dialog }, [h('button', { id: 'dentro' }, 'x')]), h('button', { id: 'fuera' }, 'y')])
-      },
-    }), { attachTo: document.body })
+    return mount(
+      defineComponent({
+        setup() {
+          useModalFocus(
+            () => !!open.value,
+            dialog,
+            () => {
+              open.value = false
+            },
+          )
+          return () => h('div', [h('div', { ref: dialog }, [h('button', { id: 'dentro' }, 'x')]), h('button', { id: 'fuera' }, 'y')])
+        },
+      }),
+      { attachTo: document.body },
+    )
   }
 
-  it.each([['dentro', 'origen'], ['fuera', 'fuera']])('al cerrar con el foco %s del diálogo queda en %s', async (from, expected) => {
+  it.each([
+    ['dentro', 'origen'],
+    ['fuera', 'fuera'],
+  ])('al cerrar con el foco %s del diálogo queda en %s', async (from, expected) => {
     const origin = document.body.appendChild(Object.assign(document.createElement('button'), { id: 'origen' }))
     origin.focus()
     const open = ref(false)
@@ -635,14 +664,29 @@ describe('useModalFocus', () => {
   it('reabrir por código una ventana inferior la deja por encima de todas', async () => {
     const open = [ref(false), ref(false), ref(false)]
     const levels: Ref<number>[] = []
-    const wrappers = open.map((flag) => mount(defineComponent({
-      setup() {
-        const dialog = ref<HTMLElement>()
-        levels.push(useModalFocus(() => flag.value, dialog, () => { flag.value = false }).level)
-        return () => h('div', { ref: dialog })
-      },
-    })))
-    for (const flag of open) { flag.value = true; await nextTick() }
+    const wrappers = open.map((flag) =>
+      mount(
+        defineComponent({
+          setup() {
+            const dialog = ref<HTMLElement>()
+            levels.push(
+              useModalFocus(
+                () => flag.value,
+                dialog,
+                () => {
+                  flag.value = false
+                },
+              ).level,
+            )
+            return () => h('div', { ref: dialog })
+          },
+        }),
+      ),
+    )
+    for (const flag of open) {
+      flag.value = true
+      await nextTick()
+    }
     expect(levels.map((level) => level.value)).toEqual([0, 1, 2])
     open[1].value = false
     await nextTick()
@@ -688,7 +732,10 @@ describe('ToastHost y v-tooltip, actualización y cierre', () => {
   it('v-tooltip usa el texto actualizado e ignora elementos que no enlazó', async () => {
     vi.useFakeTimers()
     const store = createTooltipStore()
-    const host = mount(defineComponent({ props: { text: { type: String, default: 'antes' } }, template: '<button v-tip="text">x</button>' }), { global: { directives: { tip: store.directive } }, attachTo: document.body })
+    const host = mount(defineComponent({ props: { text: { type: String, default: 'antes' } }, template: '<button v-tip="text">x</button>' }), {
+      global: { directives: { tip: store.directive } },
+      attachTo: document.body,
+    })
     await host.setProps({ text: 'después' })
     host.element.dispatchEvent(new Event('focus'))
     vi.advanceTimersByTime(400)
@@ -714,7 +761,8 @@ describe('NebulaDialog montado abierto, apilado y con capas encima', () => {
     if (visible) Object.defineProperty(HTMLElement.prototype, 'offsetParent', visible)
     else delete (HTMLElement.prototype as unknown as Record<string, unknown>).offsetParent
   })
-  const open = (title: string, slot = '<input /><button>ok</button>') => mount(NebulaDialog, { props: { modelValue: true, title }, slots: { default: slot }, attachTo: document.body })
+  const open = (title: string, slot = '<input /><button>ok</button>') =>
+    mount(NebulaDialog, { props: { modelValue: true, title }, slots: { default: slot }, attachTo: document.body })
   const dialog = (title: string) => document.body.querySelector<HTMLElement>(`[role=dialog][aria-label="${title}"]`)!
 
   it('montado abierto atiende Escape', async () => {
@@ -774,7 +822,14 @@ describe('useWindowDrag al encoger la ventana', () => {
     vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(1440)
     vi.spyOn(window, 'innerHeight', 'get').mockReturnValue(900)
     let api!: ReturnType<typeof useWindowDrag>
-    const host = mount(defineComponent({ setup() { api = useWindowDrag(); return () => h('div') } }))
+    const host = mount(
+      defineComponent({
+        setup() {
+          api = useWindowDrag()
+          return () => h('div')
+        },
+      }),
+    )
     const header = document.body.appendChild(document.createElement('header'))
     header.getBoundingClientRect = () => ({ left: 400 + api.offset.value.x, right: 1000 + api.offset.value.x, top: 100 + api.offset.value.y }) as DOMRect
     api.drag({ clientX: 0, clientY: 0, currentTarget: header, target: header } as unknown as PointerEvent)

@@ -2,8 +2,7 @@ import { formatDate, formatMoney, formatNumber } from '@nebula/ui'
 import { NOW, TODAY_ISO } from '@/data/clock'
 
 const D = (iso: string) => new Date(iso.length === 10 ? iso + 'T12:00:00' : iso)
-export const fmtDate = (iso: string) =>
-  formatDate(iso, { day: '2-digit', month: 'short', year: 'numeric' }).replace(/[.]/g, '').replace(/-/g, ' ')
+export const fmtDate = (iso: string) => formatDate(iso, { day: '2-digit', month: 'short', year: 'numeric' }).replace(/[.]/g, '').replace(/-/g, ' ')
 export const fmtShort = (iso: string) => formatDate(iso, { day: '2-digit', month: 'short' }).replace(/[.]/g, '').replace('-', ' ')
 export const fmtMoney = (n: number) => formatMoney(n, { maximumFractionDigits: 0 })
 export const fmtCompact = (n: number) => formatNumber(n, { notation: 'compact', maximumFractionDigits: 1 })

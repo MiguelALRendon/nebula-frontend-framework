@@ -29,5 +29,11 @@ const abiertos = reactive<Record<string, boolean>>(Object.fromEntries(estados.ma
 </template>
 
 <style scoped>
-.story-root { width: min(100vw, 24rem); min-height: 16rem; padding: var(--sp-6); background: var(--bg); color: var(--text); }
+.story-root {
+  width: min(100vw, 24rem);
+  min-height: 16rem;
+  padding: var(--sp-6);
+  background: var(--bg);
+  color: var(--text);
+}
 </style>

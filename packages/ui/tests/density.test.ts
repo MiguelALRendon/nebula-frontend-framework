@@ -17,7 +17,8 @@ const filesUnder = (dir: string, extension: string): string[] =>
 const styleSheets = () => [
   ...filesUnder(tokensDir, '.css').map((path) => readFileSync(path, 'utf8')),
   ...filesUnder(resolve(here, '../src'), '.vue').flatMap((path) =>
-    [...readFileSync(path, 'utf8').matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((match) => match[1])),
+    [...readFileSync(path, 'utf8').matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((match) => match[1]),
+  ),
 ]
 const sabotage = (selector: string, declaration: string) => `${tokensCss}\n${selector} { ${declaration}; }`
 
@@ -153,13 +154,16 @@ describe('almacén de densidad', () => {
     expect(attribute()).toBeUndefined()
   })
 
-  it.each(['enorme', 'Compact', '', '{"mode":"compact"}', 'null'])('una preferencia guardada corrupta %j cae a cómodo aunque la opción pida compacto', async (saved) => {
-    localStorage.setItem('nebula-density', saved)
-    const { density, initDensity } = await load()
-    initDensity({ mode: 'compact' })
-    expect(density.mode).toBe('comfortable')
-    expect(attribute()).toBe('comfortable')
-  })
+  it.each(['enorme', 'Compact', '', '{"mode":"compact"}', 'null'])(
+    'una preferencia guardada corrupta %j cae a cómodo aunque la opción pida compacto',
+    async (saved) => {
+      localStorage.setItem('nebula-density', saved)
+      const { density, initDensity } = await load()
+      initDensity({ mode: 'compact' })
+      expect(density.mode).toBe('comfortable')
+      expect(attribute()).toBe('comfortable')
+    },
+  )
 
   it('una opción de modo inválida cae a cómodo', async () => {
     const { density, initDensity } = await load()
@@ -169,7 +173,10 @@ describe('almacén de densidad', () => {
     expect(attribute()).toBe('comfortable')
   })
 
-  it.each([['comfortable', 'compact'], ['compact', 'comfortable']] as const)('la preferencia guardada %s prevalece sobre la opción %s', async (saved, option) => {
+  it.each([
+    ['comfortable', 'compact'],
+    ['compact', 'comfortable'],
+  ] as const)('la preferencia guardada %s prevalece sobre la opción %s', async (saved, option) => {
     localStorage.setItem('nebula-density', saved)
     const { density, initDensity } = await load()
     initDensity({ mode: option })
@@ -236,7 +243,11 @@ describe('almacén de densidad', () => {
   })
 
   it('si leer el almacenamiento lanza, usa la opción', async () => {
-    const { getItem: read } = stubStorage({ getItem: () => { throw new Error('SecurityError') } })
+    const { getItem: read } = stubStorage({
+      getItem: () => {
+        throw new Error('SecurityError')
+      },
+    })
     const { density, initDensity } = await load()
     expect(() => initDensity({ mode: 'compact' })).not.toThrow()
     expect(read).toHaveBeenCalledWith('nebula-density')
@@ -245,7 +256,11 @@ describe('almacén de densidad', () => {
   })
 
   it('si guardar lanza, sigue aplicando los cambios sin errores de Vue', async () => {
-    const { setItem: write } = stubStorage({ setItem: () => { throw new Error('QuotaExceededError') } })
+    const { setItem: write } = stubStorage({
+      setItem: () => {
+        throw new Error('QuotaExceededError')
+      },
+    })
     const warn = vi.spyOn(console, 'warn')
     const error = vi.spyOn(console, 'error')
     const { density, initDensity } = await load()

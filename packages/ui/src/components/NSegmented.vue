@@ -7,7 +7,16 @@ defineEmits<{ 'update:modelValue': [v: any] }>()
 
 <template>
   <div class="seg" role="radiogroup" :aria-label="label">
-    <button v-for="o in options" :key="o.value" type="button" role="radio" :aria-checked="modelValue === o.value" :aria-label="o.label" :class="{ on: modelValue === o.value }" @click="$emit('update:modelValue', o.value)">
+    <button
+      v-for="o in options"
+      :key="o.value"
+      type="button"
+      role="radio"
+      :aria-checked="modelValue === o.value"
+      :aria-label="o.label"
+      :class="{ on: modelValue === o.value }"
+      @click="$emit('update:modelValue', o.value)"
+    >
       <NIcon v-if="o.icon" :name="o.icon" :size="17" :filled="modelValue === o.value" />
       <span v-if="o.textLabel">{{ o.textLabel }}</span>
     </button>
@@ -15,8 +24,34 @@ defineEmits<{ 'update:modelValue': [v: any] }>()
 </template>
 
 <style scoped>
-.seg { display: inline-flex; padding: 4px; gap: 2px; border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--inset); }
-button { min-width: 38px; height: 34px; padding: 0 12px; border-radius: var(--r-pill); display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--text-2); transition: all var(--dur-spring) var(--ease-spring); }
-button:hover { color: var(--text); }
-button.on { background: var(--surface); color: var(--link); box-shadow: var(--elev-1); }
+.seg {
+  display: inline-flex;
+  padding: 4px;
+  gap: 2px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  box-shadow: var(--inset);
+}
+button {
+  min-width: 38px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--r-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-strong);
+  color: var(--text-2);
+  transition: all var(--dur-spring) var(--ease-spring);
+}
+button:hover {
+  color: var(--text);
+}
+button.on {
+  background: var(--surface);
+  color: var(--link);
+  box-shadow: var(--elev-1);
+}
 </style>

@@ -196,7 +196,10 @@ describe('NebulaTagInput pegado', () => {
     const w = tags({ modelValue: ['a'], max: 2 })
     await paste(w, 'b,c,d')
     expect(models(w)).toEqual([['a', 'b']])
-    expect(rejections(w)).toEqual([{ tag: 'c', reason: 'max' }, { tag: 'd', reason: 'max' }])
+    expect(rejections(w)).toEqual([
+      { tag: 'c', reason: 'max' },
+      { tag: 'd', reason: 'max' },
+    ])
   })
 
   it('si todas son inválidas no emite el modelo', async () => {
@@ -413,13 +416,22 @@ describe('NebulaTagInput duplicados sin distinguir mayúsculas', () => {
     return wrapper
   }
 
-  it.each([['Hola', 'hola'], ['hola', 'HOLA'], ['Ñandú', 'ñANDÚ'], ['José', 'JOSÉ']])('con «%s», «%s» es duplicada', async (first, second) => {
+  it.each([
+    ['Hola', 'hola'],
+    ['hola', 'HOLA'],
+    ['Ñandú', 'ñANDÚ'],
+    ['José', 'JOSÉ'],
+  ])('con «%s», «%s» es duplicada', async (first, second) => {
     const wrapper = await enter([first], second)
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
     expect(wrapper.emitted('invalid')).toEqual([[{ tag: second, reason: 'duplicate' }]])
   })
 
-  it.each([['Jose', 'José'], ['ano', 'año'], ['Uno', 'Dos']])('con «%s», «%s» es distinta', async (first, second) => {
+  it.each([
+    ['Jose', 'José'],
+    ['ano', 'año'],
+    ['Uno', 'Dos'],
+  ])('con «%s», «%s» es distinta', async (first, second) => {
     const wrapper = await enter([first], second)
     expect(wrapper.emitted('update:modelValue')).toEqual([[[first, second]]])
   })

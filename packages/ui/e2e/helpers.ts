@@ -53,10 +53,12 @@ export function densityCombos() {
 
 export async function longestTransitionMs(locator: Locator): Promise<number> {
   return locator.first().evaluate((element) => {
-    const durations = getComputedStyle(element).transitionDuration.split(',').map((value) => {
-      const text = value.trim()
-      return text.endsWith('ms') ? parseFloat(text) : parseFloat(text) * 1000
-    })
+    const durations = getComputedStyle(element)
+      .transitionDuration.split(',')
+      .map((value) => {
+        const text = value.trim()
+        return text.endsWith('ms') ? parseFloat(text) : parseFloat(text) * 1000
+      })
     return Math.max(...durations)
   })
 }

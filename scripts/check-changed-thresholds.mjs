@@ -8,9 +8,8 @@ import { changedPaths } from './lib/git-changes.mjs'
 register()
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const { buildStrykerConfig, COVERAGE_MIN, evaluateCoverage, evaluateMutation, MUTATION_MIN, parseArgs, selectChangedFiles } = await import(
-  '../packages/ui/src/utils/quality/thresholds.ts'
-)
+const { buildStrykerConfig, COVERAGE_MIN, evaluateCoverage, evaluateMutation, MUTATION_MIN, parseArgs, selectChangedFiles } =
+  await import('../packages/ui/src/utils/quality/thresholds.ts')
 
 const fail = (lines) => {
   for (const line of lines) console.error(line)

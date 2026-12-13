@@ -28,7 +28,17 @@ function range(props: Record<string, unknown> = {}, global: Record<string, unkno
     global,
     attachTo: document.body,
   })
-  wrapper.find('.sl-lane').element.getBoundingClientRect = () => ({ left: 0, width, top: 0, right: width, bottom: 20, height: 20, x: 0, y: 0, toJSON: () => ({}) })
+  wrapper.find('.sl-lane').element.getBoundingClientRect = () => ({
+    left: 0,
+    width,
+    top: 0,
+    right: width,
+    bottom: 20,
+    height: 20,
+    x: 0,
+    y: 0,
+    toJSON: () => ({}),
+  })
   return wrapper
 }
 const thumbs = (w: VueWrapper) => w.findAll('[role=slider]')
@@ -156,7 +166,10 @@ describe('NebulaRangeSlider interacción', () => {
     expect(models(w)).toEqual([[30, 80]])
     await w.find('.sl-track').trigger('pointerdown', { clientX: 190 })
     release()
-    expect(models(w)).toEqual([[30, 80], [30, 95]])
+    expect(models(w)).toEqual([
+      [30, 80],
+      [30, 95],
+    ])
   })
 
   it('pulsar el riel enfoca la perilla que se movió', async () => {
@@ -190,7 +203,10 @@ describe('NebulaRangeSlider interacción', () => {
     await thumbs(w)[0].trigger('keydown', { key: 'ArrowRight' })
     expect(models(w)).toEqual([[25, 80]])
     await thumbs(w)[1].trigger('keydown', { key: 'ArrowLeft' })
-    expect(models(w)).toEqual([[25, 80], [25, 75]])
+    expect(models(w)).toEqual([
+      [25, 80],
+      [25, 75],
+    ])
     expect(w.emitted().change).toEqual([[[25, 80]], [[25, 75]]])
   })
 

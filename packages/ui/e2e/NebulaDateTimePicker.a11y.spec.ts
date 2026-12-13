@@ -31,7 +31,7 @@ for (const combo of buildMatrix()) {
     await expectContrast(page, root.locator('.dt-label'), 'texto', 1)
     await expectContrast(page, root.locator('.dt-value'), 'texto', 1)
     await root.locator('button.dt-field').click()
-    const dialog = (await dialogFor(root.locator('button.dt-field')))
+    const dialog = await dialogFor(root.locator('button.dt-field'))
     await expect(dialog).toBeVisible()
     await expectContrast(page, dialog.locator('.cg-month'), 'texto', 1)
     await expectContrast(page, dialog.locator('.cg-day.is-edge .cg-num'), 'texto', 1)
@@ -52,7 +52,7 @@ for (const combo of buildMatrix()) {
 test(`@a11y ${ID} elegir un dia y una hora en la misma superficie actualiza el campo`, async ({ page }) => {
   const root = await openVariant(page, ID, `${ID}-abierto-vacio`)
   await root.locator('button.dt-field').click()
-  const dialog = (await dialogFor(root.locator('button.dt-field')))
+  const dialog = await dialogFor(root.locator('button.dt-field'))
   await expect(dialog.locator('[role="grid"]')).toBeVisible()
   await expect(dialog.locator('[role="listbox"]')).toHaveCount(2)
   await dialog.locator('[data-iso="2026-03-18"]').click()
@@ -67,7 +67,7 @@ test(`@a11y ${ID} con teclado la rejilla se mueve con flechas y Escape devuelve 
   const root = await openVariant(page, ID, `${ID}-con-valor`)
   await page.keyboard.press('Tab')
   await page.keyboard.press('ArrowDown')
-  const dialog = (await dialogFor(root.locator('button.dt-field')))
+  const dialog = await dialogFor(root.locator('button.dt-field'))
   await expect(dialog.locator('[data-iso="2026-03-18"]')).toBeFocused()
   await page.keyboard.press('ArrowRight')
   await expect(dialog.locator('[data-iso="2026-03-19"]')).toBeFocused()
@@ -96,4 +96,15 @@ for (const combo of buildMatrix().filter((item) => item.motion === 'reduce')) {
     await expectNoTransitions(root.locator('button.dt-field'))
   })
 }
-ringSuite('nebuladatetimepicker', [{ variant: 'con-valor', targets: [{ selector: '.dt-field', count: 1 }] }, { variant: 'con-valor', open: 'button.dt-field', targets: [{ selector: '.cg-day.is-edge', count: 1 }, { selector: '.cg-day.is-today', count: 1 }, { selector: ".tc-opt[aria-selected='true']", count: 2 }] }])
+ringSuite('nebuladatetimepicker', [
+  { variant: 'con-valor', targets: [{ selector: '.dt-field', count: 1 }] },
+  {
+    variant: 'con-valor',
+    open: 'button.dt-field',
+    targets: [
+      { selector: '.cg-day.is-edge', count: 1 },
+      { selector: '.cg-day.is-today', count: 1 },
+      { selector: ".tc-opt[aria-selected='true']", count: 2 },
+    ],
+  },
+])

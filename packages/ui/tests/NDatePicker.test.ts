@@ -16,7 +16,12 @@ const natural = (node: HTMLElement) => 162 + 42 * Math.ceil((node.querySelector(
 
 beforeEach(() => {
   setLocale('es')
-  Object.defineProperty(HTMLElement.prototype, 'offsetHeight', { configurable: true, get(this: HTMLElement) { return this.classList.contains('cal') ? Math.min(natural(this), Number.parseFloat(this.style.maxHeight)) : 0 } })
+  Object.defineProperty(HTMLElement.prototype, 'offsetHeight', {
+    configurable: true,
+    get(this: HTMLElement) {
+      return this.classList.contains('cal') ? Math.min(natural(this), Number.parseFloat(this.style.maxHeight)) : 0
+    },
+  })
 })
 afterEach(() => {
   vi.useRealTimers()
@@ -32,7 +37,10 @@ const render = (props: Record<string, unknown> = {}, provide: Record<symbol, unk
   mount(NDatePicker, { props: { today: '2026-03-15', ...props }, attachTo: document.body, global: { stubs: { teleport: true }, provide } })
 const trigger = (wrapper: VueWrapper) => wrapper.find('button.control')
 const dialog = (wrapper: VueWrapper) => wrapper.find('[role=dialog]')
-const open = async (wrapper: VueWrapper) => { await trigger(wrapper).trigger('click'); await flushPromises() }
+const open = async (wrapper: VueWrapper) => {
+  await trigger(wrapper).trigger('click')
+  await flushPromises()
+}
 const popStyle = (wrapper: VueWrapper) => (dialog(wrapper).element as HTMLElement).style
 const headers = (wrapper: VueWrapper) => wrapper.findAll('[role=columnheader]').map((node) => node.text())
 const footer = (wrapper: VueWrapper) => wrapper.findAll('.cal footer button').map((node) => node.text())
@@ -40,11 +48,18 @@ const navigation = (wrapper: VueWrapper) => wrapper.findAll('.cal header button'
 const day = (wrapper: VueWrapper, number: number) => wrapper.findAll('[role=gridcell]').find((node) => node.text() === String(number))!
 const focused = (wrapper: VueWrapper) => wrapper.find('.d.foc').text()
 const month = (wrapper: VueWrapper) => wrapper.find('.ml').text()
-const press = (wrapper: VueWrapper, ...keys: string[]) => keys.reduce<Promise<unknown>>((chain, key) => chain.then(() => dialog(wrapper).trigger('keydown', { key })), Promise.resolve())
-const placed = (wrapper: VueWrapper, rect: Partial<DOMRect>) => { trigger(wrapper).element.getBoundingClientRect = () => rect as DOMRect }
+const press = (wrapper: VueWrapper, ...keys: string[]) =>
+  keys.reduce<Promise<unknown>>((chain, key) => chain.then(() => dialog(wrapper).trigger('keydown', { key })), Promise.resolve())
+const placed = (wrapper: VueWrapper, rect: Partial<DOMRect>) => {
+  trigger(wrapper).element.getBoundingClientRect = () => rect as DOMRect
+}
 
 const sheet = topLevelRules(readFileSync(resolve(__dirname, '../src/components/NDatePicker.vue'), 'utf8').split('<style scoped>')[1].split('</style>')[0])
-const declared = (element: Element, property: string) => sheet.filter((rule) => rule.declarations.has(property) && rule.selectors.some((selector) => element.matches(selector))).at(-1)?.declarations.get(property)
+const declared = (element: Element, property: string) =>
+  sheet
+    .filter((rule) => rule.declarations.has(property) && rule.selectors.some((selector) => element.matches(selector)))
+    .at(-1)
+    ?.declarations.get(property)
 
 describe('NDatePicker textos', () => {
   it('sin Provider habla español igual que antes', async () => {
@@ -164,7 +179,10 @@ describe('NDatePicker comportamiento', () => {
     expect(month(wrapper)).toBe('marzo de 2026')
   })
 
-  it.each([['PageUp', 'febrero de 2026'], ['PageDown', 'abril de 2026']])('%s cambia a %s sin elegir fecha', async (key, label) => {
+  it.each([
+    ['PageUp', 'febrero de 2026'],
+    ['PageDown', 'abril de 2026'],
+  ])('%s cambia a %s sin elegir fecha', async (key, label) => {
     const wrapper = render()
     await open(wrapper)
     await press(wrapper, key)
@@ -234,7 +252,11 @@ describe('NDatePicker comportamiento', () => {
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
   })
 
-  it.each([['ArrowLeft', true], ['a', false], ['Shift', false]])('la tecla %s bloquea el comportamiento nativo: %s', async (key, prevented) => {
+  it.each([
+    ['ArrowLeft', true],
+    ['a', false],
+    ['Shift', false],
+  ])('la tecla %s bloquea el comportamiento nativo: %s', async (key, prevented) => {
     const wrapper = render()
     await open(wrapper)
     const event = new KeyboardEvent('keydown', { key, cancelable: true, bubbles: true })
@@ -382,8 +404,19 @@ describe('NDatePicker comportamiento', () => {
   })
 
   it.each([
-    ['desplazamiento de un contenedor', () => { const pane = document.body.appendChild(document.createElement('div')); pane.dispatchEvent(new Event('scroll')) }],
-    ['cambio de tamaño de la ventana', () => { window.dispatchEvent(new Event('resize')) }],
+    [
+      'desplazamiento de un contenedor',
+      () => {
+        const pane = document.body.appendChild(document.createElement('div'))
+        pane.dispatchEvent(new Event('scroll'))
+      },
+    ],
+    [
+      'cambio de tamaño de la ventana',
+      () => {
+        window.dispatchEvent(new Event('resize'))
+      },
+    ],
   ])('sigue al campo tras un %s', async (_, fire) => {
     vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(1024)
     vi.spyOn(window, 'innerHeight', 'get').mockReturnValue(768)
@@ -394,12 +427,25 @@ describe('NDatePicker comportamiento', () => {
     placed(wrapper, { left: 200, top: 40, bottom: 80 })
     fire()
     await flushPromises()
-    expect([before, [popStyle(wrapper).left, popStyle(wrapper).top]]).toEqual([['100px', '148px'], ['200px', '88px']])
+    expect([before, [popStyle(wrapper).left, popStyle(wrapper).top]]).toEqual([
+      ['100px', '148px'],
+      ['200px', '88px'],
+    ])
   })
 
   it.each([
-    ['cerrar', async (wrapper: VueWrapper) => { await press(wrapper, 'Escape') }],
-    ['desmontar', async (wrapper: VueWrapper) => { wrapper.unmount() }],
+    [
+      'cerrar',
+      async (wrapper: VueWrapper) => {
+        await press(wrapper, 'Escape')
+      },
+    ],
+    [
+      'desmontar',
+      async (wrapper: VueWrapper) => {
+        wrapper.unmount()
+      },
+    ],
   ])('al %s retira las escuchas de desplazamiento y tamaño', async (_, leave) => {
     const added = [vi.spyOn(document, 'addEventListener'), vi.spyOn(window, 'addEventListener')]
     const removed = [vi.spyOn(document, 'removeEventListener'), vi.spyOn(window, 'removeEventListener')]
@@ -432,7 +478,12 @@ describe('NDatePicker comportamiento', () => {
     vi.setSystemTime(new Date(2031, 0, 5, 12))
     const wrapper = render({ today })
     await open(wrapper)
-    expect([month(wrapper), wrapper.findAll('[role=gridcell]').length, wrapper.find('.d.today').text(), focused(wrapper)]).toEqual(['enero de 2031', 31, '5', '5'])
+    expect([month(wrapper), wrapper.findAll('[role=gridcell]').length, wrapper.find('.d.today').text(), focused(wrapper)]).toEqual([
+      'enero de 2031',
+      31,
+      '5',
+      '5',
+    ])
     await press(wrapper, 'ArrowRight', 'Enter')
     await open(wrapper)
     await wrapper.findAll('.cal footer button')[0].trigger('click')
@@ -455,14 +506,17 @@ describe('NDatePicker comportamiento', () => {
     expect([style.left, style.width]).toEqual([x, width])
   })
 
-  it.each(['abc', '2026-02-29', '2026-02-30', '2026-13-01', '2026-03-10T10:00'])('con el valor no parseable %j abre en el mes de hoy con la rejilla completa', async (modelValue) => {
-    const wrapper = render({ modelValue, today: '2026-07-15' })
-    await open(wrapper)
-    expect([month(wrapper), wrapper.findAll('[role=gridcell]').length]).toEqual(['julio de 2026', 31])
-    expect(focused(wrapper)).toBe('15')
-    await press(wrapper, 'ArrowRight', 'Enter')
-    expect(wrapper.emitted('update:modelValue')).toEqual([['2026-07-16']])
-  })
+  it.each(['abc', '2026-02-29', '2026-02-30', '2026-13-01', '2026-03-10T10:00'])(
+    'con el valor no parseable %j abre en el mes de hoy con la rejilla completa',
+    async (modelValue) => {
+      const wrapper = render({ modelValue, today: '2026-07-15' })
+      await open(wrapper)
+      expect([month(wrapper), wrapper.findAll('[role=gridcell]').length]).toEqual(['julio de 2026', 31])
+      expect(focused(wrapper)).toBe('15')
+      await press(wrapper, 'ArrowRight', 'Enter')
+      expect(wrapper.emitted('update:modelValue')).toEqual([['2026-07-16']])
+    },
+  )
 
   it.each([
     [{ error: 'Falta', success: 'Bien', hint: 'Ayuda' }, 'Falta', 'alert'],
@@ -528,7 +582,10 @@ describe('NDatePicker formato regional', () => {
     expect((wrapper.find('[role=grid]').element.children.length - 7) % 7).toBe(0)
   })
 
-  it.each([['2028-02-29', 29, 'febrero de 2028'], ['2027-02-10', 28, 'febrero de 2027']])('el mes de %s tiene %i días en la región us', async (modelValue, days, label) => {
+  it.each([
+    ['2028-02-29', 29, 'febrero de 2028'],
+    ['2027-02-10', 28, 'febrero de 2027'],
+  ])('el mes de %s tiene %i días en la región us', async (modelValue, days, label) => {
     const wrapper = render({ region: 'us', modelValue })
     await open(wrapper)
     expect([wrapper.findAll('[role=gridcell]').length, month(wrapper)]).toEqual([days, label])
@@ -554,7 +611,11 @@ describe('NDatePicker formato regional', () => {
     setRegion('mx')
     await nextTick()
     seen.push(snapshot())
-    expect(seen).toEqual([['LMXJVSD', 6, '10', 'marzo de 2026'], ['DLMXJVS', 0, '10', 'marzo de 2026'], ['LMXJVSD', 6, '10', 'marzo de 2026']])
+    expect(seen).toEqual([
+      ['LMXJVSD', 6, '10', 'marzo de 2026'],
+      ['DLMXJVS', 0, '10', 'marzo de 2026'],
+      ['LMXJVSD', 6, '10', 'marzo de 2026'],
+    ])
   })
 
   it('la prop region prevalece sobre la activa, la sigue y al retirarse vuelve a la activa', async () => {

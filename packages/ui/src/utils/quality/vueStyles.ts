@@ -1,9 +1,14 @@
 export type StyleRule = 'color' | 'border-radius' | 'box-shadow'
-export interface StyleFinding { line: number; rule: StyleRule; text: string }
+export interface StyleFinding {
+  line: number
+  rule: StyleRule
+  text: string
+}
 
 const COLOR_FUNCTION = /(?<![\w-])(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(/gi
 const NAMED_COLORS = new Set(
-  ('aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue chartreuse ' +
+  (
+    'aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue chartreuse ' +
     'chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki darkmagenta ' +
     'darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise darkviolet ' +
     'deeppink deepskyblue dimgray dimgrey dodgerblue firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod gray green ' +
@@ -13,7 +18,8 @@ const NAMED_COLORS = new Set(
     'mediumslateblue mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy oldlace olive ' +
     'olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple ' +
     'rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue slateblue slategray slategrey snow ' +
-    'springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen').split(' '),
+    'springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen'
+  ).split(' '),
 )
 const COLOR_PROPERTY = /color|^background|^border|^outline|^fill$|^stroke$|shadow|^text-decoration|^--/
 const PERCENT_LITERAL = /(?<![\w.-])(\d*\.?\d+)%/g
@@ -65,14 +71,16 @@ const hasLiteralColor = (value: string): boolean => {
 
 const hasNamedColor = (value: string): boolean => {
   const visible = removeCalls(removeCalls(value, /var\(/i), /url\(/i).replace(/"[^"]*"|'[^']*'/g, ' ')
-  return visible.toLowerCase().split(/[^a-z0-9-]+/).some((word) => NAMED_COLORS.has(word))
+  return visible
+    .toLowerCase()
+    .split(/[^a-z0-9-]+/)
+    .some((word) => NAMED_COLORS.has(word))
 }
 
 const hasNonCirclePercent = (value: string): boolean =>
   [...withoutVars(value).matchAll(PERCENT_LITERAL)].some((match) => Number(match[1]) !== 0 && Number(match[1]) !== CIRCLE_PERCENT)
 
-const hasNonZeroLength = (value: string): boolean =>
-  [...withoutVars(value).matchAll(LENGTH_LITERAL)].some((match) => Number(match[1]) !== 0)
+const hasNonZeroLength = (value: string): boolean => [...withoutVars(value).matchAll(LENGTH_LITERAL)].some((match) => Number(match[1]) !== 0)
 
 const kebab = (name: string): string => name.replace(/[A-Z]/g, (letter) => `-${letter}`)
 
@@ -103,13 +111,11 @@ const evaluate = (property: string, value: string, line: number): StyleFinding[]
 }
 
 const fromStyleText = (source: string, text: string, offset: number): StyleFinding[] =>
-  [...stripComments(text).matchAll(DECLARATION)].flatMap((match) =>
-    evaluate(match[1], match[2], lineAt(source, offset + match.index)))
+  [...stripComments(text).matchAll(DECLARATION)].flatMap((match) => evaluate(match[1], match[2], lineAt(source, offset + match.index)))
 
 const fromAttribute = (source: string, dynamic: boolean, text: string, offset: number): StyleFinding[] => {
   if (!dynamic) return fromStyleText(source, text, offset)
-  return [...text.matchAll(OBJECT_ENTRY)].flatMap((match) =>
-    evaluate(kebab(match[1]), match[2], lineAt(source, offset + match.index)))
+  return [...text.matchAll(OBJECT_ENTRY)].flatMap((match) => evaluate(kebab(match[1]), match[2], lineAt(source, offset + match.index)))
 }
 
 export function checkVueStyles(source: string): StyleFinding[] {

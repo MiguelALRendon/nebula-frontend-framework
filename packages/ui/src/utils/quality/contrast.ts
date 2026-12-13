@@ -1,5 +1,10 @@
 export type Rgb = readonly [number, number, number]
-export interface Rgba { r: number; g: number; b: number; a: number }
+export interface Rgba {
+  r: number
+  g: number
+  b: number
+  a: number
+}
 export type ContrastKind = 'texto' | 'icono' | 'foco'
 
 export const MIN_TEXT_RATIO = 4.5

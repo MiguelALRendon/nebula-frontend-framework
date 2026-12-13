@@ -9,7 +9,9 @@ const CASOS = [
 ]
 
 for (const caso of CASOS) {
-  test(`@tabout ${caso.id} Tab hacia adelante hasta pasar el ultimo elemento ${caso.cierra ? 'cierra la superficie y deja el foco en el campo' : 'mantiene el foco dentro de la superficie'}`, async ({ page }) => {
+  test(`@tabout ${caso.id} Tab hacia adelante hasta pasar el ultimo elemento ${caso.cierra ? 'cierra la superficie y deja el foco en el campo' : 'mantiene el foco dentro de la superficie'}`, async ({
+    page,
+  }) => {
     const root = await openVariant(page, caso.id, `${caso.id}-${caso.variant}`)
     const field = root.locator(caso.field)
     await field.focus()

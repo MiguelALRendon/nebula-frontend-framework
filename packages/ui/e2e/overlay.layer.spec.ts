@@ -21,7 +21,11 @@ async function onTop(layer: Locator): Promise<boolean> {
 
 const layers = [
   { name: 'select', open: (dialog: Locator) => dialog.getByRole('button', { name: 'Opción' }), layer: (page: Page) => page.getByRole('listbox') },
-  { name: 'calendario', open: (dialog: Locator) => dialog.getByRole('button', { name: 'Fecha' }), layer: (page: Page) => page.getByRole('dialog', { name: /^Calendario/ }) },
+  {
+    name: 'calendario',
+    open: (dialog: Locator) => dialog.getByRole('button', { name: 'Fecha' }),
+    layer: (page: Page) => page.getByRole('dialog', { name: /^Calendario/ }),
+  },
   { name: 'menu', open: (dialog: Locator) => dialog.getByRole('button', { name: 'Menú' }), layer: (page: Page) => page.getByRole('menu') },
 ]
 

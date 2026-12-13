@@ -156,9 +156,7 @@ describe('detectHeavy', () => {
   })
 
   it('acepta un marcador crudo para la fixture', () => {
-    expect(detectHeavy(['/repo/e2e/fixtures/heavy/heavy-lib.ts'], ['e2e/fixtures/heavy/heavy-lib'])).toEqual([
-      '/repo/e2e/fixtures/heavy/heavy-lib.ts',
-    ])
+    expect(detectHeavy(['/repo/e2e/fixtures/heavy/heavy-lib.ts'], ['e2e/fixtures/heavy/heavy-lib'])).toEqual(['/repo/e2e/fixtures/heavy/heavy-lib.ts'])
   })
 
   it('elimina duplicados y ordena', () => {

@@ -42,7 +42,11 @@ describe('contraste de los cuatro tonos en claro y oscuro', () => {
   })
 
   it.each(TONES)('el tema oscuro redefine los colores de %s en lugar de heredar los claros', (tone) => {
-    const dark = new Map(parseBlocks(tokensCss).filter((block) => block.selectors.includes("[data-theme='dark']")).flatMap((block) => block.declarations))
+    const dark = new Map(
+      parseBlocks(tokensCss)
+        .filter((block) => block.selectors.includes("[data-theme='dark']"))
+        .flatMap((block) => block.declarations),
+    )
     for (const suffix of ['bg', 'fg', 'ic']) {
       expect(dark.get(`--${tone}-${suffix}`)).toBeDefined()
       expect(dark.get(`--${tone}-${suffix}`)).not.toBe(themeTokens(tokensCss, 'light').get(`--${tone}-${suffix}`))
@@ -50,7 +54,9 @@ describe('contraste de los cuatro tonos en claro y oscuro', () => {
   })
 
   it('la librería no añade familias de color de estado fuera de los cuatro tonos', () => {
-    const names = parseBlocks(tokensCss).flatMap((block) => block.declarations).map(([name]) => name)
+    const names = parseBlocks(tokensCss)
+      .flatMap((block) => block.declarations)
+      .map(([name]) => name)
     const families = names.filter((name) => name.endsWith('-ic')).map((name) => name.slice(2, -3))
     expect([...new Set(families)].sort()).toEqual([...TONES].sort())
   })

@@ -19,7 +19,9 @@ describe('NebulaProvider y densidad', () => {
     delete document.documentElement.dataset.density
   })
 
-  afterEach(() => { vi.restoreAllMocks() })
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
 
   it('sin la prop no escribe el atributo', () => {
     mount(NebulaProvider)
@@ -45,7 +47,14 @@ describe('NebulaProvider y densidad', () => {
 
   it('sigue cambios repetidos de la prop, incluidos valores inválidos intermedios', async () => {
     const wrapper = mount(NebulaProvider, { props: { density: 'compact' } })
-    const steps = [['comfortable', 'comfortable'], ['compact', 'compact'], ['enorme', 'comfortable'], ['compact', 'compact'], ['otro', 'comfortable'], ['compact', 'compact']]
+    const steps = [
+      ['comfortable', 'comfortable'],
+      ['compact', 'compact'],
+      ['enorme', 'comfortable'],
+      ['compact', 'compact'],
+      ['otro', 'comfortable'],
+      ['compact', 'compact'],
+    ]
     for (const [value, expected] of steps) {
       await wrapper.setProps({ density: value as never })
       expect([value, density.mode, attribute()]).toEqual([value, expected, expected])
@@ -101,7 +110,11 @@ describe('NebulaProvider y densidad', () => {
   })
 
   it('sin fondo ambiental no lo dibuja', () => {
-    expect(mount(NebulaProvider, { props: { ambient: false } }).find('.ambient').exists()).toBe(false)
+    expect(
+      mount(NebulaProvider, { props: { ambient: false } })
+        .find('.ambient')
+        .exists(),
+    ).toBe(false)
   })
 
   it('con compacto fija data-density en el documento y conserva el fondo ambiental', () => {
@@ -116,8 +129,12 @@ describe('NebulaProvider e idioma', () => {
   const withPicker = (props: Record<string, unknown> = {}, provide: Record<symbol, unknown> = {}) =>
     mount(NebulaProvider, { props, slots: { default: () => h(NDatePicker, { today: '2026-03-15' }) }, global: { stubs: { teleport: true }, provide } })
 
-  beforeEach(() => { setLocale('es') })
-  afterEach(() => { setLocale('es') })
+  beforeEach(() => {
+    setLocale('es')
+  })
+  afterEach(() => {
+    setLocale('es')
+  })
 
   it('sin la prop no pisa el idioma ya elegido', () => {
     setLocale('en')
@@ -182,12 +199,23 @@ describe('NebulaProvider e idioma', () => {
 
 describe('NebulaProvider y región', () => {
   const withPicker = (props: Record<string, unknown> = {}) =>
-    mount(NebulaProvider, { props, slots: { default: () => h(NDatePicker, { today: '2026-03-15', modelValue: '2026-03-15' }) }, global: { stubs: { teleport: true } } })
+    mount(NebulaProvider, {
+      props,
+      slots: { default: () => h(NDatePicker, { today: '2026-03-15', modelValue: '2026-03-15' }) },
+      global: { stubs: { teleport: true } },
+    })
   type Wrapper = ReturnType<typeof withPicker>
   const first = (wrapper: Wrapper) => wrapper.find('[role=columnheader]').text()
 
-  beforeEach(() => { setLocale('es'); setRegion('mx') })
-  afterEach(() => { vi.restoreAllMocks(); setLocale('es'); setRegion('mx') })
+  beforeEach(() => {
+    setLocale('es')
+    setRegion('mx')
+  })
+  afterEach(() => {
+    vi.restoreAllMocks()
+    setLocale('es')
+    setRegion('mx')
+  })
 
   it('sin la prop no pisa la región ya elegida', async () => {
     setRegion('us')

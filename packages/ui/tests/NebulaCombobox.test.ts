@@ -656,7 +656,17 @@ describe('NebulaCombobox foco y capa', () => {
 
   it('la lista se coloca en una capa fija con el ancho del campo', async () => {
     const w = combo()
-    vi.spyOn(w.find('.cb-field').element, 'getBoundingClientRect').mockReturnValue({ left: 40, top: 10, bottom: 54, right: 340, width: 300, height: 44, x: 40, y: 10, toJSON: () => ({}) })
+    vi.spyOn(w.find('.cb-field').element, 'getBoundingClientRect').mockReturnValue({
+      left: 40,
+      top: 10,
+      bottom: 54,
+      right: 340,
+      width: 300,
+      height: 44,
+      x: 40,
+      y: 10,
+      toJSON: () => ({}),
+    })
     await input(w).trigger('click')
     await settle()
     expect(pop()!.style.width).toBe('300px')
@@ -878,7 +888,17 @@ describe('ventana baja', () => {
   it('la lista se acota al espacio disponible bajo el campo sin taparlo', async () => {
     vi.spyOn(window, 'innerHeight', 'get').mockReturnValue(200)
     const w = combo()
-    vi.spyOn(w.find('.cb-field').element, 'getBoundingClientRect').mockReturnValue({ left: 0, top: 60, bottom: 104, right: 300, width: 300, height: 44, x: 0, y: 60, toJSON: () => ({}) })
+    vi.spyOn(w.find('.cb-field').element, 'getBoundingClientRect').mockReturnValue({
+      left: 0,
+      top: 60,
+      bottom: 104,
+      right: 300,
+      width: 300,
+      height: 44,
+      x: 0,
+      y: 60,
+      toJSON: () => ({}),
+    })
     await w.find('input').trigger('click')
     for (let index = 0; index < 4; index += 1) await nextTick()
     const pop = document.body.querySelector<HTMLElement>('.n-popover')!

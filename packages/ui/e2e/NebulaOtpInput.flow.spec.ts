@@ -30,11 +30,14 @@ test(`@flow ${ID} con error se ven el icono y el texto`, async ({ page }) => {
 
 test(`@flow ${ID} pegar un código completo en la tercera casilla lo reemplaza todo`, async ({ page }) => {
   const root = await openVariant(page, ID, `${ID}-parcial`)
-  await root.locator('.otp-cell').nth(2).evaluate((element) => {
-    const event = new Event('paste', { bubbles: true, cancelable: true })
-    Object.defineProperty(event, 'clipboardData', { value: { getData: () => '654321' } })
-    element.dispatchEvent(event)
-  })
+  await root
+    .locator('.otp-cell')
+    .nth(2)
+    .evaluate((element) => {
+      const event = new Event('paste', { bubbles: true, cancelable: true })
+      Object.defineProperty(event, 'clipboardData', { value: { getData: () => '654321' } })
+      element.dispatchEvent(event)
+    })
   await expect(root.getByTestId('event-log')).toContainText('complete:654321')
   await expect(root.locator('.otp-cell').nth(0)).toHaveValue('6')
 })

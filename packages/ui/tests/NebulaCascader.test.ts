@@ -13,7 +13,14 @@ const TREE = [
     value: 'mx',
     label: 'México',
     children: [
-      { value: 'jal', label: 'Jalisco', children: [{ value: 'gdl', label: 'Guadalajara' }, { value: 'zap', label: 'Zapopan' }] },
+      {
+        value: 'jal',
+        label: 'Jalisco',
+        children: [
+          { value: 'gdl', label: 'Guadalajara' },
+          { value: 'zap', label: 'Zapopan' },
+        ],
+      },
       { value: 'cdmx', label: 'Ciudad de México', children: [{ value: 'coy', label: 'Coyoacán' }] },
       { value: 'son', label: 'Sonora', disabled: true, children: [{ value: 'her', label: 'Hermosillo' }] },
     ],
@@ -54,7 +61,8 @@ const trigger = (w: VueWrapper) => w.find('button.cs-field')
 const dialog = () => document.body.querySelector<HTMLElement>('[role=dialog]')
 const columns = () => [...document.body.querySelectorAll<HTMLElement>('[role=tree]')]
 const items = (level: number) => [...columns()[level].querySelectorAll<HTMLElement>('[role=treeitem]')]
-const item = (label: string) => [...document.body.querySelectorAll<HTMLElement>('[role=treeitem]')].find((node) => node.querySelector('.cs-text')!.textContent === label)!
+const item = (label: string) =>
+  [...document.body.querySelectorAll<HTMLElement>('[role=treeitem]')].find((node) => node.querySelector('.cs-text')!.textContent === label)!
 const models = (w: VueWrapper) => w.emitted('update:modelValue')?.map((args) => args[0])
 const open = async (w: VueWrapper) => {
   await trigger(w).trigger('click')
@@ -126,7 +134,11 @@ describe('NebulaCascader recorrido y elección', () => {
 
 describe('NebulaCascader ruta mostrada', () => {
   it('una ruta válida muestra las etiquetas con el separador', () => {
-    expect(cascader({ modelValue: ['mx', 'jal', 'gdl'] }).find('.cs-value').text()).toBe('México / Jalisco / Guadalajara')
+    expect(
+      cascader({ modelValue: ['mx', 'jal', 'gdl'] })
+        .find('.cs-value')
+        .text(),
+    ).toBe('México / Jalisco / Guadalajara')
   })
 
   it('una ruta obsoleta se muestra vacía sin error', () => {
@@ -136,11 +148,19 @@ describe('NebulaCascader ruta mostrada', () => {
   })
 
   it('una ruta que sigue más allá de una hoja se muestra vacía', () => {
-    expect(cascader({ modelValue: ['xx', 'zz'] }).find('.cs-value').classes()).toContain('is-empty')
+    expect(
+      cascader({ modelValue: ['xx', 'zz'] })
+        .find('.cs-value')
+        .classes(),
+    ).toContain('is-empty')
   })
 
   it('una ruta que termina en un nodo intermedio se muestra vacía', () => {
-    expect(cascader({ modelValue: ['mx', 'jal'] }).find('.cs-value').classes()).toContain('is-empty')
+    expect(
+      cascader({ modelValue: ['mx', 'jal'] })
+        .find('.cs-value')
+        .classes(),
+    ).toContain('is-empty')
   })
 
   it('sin valor muestra el placeholder de la aplicación o el del diccionario', () => {
@@ -175,7 +195,12 @@ describe('NebulaCascader ruta mostrada', () => {
   })
 
   it('al abrir el foco salta los nodos deshabilitados iniciales', async () => {
-    const w = cascader({ options: [{ value: 'a', label: 'A', disabled: true }, { value: 'b', label: 'B' }] })
+    const w = cascader({
+      options: [
+        { value: 'a', label: 'A', disabled: true },
+        { value: 'b', label: 'B' },
+      ],
+    })
     await open(w)
     expect(focused()).toBe('B')
   })
@@ -405,16 +430,19 @@ describe('NebulaCascader teclado y ARIA', () => {
 
 describe('NebulaCascader móvil', () => {
   const asMobile = () =>
-    vi.spyOn(window, 'matchMedia').mockImplementation((query: string) => ({
-      matches: query.includes('720'),
-      media: query,
-      onchange: null,
-      addEventListener: () => undefined,
-      removeEventListener: () => undefined,
-      addListener: () => undefined,
-      removeListener: () => undefined,
-      dispatchEvent: () => false,
-    }) as unknown as MediaQueryList)
+    vi.spyOn(window, 'matchMedia').mockImplementation(
+      (query: string) =>
+        ({
+          matches: query.includes('720'),
+          media: query,
+          onchange: null,
+          addEventListener: () => undefined,
+          removeEventListener: () => undefined,
+          addListener: () => undefined,
+          removeListener: () => undefined,
+          dispatchEvent: () => false,
+        }) as unknown as MediaQueryList,
+    )
 
   it('en móvil el panel ocupa la pantalla y muestra un nivel a la vez', async () => {
     asMobile()
@@ -465,7 +493,10 @@ describe('NebulaCascader estados y textos', () => {
   })
 
   it('con el diccionario eco salen del diccionario separador, nivel, vacío, diálogo y volver', async () => {
-    vi.spyOn(window, 'matchMedia').mockImplementation((query: string) => ({ matches: true, media: query, addEventListener: () => undefined, removeEventListener: () => undefined }) as unknown as MediaQueryList)
+    vi.spyOn(window, 'matchMedia').mockImplementation(
+      (query: string) =>
+        ({ matches: true, media: query, addEventListener: () => undefined, removeEventListener: () => undefined }) as unknown as MediaQueryList,
+    )
     const w = cascader({ modelValue: ['ca', 'on', 'tor'] }, { provide: provideI18n(echoI18n) })
     expect(w.find('.cs-value').text()).toBe('Canadá⟦nebula.cascader.separator⟧Ontario⟦nebula.cascader.separator⟧Toronto')
     await open(w)
@@ -516,7 +547,13 @@ describe('NebulaCascader camino feliz', () => {
 })
 
 describe('NebulaCascader cierre táctil en móvil', () => {
-  const asMobile = () => vi.spyOn(window, 'matchMedia').mockImplementation((query: string) => ({ matches: true, media: query, addEventListener: () => undefined, removeEventListener: () => undefined }) as unknown as MediaQueryList)
+  const asMobile = () =>
+    vi
+      .spyOn(window, 'matchMedia')
+      .mockImplementation(
+        (query: string) =>
+          ({ matches: true, media: query, addEventListener: () => undefined, removeEventListener: () => undefined }) as unknown as MediaQueryList,
+      )
   const closer = () => document.body.querySelector<HTMLElement>('.cs-close')
   const tapClose = async () => {
     closer()!.click()

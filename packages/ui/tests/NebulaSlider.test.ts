@@ -30,7 +30,16 @@ function slider(props: Record<string, unknown> = {}, global: Record<string, unkn
     global,
     attachTo: document.body,
   })
-  wrapper.find('.sl-lane').element.getBoundingClientRect = () => ({ ...rail, top: 0, right: rail.left + rail.width, bottom: 20, height: 20, x: rail.left, y: 0, toJSON: () => ({}) })
+  wrapper.find('.sl-lane').element.getBoundingClientRect = () => ({
+    ...rail,
+    top: 0,
+    right: rail.left + rail.width,
+    bottom: 20,
+    height: 20,
+    x: rail.left,
+    y: 0,
+    toJSON: () => ({}),
+  })
   return wrapper
 }
 const thumb = (w: VueWrapper) => w.find('[role=slider]')

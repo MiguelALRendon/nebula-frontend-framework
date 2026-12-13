@@ -1,7 +1,14 @@
 import { COVERAGE_METRICS, COVERAGE_MIN, findCoverage, MUTATION_MIN, type CoverageSummary } from './thresholds'
 
-export interface ComponentRef { name: string; file: string }
-export interface BaselineRow extends ComponentRef { coverage: Record<string, number | null>; mutation: number | null; wcag: string }
+export interface ComponentRef {
+  name: string
+  file: string
+}
+export interface BaselineRow extends ComponentRef {
+  coverage: Record<string, number | null>
+  mutation: number | null
+  wcag: string
+}
 
 const EXPORT_PATTERN = /export\s*\{\s*default\s+as\s+(\w+)\s*\}\s*from\s*['"]\.\/((?:components|charts)\/\w+\.vue)['"]/g
 

@@ -17,10 +17,13 @@ describe('toIso y parseIso', () => {
     expect(parseIso('2000-02-29')).not.toBeNull()
   })
 
-  it.each(['', '2026-13-01', '2026-00-10', '2026-04-31', '2026-4-5', '26-04-05', '2026-04-05T10:00', 'hola', ' 2026-04-05', '2026/04/05'])('%j no es una fecha ISO', (text) => {
-    expect(parseIso(text)).toBeNull()
-    expect(isIso(text)).toBe(false)
-  })
+  it.each(['', '2026-13-01', '2026-00-10', '2026-04-31', '2026-4-5', '26-04-05', '2026-04-05T10:00', 'hola', ' 2026-04-05', '2026/04/05'])(
+    '%j no es una fecha ISO',
+    (text) => {
+      expect(parseIso(text)).toBeNull()
+      expect(isIso(text)).toBe(false)
+    },
+  )
 
   it('un valor indefinido no es fecha', () => {
     expect(parseIso(undefined)).toBeNull()

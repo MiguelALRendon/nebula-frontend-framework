@@ -246,7 +246,11 @@ describe('NebulaMonthPicker formato regional, textos y estructura', () => {
   })
 
   it('sin valor muestra el marcador del diccionario', () => {
-    expect(picker({}, { provide: provideI18n(echoI18n) }).find('.mp-value').text()).toBe('⟦nebula.monthpicker.placeholder⟧')
+    expect(
+      picker({}, { provide: provideI18n(echoI18n) })
+        .find('.mp-value')
+        .text(),
+    ).toBe('⟦nebula.monthpicker.placeholder⟧')
   })
 
   it('declara combobox con diálogo, icono de calendario y nombre accesible', async () => {
@@ -281,7 +285,6 @@ describe('NebulaMonthPicker camino feliz', () => {
   })
 })
 
-
 describe('NebulaMonthPicker foco y aria-controls', () => {
   it('el campo apunta a su superficie con aria-controls solo mientras está abierta', async () => {
     const w = picker()
@@ -315,7 +318,6 @@ describe('NebulaMonthPicker foco y aria-controls', () => {
     expect(dialog()).not.toBeNull()
   })
 })
-
 
 describe('NebulaMonthPicker apertura repetida', () => {
   it('un ArrowDown con la superficie abierta no devuelve el año ni el foco al valor', async () => {

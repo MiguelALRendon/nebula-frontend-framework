@@ -161,7 +161,11 @@ describe('NebulaCheckboxGroup estructura y textos', () => {
 
   it('cada casilla tiene el texto visible como etiqueta accesible', () => {
     const w = group()
-    expect(boxes(w).slice(1).map((box) => box.attributes('aria-label'))).toEqual(['Uno', 'Dos', 'Tres'])
+    expect(
+      boxes(w)
+        .slice(1)
+        .map((box) => box.attributes('aria-label')),
+    ).toEqual(['Uno', 'Dos', 'Tres'])
   })
 
   it('renderiza igual sin extensiones de iconos registradas', () => {

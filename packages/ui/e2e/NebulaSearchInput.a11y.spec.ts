@@ -72,4 +72,12 @@ for (const combo of buildMatrix().filter((item) => item.motion === 'reduce')) {
     await expectNoTransitions(root.locator('.si-clear'))
   })
 }
-ringSuite('nebulasearchinput', [{ variant: 'con-texto', targets: [{ selector: '.si-field', count: 1 }, { selector: '.si-clear', count: 1 }] }])
+ringSuite('nebulasearchinput', [
+  {
+    variant: 'con-texto',
+    targets: [
+      { selector: '.si-field', count: 1 },
+      { selector: '.si-clear', count: 1 },
+    ],
+  },
+])

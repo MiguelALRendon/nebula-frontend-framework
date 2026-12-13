@@ -11,7 +11,14 @@ const CIUDADES: ComboboxOption[] = [
   { value: 'lim', label: 'Lima', hint: 'PE' },
 ]
 
-interface Estado { id: string; value: string | null; options: ComboboxOption[]; loading?: boolean; error?: string; disabled?: boolean }
+interface Estado {
+  id: string
+  value: string | null
+  options: ComboboxOption[]
+  loading?: boolean
+  error?: string
+  disabled?: boolean
+}
 
 const estados: Estado[] = [
   { id: 'reposo', value: null, options: CIUDADES },
@@ -77,7 +84,15 @@ function alBuscar(consulta: string): void {
     </Variant>
     <Variant id="nebulacombobox-paginado" title="paginado">
       <div data-testid="story-root" class="story-root">
-        <NebulaCombobox v-model="paginado.value" label="Ciudad" :options="paginado.options" :loading="paginado.loading" :has-more="paginado.options.length < CIUDADES.length" :creatable="false" @load-more="alPedirMas" />
+        <NebulaCombobox
+          v-model="paginado.value"
+          label="Ciudad"
+          :options="paginado.options"
+          :loading="paginado.loading"
+          :has-more="paginado.options.length < CIUDADES.length"
+          :creatable="false"
+          @load-more="alPedirMas"
+        />
         <ul data-testid="event-log" class="event-log">
           <li v-for="(entrada, indice) in registros.paginado ?? []" :key="indice">{{ entrada }}</li>
         </ul>
@@ -104,6 +119,18 @@ function alBuscar(consulta: string): void {
 </template>
 
 <style scoped>
-.story-root { width: min(100vw, 24rem); min-height: 22rem; padding: var(--sp-6); background: var(--bg); color: var(--text); }
-.event-log { margin: var(--sp-4) 0 0; padding: 0; list-style: none; font-size: var(--fs-xs); color: var(--text-2); }
+.story-root {
+  width: min(100vw, 24rem);
+  min-height: 22rem;
+  padding: var(--sp-6);
+  background: var(--bg);
+  color: var(--text);
+}
+.event-log {
+  margin: var(--sp-4) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+}
 </style>
