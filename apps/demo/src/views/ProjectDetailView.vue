@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { toastTone } from '@/utils/tones'
-import { computed, ref } from 'vue'
+import { computed, ref, useTemplateRef } from 'vue'
 import { NButton, NBadge, NCard, NField, NCheckbox, NSegmented, NIcon, NProgress, openMenu, notify, vTooltip } from '@nebula/ui'
 import UserAvatar from '@/components/UserAvatar.vue'
 import { projectById, statusMeta, clientById, userById, tasks, taskStatusMeta, activity, activityMeta, type ProjectStatus } from '@/data/mock'
@@ -37,8 +37,9 @@ function addTask() {
   newTask.value = ''
   notify('success', 'Tarea agregada', 'Se creó en estado pendiente.')
 }
-function statusMenu(e: MouseEvent) {
-  const r = (e.currentTarget as HTMLElement).getBoundingClientRect()
+const statusButton = useTemplateRef('statusButton')
+function statusMenu() {
+  const r = (statusButton.value!.$el as HTMLElement).getBoundingClientRect()
   openMenu(
     (Object.keys(statusMeta) as ProjectStatus[]).map((s) => ({
       label: statusMeta[s].label,
@@ -51,27 +52,11 @@ function statusMenu(e: MouseEvent) {
     })),
     r.left,
     r.bottom + 8,
-    { title: 'Cambiar estado' },
+    { anchorTop: r.top, title: 'Cambiar estado' },
   )
 }
 function focusAdd() {
   document.querySelector<HTMLInputElement>(`[data-pane="${props.tabId}"] .add input`)?.focus()
-}
-function statusMenuAt() {
-  openMenu(
-    (Object.keys(statusMeta) as ProjectStatus[]).map((s) => ({
-      label: statusMeta[s].label,
-      icon: statusMeta[s].icon,
-      checked: p.value!.status === s,
-      action: () => {
-        p.value!.status = s
-        notify('info', 'Estado actualizado', statusMeta[s].label)
-      },
-    })),
-    420,
-    260,
-    { title: 'Cambiar estado' },
-  )
 }
 function moreMenu(e: MouseEvent) {
   const r = (e.currentTarget as HTMLElement).getBoundingClientRect()
@@ -85,7 +70,7 @@ function moreMenu(e: MouseEvent) {
     ],
     r.right,
     r.bottom + 8,
-    { align: 'right' },
+    { align: 'right', anchorTop: r.top },
   )
 }
 </script>
@@ -99,7 +84,7 @@ function moreMenu(e: MouseEvent) {
         title: p!.id,
         items: [
           { label: 'Editar proyecto', icon: 'edit', action: () => editProject(p!.id) },
-          { label: 'Cambiar estado', icon: 'updown', action: () => statusMenuAt() },
+          { label: 'Cambiar estado', icon: 'updown', action: statusMenu },
           { label: 'Agregar tarea', icon: 'plus', action: focusAdd },
           { label: 'Compartir enlace', icon: 'share', action: () => notify('info', 'Enlace copiado', `nebula.app/proyectos/${props.id}`) },
           { divider: true },
@@ -120,7 +105,7 @@ function moreMenu(e: MouseEvent) {
         <p>{{ clientById(p.client).name }} · {{ clientById(p.client).city }}</p>
       </div>
       <div class="tools">
-        <NButton variant="bordered" icon="updown" @click="statusMenu">Estado</NButton>
+        <NButton ref="statusButton" variant="bordered" icon="updown" @click="statusMenu">Estado</NButton>
         <NButton icon="edit" @click="editProject(p.id)">Editar</NButton>
         <NButton variant="bordered" icon="more" label="Más acciones" @click="moreMenu" />
       </div>
@@ -283,6 +268,7 @@ function moreMenu(e: MouseEvent) {
   color: var(--text-2);
   line-height: 1.7;
   max-width: 70ch;
+  overflow-wrap: anywhere;
 }
 .tt {
   font-weight: var(--fw-medium);
@@ -379,6 +365,10 @@ function moreMenu(e: MouseEvent) {
 .dot.warning {
   background: var(--warning-bg);
   color: var(--warning-ic);
+}
+.tl li > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .tl p {
   font-size: var(--fs-sm);

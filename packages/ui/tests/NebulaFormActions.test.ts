@@ -89,7 +89,7 @@ describe('NebulaFormActions', () => {
     scroller.remove()
   })
 
-  it('con varias barras reserva la más alta visible y restaura al irse la última', () => {
+  it('con varias barras reserva la suma de las visibles y restaura al irse la última', () => {
     const resizes: (() => void)[] = []
     vi.stubGlobal(
       'ResizeObserver',
@@ -116,9 +116,9 @@ describe('NebulaFormActions', () => {
     const low = bar(50)
     const tall = bar(88)
     const hidden = bar(0)
-    expect(reserved()).toContain('88px')
+    expect(reserved()).toContain('138px')
     low.resize()
-    expect(reserved()).toContain('88px')
+    expect(reserved()).toContain('138px')
 
     tall.size.value = 0
     tall.resize()
@@ -143,6 +143,35 @@ describe('NebulaFormActions', () => {
     second.wrapper.unmount()
     expect(reserved()).toBe('3px')
     root.style.scrollPaddingBottom = ''
+  })
+
+  it('apila cada barra sobre las visibles montadas antes para que no se tapen', async () => {
+    const resizes: (() => void)[] = []
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(callback: () => void) {
+          resizes.push(callback)
+        }
+        observe() {}
+        disconnect() {}
+      },
+    )
+    const bar = (height: number) => {
+      const wrapper = mount(NebulaFormActions, { attachTo: document.body })
+      Object.defineProperty(wrapper.find('[role=group]').element, 'offsetHeight', { value: height })
+      resizes.at(-1)!()
+      return wrapper
+    }
+    const raise = (wrapper: ReturnType<typeof bar>) => (wrapper.find('[role=group]').element as HTMLElement).style.getPropertyValue('--fa-raise')
+    const first = bar(50)
+    const second = bar(70)
+    const third = bar(60)
+    await nextTick()
+    expect([first, second, third].map(raise)).toEqual(['0px', '50px', '120px'])
+    first.unmount()
+    await nextTick()
+    expect([second, third].map(raise)).toEqual(['0px', '70px'])
   })
 
   it('iguala el espaciador al alto de la barra y deja de observar al desmontar', async () => {

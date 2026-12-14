@@ -1,18 +1,16 @@
-import { type IconName } from '@nebula/ui'
-export interface NavItem {
-  id: string
-  label: string
-  icon?: IconName
+import type { NavGroup, NavItem } from '@nebula/ui'
+
+export interface DemoNavItem extends NavItem {
   view?: string
   filter?: string
-  children?: NavItem[]
-}
-export interface NavGroup {
-  label: string
-  items: NavItem[]
+  children?: DemoNavItem[]
 }
 
-export const nav: NavGroup[] = [
+export interface DemoNavGroup extends NavGroup {
+  items: DemoNavItem[]
+}
+
+export const nav: DemoNavGroup[] = [
   {
     label: 'General',
     items: [
@@ -29,6 +27,9 @@ export const nav: NavGroup[] = [
         label: 'Proyectos',
         icon: 'projects',
         view: 'projects',
+        navigable: true,
+        expanded: true,
+        expandOnSelect: true,
         children: [
           { id: 'p-all', label: 'Todos', view: 'projects', filter: '' },
           { id: 'p-curso', label: 'En curso', view: 'projects', filter: 'curso' },
@@ -49,6 +50,8 @@ export const nav: NavGroup[] = [
         label: 'Informes',
         icon: 'reports',
         view: 'reports',
+        navigable: true,
+        expandOnSelect: true,
         children: [
           {
             id: 'r-fin',

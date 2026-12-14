@@ -49,6 +49,15 @@ const byLabel = (label: string) => view.find(`[aria-label="${label}"]`)
 const search = async (value: string) => view.find('input[type="search"]').setValue(value)
 
 describe('NebulaSidebar', () => {
+  it('se controla solo por props, slots y eventos', async () => {
+    render({ activeId: 'home' }, { brand: () => h('span', { class: 'own' }, 'Marca') })
+    expect(view.find('.own').text()).toBe('Marca')
+    await view.setProps({ activeId: 'clientes' })
+    expect(item('clientes').attributes('aria-current')).toBe('page')
+    await item('home').trigger('click')
+    expect(view.emitted('select')).toEqual([[groups[0].items[0]]])
+  })
+
   it('se exporta desde el índice', () => {
     expect(exported).toBe(NebulaSidebar)
   })
@@ -115,6 +124,26 @@ describe('NebulaSidebar', () => {
     await item('informes').trigger('click')
     await item('off').trigger('click')
     expect(view.emitted('select')!.map(([picked]) => (picked as { id: string }).id)).toEqual(['home', 'informes'])
+  })
+
+  it('abre de entrada lo marcado como expanded y respeta que se cierre', async () => {
+    const [general, analysis] = groups
+    const opened = analysis.items.map((entry) => ({ ...entry, expanded: entry.id === 'clientes' }))
+    render({ groups: [general, { ...analysis, items: opened }] })
+    expect(item('activos').exists()).toBe(true)
+    await item('clientes').trigger('click')
+    await view.setProps({ groups: [general, { ...analysis, items: [...opened] }] })
+    expect(item('activos').exists()).toBe(false)
+  })
+
+  it('elegir un agrupador solo lo despliega con expandOnSelect', async () => {
+    const [general, analysis] = groups
+    render()
+    await item('informes').trigger('click')
+    expect(item('fin').exists()).toBe(false)
+    await view.setProps({ groups: [general, { ...analysis, items: analysis.items.map((entry) => ({ ...entry, expandOnSelect: true })) }] })
+    await item('informes').trigger('click')
+    expect(item('fin').exists()).toBe(true)
   })
 
   it('un doble clic en un agrupador lo abre y lo cierra', async () => {

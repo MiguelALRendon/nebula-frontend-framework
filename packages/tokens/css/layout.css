@@ -11,8 +11,12 @@
   gap: var(--sp-4);
   flex-wrap: wrap;
 }
+.page-head > * {
+  min-width: 0;
+}
 .page-head h2 {
   font-size: var(--fs-2xl);
+  overflow-wrap: anywhere;
 }
 .page-head p {
   color: var(--text-2);
@@ -110,6 +114,7 @@
 .kv > dd,
 .kv > .v {
   margin: 0;
+  overflow-wrap: anywhere;
   font-weight: var(--fw-soft);
 }
 .list-row {

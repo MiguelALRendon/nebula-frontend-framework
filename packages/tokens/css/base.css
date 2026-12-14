@@ -21,7 +21,6 @@ body {
   font-size: var(--fs-md);
   line-height: var(--lh-ui);
   -webkit-font-smoothing: antialiased;
-  overflow: hidden;
 }
 h1,
 h2,

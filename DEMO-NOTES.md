@@ -21,7 +21,7 @@ Atajos: `Ctrl K` enfoca la búsqueda, `T` cambia de tema, clic derecho en una fi
 |---|---|
 | `packages/tokens/css` | Fuente de verdad visual: `tokens.css`, `base.css`, `motion.css`, `layout.css`. |
 | `packages/ui/src` | Librería `@nebula/ui`: `components/`, `charts/`, `stores/` (toasts, menu, theme), `utils/`, `icons/`. |
-| `apps/demo/src` | Demo Nébula: carcasa (`components/layout`), `views/`, `data/`, `stores/`, adaptadores `UserAvatar*`. |
+| `apps/demo/src` | Demo Nébula: `App.vue` (compone la carcasa de `@nebula/ui`), `views/`, `data/`, `stores/`, adaptadores `UserAvatar*`. |
 
 Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 
@@ -73,7 +73,7 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 ## Pendientes conocidos
 
 - La accesibilidad con lector de pantalla y las pruebas en dispositivos táctiles reales requieren revisión humana.
-- La auditoría con axe de la demo es el paso 2.13 de `plans/hito-011-extraccion-y-adopcion-demo/tasks.md`; la de los componentes anteriores a HITO-004, el 3.18 de `plans/hito-019-actualizacion-26-existentes/tasks.md`.
+- Resuelto: auditoría con axe de la demo (Inicio, Proyectos y Nuevo proyecto, claro y oscuro) sin violaciones críticas ni serias. La de los componentes anteriores a HITO-004 es el paso 3.18 de `plans/hito-019-actualizacion-26-existentes/tasks.md`.
 - Resuelto: el tablero de tareas arrastra con puntero, también en táctil por el asa de cada tarjeta.
 - Para dispositivos que no sostengan `backdrop-filter`, el vidrio degrada a un fondo semitransparente.
 
@@ -82,7 +82,7 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 - `@nebula/ui` se construye con Vite en modo librería (ESM, `vue` y `@lucide/vue` externos) y emite `dist/style.css` y tipos `.d.ts` con `vue-tsc`.
 - Se desacopló de la demo: `NAvatar`/`NAvatarStack`/`NObjectPicker` reciben `name` y `hue` (no ids de usuarios ficticios); el tema vive en `theme` (con `storageKey`); `NDatePicker` acepta `today`; los servicios flotantes se montan con `NebulaProvider`.
 - Validado: `vue-tsc` en ambos paquetes y la demo compila contra el paquete construido (`NEBULA_DIST=1`).
-- Fuera de la librería (siguen en la demo): carcasa de aplicación (sidebar, pestañas, barra superior), tabla de proyectos, constructor de consultas, formularios.
+- Carcasa, tabla, constructor de consultas y formularios de la demo usan los componentes de la librería; en la demo quedan los datos, el estado y la evaluación de filtros.
 
 ## Ambigüedades de gobierno
 
@@ -92,14 +92,13 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 ## Objetivos táctiles (HITO-002)
 
 - Resuelto: `TasksView.vue`, `button.proj` mide al menos `--tap`.
-- `TabStrip.vue`, botón de cerrar pestaña (`.x`): mide al menos 24×24 px CSS. El anidamiento dentro de `role="tab"` desaparece con la adopción de `NebulaTabStrip` (`plans/hito-011-extraccion-y-adopcion-demo/tasks.md`, 2.6) y se audita en 2.13.
+- Resuelto: la demo usa `NebulaTabStrip`; el botón de cerrar mide al menos 24×24 px CSS y ya no se anida dentro de `role="tab"`.
 
 ## Pendientes de la auditoría visual (HITO-002, increment 1)
 
 - Resuelto: control de densidad en Preferencias; las filas de la tabla de la demo consumen `--h-row`; pestañas, chips y buscadores siguen los tokens de densidad. Las filas y chips del selector de objetos son de `plans/hito-019-actualizacion-26-existentes/tasks.md`, 2.14.
 - Resuelto: `NObjectPicker` devuelve el foco al cancelar, aplicar o quitar un chip.
 - Resuelto: hasta 480 px la tira muestra solo la pestaña activa completa y «Todas las pestañas» da acceso al resto.
-- La auditoría con axe de la demo es el paso 2.13 de `plans/hito-011-extraccion-y-adopcion-demo/tasks.md`.
 
 ## Pendientes de QA (HITO-002, increment 2)
 
@@ -242,3 +241,28 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 - Resuelto: el anillo de foco del `NButton` circular relleno medía 2.82:1 en claro por su sombra de reposo; con foco usa `--elev-1` (3.27:1).
 - Decisión del responsable: en `NebulaAnchorNav`, al llegar al final de la página o al elegirla, queda marcada la última sección elegida (no la anterior). Se aplica así: al final del desplazamiento se marca la última sección, y una sección elegida en el índice sigue marcada hasta la siguiente rueda, toque, pulsación de puntero o tecla.
 - Decisión del responsable: los selectores de fecha y hora (incluido `NDatePicker`) y `NebulaCascader` tampoco cubren su campo; cuando no caben ni arriba ni abajo se abren del lado con más sitio, recortados y con desplazamiento interno, igual que los menús. Sustituye al acotado anterior a la ventana (`placePopover`, retirado): todos usan `placeBeside`.
+
+## Decisiones de HITO-011 (responsable, 2026-12-13)
+
+- La demo se prueba con Gherkin, Playwright y build; el 80 % de cobertura aplica solo a `packages/ui` y la demo no tiene pruebas unitarias.
+- El formulario de proyecto usa `NebulaForm`; `navTree` pasa a `apps/demo/src/data/`.
+- Los atajos `Ctrl K` y `T` se quedan en la demo.
+- `Nebula*` y `N*` conviven hasta HITO-019.
+- Se retira `overflow: hidden` de `body` en `packages/tokens/css/base.css`.
+- La tabla pierde `Espacio` para seleccionar fila y la transición de filas; no se añaden a la librería.
+- `NebulaTopbar` conserva el texto «Buscar proyectos y clientes…» con `searchPlaceholder` y pinta sus migas con `NebulaBreadcrumb`.
+- Las acciones de la demo que abren un menú desde un botón pasan `anchorTop`.
+
+## Adopción de la carcasa, la tabla y el formulario (HITO-011)
+
+- Ajustes de la librería que pidió la demo: `NavItem.expanded` y `NavItem.expandOnSelect`; `NebulaTable` con `compactSort` (la demo ordena con su propio desplegable, que incluye Presupuesto); el buscador de `NebulaTopbar` se estrecha antes de saltar de fila; la marca de obligatorio de `NebulaFormField` usa el color de error; la región de avisos de `ToastHost` declara `role="region"`.
+- La pestaña de inicio se fija con `ShellTab.closable: false` (la librería no tiene `pinned`).
+- El botón de perfil se nombra con las iniciales visibles y «Menú de perfil».
+- Diferencias visibles que trae el aspecto de la librería: el contenido queda 8 px dentro de la región; cabeceras de tabla sin mayúsculas y con icono de orden; paginación fuera de la tarjeta de la tabla y con números de página; en móvil la tabla añade «Seleccionar todas» y el filtro de Estado; encabezados de sección y mensajes de error de `NebulaForm`; 3 filas de esqueleto en lugar de 6.
+
+## Correcciones de la adopción (HITO-011)
+
+- Resuelto (decisión del responsable): Proyectos usa `NebulaQueryBuilder` en lugar del constructor propio; la demo conserva solo la evaluación (`data/projectQuery.ts`) y no filtra hasta pulsar «Aplicar» (en escritorio, el botón de la demo; en móvil, el del panel del componente). Las condiciones sin valor se ignoran.
+- Resuelto (decisión del responsable): las migas son las de `NebulaAppContainer` y desde un detalle devuelven a la lista.
+- La barra de selección cuenta y opera solo sobre los seleccionados que la búsqueda o los filtros dejan visibles; la selección oculta se conserva.
+- El nombre de un proyecto admite hasta 80 caracteres.

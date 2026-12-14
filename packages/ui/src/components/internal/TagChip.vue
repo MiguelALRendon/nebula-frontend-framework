@@ -37,6 +37,8 @@ const emit = defineEmits<{ remove: []; keydown: [event: KeyboardEvent] }>()
 
 <style scoped>
 .tag-chip {
+  max-width: 100%;
+  min-width: 0;
   display: inline-flex;
   align-items: center;
   gap: var(--sp-1);
@@ -48,11 +50,14 @@ const emit = defineEmits<{ remove: []; keydown: [event: KeyboardEvent] }>()
   box-shadow: var(--ring-control);
 }
 .tag-chip-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
   color: var(--text);
 }
 .tag-chip-remove {
+  flex: none;
   display: inline-grid;
   place-items: center;
   min-width: var(--tap);

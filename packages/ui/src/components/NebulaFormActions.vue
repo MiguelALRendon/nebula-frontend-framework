@@ -7,7 +7,7 @@ export interface NebulaFormActionsProps {
 </script>
 
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef, useTemplateRef } from 'vue'
 import NButton from './NButton.vue'
 import NIcon from './NIcon.vue'
 import { useI18n } from '../utils/i18n'
@@ -18,7 +18,8 @@ const emit = defineEmits<{ save: []; cancel: [] }>()
 const i18n = useI18n()
 const bar = useTemplateRef<HTMLElement>('bar')
 const barHeight = ref<string>()
-let reservation: ReturnType<typeof reserveScrollPadding> | undefined
+const reservation = shallowRef<ReturnType<typeof reserveScrollPadding>>()
+const raised = computed(() => `${reservation.value?.below() ?? 0}px`)
 let observer: ResizeObserver | undefined
 
 function scrollersOf(element: HTMLElement): HTMLElement[] {
@@ -30,23 +31,23 @@ function scrollersOf(element: HTMLElement): HTMLElement[] {
 }
 
 onMounted(() => {
-  reservation = reserveScrollPadding(scrollersOf(bar.value!))
+  reservation.value = reserveScrollPadding(scrollersOf(bar.value!))
   observer = new ResizeObserver(() => {
     barHeight.value = `${bar.value!.offsetHeight}px`
-    reservation!.update(bar.value!.offsetHeight)
+    reservation.value!.update(bar.value!.offsetHeight)
   })
   observer.observe(bar.value!)
 })
 onBeforeUnmount(() => {
   observer?.disconnect()
-  reservation?.release()
+  reservation.value?.release()
 })
 </script>
 
 <template>
   <div class="n-form-actions">
     <div class="fa-space" aria-hidden="true" :style="{ height: barHeight }" />
-    <div ref="bar" class="glass fa-bar" role="group" :aria-label="i18n.t('nebula.formActions.label')">
+    <div ref="bar" class="glass fa-bar" role="group" :aria-label="i18n.t('nebula.formActions.label')" :style="{ '--fa-raise': raised }">
       <p class="fa-notice" role="status">
         <template v-if="dirty"
           ><NIcon name="info" :size="16" /><span>{{ i18n.t('nebula.formActions.dirty') }}</span></template
@@ -72,9 +73,9 @@ onBeforeUnmount(() => {
 .fa-bar {
   position: fixed;
   z-index: var(--z-form-actions);
-  right: 0;
-  bottom: 0;
-  left: 0;
+  right: var(--shell-content-right, 0px);
+  bottom: calc(var(--shell-content-bottom, 0px) + var(--fa-raise, 0px));
+  left: var(--shell-content-left, 0px);
   display: flex;
   flex-wrap: wrap;
   align-items: center;

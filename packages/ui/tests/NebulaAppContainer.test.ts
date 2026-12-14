@@ -62,6 +62,21 @@ const openDrawer = async (view: VueWrapper) => {
 }
 
 describe('NebulaAppContainer', () => {
+  it('publica los límites del área de contenido y los actualiza al cambiar de tamaño', async () => {
+    const root = document.documentElement
+    Object.defineProperty(root, 'clientWidth', { configurable: true, value: 1280 })
+    Object.defineProperty(root, 'clientHeight', { configurable: true, value: 800 })
+    const view = render()
+    const content = view.find('.app-content').element as HTMLElement
+    content.getBoundingClientRect = () => ({ left: 300, right: 1260, bottom: 780 }) as DOMRect
+    window.dispatchEvent(new Event('resize'))
+    await flushPromises()
+    const limit = (side: string) => content.style.getPropertyValue(`--shell-content-${side}`)
+    expect(['left', 'right', 'bottom'].map(limit)).toEqual(['300px', '20px', '20px'])
+    Reflect.deleteProperty(root, 'clientWidth')
+    Reflect.deleteProperty(root, 'clientHeight')
+  })
+
   it('se exporta y monta las tres piezas con la región de contenido', () => {
     const view = render()
     expect(exported).toBe(NebulaAppContainer)

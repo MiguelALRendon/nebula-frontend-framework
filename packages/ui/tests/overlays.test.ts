@@ -723,6 +723,7 @@ describe('ToastHost y v-tooltip, actualización y cierre', () => {
     store.notify('info', 'con texto', 'detalle del aviso')
     store.notify('error', 'sin texto')
     await nextTick()
+    expect(document.body.querySelector('.host')!.getAttribute('role')).toBe('region')
     const toasts = [...document.body.querySelectorAll<HTMLElement>('.toast')]
     expect(toasts.map((toast) => toast.querySelector('p')?.textContent)).toEqual(['detalle del aviso', undefined])
     expect(toasts.map((toast) => toast.querySelector<HTMLElement>('.timer')!.style.animationDuration)).toEqual(['5200ms', '5200ms'])

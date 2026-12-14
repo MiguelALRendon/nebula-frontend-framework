@@ -42,3 +42,14 @@ for (const combo of buildMatrix().filter((item) => item.motion === 'reduce')) {
     await expectNoTransitions(root.locator('.ff, .ff *'))
   })
 }
+
+test(`@a11y ${ID} la marca de obligatorio usa el color de error`, async ({ page }) => {
+  const root = await openVariant(page, ID, `${ID}-obligatorio`)
+  const colors = await root.locator('.req').evaluate((mark) => {
+    const probe = document.createElement('span')
+    probe.style.color = 'var(--error-ic)'
+    mark.after(probe)
+    return [getComputedStyle(mark).color, getComputedStyle(probe).color]
+  })
+  expect(colors[0]).toBe(colors[1])
+})

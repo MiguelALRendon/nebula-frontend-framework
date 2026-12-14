@@ -24,7 +24,7 @@ function memberItems(id: string) {
 function member(e: MouseEvent, id: string) {
   const r = (e.currentTarget as HTMLElement).getBoundingClientRect()
   const m = memberItems(id)
-  openMenu(m.items, r.left, r.bottom + 6, { title: m.title })
+  openMenu(m.items, r.left, r.bottom + 6, { anchorTop: r.top, title: m.title })
 }
 </script>
 

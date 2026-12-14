@@ -1,0 +1,145 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test, type Page } from '@playwright/test'
+
+const families = ['Fundamentos', 'Selección', 'Formularios', 'Tablas', 'Listas y árboles', 'Navegación']
+
+function watchConsole(page: Page): string[] {
+  const problems: string[] = []
+  page.on('console', (message) => {
+    if (['error', 'warning'].includes(message.type())) problems.push(message.text())
+  })
+  page.on('pageerror', (error) => problems.push(error.message))
+  return problems
+}
+
+async function openKit(page: Page, mobile: boolean) {
+  if (mobile) await page.getByRole('button', { name: 'Abrir navegación' }).click()
+  await page
+    .getByRole('button', { name: 'Catálogo visual' })
+    .or(page.getByRole('treeitem', { name: 'Catálogo visual' }))
+    .first()
+    .click()
+}
+
+async function openFamily(page: Page, name: string) {
+  const tab = page.locator('.kit-tabs > .pt-strip').getByRole('tab', { name })
+  await tab.click()
+  await expect(page.locator('.kit-tabs > .pt-panel .kit-family')).toBeVisible()
+}
+
+async function audit(page: Page): Promise<string[]> {
+  await page.waitForFunction(() =>
+    document.getAnimations().every((animation) => animation.playState !== 'running' || animation.effect?.getComputedTiming().iterations === Infinity),
+  )
+  const { violations } = await new AxeBuilder({ page }).include('.kit-tabs').analyze()
+  return violations
+    .filter((violation) => violation.impact === 'serious' || violation.impact === 'critical')
+    .map((violation) => `${violation.id}: ${violation.nodes.map((node) => node.target.join(' ')).join(' | ')}`)
+}
+
+const overflow = (page: Page) =>
+  page.locator('.kit-tabs').evaluate((root) => {
+    const pane = root.closest('.pane')!
+    return pane.scrollWidth - pane.clientWidth
+  })
+
+for (const { title, density, dark, width } of [
+  { title: 'claro y cómodo', density: 'comfortable', dark: false, width: 1280 },
+  { title: 'oscuro y compacto', density: 'compact', dark: true, width: 1280 },
+  { title: 'móvil', density: 'comfortable', dark: false, width: 360 },
+]) {
+  test(`el catálogo recorre todas las familias sin errores ni violaciones (${title})`, async ({ page }) => {
+    test.setTimeout(90_000)
+    const problems = watchConsole(page)
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto(`/?density=${density}`)
+    if (dark) await page.keyboard.press('t')
+    await openKit(page, width < 720)
+    for (const family of families) {
+      await test.step(family, async () => {
+        await openFamily(page, family)
+        expect.soft(await audit(page), family).toEqual([])
+        expect.soft(await overflow(page), family).toBeLessThanOrEqual(0)
+      })
+    }
+    expect(problems).toEqual([])
+  })
+}
+
+test('las piezas del catálogo responden al usarlas', async ({ page }) => {
+  const problems = watchConsole(page)
+  await page.goto('/')
+  await openKit(page, false)
+
+  await page.getByRole('button', { name: 'Ventana flotante' }).click()
+  await expect(page.getByRole('dialog', { name: 'Ventana flotante' })).toBeVisible()
+  await page.keyboard.press('Escape')
+
+  await openFamily(page, 'Selección')
+  await page.getByRole('combobox', { name: 'Cliente' }).pressSequentially('a')
+  await page.getByRole('option').first().click()
+  await page.getByRole('combobox', { name: 'Responsables' }).click()
+  await page.getByRole('option').first().click()
+  await page.keyboard.press('Escape')
+  await page
+    .getByRole('button', { name: /Ubicación/ })
+    .or(page.getByRole('combobox', { name: 'Ubicación' }))
+    .first()
+    .click()
+  await page.keyboard.press('Escape')
+  await page.locator('input[type="file"]').setInputFiles({ name: 'nota.pdf', mimeType: 'application/pdf', buffer: Buffer.from('nota') })
+  await expect(page.getByText('nota.pdf')).toBeVisible()
+
+  await openFamily(page, 'Formularios')
+  await page.getByRole('button', { name: 'Simular fallo' }).click()
+  const form = page.getByRole('form', { name: 'Contacto de ejemplo' })
+  await form.getByRole('textbox', { name: 'Nombre del contacto' }).fill('Al')
+  await form.getByRole('button', { name: 'Guardar' }).click()
+  await expect(form.getByRole('alert').first()).toBeVisible()
+
+  await page.getByRole('switch', { name: 'Barra de acciones suelta' }).click()
+  await expect(page.getByRole('group', { name: 'Acciones del formulario' })).toHaveCount(1)
+
+  await openFamily(page, 'Tablas')
+  await page.getByRole('button', { name: 'Varios proyectos' }).click()
+  await page.getByRole('table', { name: 'Clientes de ejemplo' }).getByRole('checkbox').nth(1).click()
+  await page.getByRole('button', { name: 'Exportar' }).click()
+
+  await openFamily(page, 'Listas y árboles')
+  await page.getByRole('treeitem', { name: 'Pasivo' }).click()
+  await page.keyboard.press('ArrowRight')
+  await expect(page.getByRole('treeitem', { name: 'Proveedores' })).toBeVisible()
+  await page
+    .getByRole('combobox', { name: 'Cuenta contable' })
+    .or(page.getByRole('button', { name: /Cuenta contable/ }))
+    .first()
+    .click()
+  await page.keyboard.press('Escape')
+
+  await openFamily(page, 'Navegación')
+  await page.getByRole('button', { name: 'Siguiente', exact: true }).click()
+  await page.getByRole('button', { name: 'Más', exact: true }).click()
+  await page.getByRole('menuitem', { name: 'Duplicar' }).click()
+  await page.getByRole('link', { name: 'Riesgos' }).click()
+
+  expect(problems).toEqual([])
+})
+
+test('en móvil ni las columnas ni los totales de la tabla parten palabras o cifras', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 })
+  await page.goto('/')
+  await openKit(page, true)
+  await openFamily(page, 'Tablas')
+  const broken = await page.locator('.n-chooser .name, .card.totals dd').evaluateAll((elements) =>
+    elements.flatMap((element) => {
+      const text = element.firstChild as Text
+      return [...text.data.matchAll(/\S+/g)].flatMap((word) => {
+        const range = document.createRange()
+        range.setStart(text, word.index)
+        range.setEnd(text, word.index + word[0].length)
+        return range.getClientRects().length > 1 ? [word[0]] : []
+      })
+    }),
+  )
+  expect(broken).toEqual([])
+})

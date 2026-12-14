@@ -12,15 +12,16 @@ defineProps<{ show: boolean }>()
 .bar {
   position: fixed;
   z-index: var(--z-bar);
-  left: 50%;
+  inset-inline: 0;
   bottom: var(--sp-6);
-  translate: -50% 0;
+  margin-inline: auto;
+  width: max-content;
   display: flex;
   align-items: center;
   gap: var(--sp-3);
   padding: var(--sp-3) var(--sp-4) var(--sp-3) var(--sp-6);
   border-radius: var(--r-pill);
-  max-width: calc(100vw - 24px);
+  max-width: calc(100% - var(--sp-6));
   flex-wrap: wrap;
   justify-content: center;
 }
@@ -41,7 +42,7 @@ defineProps<{ show: boolean }>()
 }
 @media (max-width: 640px) {
   .bar {
-    bottom: 88px;
+    bottom: var(--sp-3);
     padding-left: var(--sp-4);
     border-radius: var(--r-md);
   }

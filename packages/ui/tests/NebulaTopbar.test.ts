@@ -150,6 +150,37 @@ describe('NebulaTopbar', () => {
     expect(panel().exists()).toBe(true)
   })
 
+  it('las flechas recorren en anillo el campo y los resultados', async () => {
+    render({}, { 'search-results': () => [h('button', 'Uno'), h('button', 'Dos')] })
+    await write('pro')
+    const [first, second] = view.findAll('.tb-results button').map((button) => button.element)
+    const press = async (key: string) => {
+      const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })
+      document.activeElement!.dispatchEvent(event)
+      await view.vm.$nextTick()
+      return event.defaultPrevented
+    }
+    ;(input().element as HTMLInputElement).focus()
+    expect(await press('ArrowDown')).toBe(true)
+    expect(document.activeElement).toBe(first)
+    await press('ArrowDown')
+    expect(document.activeElement).toBe(second)
+    await press('ArrowDown')
+    expect(document.activeElement).toBe(input().element)
+    await press('ArrowUp')
+    expect(document.activeElement).toBe(second)
+    expect(await press('ArrowLeft')).toBe(false)
+    expect(panel().exists()).toBe(true)
+  })
+
+  it('sin resultados enfocables las flechas siguen siendo del campo', async () => {
+    render({}, { 'search-results': () => h('p', 'Nada') })
+    await write('pro')
+    const event = new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true })
+    input().element.dispatchEvent(event)
+    expect(event.defaultPrevented).toBe(false)
+  })
+
   it('Enter envía la búsqueda, también vacía, salvo componiendo', async () => {
     render()
     await input().trigger('keydown', { key: 'Enter' })

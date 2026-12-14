@@ -10,7 +10,7 @@ Tres piezas:
 
 - **`@nebula/tokens`** — tokens (color, tipografía, geometría, profundidad, vidrio, movimiento, espaciado), tema claro y oscuro, reglas base, animaciones compartidas y clases de composición. Es CSS puro.
 - **`@nebula/ui`** — componentes Vue, gráficas SVG, servicios (`notify`, `openMenu`, `theme`) y directivas (`v-tooltip`, `v-ctx`). Se construye con Vite en modo librería (ESM; `vue` y `@lucide/vue` externos) y emite CSS y tipos.
-- **`apps/demo`** — «Nébula», aplicación ficticia que valida el sistema. Contiene la carcasa (sidebar, pestañas, barra superior), vistas y datos de ejemplo. Consume la librería desde el código fuente o desde el paquete construido (`NEBULA_DIST=1`).
+- **`apps/demo`** — «Nébula», aplicación ficticia que valida el sistema. Se compone con `NebulaAppContainer`, `NebulaSidebar`, `NebulaTopbar`, `NebulaTabStrip`, `NebulaTable`, `NebulaPagination` y `NebulaForm` de la librería, sin copias locales; conserva sus vistas, datos, adaptadores y estado. Consume la librería desde el código fuente o desde el paquete construido (`NEBULA_DIST=1`).
 
 Principios de diseño de la arquitectura:
 
@@ -41,7 +41,7 @@ Principios de diseño de la arquitectura:
 | Presupuesto de rendimiento | `scripts/measure-entry-weight.mjs`, `packages/ui/perf-entries.json`, `perf-budget.json`, `perf-heavy.json`, `vite.perf.config.ts`, `e2e/NButton.perf.spec.ts` y la lógica pura `utils/quality/budget.ts` |
 | Catálogo y regresión visual | `packages/ui/histoire.config.ts`, `histoire.setup.ts`, `src/**/*.story.vue`, `packages/ui/e2e/` y `playwright.config.ts`; guía en [catálogo visual](catalog/catalogo-visual.md) |
 | Cómo se usa la librería en una aplicación | `apps/demo/src/main.ts` y `apps/demo/src/App.vue` |
-| Carcasa de la demo (pestañas, sidebar) | `apps/demo/src/components/layout/` y `apps/demo/src/stores/workspace.ts` |
+| Lo propio de la demo en la carcasa | `apps/demo/src/data/navTree.ts`, `data/topbarSearch.ts`, `components/DemoTopbarActions.vue`, `components/DemoSearchResults.vue` y `stores/workspace.ts` |
 | Pipeline de calidad | `pipeline.json`, `bossdream.json`, `stryker-config.json`, `cucumber.js` |
 
 ## Flujo de construcción
@@ -71,4 +71,3 @@ Gobierno de diseño: [concepto](concepts/gobierno-de-diseno-por-adr.md), [proced
 
 - Cobertura de pruebas y mutación bajas (línea base en `docs/catalog/baseline-calidad.md`); el umbral de 80 % y 60 % se exige sobre el código nuevo o modificado con `npm run check:changed -w @nebula/ui` (cobertura en local; la mutación, con `--mutation`, en CI); ver ADR 0012.
 - Sin auditoría formal de accesibilidad; ver ADR 0010.
-- La demo aún no adopta la tabla, el formulario ni la carcasa de la librería; la adopción es de HITO-011 (ADR 0002).

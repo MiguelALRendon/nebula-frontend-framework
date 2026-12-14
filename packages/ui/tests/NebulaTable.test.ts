@@ -377,6 +377,14 @@ describe('NebulaTable en móvil', () => {
     expect(wrapper.find('.card-head').exists()).toBe(false)
   })
 
+  it('sin compact-sort deja el orden a la aplicación', () => {
+    screen(true)
+    const wrapper = table({ compactSort: false, selectable: true })
+    expect(sorter(wrapper).exists()).toBe(false)
+    expect(wrapper.find('.tools').exists()).toBe(true)
+    expect(table({ compactSort: false }).find('.tools').exists()).toBe(false)
+  })
+
   it('ordena con el desplegable y el botón de sentido', async () => {
     screen(true)
     const wrapper = table()

@@ -508,6 +508,8 @@ const projectsSeed: Project[] = [
     'Medición del impacto de los programas comunitarios con indicadores trimestrales.',
   ),
 ]
+export const PROJECT_NAME_MAX = 80
+
 export const projects = reactive(projectsSeed) as Project[]
 export const projectById = (id: string) => projects.find((p) => p.id === id)
 

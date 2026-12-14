@@ -10,7 +10,7 @@ const timing = (ttl: number) => ({ animationDuration: `${ttl}ms` })
 
 <template>
   <Teleport to="body">
-    <div class="host" aria-live="polite" aria-label="Notificaciones">
+    <div class="host" role="region" aria-live="polite" aria-label="Notificaciones">
       <TransitionGroup name="slide">
         <article v-for="t in toasts" :key="t.id" class="glass toast" :class="`t-${t.tone}`" role="status">
           <span class="ic"><NIcon :name="t.icon" :size="22" filled /></span>
@@ -84,6 +84,7 @@ const timing = (ttl: number) => ({ animationDuration: `${ttl}ms` })
 .tx {
   flex: 1;
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 strong {
   font-size: var(--fs-md);

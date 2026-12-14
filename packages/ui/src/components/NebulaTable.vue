@@ -28,8 +28,9 @@ const props = withDefaults(
     maxHeight?: string
     loading?: boolean
     region?: string
+    compactSort?: boolean
   }>(),
-  { sort: null, selected: () => [], expanded: () => [], maxHeight: '24rem' },
+  { sort: null, selected: () => [], expanded: () => [], maxHeight: '24rem', compactSort: true },
 )
 const emit = defineEmits<{
   'update:sort': [sort: TableSort | null]
@@ -99,6 +100,7 @@ const showTotals = computed(() => !props.loading && totaled.value.length > 0)
 const totalText = (column: TableColumn) => (hasTotal(column) ? cellText(column, props.totals![column.key], undefined, props.region) : '')
 
 const sortable = computed(() => props.columns.filter((column) => column.sortable))
+const sorter = computed(() => props.compactSort && sortable.value.length > 0)
 const sortOptions = computed(() => sortable.value.map((column) => ({ value: column.key, label: column.label })))
 const filterable = computed(() => props.columns.filter((column) => slots[`header-${column.key}`]))
 
@@ -148,7 +150,7 @@ function openContextMenu(row: TableRow, event: MouseEvent) {
 <template>
   <div class="n-table">
     <div v-if="mobile" class="compact">
-      <div v-if="selectable || sortable.length || filterable.length" class="tools">
+      <div v-if="selectable || sorter || filterable.length" class="tools">
         <div v-if="selectable" class="tool">
           <NCheckbox
             :model-value="allSelected"
@@ -159,7 +161,7 @@ function openContextMenu(row: TableRow, event: MouseEvent) {
           />
           <span aria-hidden="true">{{ i18n.t('nebula.table.selectAll') }}</span>
         </div>
-        <div v-if="sortable.length" class="tool sorter">
+        <div v-if="sorter" class="tool sorter">
           <NSelect :model-value="sort?.key" :options="sortOptions" :label="i18n.t('nebula.table.sortBy')" @update:model-value="chooseSort" />
           <NButton
             class="direction"
@@ -538,6 +540,7 @@ dl {
 }
 .pair {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--sp-3);
 }
@@ -546,7 +549,7 @@ dt {
   font-size: var(--fs-sm);
 }
 dd {
-  margin: 0;
+  margin: 0 0 0 auto;
   min-width: 0;
   overflow-wrap: anywhere;
 }

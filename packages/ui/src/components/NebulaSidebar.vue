@@ -57,6 +57,12 @@ watch(
   () => ancestorsOf(groups.value, activeId.value).forEach((id) => opened.add(id)),
   { immediate: true },
 )
+const openedByDefault = computed(() => flattenNav(groups.value.flatMap((group) => group.items)).filter(({ item }) => item.expanded))
+watch(
+  () => openedByDefault.value.map(({ item }) => item.id).join('\u0000'),
+  () => openedByDefault.value.forEach(({ item }) => opened.add(item.id)),
+  { immediate: true },
+)
 watch(
   () => hiddenByDepth(groups.value).join(', '),
   (hidden) => {
@@ -73,6 +79,7 @@ function toggle(id: string): void {
 function choose(item: NavItem): void {
   const reachable = flattenNav(groups.value.flatMap((group) => group.items)).find((entry) => entry.item.id === item.id)
   if (!reachable || reachable.item.disabled) return
+  if (reachable.item.expandOnSelect) opened.add(item.id)
   emit('select', item)
   shell?.select(item)
 }

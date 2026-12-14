@@ -68,26 +68,28 @@ function step(key: string, way: MoveWay) {
         <DragGrip icon="menu" :dragging="dragging === column.key" @pointerdown="start($event, column.key)" />
         <NCheckbox :model-value="column.visible" :label="column.label" :disabled="isFixed(columns, column)" @update:model-value="show(column.key, $event)" />
         <span class="name" aria-hidden="true">{{ column.label }}</span>
-        <NButton
-          class="move"
-          variant="bordered"
-          size="sm"
-          icon="up"
-          data-move="up"
-          :label="i18n.t('nebula.columnchooser.up', { column: column.label })"
-          :disabled="index === 0"
-          @click="step(column.key, 'up')"
-        />
-        <NButton
-          class="move"
-          variant="bordered"
-          size="sm"
-          icon="arrowdown"
-          data-move="down"
-          :label="i18n.t('nebula.columnchooser.down', { column: column.label })"
-          :disabled="index === columns.length - 1"
-          @click="step(column.key, 'down')"
-        />
+        <span class="moves">
+          <NButton
+            class="move"
+            variant="bordered"
+            size="sm"
+            icon="up"
+            data-move="up"
+            :label="i18n.t('nebula.columnchooser.up', { column: column.label })"
+            :disabled="index === 0"
+            @click="step(column.key, 'up')"
+          />
+          <NButton
+            class="move"
+            variant="bordered"
+            size="sm"
+            icon="arrowdown"
+            data-move="down"
+            :label="i18n.t('nebula.columnchooser.down', { column: column.label })"
+            :disabled="index === columns.length - 1"
+            @click="step(column.key, 'down')"
+          />
+        </span>
       </li>
     </ul>
     <p class="sr-only" role="status">{{ announcement }}</p>
@@ -128,6 +130,7 @@ ul {
   list-style: none;
 }
 li {
+  flex-wrap: wrap;
   min-height: var(--h-row);
   padding: 0 var(--sp-2);
   border-radius: var(--r-md);
@@ -139,8 +142,13 @@ li.over {
 li.dragging {
   box-shadow: var(--elev-1), var(--ring-primary);
 }
+.moves {
+  display: flex;
+  gap: var(--sp-2);
+  margin-left: auto;
+}
 .name {
-  flex: 1;
+  flex: 1 1 6rem;
   min-width: 0;
   overflow-wrap: anywhere;
   font-size: var(--fs-md);

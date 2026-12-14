@@ -1,4 +1,5 @@
 import { openMenu, type MenuItem, notify, theme, toggleTheme } from '@nebula/ui'
+import { me } from '@/data/mock'
 import { ui } from '@/stores/ui'
 import { newProject } from '@/stores/projectTabs'
 import { activeTab, openView, closeTab, ws } from '@/stores/workspace'
@@ -33,4 +34,29 @@ export function installAppContextMenu(): () => void {
   }
   document.addEventListener('contextmenu', onContextMenu)
   return () => document.removeEventListener('contextmenu', onContextMenu)
+}
+
+export function openUserMenu(e: MouseEvent): void {
+  const r = (e.currentTarget as HTMLElement).getBoundingClientRect()
+  openMenu(
+    [
+      { label: 'Preferencias', icon: 'settings', action: () => openView('prefs') },
+      { label: theme.mode === 'dark' ? 'Tema claro' : 'Tema oscuro', icon: theme.mode === 'dark' ? 'sun' : 'moon', hint: 'T', action: toggleTheme },
+      {
+        label: 'Atajos de teclado',
+        icon: 'keyboard',
+        action: () => notify('info', 'Atajos', 'Ctrl + K enfoca la búsqueda. Clic derecho en una fila abre sus acciones.'),
+      },
+      { divider: true },
+      {
+        label: 'Cerrar sesión',
+        icon: 'logout',
+        danger: true,
+        action: () => notify('warning', 'Sesión de demostración', 'Esta demo no tiene sesión real que cerrar.'),
+      },
+    ],
+    r.right,
+    r.bottom + 10,
+    { align: 'right', anchorTop: r.top, title: me.email },
+  )
 }

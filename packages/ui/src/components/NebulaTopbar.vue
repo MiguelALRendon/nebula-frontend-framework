@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { computed, ref, useSlots, type InputHTMLAttributes } from 'vue'
+import { computed, ref, useSlots, useTemplateRef, type InputHTMLAttributes } from 'vue'
 import NButton from './NButton.vue'
 import NebulaSearchInput from './NebulaSearchInput.vue'
 import NebulaBreadcrumb from './NebulaBreadcrumb.vue'
 import { useI18n } from '../utils/i18n'
 import { useShell } from '../utils/shell/context'
 import { useShellValue } from '../utils/shell/model'
+import { tabStops } from '../utils/trapTab'
 import type { ShellCrumb } from '../utils/shell/nav'
 
 const props = withDefaults(
@@ -44,6 +45,7 @@ const mobile = computed(() => props.mobile ?? shell?.mobile.value ?? false)
 const field = ref<InstanceType<typeof NebulaSearchInput> | null>(null)
 const inside = ref(false)
 const dismissed = ref(false)
+const panel = useTemplateRef<HTMLElement>('panel')
 
 const query = useShellValue(
   () => props.search,
@@ -81,6 +83,17 @@ function escape(event: KeyboardEvent): void {
   field.value?.focus()
 }
 
+function walk(event: KeyboardEvent): void {
+  const step = { ArrowDown: 1, ArrowUp: -1 }[event.key]
+  if (!step || !open.value) return
+  const input = (event.currentTarget as HTMLElement).querySelector('input')!
+  const ring: HTMLElement[] = [input, ...tabStops(panel.value!)]
+  const at = ring.indexOf(event.target as HTMLElement)
+  if (at < 0 || ring.length === 1) return
+  event.preventDefault()
+  ring[(at + step + ring.length) % ring.length].focus()
+}
+
 function openNavigation(): void {
   emit('menu-click')
   shell?.openMobileNav()
@@ -110,7 +123,7 @@ function pickCrumb(crumb: ShellCrumb, index: number, event: MouseEvent): void {
       </slot>
     </div>
 
-    <div class="tb-search" @focusin="inside = true" @focusout="leave" @keydown.esc.capture="escape">
+    <div class="tb-search" @focusin="inside = true" @focusout="leave" @keydown="walk" @keydown.esc.capture="escape">
       <NebulaSearchInput
         :id="searchId"
         ref="field"
@@ -124,7 +137,7 @@ function pickCrumb(crumb: ShellCrumb, index: number, event: MouseEvent): void {
         @update:model-value="type"
         @submit="(value) => emit('search-submit', value)"
       />
-      <div v-if="open" :id="panelId" class="glass tb-results" role="dialog" tabindex="-1" :aria-label="i18n.t('nebula.topbar.results')">
+      <div v-if="open" :id="panelId" ref="panel" class="glass tb-results" role="dialog" tabindex="-1" :aria-label="i18n.t('nebula.topbar.results')">
         <slot name="search-results" :query="query" />
       </div>
     </div>
@@ -158,12 +171,13 @@ function pickCrumb(crumb: ShellCrumb, index: number, event: MouseEvent): void {
 }
 .tb-search {
   position: relative;
-  flex: 0 1 var(--shell-search-w);
+  flex: 100 1 var(--shell-search-min);
   min-width: min(100%, var(--shell-search-min));
-  transition: flex-basis var(--dur-swing) var(--ease-out);
+  max-width: var(--shell-search-w);
+  transition: max-width var(--dur-swing) var(--ease-out);
 }
 .tb-search:focus-within {
-  flex-basis: var(--shell-search-w-focus);
+  max-width: var(--shell-search-w-focus);
 }
 .tb-results {
   position: absolute;
@@ -195,6 +209,7 @@ function pickCrumb(crumb: ShellCrumb, index: number, event: MouseEvent): void {
 .mobile .tb-search {
   order: 3;
   flex: 1 1 100%;
+  max-width: none;
 }
 .mobile .tb-end {
   order: 1;

@@ -14,5 +14,8 @@
     "@nebula/tokens": "*",
     "@nebula/ui": "*",
     "vue": "^3.5.45"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1"
   }
 }

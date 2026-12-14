@@ -1,12 +1,30 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, watch } from 'vue'
-import AppSidebar from '@/components/layout/AppSidebar.vue'
-import AppTopbar from '@/components/layout/AppTopbar.vue'
-import TabStrip from '@/components/layout/TabStrip.vue'
-import { NButton, BP, useMedia, toggleTheme, NebulaProvider, type DensityMode, type NebulaLocale } from '@nebula/ui'
-import { ws } from '@/stores/workspace'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import {
+  BP,
+  initials,
+  useMedia,
+  toggleTheme,
+  NLoader,
+  NebulaProvider,
+  NebulaAppContainer,
+  NebulaSidebar,
+  NebulaTopbar,
+  NebulaTabStrip,
+  type DensityMode,
+  type NavItem,
+  type NebulaLocale,
+  type ShellTab,
+} from '@nebula/ui'
+import DemoSearchResults from '@/components/DemoSearchResults.vue'
+import DemoTopbarActions from '@/components/DemoTopbarActions.vue'
+import UserAvatar from '@/components/UserAvatar.vue'
+import { me } from '@/data/mock'
+import { nav, type DemoNavItem } from '@/data/navTree'
+import { projectFilter } from '@/stores/filters'
+import { ws, activate, activeTab, openView, type Tab } from '@/stores/workspace'
 import { ui } from '@/stores/ui'
-import { installAppContextMenu } from '@/utils/appMenu'
+import { installAppContextMenu, openUserMenu } from '@/utils/appMenu'
 import { views } from '@/utils/views'
 
 const requestedDensity = new URLSearchParams(location.search).get('density')
@@ -14,8 +32,26 @@ const densityParam: DensityMode | undefined = requestedDensity === 'comfortable'
 const requestedLocale = new URLSearchParams(location.search).get('locale')
 const localeParam: NebulaLocale | undefined = requestedLocale === 'es' || requestedLocale === 'en' ? requestedLocale : undefined
 const regionParam = new URLSearchParams(location.search).get('region') ?? undefined
-const mobile = useMedia(BP.mobile)
-const tablet = useMedia(BP.tablet)
+const narrow = useMedia(BP.tablet)
+const query = ref('')
+
+const parentTab = computed(() => ws.tabs.find((t) => t.id === activeTab.value.parent))
+const activeNavId = computed(() => {
+  const view = (parentTab.value ?? activeTab.value).view
+  if (view !== 'projects' || !projectFilter.value) return view
+  return `p-${projectFilter.value === 'completado' ? 'done' : projectFilter.value}`
+})
+const noTab = () => null
+
+function navigate(item: NavItem) {
+  const { view, filter } = item as DemoNavItem
+  if (!view) return
+  if (view === 'projects') projectFilter.value = filter ?? ''
+  openView(view)
+}
+function setTabs(tabs: ShellTab[]) {
+  ws.tabs = tabs as Tab[]
+}
 
 function keys(e: KeyboardEvent) {
   const tag = (e.target as HTMLElement).tagName
@@ -24,7 +60,6 @@ function keys(e: KeyboardEvent) {
     document.getElementById('topsearch')?.focus()
   } else if (e.key.toLowerCase() === 't' && !e.ctrlKey && !e.metaKey && !['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) toggleTheme()
 }
-watch(tablet, (v) => (ui.sidebarCollapsed = v))
 watch(
   () => localeParam ?? 'es',
   (locale) => {
@@ -36,7 +71,6 @@ let removeContextMenu: (() => void) | undefined
 onMounted(() => {
   removeContextMenu = installAppContextMenu()
   window.addEventListener('keydown', keys)
-  if (tablet.value) ui.sidebarCollapsed = true
 })
 onBeforeUnmount(() => {
   removeContextMenu?.()
@@ -46,88 +80,92 @@ onBeforeUnmount(() => {
 
 <template>
   <NebulaProvider :density="densityParam" :locale="localeParam" :region="regionParam">
-    <div class="app" :class="{ mobile }">
-      <AppSidebar v-if="!mobile" />
-      <main class="main">
-        <AppTopbar :mobile="mobile" />
-        <TabStrip />
-        <div class="views">
-          <Transition v-for="t in ws.tabs" :key="t.id" name="view">
-            <section v-show="ws.active === t.id" class="pane" :aria-label="t.title" :inert="ws.active !== t.id">
-              <component :is="views[t.view]" :mode="t.view" v-bind="t.params ?? {}" :tab-id="t.id" />
-            </section>
-          </Transition>
-        </div>
-      </main>
-    </div>
-
-    <Teleport to="body">
-      <Transition name="fade"><div v-if="mobile && ui.mobileNav" class="mscrim" @click="ui.mobileNav = false" /></Transition>
-      <Transition name="pop">
-        <div v-if="mobile && ui.mobileNav" class="glass msheet" style="transform-origin: 28px 28px">
-          <AppSidebar floating />
-          <NButton class="mclose" icon="close" variant="bordered" size="sm" label="Cerrar navegación" @click="ui.mobileNav = false" />
-        </div>
-      </Transition>
-    </Teleport>
+    <NebulaAppContainer
+      v-model:sidebar-collapsed="ui.sidebarCollapsed"
+      v-model:collapsed-groups="ws.collapsed"
+      :nav="nav"
+      :active-nav-id="activeNavId"
+      :resolve-tab="noTab"
+      :tabs="ws.tabs"
+      :active="ws.active"
+      @update:tabs="setTabs"
+      @update:active="activate"
+      @navigate="navigate"
+    >
+      <template #sidebar>
+        <NebulaSidebar>
+          <template #brand="{ collapsed }">
+            <a class="brand" href="#" aria-label="Nébula" @click.prevent="openView('home')">
+              <NLoader :size="38" mode="hover" />
+              <span v-if="!collapsed" class="name">Nébula</span>
+            </a>
+          </template>
+        </NebulaSidebar>
+      </template>
+      <template #topbar>
+        <NebulaTopbar
+          v-model:search="query"
+          :title="activeTab.title"
+          search-id="topsearch"
+          search-placeholder="Buscar proyectos y clientes…"
+          :shortcut-hint="narrow ? undefined : 'Ctrl K'"
+        >
+          <template #search-results="results"><DemoSearchResults :query="results.query" @pick="query = ''" /></template>
+          <template #actions><DemoTopbarActions /></template>
+          <template #user>
+            <button type="button" class="me" :aria-label="`${initials(me.name)} · Menú de perfil`" aria-haspopup="menu" @click="openUserMenu"
+              ><UserAvatar id="u1" :size="44"
+            /></button>
+          </template>
+        </NebulaTopbar>
+      </template>
+      <template #tabs><NebulaTabStrip /></template>
+      <div class="views">
+        <Transition v-for="t in ws.tabs" :key="t.id" name="view">
+          <section v-show="ws.active === t.id" class="pane" :aria-label="t.title" :inert="ws.active !== t.id">
+            <component :is="views[t.view]" :mode="t.view" v-bind="t.params ?? {}" :tab-id="t.id" />
+          </section>
+        </Transition>
+      </div>
+    </NebulaAppContainer>
   </NebulaProvider>
 </template>
 
 <style scoped>
-.app {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  gap: var(--sp-5);
-  height: 100vh;
-  height: 100dvh;
-  padding: var(--sp-5);
-}
-.main {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-4);
-}
 .views {
   position: relative;
-  flex: 1;
-  min-height: 0;
+  height: 100%;
 }
 .pane {
   position: absolute;
   inset: 0;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 6px 10px 120px;
-  margin: 0 -10px;
+  padding: 6px var(--sp-2) 120px;
+  margin: 0 calc(var(--sp-2) * -1);
 }
-.app.mobile {
-  padding: var(--sp-3) var(--sp-4);
-  gap: 0;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  text-decoration: none;
+  color: var(--text);
+  border-radius: var(--r-pill);
 }
-.mscrim {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-drawer);
-  background: var(--scrim);
-  backdrop-filter: blur(8px);
+.name {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
 }
-.msheet {
-  position: fixed;
-  z-index: calc(var(--z-drawer) + 1);
-  left: 12px;
-  top: 12px;
-  bottom: 12px;
-  width: min(340px, calc(100vw - 24px));
-  border-radius: var(--r-card);
-  padding: var(--sp-2);
-  background: var(--glass-bg-strong);
+.me {
+  border-radius: 50%;
+  transition: transform var(--dur-spring) var(--ease-spring);
 }
-.mclose {
-  position: absolute;
-  right: 18px;
-  top: 20px;
+.me:hover {
+  transform: scale(1.06);
+}
+.me:active {
+  transform: scale(var(--press-scale));
 }
 </style>

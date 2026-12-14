@@ -13,6 +13,7 @@ Reglas dadas por el responsable del proyecto sobre cómo se ejecutan los hitos. 
 
 - E2E en local: solo Chromium. Firefox y WebKit van en CI.
 - Mutación: solo en CI, nunca en local.
+- Navegadores de prueba siempre sin ventana (headless): nada que robe el foco del equipo.
 - Pruebas, revisiones y auditorías se acotan a lo cambiado desde el último commit. No se corren suites completas salvo que el responsable las pida.
 
 ## Auditorías

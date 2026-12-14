@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, provide, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, provide, ref, useTemplateRef, watch } from 'vue'
 import NebulaShellDrawer from './internal/NebulaShellDrawer.vue'
 import NebulaSidebar from './NebulaSidebar.vue'
 import NebulaTabStrip from './NebulaTabStrip.vue'
@@ -111,6 +111,30 @@ function openCrumb(crumb: ShellCrumb): void {
   if (list.value.some((tab) => tab.id === crumb.id)) current.value = crumb.id!
 }
 
+const content = useTemplateRef<HTMLElement>('content')
+const contentLimits = ref<Record<string, string>>()
+let contentObserver: ResizeObserver | undefined
+
+function measureContent(): void {
+  const rect = content.value!.getBoundingClientRect()
+  const { clientWidth, clientHeight } = document.documentElement
+  contentLimits.value = {
+    '--shell-content-left': `${rect.left}px`,
+    '--shell-content-right': `${clientWidth - rect.right}px`,
+    '--shell-content-bottom': `${clientHeight - rect.bottom}px`,
+  }
+}
+
+onMounted(() => {
+  contentObserver = new ResizeObserver(measureContent)
+  contentObserver.observe(content.value!)
+  window.addEventListener('resize', measureContent)
+})
+onBeforeUnmount(() => {
+  contentObserver?.disconnect()
+  window.removeEventListener('resize', measureContent)
+})
+
 let opener: HTMLElement | null = null
 
 function openMobileNav(): void {
@@ -156,7 +180,7 @@ provide(NEBULA_SHELL, {
         </NebulaTopbar>
       </slot>
       <slot name="tabs"><NebulaTabStrip /></slot>
-      <main class="app-content" :aria-label="i18n.t('nebula.appcontainer.content')">
+      <main ref="content" class="app-content" :style="contentLimits" :aria-label="i18n.t('nebula.appcontainer.content')">
         <slot :tabs="list" :active="current" />
       </main>
     </div>

@@ -8,6 +8,8 @@ export interface NavItem {
   children?: NavItem[]
   disabled?: boolean
   navigable?: boolean
+  expanded?: boolean
+  expandOnSelect?: boolean
 }
 
 export interface NavGroup {

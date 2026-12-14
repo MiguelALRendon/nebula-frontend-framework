@@ -23,15 +23,16 @@ const { dragging, over, start } = useBoardDrag((id, column) => {
 function menu(e: MouseEvent, t: Task) {
   e.preventDefault()
   const r = (e.currentTarget as HTMLElement).getBoundingClientRect()
+  const pressed = e.type === 'click'
   openMenu(
     [
       ...cols.map((s) => ({ label: `Mover a ${taskStatusMeta[s].label}`, icon: taskStatusMeta[s].icon, checked: t.status === s, action: () => move(t, s) })),
       { divider: true },
       { label: 'Abrir proyecto', icon: 'external', action: () => openProject(t.project) },
     ],
-    e.clientX || r.right,
-    e.clientY || r.bottom,
-    { title: t.id },
+    pressed ? r.left : e.clientX || r.right,
+    pressed ? r.bottom + 6 : e.clientY || r.bottom,
+    { anchorTop: pressed ? r.top : undefined, title: t.id },
   )
 }
 </script>

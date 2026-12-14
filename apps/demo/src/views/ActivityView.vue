@@ -246,6 +246,8 @@ function post() {
   box-shadow: var(--elev-1);
 }
 .bubble {
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: var(--sp-4) var(--sp-5);
   border-radius: var(--r-md);
   background: var(--card);
@@ -253,6 +255,9 @@ function post() {
   display: flex;
   flex-direction: column;
   gap: var(--sp-3);
+}
+.bubble header p {
+  min-width: 0;
 }
 .bubble header {
   display: flex;
