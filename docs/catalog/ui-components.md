@@ -5,7 +5,7 @@ type: reference
 status: current
 source: code
 last_verified: 2026-12-13
-symbols: [NebulaTabs, TabsItem, NebulaBreadcrumb, BreadcrumbItem, NebulaSteps, StepItem, NebulaAccordion, AccordionItem, NebulaDropdown, NebulaSplitButton, NebulaLink, NebulaPageHeader, PageHeaderStatus, NebulaAnchorNav, AnchorNavItem, NebulaSidebar, NavGroup, NavItem, NAV_MAX_DEPTH, NebulaTopbar, ShellCrumb, NebulaTabStrip, ShellTab, CollapsedGroups, NebulaAppContainer, NebulaShell, useShell, NEBULA_SHELL, NebulaList, ListItemData, NebulaListItem, NebulaDescriptionList, DescriptionItem, NebulaTree, TreeNode, NebulaTreeSelect, NebulaTransfer, TransferItem, NebulaEmptyState, NebulaSortableList, SortItem, NebulaTable, TableColumn, TableSort, NebulaPagination, NebulaTableToolbar, QuickFilter, BulkAction, NebulaColumnChooser, ColumnChoice, ColumnSelection, NebulaFilterChips, FilterChip, NebulaQueryBuilder, QueryField, QueryCondition, QueryGroup, NebulaForm, FormSchema, NebulaFormActions, NebulaAutosaveIndicator, AutosaveStatus, NebulaFormField, NebulaFormSection, NebulaReadonlyField, NebulaRadio, NebulaRadioGroup, NebulaCheckboxGroup, NebulaSlider, NebulaRangeSlider, NebulaNumberInput, NebulaCurrencyInput, NebulaPercentInput, NebulaMaskedInput, NebulaPasswordInput, NebulaSearchInput, NebulaTextarea, NebulaTimePicker, NebulaDateTimePicker, NebulaDateRangePicker, NebulaMonthPicker, NebulaCombobox, NebulaMultiSelect, NebulaTagInput, NebulaCascader, NebulaRating, NebulaOtpInput, NebulaFileUpload, NButton, NField, NSelect, NDatePicker, NObjectPicker, NebulaDialog, NebulaFloatingWindow, NCard, NBadge, NAvatar, NAvatarStack, NProgress, NSkeleton, NLoader, NIcon, NSwitch, NCheckbox, NSegmented, FloatingBar, NebulaProvider, AreaChart, BarChart, DonutChart, Sparkline]
+symbols: [NebulaStatusDot, NebulaCounterBadge, NebulaTag, NebulaChip, NebulaSkeletonGroup, NebulaProgressRing, NebulaNotificationCenter, NebulaNotification, NebulaAlert, NebulaBanner, NebulaResult, ResultVariant, NebulaConfirm, NebulaPrompt, NebulaTone, NebulaTabs, TabsItem, NebulaBreadcrumb, BreadcrumbItem, NebulaSteps, StepItem, NebulaAccordion, AccordionItem, NebulaDropdown, NebulaSplitButton, NebulaLink, NebulaPageHeader, PageHeaderStatus, NebulaAnchorNav, AnchorNavItem, NebulaSidebar, NavGroup, NavItem, NAV_MAX_DEPTH, NebulaTopbar, ShellCrumb, NebulaTabStrip, ShellTab, CollapsedGroups, NebulaAppContainer, NebulaShell, useShell, NEBULA_SHELL, NebulaList, ListItemData, NebulaListItem, NebulaDescriptionList, DescriptionItem, NebulaTree, TreeNode, NebulaTreeSelect, NebulaTransfer, TransferItem, NebulaEmptyState, NebulaSortableList, SortItem, NebulaTable, TableColumn, TableSort, NebulaPagination, NebulaTableToolbar, QuickFilter, BulkAction, NebulaColumnChooser, ColumnChoice, ColumnSelection, NebulaFilterChips, FilterChip, NebulaQueryBuilder, QueryField, QueryCondition, QueryGroup, NebulaForm, FormSchema, NebulaFormActions, NebulaAutosaveIndicator, AutosaveStatus, NebulaFormField, NebulaFormSection, NebulaReadonlyField, NebulaRadio, NebulaRadioGroup, NebulaCheckboxGroup, NebulaSlider, NebulaRangeSlider, NebulaNumberInput, NebulaCurrencyInput, NebulaPercentInput, NebulaMaskedInput, NebulaPasswordInput, NebulaSearchInput, NebulaTextarea, NebulaTimePicker, NebulaDateTimePicker, NebulaDateRangePicker, NebulaMonthPicker, NebulaCombobox, NebulaMultiSelect, NebulaTagInput, NebulaCascader, NebulaRating, NebulaOtpInput, NebulaFileUpload, NButton, NField, NSelect, NDatePicker, NObjectPicker, NebulaDialog, NebulaFloatingWindow, NCard, NBadge, NAvatar, NAvatarStack, NProgress, NSkeleton, NLoader, NIcon, NSwitch, NCheckbox, NSegmented, FloatingBar, NebulaProvider, AreaChart, BarChart, DonutChart, Sparkline]
 related: [ref-ui-services, ref-design-tokens, adr-0009, skill-use-nebula]
 ---
 
@@ -212,13 +212,40 @@ Saneo: en cadenas quita caracteres de control (salvo salto de línea y tabulaci�
 - `NebulaPageHeader` toma tono, icono y texto del sub-estado `status.id`; `label` solo cambia el texto. Un id fuera del catálogo avisa en consola y, con `label`, pinta una insignia informativa. Con la carcasa, que ya pone el `h1`, usa `headingLevel: 2`. Con 720 px o menos las acciones bajan bajo el título.
 - `NebulaAnchorNav` marca con `aria-current="location"` la primera sección visible según el orden de `items`, o la última al final del desplazamiento; la elegida en el índice se mantiene hasta que el usuario vuelve a actuar. Observa también las secciones montadas después. Al elegir un enlace desplaza (sin animación con movimiento reducido), enfoca la sección y actualiza el hash con `replaceState`.
 
+## Retroalimentación
+
+| Componente | Props | Eventos / slots |
+|---|---|---|
+| `NebulaAlert` | `tone` (`NebulaTone`; `info` por defecto), `title`, `dismissible` | `dismiss`. Slots por defecto (texto) y `action` |
+| `NebulaBanner` | `tone`, `modelValue`, `dismissible` (`true` por defecto) | `update:modelValue`, `dismiss`. Slots por defecto y `action` |
+| `NebulaResult` | `variant` (`success`\|`403`\|`404`\|`500`\|`offline`), `title`, `description` | slots `extra` y `actions` |
+| `NebulaConfirm`, `NebulaPrompt` | sin props: se piden con `confirm()` y `prompt()` y los monta `NebulaProvider` | - |
+| `NebulaStatusDot` | `tone`, `substate`, `label` | - |
+| `NebulaCounterBadge` | `value`, `max` (99), `tone` (`error`), `showZero`, `label` (admite `{n}`) | slot por defecto (el control sobre el que se monta) |
+| `NebulaTag` | `tone` (`info`), `substate`, `icon` | slot por defecto (texto) |
+| `NebulaChip` | `tone`, `substate`, `selected`, `selectable`, `removable`, `disabled`, `label` | `update:selected`, `remove`. Slot por defecto (texto) |
+| `NebulaSkeletonGroup` | `kind` (`list`\|`card`\|`table`\|`form`), `rows` (3), `label` | - |
+| `NebulaProgressRing` | `value` (0 a 100), `tone` (`info`), `size` (`sm`\|`md`\|`lg`), `label` | - |
+| `NebulaNotificationCenter` | `items`, `maxItems` | `read`, `read-all`, `remove` |
+
+- `NebulaTone` es `success`, `info`, `warning` o `error`; un valor desconocido se trata como `info`. `warning` y `error` se anuncian con `role="alert"` y los otros dos con `role="status"`.
+- `NebulaAlert` solo emite `dismiss`: la aplicación decide si lo retira.
+- `NebulaBanner` es `sticky`; colócalo como primer hijo del contenedor de la página. Al cerrarlo se oculta aunque no haya `v-model`, y con el mismo `modelValue` no reaparece.
+- Con `substate` (clave del [catálogo](catalogo-subestados.md)), tono, icono y texto salen del sub-estado y `tone` se ignora; una clave desconocida se muestra como información con la propia clave de texto. `label` (punto de estado) o el slot (etiqueta y chip) sustituyen solo el texto. Sin `substate`, `label` ni slot, `NebulaStatusDot`, `NebulaTag` y `NebulaChip` muestran el nombre del tono (Éxito, Información, Advertencia, Error), de modo que el botón de quitar del chip siempre tiene nombre.
+- `NebulaCounterBadge`: con 0 no hay burbuja (`showZero` la pinta); sobre `max` muestra «99+»; un valor negativo, no entero o no finito no muestra burbuja ni texto. El lector de pantalla oye el valor real.
+- `NebulaChip` es controlado: la selección solo cambia si la aplicación actualiza `selected`. Suprimir o Retroceso lo quitan si es `removable`; al retirarlo, la aplicación decide dónde queda el foco. `label` da nombre al botón de quitar y, si falta, se toma del texto pintado.
+- `NebulaSkeletonGroup` es `role="status"` con «Cargando»; `rows` repite filas en lista, tabla y formulario y nunca baja de 1. Un `kind` desconocido se pinta como lista.
+- `NebulaProgressRing` recorta `value` a 0–100 (no finito es 0) y formatea el porcentaje según la región.
+- `NebulaNotificationCenter` sin `items` usa el historial de la librería y lo actualiza; con `items` solo emite y la aplicación actualiza la lista. `maxItems` limita las filas, no el contador. La hora usa el formato regional y se omite si `createdAt` no es un número que dé una fecha válida. La bandeja se monta en `body` sobre la capa flotante compartida, alineada a la derecha de la campana. Escape, Tab fuera, el clic fuera o la campana la cierran; una ventana modal abierta encima la conserva y Escape cierra primero la ventana.
+- `NebulaResult` toma tono, icono y textos de la variante; una desconocida se muestra como `500`. `title` y `description` sustituyen a los del diccionario.
+
 ## Superficies
 
 | Componente | Props | Slots |
 |---|---|---|
 | `NCard` | `title`, `variant` (`card`\|`simple`), `padded`, `columns` (1–3), `flush` | por defecto, `head` |
-| `NebulaDialog` | `modelValue`, `title`, `size` (`sm`\|`md`\|`lg`; `md` por defecto) | por defecto, `footer` |
-| `NebulaFloatingWindow` | las mismas que `NebulaDialog`; arrastrable por la cabecera y redimensionable | por defecto, `footer` |
+| `NebulaDialog` | `modelValue`, `title`, `size` (`sm`\|`md`\|`lg`; `md` por defecto), `describedby` (id del texto que describe el diálogo) | por defecto, `footer` |
+| `NebulaFloatingWindow` | las de `NebulaDialog` sin `describedby`; arrastrable por la cabecera y redimensionable | por defecto, `footer` |
 
 Ambas son modales: escalan desde el último punto de interacción, atrapan el foco y cierran con Esc o con clic en el fondo. Los anchos salen de `--window-w-sm`, `--window-w-md` y `--window-w-lg`; a 640 px o menos ocupan todo el ancho disponible. `NebulaDialog` sustituye al antiguo `NModal`, y `NebulaFloatingWindow` a `NModal` con `floating`; la prop `width` pasa a ser `size`.
 
@@ -238,7 +265,7 @@ Nombres del registro de iconos: los de base son alias cortos en minúsculas seg�
 
 ## Servicios montados por el provider
 
-`NebulaProvider` (`ambient`, por defecto `true`) monta `GlassMenu`, `ToastHost`, `TooltipHost`, el filtro `#nebula-goo` del isotipo y el fondo ambiental. Ver @docs/catalog/ui-services-directives.md.
+`NebulaProvider` (`ambient`, por defecto `true`) monta `GlassMenu`, `ToastHost`, `NebulaConfirm`, `NebulaPrompt`, `TooltipHost`, el filtro `#nebula-goo` del isotipo y el fondo ambiental. Ver @docs/catalog/ui-services-directives.md.
 
 ## Gráficas
 

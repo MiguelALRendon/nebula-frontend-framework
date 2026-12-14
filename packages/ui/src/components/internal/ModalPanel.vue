@@ -18,7 +18,7 @@ onMounted(() => dialog.value!.focus())
 
 <template>
   <Teleport to="body">
-    <div class="panel-layer" :class="size" :style="{ zIndex: `calc(var(--z-modal) + ${level * 2 + 1})` }">
+    <div class="panel-layer" data-modal-layer :class="size" :style="{ zIndex: `calc(var(--z-modal) + ${level * 2 + 1})` }">
       <Transition name="pop" appear>
         <div ref="dialog" class="modal-panel" role="dialog" aria-modal="true" tabindex="-1" :aria-labelledby="titleId">
           <h2 :id="titleId" class="title">{{ title }}</h2>

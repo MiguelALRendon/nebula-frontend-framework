@@ -266,3 +266,26 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 - Resuelto (decisión del responsable): las migas son las de `NebulaAppContainer` y desde un detalle devuelven a la lista.
 - La barra de selección cuenta y opera solo sobre los seleccionados que la búsqueda o los filtros dejan visibles; la selección oculta se conserva.
 - El nombre de un proyecto admite hasta 80 caracteres.
+
+## Decisiones de HITO-012 (responsable, 2026-12-13)
+
+- `NebulaCounterBadge`: con 0 no se pinta la burbuja (prop `showZero` para pintarlo), sobre 99 muestra «99+» y el lector de pantalla oye el valor real.
+- Todo `notify()` entra al historial del centro de notificaciones; `history: false` lo excluye.
+- `NebulaProvider` monta `NebulaConfirm` y `NebulaPrompt`.
+- Sub-estados de presencia aprobados: `en-linea` éxito, `ocupado` advertencia, `desconectado` error.
+- Aprobados los nombres de props del plan.
+- El historial de notificaciones vive solo en memoria y `pushNotification` no anuncia nada a lector de pantalla.
+- `NModal` ya no existe: los diálogos de servicio usan `NebulaDialog`, cuyo apilado (`useModalFocus`) los deja sobre las ventanas ya abiertas.
+
+
+## Adopción del centro de notificaciones en la demo (HITO-012)
+
+- La campana usa `NebulaNotificationCenter` sobre el historial de la librería: la actividad de ejemplo se siembra en él y los `notify()` de la demo aparecen en la bandeja. Se conservan la lista, lo no leído, «Marcar todo como leído», Escape y el ajuste en móvil; se ganan leer y quitar por aviso.
+- Cambia la presentación: en lugar de avatar, nombre en negrita e icono por tipo de actividad, cada fila lleva el icono del tono y la fecha regional sustituye al «hace N min». El contador pasa de 3 a 2: el tercer no leído del contador anterior (`a10`) no estaba entre los seis avisos listados.
+- La bandeja usa `--z-panel` en lugar del `z-index: 1` local del plan: la escala de capas ya existe en los tokens.
+
+## Correcciones de la auditoría de HITO-012
+
+- Decisión del responsable: la campana de la demo se queda con el aspecto del componente; `NebulaNotificationCenter` no gana un slot.
+- Decisión del responsable: sin `substate` ni texto propio, `NebulaStatusDot`, `NebulaTag` y `NebulaChip` muestran el nombre del tono (Éxito, Información, Advertencia, Error); el botón de quitar del chip nunca queda sin nombre.
+- Las ventanas reciben el foco al montarse, no al terminar la transición, y un Enter que sigue pulsado no activa sus botones.

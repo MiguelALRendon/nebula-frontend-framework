@@ -26,6 +26,8 @@ const timing = (ttl: number) => ({ animationDuration: `${ttl}ms` })
   </Teleport>
 </template>
 
+<style scoped src="../styles/tones.css"></style>
+
 <style scoped>
 .host {
   position: fixed;
@@ -39,8 +41,6 @@ const timing = (ttl: number) => ({ animationDuration: `${ttl}ms` })
   pointer-events: none;
 }
 .toast {
-  --b: var(--card-sunken);
-  --ic: var(--text-2);
   pointer-events: auto;
   position: relative;
   overflow: hidden;
@@ -49,27 +49,7 @@ const timing = (ttl: number) => ({ animationDuration: `${ttl}ms` })
   gap: var(--sp-3);
   padding: var(--sp-4) var(--sp-4) var(--sp-4) var(--sp-4);
   border-radius: var(--r-md);
-  background: linear-gradient(135deg, color-mix(in srgb, var(--b) 85%, transparent), var(--glass-bg) 70%);
-}
-.t-success {
-  --b: var(--success-bg);
-  --ic: var(--success-ic);
-  --em: var(--success-em);
-}
-.t-info {
-  --b: var(--info-bg);
-  --ic: var(--info-ic);
-  --em: var(--info-em);
-}
-.t-warning {
-  --b: var(--warning-bg);
-  --ic: var(--warning-ic);
-  --em: var(--warning-em);
-}
-.t-error {
-  --b: var(--error-bg);
-  --ic: var(--error-ic);
-  --em: var(--error-em);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--tone-bg) 85%, transparent), var(--glass-bg) 70%);
 }
 .ic {
   display: grid;
@@ -78,8 +58,8 @@ const timing = (ttl: number) => ({ animationDuration: `${ttl}ms` })
   height: 40px;
   border-radius: 50%;
   flex: none;
-  background: color-mix(in srgb, var(--em) 22%, transparent);
-  color: var(--ic);
+  background: color-mix(in srgb, var(--tone-em) 22%, transparent);
+  color: var(--tone-ic);
 }
 .tx {
   flex: 1;
@@ -100,7 +80,7 @@ p {
   bottom: 0;
   height: 3px;
   width: 100%;
-  background: var(--em);
+  background: var(--tone-em);
   transform-origin: left;
   opacity: 0.7;
   animation: timer linear forwards;

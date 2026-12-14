@@ -5,7 +5,7 @@ type: reference
 status: current
 source: code
 last_verified: 2026-12-05
-symbols: [density, initDensity, applyDensity, useI18n, createI18n, setLocale, extendDictionary, NEBULA_I18N, resolveStatus, hasStatus, registerStatuses, regionState, setRegion, useRegion, registerRegion, loadRegions, formatDate, formatNumber, formatMoney, getNumberSeparators, notify, dismiss, openMenu, closeMenu, theme, initTheme, applyTheme, toggleTheme, vTooltip, vCtx, registerIcons, icons, useMedia, BP, lastPointer, NebulaUI]
+symbols: [pushNotification, notifications, markRead, markAllRead, removeNotification, unreadCount, createNotificationsStore, NEBULA_NOTIFICATIONS, NebulaNotification, confirm, prompt, ConfirmOptions, PromptOptions, density, initDensity, applyDensity, useI18n, createI18n, setLocale, extendDictionary, NEBULA_I18N, resolveStatus, hasStatus, registerStatuses, regionState, setRegion, useRegion, registerRegion, loadRegions, formatDate, formatNumber, formatMoney, getNumberSeparators, notify, dismiss, openMenu, closeMenu, theme, initTheme, applyTheme, toggleTheme, vTooltip, vCtx, registerIcons, icons, useMedia, BP, lastPointer, NebulaUI]
 related: [ref-ui-components, skill-theme-motion, skill-register-icons, skill-v-ctx]
 ---
 
@@ -19,10 +19,18 @@ Todos se exportan desde `packages/ui/src/index.ts`.
 
 ## Notificaciones
 
-- `notify(tone, title, text?, ttl = 5200)`: `tone` ∈ `success` | `info` | `warning` | `error`. Máximo 4 simultáneas (se descarta la más antigua).
+- `notify(tone, title, text?, ttl = 5200, { history? })`: `tone` ∈ `success` | `info` | `warning` | `error`. Máximo 4 simultáneas (se descarta la más antigua). Todo aviso entra además al historial del centro de notificaciones; `history: false` lo excluye.
+- `pushNotification(tone, title, text?, { createdAt?, read? })` agrega al historial sin mostrar toast ni anunciarlo al lector de pantalla. `markRead(id)`, `markAllRead()`, `removeNotification(id)`, `unreadCount()` y `notifications` (estado reactivo, la más reciente primero) completan el servicio. El historial vive en memoria, guarda hasta 100 avisos y lo pinta `NebulaNotificationCenter`.
+- `createNotificationsStore()` crea un historial propio; se inyecta con `NEBULA_NOTIFICATIONS`, y `createToastsStore(historial)` escribe en él.
 - `dismiss(id)`, `toasts` (estado reactivo).
 - `createToastsStore()`, `createMenuStore()` y `createTooltipStore()` crean instancias propias; se inyectan con `NEBULA_TOASTS`, `NEBULA_MENU` y `NEBULA_TOOLTIP`. `createCtxDirective(openMenu)` enlaza `v-ctx` a un menú propio y `createThemeStore(raíz)` aísla el tema en un elemento; su `stopTheme()` detiene la sincronización y el guardado iniciados por `initTheme`.
 - `initials(nombre)`: hasta dos iniciales en mayúsculas; es la que usa `NAvatar`.
+
+## Diálogos
+
+- `confirm({ title, message?, tone?, confirmLabel?, cancelLabel? })` devuelve `Promise<boolean>`. `tone` (`info` por defecto) fija el icono; con `error` el botón de aceptar es de peligro. La X, el fondo y Escape resuelven `false`.
+- `prompt({ title, label?, defaultValue?, validate? })` devuelve `Promise<string | null>`; cancelar resuelve `null`. `validate(valor)` devuelve el mensaje de error o `null`; mientras haya mensaje el diálogo sigue abierto, y si lanza se muestra «Valor no válido». `label` toma el título si falta. Solo pide texto.
+- Requieren un `NebulaProvider` montado: sin él la promesa queda pendiente. Las llamadas que llegan con un diálogo abierto se encolan y se muestran en orden; al cerrar, el foco vuelve a quien abrió la cadena.
 
 ## Menús
 

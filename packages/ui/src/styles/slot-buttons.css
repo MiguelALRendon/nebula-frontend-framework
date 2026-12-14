@@ -1,0 +1,17 @@
+.slot-buttons {
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+.slot-buttons :deep(.btn:not(.round)) {
+  height: auto;
+  min-width: 0;
+  min-height: var(--h);
+  max-width: 100%;
+  padding-block: var(--sp-1);
+  white-space: normal;
+}
+.slot-buttons :deep(.btn-label) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

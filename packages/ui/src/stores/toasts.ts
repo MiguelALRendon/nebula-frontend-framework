@@ -1,7 +1,9 @@
 import { reactive, type InjectionKey } from 'vue'
 import type { IconName } from '../icons/index'
+import { notificationsStore, type NotificationsStore } from './notifications'
+import { toneIcon, type NebulaTone } from '../utils/tones'
 
-export type ToastTone = 'success' | 'info' | 'warning' | 'error'
+export type ToastTone = NebulaTone
 export interface Toast {
   id: number
   tone: ToastTone
@@ -10,22 +12,31 @@ export interface Toast {
   icon: IconName
   ttl: number
 }
-const iconFor: Record<ToastTone, IconName> = { success: 'success', info: 'info', warning: 'warning', error: 'error' }
 
-export function createToastsStore() {
+const TOAST_TTL_MS = 5200
+const TOAST_MAX = 4
+
+export function createToastsStore(history: Pick<NotificationsStore, 'pushNotification'> = notificationsStore) {
   const toasts = reactive<Toast[]>([])
+  const timers = new Map<number, number>()
   let n = 0
 
   const dismiss = (id: number) => {
+    window.clearTimeout(timers.get(id))
+    timers.delete(id)
     const i = toasts.findIndex((t) => t.id === id)
     if (i >= 0) toasts.splice(i, 1)
   }
 
-  function notify(tone: ToastTone, title: string, text?: string, ttl = 5200) {
-    const t: Toast = { id: ++n, tone, title, text, icon: iconFor[tone], ttl }
+  function notify(tone: ToastTone, title: string, text?: string, ttl = TOAST_TTL_MS, opts: { history?: boolean } = {}) {
+    const t: Toast = { id: ++n, tone, title, text, icon: toneIcon[tone], ttl }
     toasts.push(t)
-    if (toasts.length > 4) toasts.shift()
-    window.setTimeout(() => dismiss(t.id), ttl)
+    if (toasts.length > TOAST_MAX) dismiss(toasts[0].id)
+    timers.set(
+      t.id,
+      window.setTimeout(() => dismiss(t.id), ttl),
+    )
+    if (opts.history !== false) history.pushNotification(tone, title, text)
   }
 
   return { toasts, notify, dismiss }

@@ -142,12 +142,14 @@ function pickCrumb(crumb: ShellCrumb, index: number, event: MouseEvent): void {
       </div>
     </div>
 
-    <div v-if="$slots.actions || $slots.user" class="tb-end">
+    <div v-if="$slots.actions || $slots.user" class="tb-end slot-buttons">
       <slot name="actions" />
       <slot name="user" />
     </div>
   </header>
 </template>
+
+<style scoped src="../styles/slot-buttons.css"></style>
 
 <style scoped>
 .n-topbar {

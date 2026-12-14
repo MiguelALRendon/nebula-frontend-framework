@@ -35,11 +35,13 @@ const i18n = useI18n()
     </svg>
     <p class="title">{{ title ?? i18n.t(`nebula.emptystate.${variant}`) }}</p>
     <p v-if="description" class="description">{{ description }}</p>
-    <div v-if="$slots.action" class="action">
+    <div v-if="$slots.action" class="action slot-buttons">
       <slot name="action" />
     </div>
   </div>
 </template>
+
+<style scoped src="../styles/slot-buttons.css"></style>
 
 <style scoped>
 .n-empty {

@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
-const families = ['Fundamentos', 'Selección', 'Formularios', 'Tablas', 'Listas y árboles', 'Navegación']
+const families = ['Fundamentos', 'Selección', 'Formularios', 'Tablas', 'Listas y árboles', 'Navegación', 'Retroalimentación']
 
 function watchConsole(page: Page): string[] {
   const problems: string[] = []
@@ -121,6 +121,49 @@ test('las piezas del catálogo responden al usarlas', async ({ page }) => {
   await page.getByRole('button', { name: 'Más', exact: true }).click()
   await page.getByRole('menuitem', { name: 'Duplicar' }).click()
   await page.getByRole('link', { name: 'Riesgos' }).click()
+
+  await openFamily(page, 'Retroalimentación')
+  await page.getByRole('button', { name: 'Cerrar banner' }).click()
+  await page.getByRole('button', { name: 'Mostrar el banner otra vez' }).click()
+  await page.getByRole('button', { name: '403', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Sin permiso' })).toBeVisible()
+  await page.getByRole('button', { name: 'Borrar borrador' }).click()
+  await page.getByRole('dialog', { name: '¿Borrar el borrador?' }).getByRole('button', { name: 'Aceptar' }).click()
+  await expect(page.getByText('Borrador eliminado')).toBeVisible()
+  await page.getByRole('button', { name: 'Renombrar vista' }).click()
+  await page.getByRole('dialog', { name: 'Renombrar vista' }).getByRole('textbox').fill('Urgentes')
+  await page.keyboard.press('Enter')
+  await expect(page.getByText('Urgentes')).toBeVisible()
+
+  const panel = page.locator('.kit-tabs')
+  await panel.getByRole('button', { name: 'Monterrey', exact: true }).click()
+  await panel.getByRole('button', { name: 'Quitar Monterrey' }).click()
+  await expect(panel.getByRole('button', { name: 'Quitar Monterrey' })).toHaveCount(0)
+  await expect(panel.getByRole('button', { name: 'Guadalajara', exact: true })).toBeFocused()
+  await panel.getByRole('button', { name: 'Quitar Mérida' }).click()
+  await expect(panel.getByRole('button', { name: 'Guadalajara', exact: true })).toBeFocused()
+  await panel.getByRole('button', { name: 'Quitar Guadalajara' }).click()
+  await expect(panel.getByRole('button', { name: 'Restaurar ciudades' })).toBeFocused()
+  await panel.getByRole('button', { name: 'Sumar un pendiente' }).click()
+  await expect(panel.locator('.counter .bubble').first()).toHaveText('99')
+  await panel.getByRole('button', { name: 'Avanzar' }).click()
+  await expect(panel.getByRole('progressbar').first()).toHaveAttribute('aria-valuenow', '75')
+  await panel.getByRole('button', { name: 'Enviar aviso de ejemplo' }).click()
+  await panel.getByRole('button', { name: 'Abrir notificaciones' }).click()
+  const tray = page.getByRole('dialog', { name: 'Notificaciones' })
+  await expect(tray.getByText('Saldo bajo').first()).toBeVisible()
+  await expect
+    .poll(() =>
+      tray.evaluate((element) => {
+        const box = element.getBoundingClientRect()
+        return [
+          [box.left + box.width / 2, box.top + 8],
+          [box.left + box.width / 2, box.bottom - 8],
+        ].every(([x, y]) => element.contains(document.elementFromPoint(x, y)))
+      }),
+    )
+    .toBe(true)
+  await page.keyboard.press('Escape')
 
   expect(problems).toEqual([])
 })

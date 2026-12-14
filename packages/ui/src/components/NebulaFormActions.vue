@@ -53,7 +53,7 @@ onBeforeUnmount(() => {
           ><NIcon name="info" :size="16" /><span>{{ i18n.t('nebula.formActions.dirty') }}</span></template
         >
       </p>
-      <div class="fa-actions">
+      <div class="fa-actions slot-buttons">
         <slot name="extra" />
         <NButton class="fa-save" size="sm" :disabled="!dirty || saving || disabled" @click="emit('save')">
           {{ i18n.t('nebula.formActions.save') }}
@@ -65,6 +65,8 @@ onBeforeUnmount(() => {
     </div>
   </div>
 </template>
+
+<style scoped src="../styles/slot-buttons.css"></style>
 
 <style scoped>
 .fa-space {

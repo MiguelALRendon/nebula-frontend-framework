@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import NIcon from './NIcon.vue'
 import type { IconName } from '../icons/index'
-withDefaults(defineProps<{ tone?: 'success' | 'info' | 'warning' | 'error' | 'neutral'; icon?: IconName; size?: 'sm' | 'md' }>(), {
+import { toneIcon, type NebulaTone } from '../utils/tones'
+withDefaults(defineProps<{ tone?: NebulaTone | 'neutral'; icon?: IconName; size?: 'sm' | 'md' }>(), {
   tone: 'neutral',
   size: 'md',
 })
-const defaults: Record<string, IconName> = { success: 'success', info: 'info', warning: 'warning', error: 'error', neutral: 'clock' }
+const defaults: Record<string, IconName> = { ...toneIcon, neutral: 'clock' }
 </script>
 
 <template>
@@ -14,6 +15,8 @@ const defaults: Record<string, IconName> = { success: 'success', info: 'info', w
     <span><slot /></span>
   </span>
 </template>
+
+<style scoped src="../styles/tones.css"></style>
 
 <style scoped>
 .badge {
@@ -26,40 +29,20 @@ const defaults: Record<string, IconName> = { success: 'success', info: 'info', w
   font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
   white-space: nowrap;
-  background: var(--b);
-  color: var(--f);
+  background: var(--tone-bg);
+  color: var(--tone-fg);
 }
 .badge .n-icon {
-  color: var(--i);
+  color: var(--tone-ic);
 }
 .s-sm {
   height: 24px;
   font-size: var(--fs-xs);
   padding: 0 10px 0 7px;
 }
-.t-success {
-  --b: var(--success-bg);
-  --f: var(--success-fg);
-  --i: var(--success-ic);
-}
-.t-info {
-  --b: var(--info-bg);
-  --f: var(--info-fg);
-  --i: var(--info-ic);
-}
-.t-warning {
-  --b: var(--warning-bg);
-  --f: var(--warning-fg);
-  --i: var(--warning-ic);
-}
-.t-error {
-  --b: var(--error-bg);
-  --f: var(--error-fg);
-  --i: var(--error-ic);
-}
 .t-neutral {
-  --b: var(--card-sunken);
-  --f: var(--text-2);
-  --i: var(--text-2);
+  --tone-bg: var(--card-sunken);
+  --tone-fg: var(--text-2);
+  --tone-ic: var(--text-2);
 }
 </style>

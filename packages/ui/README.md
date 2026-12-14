@@ -35,10 +35,11 @@ createApp(App).use(NebulaUI, { theme: { storageKey: 'mi-app' } }).mount('#app')
 | Navegación y menús | `NebulaTabs` (indicador líquido y paneles), `NebulaBreadcrumb` (se colapsa en móvil), `NebulaSteps`, `NebulaAccordion`, `NebulaDropdown`, `NebulaSplitButton`, `NebulaLink`, `NebulaPageHeader` (título, estado, acciones y migas), `NebulaAnchorNav` (índice que sigue las secciones) |
 | Tablas | `NebulaTable` (orden, selección, acciones, totales, filas expandibles y tarjetas en móvil), `NebulaPagination`, `NebulaTableToolbar`, `NebulaColumnChooser`, `NebulaFilterChips`, `NebulaQueryBuilder` |
 | Superficies | `NCard` (1–3 columnas), `NebulaDialog` y `NebulaFloatingWindow` (escalan desde el clic; la segunda es arrastrable y redimensionable) |
+| Retroalimentación | `NebulaAlert`, `NebulaBanner`, `NebulaResult` (éxito, 403, 404, 500 y sin conexión), `NebulaConfirm` y `NebulaPrompt` (incluidos en `NebulaProvider`), `NebulaStatusDot`, `NebulaCounterBadge`, `NebulaTag`, `NebulaChip`, `NebulaSkeletonGroup`, `NebulaProgressRing`, `NebulaNotificationCenter` |
 | Indicadores | `NBadge`, `NProgress`, `NAvatar`, `NAvatarStack`, `NSkeleton`, `NLoader` (isotipo), `NIcon` |
 | Flotantes | `GlassMenu`, `ToastHost`, `TooltipHost` (incluidos en `NebulaProvider`) |
 | Gráficas | `AreaChart`, `BarChart`, `DonutChart`, `Sparkline` |
-| Servicios | `notify`, `openMenu`, `theme`, `toggleTheme`, `initTheme`, `registerIcons`, `useMedia` |
+| Servicios | `notify`, `pushNotification`, `confirm`, `prompt`, `openMenu`, `theme`, `toggleTheme`, `initTheme`, `registerIcons`, `useMedia` |
 | Directivas | `v-tooltip="'texto'"`, `v-ctx="() => ({ title, items })"` (clic derecho) |
 
 ## Capas de los selectores

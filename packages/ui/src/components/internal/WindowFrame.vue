@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, ref } from 'vue'
+import { ref } from 'vue'
 import { useI18n } from '../../utils/i18n'
 import { lastPointer, trackPointer } from '../../utils/pointer'
 import { useModalFocus } from '../../utils/useModalFocus'
@@ -7,7 +7,14 @@ import NButton from '../NButton.vue'
 
 export type WindowSize = 'sm' | 'md' | 'lg'
 
-const props = defineProps<{ modelValue: boolean; title: string; size: WindowSize; floating?: boolean; offset?: { x: number; y: number } }>()
+const props = defineProps<{
+  modelValue: boolean
+  title: string
+  size: WindowSize
+  floating?: boolean
+  offset?: { x: number; y: number }
+  describedby?: string
+}>()
 const emit = defineEmits<{ close: []; grab: [event: PointerEvent] }>()
 const i18n = useI18n()
 trackPointer()
@@ -20,10 +27,10 @@ function onEnter(el: Element) {
     top = (window.innerHeight - d.offsetHeight) / 2
   origin.value = `${lastPointer.x - left}px ${lastPointer.y - top}px`
   d.style.transformOrigin = origin.value
+  ;(d.querySelector<HTMLElement>('[data-autofocus]') ?? d.querySelector<HTMLElement>('input,button,textarea'))?.focus({ preventScroll: true })
 }
-async function afterEnter() {
-  await nextTick()
-  ;((dlg.value?.querySelector('[data-autofocus]') as HTMLElement) ?? dlg.value?.querySelector('input,button,textarea'))?.focus()
+function onKeydown(event: KeyboardEvent) {
+  if (event.repeat && event.key === 'Enter' && (event.target as Element).closest('button')) event.preventDefault()
 }
 const close = () => emit('close')
 const { level } = useModalFocus(() => props.modelValue, dlg, close)
@@ -32,10 +39,10 @@ const { level } = useModalFocus(() => props.modelValue, dlg, close)
 <template>
   <Teleport to="body">
     <Transition name="fade">
-      <div v-if="modelValue" class="scrim" :style="{ zIndex: `calc(var(--z-modal) + ${level * 2})` }" @click.self="close" />
+      <div v-if="modelValue" class="scrim" data-modal-layer :style="{ zIndex: `calc(var(--z-modal) + ${level * 2})` }" @click.self="close" />
     </Transition>
-    <div class="layer" :class="{ on: modelValue }" :style="{ zIndex: `calc(var(--z-modal) + ${level * 2 + 1})` }">
-      <Transition name="pop" appear @enter="onEnter" @after-enter="afterEnter">
+    <div class="layer" data-modal-layer :class="{ on: modelValue }" :style="{ zIndex: `calc(var(--z-modal) + ${level * 2 + 1})` }">
+      <Transition name="pop" appear @enter="onEnter">
         <div
           v-if="modelValue"
           ref="dlg"
@@ -45,6 +52,8 @@ const { level } = useModalFocus(() => props.modelValue, dlg, close)
           aria-modal="true"
           tabindex="-1"
           :aria-label="title"
+          :aria-describedby="describedby"
+          @keydown="onKeydown"
           :style="{ transformOrigin: origin, translate: offset ? `${offset.x}px ${offset.y}px` : undefined }"
         >
           <header class="dh" :class="{ grab: floating }" @pointerdown="emit('grab', $event)">
@@ -52,12 +61,14 @@ const { level } = useModalFocus(() => props.modelValue, dlg, close)
             <NButton icon="close" variant="bordered" size="sm" :label="i18n.t('nebula.window.close')" @click="close" />
           </header>
           <div class="db"><slot /></div>
-          <footer v-if="$slots.footer" class="df"><slot name="footer" /></footer>
+          <footer v-if="$slots.footer" class="df slot-buttons"><slot name="footer" /></footer>
         </div>
       </Transition>
     </div>
   </Teleport>
 </template>
+
+<style scoped src="../../styles/slot-buttons.css"></style>
 
 <style scoped>
 .scrim {
@@ -121,6 +132,8 @@ const { level } = useModalFocus(() => props.modelValue, dlg, close)
 .dh h3 {
   flex: 1;
   min-width: 0;
+  max-height: calc(var(--fs-xl) * 4.5);
+  overflow-y: auto;
   font-size: var(--fs-xl);
 }
 .db {

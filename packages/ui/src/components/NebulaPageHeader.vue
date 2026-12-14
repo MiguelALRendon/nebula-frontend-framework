@@ -9,9 +9,8 @@ export interface PageHeaderStatus {
 import { computed, watch } from 'vue'
 import NBadge from './NBadge.vue'
 import NebulaBreadcrumb, { type BreadcrumbItem } from './NebulaBreadcrumb.vue'
-import type { IconName } from '../icons'
 import { useI18n } from '../utils/i18n'
-import { hasStatus, resolveStatus } from '../utils/status'
+import { useStatusLook } from '../utils/statusLook'
 
 const props = withDefaults(defineProps<{ title: string; status?: PageHeaderStatus; breadcrumb?: BreadcrumbItem[]; headingLevel?: 1 | 2 }>(), {
   status: undefined,
@@ -21,13 +20,13 @@ const props = withDefaults(defineProps<{ title: string; status?: PageHeaderStatu
 
 const i18n = useI18n()
 
-const known = computed(() => !!props.status && hasStatus(props.status.id))
+const look = useStatusLook(() => ({ substate: props.status?.id }))
+const known = computed(() => !!props.status && look.value.raw === undefined)
 
 const badge = computed(() => {
-  if (!props.status) return undefined
-  if (!known.value) return props.status.label ? { tone: 'info' as const, icon: undefined, label: props.status.label } : undefined
-  const { tone, icon, labelKey } = resolveStatus(props.status.id)
-  return { tone, icon: icon as IconName, label: props.status.label ?? i18n.t(labelKey) }
+  if (!props.status || (!known.value && !props.status.label)) return undefined
+  const { tone, icon, text } = look.value
+  return { tone, icon, label: props.status.label ?? text }
 })
 
 watch(
@@ -51,12 +50,14 @@ watch(
           <NBadge v-if="badge" :tone="badge.tone" :icon="badge.icon">{{ badge.label }}</NBadge>
         </slot>
       </div>
-      <div v-if="$slots.actions" class="ph-actions" role="group" :aria-label="i18n.t('nebula.nebulapageheader.actions')">
+      <div v-if="$slots.actions" class="ph-actions slot-buttons" role="group" :aria-label="i18n.t('nebula.nebulapageheader.actions')">
         <slot name="actions" />
       </div>
     </div>
   </header>
 </template>
+
+<style scoped src="../styles/slot-buttons.css"></style>
 
 <style scoped>
 .n-page-header {

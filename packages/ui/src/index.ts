@@ -80,6 +80,19 @@ export { default as NebulaLink } from './components/NebulaLink.vue'
 export { default as NebulaPageHeader } from './components/NebulaPageHeader.vue'
 export { default as NebulaAnchorNav } from './components/NebulaAnchorNav.vue'
 
+export { default as NebulaAlert } from './components/NebulaAlert.vue'
+export { default as NebulaBanner } from './components/NebulaBanner.vue'
+export { default as NebulaResult } from './components/NebulaResult.vue'
+export { default as NebulaConfirm } from './components/NebulaConfirm.vue'
+export { default as NebulaPrompt } from './components/NebulaPrompt.vue'
+export { default as NebulaStatusDot } from './components/NebulaStatusDot.vue'
+export { default as NebulaCounterBadge } from './components/NebulaCounterBadge.vue'
+export { default as NebulaTag } from './components/NebulaTag.vue'
+export { default as NebulaChip } from './components/NebulaChip.vue'
+export { default as NebulaSkeletonGroup } from './components/NebulaSkeletonGroup.vue'
+export { default as NebulaProgressRing } from './components/NebulaProgressRing.vue'
+export { default as NebulaNotificationCenter } from './components/NebulaNotificationCenter.vue'
+
 export { default as AreaChart } from './charts/AreaChart.vue'
 export { default as BarChart } from './charts/BarChart.vue'
 export { default as DonutChart } from './charts/DonutChart.vue'
@@ -87,6 +100,21 @@ export { default as Sparkline } from './charts/Sparkline.vue'
 
 export { notify, dismiss, toasts, createToastsStore, NEBULA_TOASTS } from './stores/toasts'
 export type { Toast, ToastTone, ToastsStore } from './stores/toasts'
+export { confirm, prompt } from './stores/dialogs'
+export {
+  notifications,
+  pushNotification,
+  markRead,
+  markAllRead,
+  removeNotification,
+  unreadCount,
+  createNotificationsStore,
+  NEBULA_NOTIFICATIONS,
+} from './stores/notifications'
+export type { NebulaNotification, NotificationsStore } from './stores/notifications'
+export type { ConfirmOptions, PromptOptions } from './stores/dialogs'
+export type { NebulaTone } from './utils/tones'
+export type { ResultVariant } from './components/NebulaResult.vue'
 export { openMenu, closeMenu, menu, createMenuStore, NEBULA_MENU } from './stores/menu'
 export type { MenuItem, MenuStore } from './stores/menu'
 export { theme, initTheme, applyTheme, toggleTheme, createThemeStore } from './stores/theme'

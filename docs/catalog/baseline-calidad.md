@@ -11,7 +11,7 @@ related: [adr-0012]
 
 # Linea base de calidad de los componentes
 
-Generada por `npm run baseline -w @nebula/ui` el 2026-12-13. Umbral exigido al cierre de la epica: 80 % de cobertura y 60 % de mutacion (AC-056.3). Las filas de HITO-006, HITO-007, HITO-008, HITO-009 y HITO-010 se añadieron a mano con la cobertura medida en local; su mutación se mide en CI.
+Generada por `npm run baseline -w @nebula/ui` el 2026-12-13. Umbral exigido al cierre de la epica: 80 % de cobertura y 60 % de mutacion (AC-056.3). Las filas de HITO-006, HITO-007, HITO-008, HITO-009, HITO-010 y HITO-012 se añadieron a mano con la cobertura medida en local; su mutación se mide en CI.
 
 | Componente | Archivo | lines | branches | functions | statements | Mutacion | Auditoria WCAG 2.2 AA |
 |---|---|---|---|---|---|---|---|
@@ -94,6 +94,18 @@ Generada por `npm run baseline -w @nebula/ui` el 2026-12-13. Umbral exigido al c
 | NebulaLink | `packages/ui/src/components/NebulaLink.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
 | NebulaPageHeader | `packages/ui/src/components/NebulaPageHeader.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
 | NebulaAnchorNav | `packages/ui/src/components/NebulaAnchorNav.vue` | 98.27 % | 86.84 % | 100.00 % | 96.15 % | pendiente de CI | pendiente |
+| NebulaAlert | `packages/ui/src/components/NebulaAlert.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaBanner | `packages/ui/src/components/NebulaBanner.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaResult | `packages/ui/src/components/NebulaResult.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaConfirm | `packages/ui/src/components/NebulaConfirm.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaPrompt | `packages/ui/src/components/NebulaPrompt.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaStatusDot | `packages/ui/src/components/NebulaStatusDot.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaCounterBadge | `packages/ui/src/components/NebulaCounterBadge.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaTag | `packages/ui/src/components/NebulaTag.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaChip | `packages/ui/src/components/NebulaChip.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaSkeletonGroup | `packages/ui/src/components/NebulaSkeletonGroup.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaProgressRing | `packages/ui/src/components/NebulaProgressRing.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaNotificationCenter | `packages/ui/src/components/NebulaNotificationCenter.vue` | 100.00 % | 96.87 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
 | AreaChart | `packages/ui/src/charts/AreaChart.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 83.02 % | pendiente |
 | BarChart | `packages/ui/src/charts/BarChart.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 75.00 % | pendiente |
 | DonutChart | `packages/ui/src/charts/DonutChart.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente |

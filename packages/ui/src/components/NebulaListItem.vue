@@ -39,11 +39,13 @@ const numeric = computed(() => props.metaNumeric ?? typeof props.meta === 'numbe
     </div>
     <span v-if="meta !== undefined" class="li-meta" :class="{ 'n-num': numeric }">{{ meta }}</span>
     <NIcon v-if="selected" class="li-check" name="check" :size="18" />
-    <div v-if="$slots.actions" class="li-actions">
+    <div v-if="$slots.actions" class="li-actions slot-buttons">
       <slot name="actions" />
     </div>
   </div>
 </template>
+
+<style scoped src="../styles/slot-buttons.css"></style>
 
 <style scoped>
 .n-list-item {
@@ -108,7 +110,7 @@ button.li-main:disabled {
 }
 .li-actions {
   display: flex;
-  flex: none;
+  flex: 0 1 auto;
   align-items: center;
   gap: var(--sp-2);
 }

@@ -214,7 +214,7 @@ function openContextMenu(row: TableRow, event: MouseEvent) {
                 :aria-controls="open.has(entry.id) ? entry.panel : undefined"
                 @click="toggleExpanded(entry.id)"
               />
-              <div v-if="hasActions" class="actions" data-row-control>
+              <div v-if="hasActions" class="actions slot-buttons" data-row-control>
                 <slot name="row-actions" :row="entry.row" />
               </div>
             </div>
@@ -371,6 +371,8 @@ function openContextMenu(row: TableRow, event: MouseEvent) {
   </div>
 </template>
 
+<style scoped src="../styles/slot-buttons.css"></style>
+
 <style scoped>
 .n-table {
   min-width: 0;
@@ -526,6 +528,7 @@ tfoot td {
 }
 .card-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--sp-2);
 }

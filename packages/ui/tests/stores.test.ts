@@ -1,6 +1,7 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
 import { notify, dismiss, toasts, createToastsStore } from '../src/stores/toasts'
+import { createNotificationsStore, notifications, resetNotifications } from '../src/stores/notifications'
 import { openMenu, closeMenu, menu, createMenuStore } from '../src/stores/menu'
 import { theme, toggleTheme, applyTheme, createThemeStore } from '../src/stores/theme'
 
@@ -126,5 +127,45 @@ describe('fábricas de servicios', () => {
     await nextTick()
     expect(root.dataset.theme).toBe('light')
     expect(localStorage.getItem('alto-hue')).toBeNull()
+  })
+})
+
+describe('notify y el historial', () => {
+  beforeEach(() => {
+    vi.useFakeTimers()
+    toasts.splice(0)
+    resetNotifications()
+  })
+  afterEach(() => vi.useRealTimers())
+
+  it('registra el aviso y lo conserva al descartar o expirar el toast, cancelando su temporizador', () => {
+    notify('info', 'a mano')
+    notify('error', 'expira', 'detalle')
+    dismiss(toasts[0].id)
+    expect(vi.getTimerCount()).toBe(1)
+    vi.advanceTimersByTime(5199)
+    expect(toasts).toHaveLength(1)
+    vi.advanceTimersByTime(1)
+    expect(toasts).toHaveLength(0)
+    expect(notifications.map((item) => [item.tone, item.title, item.text])).toEqual([
+      ['error', 'expira', 'detalle'],
+      ['info', 'a mano', undefined],
+    ])
+  })
+
+  it('history: false no registra el aviso', () => {
+    notify('info', 'silencioso', undefined, 1000, { history: false })
+    expect([toasts.length, notifications.length]).toEqual([1, 0])
+  })
+
+  it('el desplazado por el máximo cancela su temporizador y sigue en el historial', () => {
+    for (let index = 0; index < 6; index += 1) notify('info', `n${index}`)
+    expect([toasts.length, vi.getTimerCount(), notifications.length]).toEqual([4, 4, 6])
+  })
+
+  it('una instancia propia escribe en el historial que se le entrega', () => {
+    const history = createNotificationsStore()
+    createToastsStore(history).notify('info', 'aparte')
+    expect([history.notifications.length, notifications.length]).toEqual([1, 0])
   })
 })

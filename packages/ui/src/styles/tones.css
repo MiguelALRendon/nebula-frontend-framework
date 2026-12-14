@@ -1,0 +1,24 @@
+.t-success {
+  --tone-bg: var(--success-bg);
+  --tone-fg: var(--success-fg);
+  --tone-ic: var(--success-ic);
+  --tone-em: var(--success-em);
+}
+.t-info {
+  --tone-bg: var(--info-bg);
+  --tone-fg: var(--info-fg);
+  --tone-ic: var(--info-ic);
+  --tone-em: var(--info-em);
+}
+.t-warning {
+  --tone-bg: var(--warning-bg);
+  --tone-fg: var(--warning-fg);
+  --tone-ic: var(--warning-ic);
+  --tone-em: var(--warning-em);
+}
+.t-error {
+  --tone-bg: var(--error-bg);
+  --tone-fg: var(--error-fg);
+  --tone-ic: var(--error-ic);
+  --tone-em: var(--error-em);
+}

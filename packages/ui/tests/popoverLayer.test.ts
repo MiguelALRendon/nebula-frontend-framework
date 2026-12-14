@@ -23,6 +23,13 @@ describe('placeAtPoint con disparador', () => {
   })
 })
 
+describe('placeBeside alineado a la derecha', () => {
+  it('pega el borde derecho al del disparador sin salirse de la ventana', () => {
+    expect(placeBeside({ left: 900, right: 940, top: 10, bottom: 50 }, 100, VIEW, 400, true).x).toBe(540)
+    expect(placeBeside({ left: 10, right: 50, top: 10, bottom: 50 }, 100, VIEW, 400, true).x).toBe(8)
+  })
+})
+
 describe('usePopoverLayer', () => {
   let cleanup: (() => void) | undefined
   afterEach(() => {

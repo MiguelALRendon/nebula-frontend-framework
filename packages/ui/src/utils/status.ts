@@ -1,14 +1,13 @@
 import type { IconName } from '../icons'
+import { NEBULA_TONES, type NebulaTone } from './tones'
 
-export type StatusTone = 'success' | 'info' | 'warning' | 'error'
+export type StatusTone = NebulaTone
 export interface StatusDefinition {
   tone: StatusTone
   icon: string
   labelKey: string
 }
 export type StatusTable = Record<string, StatusDefinition>
-
-const tones: readonly StatusTone[] = ['success', 'info', 'warning', 'error']
 
 const row = (id: string, tone: StatusTone, icon: IconName): [string, StatusDefinition] => [id, { tone, icon, labelKey: `nebula.status.${id}` }]
 
@@ -65,7 +64,7 @@ export function registerStatuses(table: StatusTable): void {
   const taken = new Set([...statuses.keys()].map((id) => id.toLowerCase()))
   for (const [id, definition] of entries) {
     if (!filled(id) || id !== id.trim()) throw new Error(`Id de sub-estado no válido: «${id}»`)
-    if (!tones.includes(definition.tone)) throw new Error(`Tono no permitido en ${id}: ${definition.tone}`)
+    if (!NEBULA_TONES.includes(definition.tone)) throw new Error(`Tono no permitido en ${id}: ${definition.tone}`)
     if (!filled(definition.icon)) throw new Error(`Falta el icono en ${id}`)
     if (!filled(definition.labelKey)) throw new Error(`Falta la clave de texto en ${id}`)
     if (taken.has(id.toLowerCase())) throw new Error(`Sub-estado ya registrado: ${id}`)

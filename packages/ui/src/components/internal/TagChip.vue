@@ -8,21 +8,27 @@ withDefaults(
     disabled?: boolean
     as?: 'li' | 'span'
     tinted?: boolean
-    variant?: 'filter'
+    variant?: 'filter' | 'tone'
+    removable?: boolean
     iconSize?: number
     iconStroke?: number
   }>(),
-  { as: 'li', iconSize: 14, iconStroke: undefined },
+  { as: 'li', iconSize: 14, iconStroke: undefined, removable: true },
 )
 const emit = defineEmits<{ remove: []; keydown: [event: KeyboardEvent] }>()
 </script>
 
 <template>
-  <component :is="as" class="tag-chip" :class="{ 'is-disabled': disabled, 'is-tinted': tinted, 'is-filter': variant === 'filter' }">
+  <component
+    :is="as"
+    class="tag-chip"
+    :class="{ 'is-disabled': disabled, 'is-tinted': tinted, 'is-filter': variant === 'filter', 'is-tone': variant === 'tone' }"
+  >
     <slot
       ><span class="tag-chip-text">{{ label }}</span></slot
     >
     <button
+      v-if="removable"
       class="tag-chip-remove"
       type="button"
       :aria-label="removeLabel"
@@ -138,5 +144,31 @@ const emit = defineEmits<{ remove: []; keydown: [event: KeyboardEvent] }>()
 }
 .tag-chip.is-filter .tag-chip-remove:active:not(:disabled) {
   box-shadow: var(--inset), var(--ring-primary);
+}
+.tag-chip.is-tone {
+  gap: 0;
+  padding: 0 var(--sp-1) 0 0;
+  color: var(--tone-fg);
+  background: var(--tone-bg);
+  box-shadow: var(--ring-control), var(--elev-1);
+}
+.tag-chip.is-tone.selected {
+  box-shadow: var(--ring-control), var(--inset);
+}
+.tag-chip.is-tone:not(:has(.tag-chip-remove)) {
+  padding-right: 0;
+}
+.tag-chip.is-tone .tag-chip-remove {
+  color: var(--tone-fg);
+}
+.tag-chip.is-tone .tag-chip-remove:focus-visible {
+  outline-offset: calc(var(--focus-w) * -1);
+}
+.tag-chip.is-tone.is-disabled {
+  opacity: var(--op-disabled);
+  box-shadow: var(--ring-control);
+}
+.tag-chip.is-tone.is-disabled .tag-chip-remove {
+  opacity: 1;
 }
 </style>

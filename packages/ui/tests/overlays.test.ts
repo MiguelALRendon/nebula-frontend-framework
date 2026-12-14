@@ -355,6 +355,23 @@ describe('lastPointer', () => {
   })
 })
 
+describe('NebulaDialog con descripción', () => {
+  it.each([
+    ['con describedby enlaza el texto', 'detalle-dialogo', 'detalle-dialogo'],
+    ['sin describedby no declara nada', undefined, undefined],
+  ])('%s', async (_name, describedby, expected) => {
+    const view = mount(NebulaDialog, {
+      props: { modelValue: true, title: 'x', describedby },
+      slots: { default: '<p id="detalle-dialogo">Detalle</p>' },
+      attachTo: document.body,
+      global: { stubs: { transition: false } },
+    })
+    await nextTick()
+    expect(document.body.querySelector('[role="dialog"]')!.getAttribute('aria-describedby') ?? undefined).toBe(expected)
+    view.unmount()
+  })
+})
+
 describe('NebulaDialog y NebulaFloatingWindow', () => {
   const original = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'offsetParent')
   afterEach(() => {
@@ -510,17 +527,17 @@ describe('NebulaDialog y NebulaFloatingWindow', () => {
     wrapper = modal({}, { default: '<button id="a">a</button><input id="b" data-autofocus />' })
     await wrapper.setProps({ modelValue: true })
     await settle()
-    const vm = wrapper.findComponent(WindowFrame).vm as unknown as { $: { setupState: { onEnter: (el: Element) => void; afterEnter: () => Promise<void> } } }
-    const fake = { offsetWidth: 100, offsetHeight: 50, style: {} as Record<string, string> } as unknown as HTMLElement
+    const vm = wrapper.findComponent(WindowFrame).vm as unknown as { $: { setupState: { onEnter: (el: Element) => void } } }
+    const fake = { offsetWidth: 100, offsetHeight: 50, style: {} as Record<string, string>, querySelector: () => null } as unknown as HTMLElement
     vm.$.setupState.onEnter(fake)
     expect(fake.style.transformOrigin).toBe(`${300 - (window.innerWidth - 100) / 2}px ${200 - (window.innerHeight - 50) / 2}px`)
-    await vm.$.setupState.afterEnter()
+    vm.$.setupState.onEnter(dialog()!)
     expect(document.activeElement).toBe(document.getElementById('b'))
     wrapper.unmount()
     wrapper = modal({}, { default: '<button id="c">c</button>' })
     await wrapper.setProps({ modelValue: true })
     await settle()
-    await (wrapper.findComponent(WindowFrame).vm as unknown as { $: { setupState: { afterEnter: () => Promise<void> } } }).$.setupState.afterEnter()
+    ;(wrapper.findComponent(WindowFrame).vm as unknown as typeof vm).$.setupState.onEnter(dialog()!)
     expect((document.activeElement as HTMLElement).tagName).toBe('BUTTON')
   })
 
