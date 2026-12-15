@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { mount, type VueWrapper } from '@vue/test-utils'
-import { nextTick } from 'vue'
+import { mount, type VueWrapper, flushPromises } from '@vue/test-utils'
+import { nextTick, h } from 'vue'
 import NSelect from '../src/components/NSelect.vue'
+import { dialogLevel, escape, inDialog, levelOf, node } from './support/layers'
 
 const OPTIONS = [
   { value: 'a', label: 'Alfa' },
@@ -229,5 +230,28 @@ describe('NSelect teclado, capa y presentación', () => {
     w.unmount()
     wrapper = undefined
     expect(remove).toHaveBeenCalledWith('pointerdown', expect.any(Function), true)
+  })
+})
+
+describe('NSelect dentro de una ventana (capas)', () => {
+  it('la superficie queda encima y el primer Escape la cierra solo a ella', async () => {
+    const { view, open } = await inDialog(() =>
+      h(NSelect, {
+        options: [
+          { value: 'a', label: 'Alfa' },
+          { value: 'b', label: 'Beta' },
+        ],
+        label: 'Letra',
+      }),
+    )
+    node('.is-select button')!.click()
+    await flushPromises()
+    expect(levelOf(node('[role=listbox]')!)).toBeGreaterThan(dialogLevel())
+    await escape()
+    expect(node('[role=listbox]')).toBeNull()
+    expect(open.value).toBe(true)
+    await escape()
+    expect(open.value).toBe(false)
+    view.unmount()
   })
 })

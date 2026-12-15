@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { confirm, dialogs, prompt, resetDialogs, resolveDialog } from '../src/stores/dialogs'
+import { confirm, dialogs, prompt, resetDialogs, resolveDialog, createDialogsStore, NEBULA_DIALOGS } from '../src/stores/dialogs'
+import { mount, flushPromises } from '@vue/test-utils'
+import NebulaConfirm from '../src/components/NebulaConfirm.vue'
 
 const head = () => dialogs[0]
 
@@ -50,5 +52,29 @@ describe('servicio de diálogos', () => {
     opener.blur()
     prompt({ title: 'b' })
     expect(dialogs.map((entry) => entry.opener)).toEqual([opener, opener])
+  })
+})
+
+describe('createDialogsStore', () => {
+  it('dos instancias no comparten estado y la fachada global sigue aparte', async () => {
+    const [one, two] = [createDialogsStore(), createDialogsStore()]
+    const answer = one.confirm({ title: 'A' })
+    void two.prompt({ title: 'B' })
+    expect([one.dialogs.length, two.dialogs.length, dialogs.length]).toEqual([1, 1, 0])
+    one.resolveDialog(one.dialogs[0].id, true)
+    await expect(answer).resolves.toBe(true)
+    two.resetDialogs()
+    expect(two.dialogs).toHaveLength(0)
+  })
+
+  it('el anfitrión inyecta la instancia que se le provee', async () => {
+    const store = createDialogsStore()
+    const view = mount(NebulaConfirm, { attachTo: document.body, global: { provide: { [NEBULA_DIALOGS as symbol]: store } } })
+    void store.confirm({ title: 'Inyectada' })
+    await flushPromises()
+    await flushPromises()
+    expect(document.body.querySelector('[aria-label="Inyectada"]')).not.toBeNull()
+    store.resetDialogs()
+    view.unmount()
   })
 })

@@ -400,7 +400,7 @@ describe('NebulaDialog y NebulaFloatingWindow', () => {
     expect(dialog()!.style.width).toBe('')
     expect(document.getElementById('pie')).not.toBeNull()
     const escape = key(document, 'Escape')
-    expect(escape.defaultPrevented).toBe(false)
+    expect(escape.defaultPrevented).toBe(true)
     expect(wrapper.emitted('update:modelValue')).toEqual([[false]])
     await settle()
     expect(document.activeElement).toBe(origin)
@@ -432,12 +432,14 @@ describe('NebulaDialog y NebulaFloatingWindow', () => {
     expect(key(document, 'a').defaultPrevented).toBe(false)
   })
 
-  it('sin elementos visibles el Tab no se intercepta', async () => {
-    Object.defineProperty(HTMLElement.prototype, 'offsetParent', { configurable: true, get: () => null })
-    wrapper = modal()
+  it('los controles con display:none no cuentan: el único visible es el botón de cerrar', async () => {
+    wrapper = modal({}, { default: '<div style="display:none"><input id="primero" /><button id="ultimo">ok</button></div>' })
     await wrapper.setProps({ modelValue: true })
     await settle()
-    expect(key(document, 'Tab').defaultPrevented).toBe(false)
+    const close = document.body.querySelector<HTMLElement>('[aria-label="Cerrar ventana"]')!
+    close.focus()
+    expect(key(document, 'Tab').defaultPrevented).toBe(true)
+    expect(document.activeElement).toBe(close)
   })
 
   it('el botón cerrar y el clic en el fondo cierran; al cerrar se deja de escuchar el teclado', async () => {
@@ -680,9 +682,11 @@ describe('useModalFocus', () => {
     origin.remove()
   })
 
+  const above = (offset: number) => `calc(var(--z-layer-base) + ${offset})`
+
   it('reabrir por código una ventana inferior la deja por encima de todas', async () => {
     const open = [ref(false), ref(false), ref(false)]
-    const levels: Ref<number>[] = []
+    const levels: ((offset?: number) => string)[] = []
     const wrappers = open.map((flag) =>
       mount(
         defineComponent({
@@ -695,7 +699,7 @@ describe('useModalFocus', () => {
                 () => {
                   flag.value = false
                 },
-              ).level,
+              ).zIndex,
             )
             return () => h('div', { ref: dialog })
           },
@@ -706,13 +710,13 @@ describe('useModalFocus', () => {
       flag.value = true
       await nextTick()
     }
-    expect(levels.map((level) => level.value)).toEqual([0, 1, 2])
+    expect(levels.map((zIndex) => zIndex())).toEqual([0, 10, 20].map(above))
     open[1].value = false
     await nextTick()
     open[1].value = true
     await nextTick()
-    expect(levels.map((level) => level.value)).toEqual([0, 3, 2])
-    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    expect(levels.map((zIndex) => zIndex())).toEqual([0, 30, 20].map(above))
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
     expect(open.map((flag) => flag.value)).toEqual([true, false, true])
     wrappers.forEach((wrapper) => wrapper.unmount())
   })
@@ -727,7 +731,7 @@ describe('useModalFocus', () => {
     document.getElementById('dentro')!.focus()
     wrapper.unmount()
     expect(document.activeElement).toBe(origin)
-    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
     expect(open.value).toBe(true)
     origin.remove()
   })
@@ -902,11 +906,20 @@ describe('GlassMenu en vuelo', () => {
 
 describe('escala de capas', () => {
   const tokens = readFileSync(resolve(__dirname, '../../tokens/css/tokens.css'), 'utf8')
-  const level = (name: string) => Number(tokens.match(new RegExp(`--z-${name}:\\s*(\\d+)`))?.[1])
+  const level = (name: string): number => {
+    const value = tokens.match(new RegExp(`--z-${name}:\\s*([^;]+);`))![1]
+    const [, alias, plus] = value.match(/var\(--z-([a-z-]+)\)(?:\s*\+\s*(\d+))?/) ?? []
+    return alias ? level(alias) + Number(plus ?? 0) : Number(value)
+  }
 
-  it('modal, desplegables, avisos y tooltips quedan en ese orden', () => {
-    const order = ['dropdown', 'bar', 'panel', 'drawer', 'modal', 'popover', 'toast', 'tooltip'].map(level)
+  it('barras, capas, avisos y tooltips quedan en ese orden', () => {
+    const order = ['sticky', 'dropdown', 'bar', 'layer-base', 'toast', 'tooltip'].map(level)
     expect(order).toEqual([...order].sort((a, b) => a - b))
     expect(order.every((value) => Number.isFinite(value))).toBe(true)
+  })
+
+  it('los nombres publicados siguen resolviendo a su nivel', () => {
+    expect([level('modal'), level('form-actions'), level('pinned')]).toEqual([level('layer-base'), level('bar'), level('toast')])
+    expect(level('tooltip')).toBe(level('toast') + 1)
   })
 })

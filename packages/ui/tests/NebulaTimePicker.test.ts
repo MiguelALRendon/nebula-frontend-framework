@@ -1,9 +1,11 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { DOMWrapper, mount, type VueWrapper } from '@vue/test-utils'
+import { DOMWrapper, mount, type VueWrapper, flushPromises } from '@vue/test-utils'
 import NIcon from '../src/components/NIcon.vue'
 import NebulaTimePicker from '../src/components/NebulaTimePicker.vue'
 import { createI18n } from '../src/utils/i18n'
 import { echoI18n, provideI18n } from './support/echo-i18n'
+import { dialogLevel, escape, inDialog, levelOf, node } from './support/layers'
+import { h } from 'vue'
 
 let wrapper: VueWrapper | undefined
 afterEach(() => {
@@ -398,5 +400,20 @@ describe('NebulaTimePicker alternar con el botón', () => {
     await w.find('.tp-open').trigger('click')
     await flush(w)
     expect(dialog()).toBeNull()
+  })
+})
+
+describe('NebulaTimePicker dentro de una ventana (capas)', () => {
+  it('la superficie queda encima y el primer Escape la cierra solo a ella', async () => {
+    const { view, open } = await inDialog(() => h(NebulaTimePicker, { label: 'Hora' }))
+    node('.tp-open')!.click()
+    await flushPromises()
+    expect(levelOf(node('.n-picker-pop')!)).toBeGreaterThan(dialogLevel())
+    await escape()
+    expect(node('.n-picker-pop')).toBeNull()
+    expect(open.value).toBe(true)
+    await escape()
+    expect(open.value).toBe(false)
+    view.unmount()
   })
 })

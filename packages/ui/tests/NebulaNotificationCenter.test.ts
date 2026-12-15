@@ -288,4 +288,14 @@ describe('NebulaNotificationCenter', () => {
     expect(tray()).toBeNull()
     expect(shown.value).toBe(true)
   })
+
+  it('la bandeja toma su nivel del servicio y una ventana posterior queda encima', async () => {
+    const view = real()
+    await ring(view)
+    expect(tray()!.style.zIndex).toContain('var(--z-layer-base) + 1')
+    mount(NebulaDialog, { props: { modelValue: true, title: 'Después' }, attachTo: document.body })
+    await flushPromises()
+    const dialog = document.body.querySelector<HTMLElement>('[aria-label="Después"]')!.closest<HTMLElement>('[data-modal-layer]')!
+    expect(dialog.style.zIndex).toBe('calc(var(--z-layer-base) + 11)')
+  })
 })

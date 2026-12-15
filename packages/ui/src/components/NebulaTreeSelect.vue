@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, ref, shallowRef, useId, useModel, watch } from 'vue'
+import { computed, nextTick, ref, shallowRef, useId, useModel, watch } from 'vue'
 import ExpandedView from './internal/ExpandedView.vue'
 import NIcon from './NIcon.vue'
 import NebulaFormField from './NebulaFormField.vue'
@@ -105,21 +105,6 @@ function choose(node: TreeNode): void {
   void close()
 }
 
-function onEscape(event: KeyboardEvent): void {
-  if (event.key !== 'Escape') return
-  event.preventDefault()
-  event.stopPropagation()
-  layer.hide()
-}
-
-const unlisten = () => window.removeEventListener('keydown', onEscape, true)
-
-watch(
-  () => layer.open.value,
-  (anchored) => (anchored ? window.addEventListener('keydown', onEscape, true) : unlisten()),
-  { flush: 'sync' },
-)
-
 watch(
   () => props.nodes,
   (nodes) => (shown.value = nodes),
@@ -131,10 +116,6 @@ watch(
     if (disabled && open.value) void close()
   },
 )
-
-onBeforeUnmount(() => {
-  unlisten()
-})
 </script>
 
 <template>
@@ -183,6 +164,7 @@ onBeforeUnmount(() => {
         class="glass n-picker-pop ts-pop"
         tabindex="-1"
         :style="{
+          zIndex: layer.zIndex(1),
           left: `${layer.placement.value.x}px`,
           top: `${layer.placement.value.y}px`,
           width: `${layer.placement.value.width}px`,

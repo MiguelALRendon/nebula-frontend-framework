@@ -16,6 +16,7 @@ Principios de diseño de la arquitectura:
 
 - Los componentes no conocen modelos de negocio: todo llega por props, slots o servicios.
 - Los servicios flotantes (menús de vidrio, notificaciones, tooltips) son **singletons con estado reactivo** que se montan una sola vez con `NebulaProvider`.
+- El orden de apilado y el Escape de toda superposición los asigna el servicio de capas; los avisos, los tooltips y las barras usan tokens fijos.
 - El tema (`theme.mode`, `theme.hue`, `theme.motion`) es estado global reactivo que se refleja en `data-theme`, `data-motion` y `--hue` del documento.
 - Los estilos de cada componente usan únicamente tokens; el pipeline lo verifica (`theme-check`).
 
@@ -35,6 +36,10 @@ Principios de diseño de la arquitectura:
 | Carcasa de la librería | `packages/ui/src/components/NebulaAppContainer.vue` (compone `NebulaSidebar`, `NebulaTopbar` y `NebulaTabStrip`), el contexto `utils/shell/context.ts` y la lógica pura `utils/shell/` |
 | Navegación y menús | `packages/ui/src/components/NebulaTabs.vue` (segundo consumidor de `utils/useLiquidIndicator.ts`), `NebulaBreadcrumb.vue` (también pinta las migas de `NebulaTopbar`), `NebulaSteps.vue`, `NebulaAccordion.vue`, `NebulaDropdown.vue`, `NebulaSplitButton.vue`, `NebulaLink.vue`, `NebulaPageHeader.vue` (compone `NebulaBreadcrumb` y `NBadge`; el estado sale de `utils/status.ts`) y `NebulaAnchorNav.vue` (`IntersectionObserver` sobre los ids de las secciones). Migas, desplegable y botón dividido componen `stores/menu.ts` y `GlassMenu` mediante `utils/useAnchoredMenu.ts` |
 | Directivas | `packages/ui/src/utils/tooltip.ts`, `utils/ctx.ts` |
+| Panel lateral, superficie anclada y menú contextual | `packages/ui/src/components/NebulaDrawer.vue` (`useLayer` y `useFocusTrap`), `NebulaPopover.vue` (`useFloating`, `useDismiss` y `useLayer`) y `NebulaContextMenu.vue` (usa `createCtxDirective` sobre el menú inyectado; lo dibuja `GlassMenu`) |
+| Hoja inferior, vista ampliada y ayuda de atajos | `packages/ui/src/components/NebulaBottomSheet.vue` (arrastre con `useDrag`), `NebulaLightbox.vue` (solo imágenes) y `NebulaHotkeysHelp.vue` (compone `NebulaDialog` y lista `utils/hotkeys.ts`) |
+| Administrador de ventanas y recorrido guiado | `packages/ui/src/components/NebulaWindowManager.vue` (varias ventanas no modales sobre una sola capa, `useDrag` para mover y redimensionar; coexiste con `NebulaFloatingWindow`, que es una sola ventana modal) y `NebulaTour.vue` (recorte sobre el elemento y globo con `NebulaPopover`) |
+| Capas, foco y Escape | `packages/ui/src/utils/layers.ts` (`useLayer`, único `keydown` de Escape; ADR 0026), los composables `useFocusTrap`, `useDismiss`, `useFloating` y `useDrag`, `useModalFocus` y `popoverLayer.ts` (ambos sobre `useLayer`) y el registro de atajos `utils/hotkeys.ts` |
 | Registro de iconos | `packages/ui/src/icons/index.ts` |
 | Pruebas (happy-dom, cobertura v8) | `packages/ui/tests/` y `packages/ui/vitest.config.ts` |
 | Compuertas de umbral y estilos en `.vue` | `scripts/check-changed-thresholds.mjs`, `scripts/check-vue-styles.mjs` y la lógica pura en `packages/ui/src/utils/quality/` |

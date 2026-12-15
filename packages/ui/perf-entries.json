@@ -69,5 +69,13 @@
   "NebulaChip": "src/components/NebulaChip.vue",
   "NebulaSkeletonGroup": "src/components/NebulaSkeletonGroup.vue",
   "NebulaProgressRing": "src/components/NebulaProgressRing.vue",
-  "NebulaNotificationCenter": "src/components/NebulaNotificationCenter.vue"
+  "NebulaNotificationCenter": "src/components/NebulaNotificationCenter.vue",
+  "NebulaDrawer": "src/components/NebulaDrawer.vue",
+  "NebulaPopover": "src/components/NebulaPopover.vue",
+  "NebulaContextMenu": "src/components/NebulaContextMenu.vue",
+  "NebulaBottomSheet": "src/components/NebulaBottomSheet.vue",
+  "NebulaLightbox": "src/components/NebulaLightbox.vue",
+  "NebulaHotkeysHelp": "src/components/NebulaHotkeysHelp.vue",
+  "NebulaWindowManager": "src/components/NebulaWindowManager.vue",
+  "NebulaTour": "src/components/NebulaTour.vue"
 }

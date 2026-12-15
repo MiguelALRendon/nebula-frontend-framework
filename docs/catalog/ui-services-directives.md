@@ -5,7 +5,7 @@ type: reference
 status: current
 source: code
 last_verified: 2026-12-05
-symbols: [pushNotification, notifications, markRead, markAllRead, removeNotification, unreadCount, createNotificationsStore, NEBULA_NOTIFICATIONS, NebulaNotification, confirm, prompt, ConfirmOptions, PromptOptions, density, initDensity, applyDensity, useI18n, createI18n, setLocale, extendDictionary, NEBULA_I18N, resolveStatus, hasStatus, registerStatuses, regionState, setRegion, useRegion, registerRegion, loadRegions, formatDate, formatNumber, formatMoney, getNumberSeparators, notify, dismiss, openMenu, closeMenu, theme, initTheme, applyTheme, toggleTheme, vTooltip, vCtx, registerIcons, icons, useMedia, BP, lastPointer, NebulaUI]
+symbols: [pushNotification, notifications, markRead, markAllRead, removeNotification, unreadCount, createNotificationsStore, NEBULA_NOTIFICATIONS, NebulaNotification, confirm, prompt, ConfirmOptions, PromptOptions, density, initDensity, applyDensity, useI18n, createI18n, setLocale, extendDictionary, NEBULA_I18N, resolveStatus, hasStatus, registerStatuses, regionState, setRegion, useRegion, registerRegion, loadRegions, formatDate, formatNumber, formatMoney, getNumberSeparators, createDialogsStore, NEBULA_DIALOGS, registerHotkey, listHotkeys, notify, dismiss, openMenu, closeMenu, theme, initTheme, applyTheme, toggleTheme, vTooltip, vCtx, registerIcons, icons, useMedia, BP, lastPointer, NebulaUI]
 related: [ref-ui-components, skill-theme-motion, skill-register-icons, skill-v-ctx]
 ---
 
@@ -31,6 +31,12 @@ Todos se exportan desde `packages/ui/src/index.ts`.
 - `confirm({ title, message?, tone?, confirmLabel?, cancelLabel? })` devuelve `Promise<boolean>`. `tone` (`info` por defecto) fija el icono; con `error` el botón de aceptar es de peligro. La X, el fondo y Escape resuelven `false`.
 - `prompt({ title, label?, defaultValue?, validate? })` devuelve `Promise<string | null>`; cancelar resuelve `null`. `validate(valor)` devuelve el mensaje de error o `null`; mientras haya mensaje el diálogo sigue abierto, y si lanza se muestra «Valor no válido». `label` toma el título si falta. Solo pide texto.
 - Requieren un `NebulaProvider` montado: sin él la promesa queda pendiente. Las llamadas que llegan con un diálogo abierto se encolan y se muestran en orden; al cerrar, el foco vuelve a quien abrió la cadena.
+- `createDialogsStore()` crea una cola de diálogos propia; `NebulaConfirm` y `NebulaPrompt` la reciben con `provide(NEBULA_DIALOGS, …)`.
+
+## Capas y atajos
+
+- Toda superposición pasa por el servicio de capas ([ADR 0026](../adr/0026-servicio-de-capas.md)): queda encima de las abiertas antes y Escape cierra solo la superior. Un control propio que consuma Escape llama `preventDefault()`.
+- `registerHotkey({ keys, label, scope? })` devuelve la baja y `listHotkeys(scope?)` lista lo declarado. No enlaza el teclado. `NebulaHotkeysHelp` muestra ese registro.
 
 ## Menús
 

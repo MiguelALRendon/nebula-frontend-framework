@@ -14,7 +14,8 @@ export const mountHosts = (...hosts: Component[]) =>
 export const dialogNodes = () => [...document.body.querySelectorAll<HTMLElement>('[role="dialog"]')]
 export const dialogNode = () => dialogNodes().at(-1)!
 export const press = (selector: string) => dialogNode().querySelector<HTMLElement>(selector)!.click()
-export const escape = () => (document.activeElement ?? document.body).dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+export const escape = () =>
+  (document.activeElement ?? document.body).dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }))
 
 export function focusedButton(): HTMLButtonElement {
   const button = document.body.appendChild(document.createElement('button'))

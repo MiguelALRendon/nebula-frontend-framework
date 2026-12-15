@@ -39,6 +39,6 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-20 | no aplica | No es NebulaCounterBadge | - |
 | CL-21 | cumple | Sin bordes estructurales; radios por token | Revisión visual y de estilos |
 | CL-22 | cumple | Grupos planos; relieve solo en controles | Revisión visual |
-| CL-23 | cumple | El panel es un diálogo modal con fondo desenfocado y capa de la pila de modales (`--z-modal`), bajo los desplegables | `packages/ui/e2e/NebulaQueryBuilder.flow.spec.ts` |
+| CL-23 | cumple | El panel es un diálogo modal con fondo desenfocado y capa del servicio de capas (ADR 0026), bajo los desplegables abiertos desde él | `packages/ui/e2e/NebulaQueryBuilder.flow.spec.ts` |
 | CL-24 | no aplica | Sin cifras propias ni columnas | - |
 | CL-25 | cumple | Iconos del registro | `packages/ui/src/components/internal/QueryGroupEditor.vue` y `npm run typecheck` |

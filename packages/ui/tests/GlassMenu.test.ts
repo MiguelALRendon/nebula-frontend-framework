@@ -3,6 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { closeMenu, openMenu } from '../src/stores/menu'
 import { setLocale } from '../src/utils/i18n'
 import { menuElement, menuHost, menuItems, pressKey } from './support/menu-host'
+import { dialogLevel, escape, inDialog, levelOf, node } from './support/layers'
+import { h } from 'vue'
 
 let host: VueWrapper
 beforeEach(() => {
@@ -79,5 +81,21 @@ describe('GlassMenu: nombre y foco del item activo', () => {
     await pressKey('ArrowDown')
     await pressKey('Enter')
     expect(action).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('GlassMenu sobre una ventana (capas)', () => {
+  it('queda encima, Escape lo cierra solo a él y devuelve el foco al origen', async () => {
+    const host = menuHost()
+    const { view, open } = await inDialog(() => h('button', { id: 'origen' }, 'abrir'))
+    node('#origen')!.focus()
+    openMenu([{ label: 'Uno' }], 10, 10)
+    await flushPromises()
+    expect(levelOf(menuElement()!)).toBeGreaterThan(dialogLevel())
+    await escape(document.body)
+    expect(document.activeElement).toBe(node('#origen'))
+    expect(open.value).toBe(true)
+    view.unmount()
+    host.unmount()
   })
 })

@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { outsidePress, placeAtPoint, placeBeside, usePopoverLayer } from '../src/utils/popoverLayer'
+import { closeTop, resetLayers } from '../src/utils/layers'
 
 const VIEW = { width: 1000, height: 800 }
 
@@ -709,5 +710,38 @@ describe('outsidePress', () => {
     expect(dismiss).toHaveBeenCalledTimes(1)
     own.remove()
     other.remove()
+  })
+})
+
+describe('usePopoverLayer en el servicio de capas', () => {
+  function mountLayer() {
+    let layer!: ReturnType<typeof usePopoverLayer>
+    const view = mount(
+      defineComponent({
+        setup() {
+          const anchor = ref<HTMLElement | null>(null)
+          layer = usePopoverLayer(anchor, ref(null))
+          return () => h('button', { ref: anchor }, 'abrir')
+        },
+      }),
+      { attachTo: document.body },
+    )
+    return { view, layer }
+  }
+
+  it('se registra al abrir, se cierra con closeTop devolviendo el foco y toma su nivel', async () => {
+    resetLayers()
+    const first = mountLayer()
+    const second = mountLayer()
+    await first.layer.show()
+    await second.layer.show()
+    expect([first.layer.zIndex(1), second.layer.zIndex(1)]).toEqual(['calc(var(--z-layer-base) + 1)', 'calc(var(--z-layer-base) + 11)'])
+    expect(closeTop()).toBe(true)
+    expect(second.layer.open.value).toBe(false)
+    expect(document.activeElement).toBe(second.view.element)
+    expect(closeTop()).toBe(true)
+    expect(closeTop()).toBe(false)
+    first.view.unmount()
+    second.view.unmount()
   })
 })

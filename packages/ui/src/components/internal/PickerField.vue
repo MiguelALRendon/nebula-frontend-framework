@@ -105,6 +105,7 @@ defineExpose({ open: layer.open, show, hide: layer.hide, toggle, pop, button })
           tabindex="-1"
           :aria-label="dialogLabel"
           :style="{
+            zIndex: layer.zIndex(1),
             left: `${layer.placement.value.x}px`,
             top: `${layer.placement.value.y}px`,
             width: sized ? `${layer.placement.value.width}px` : undefined,

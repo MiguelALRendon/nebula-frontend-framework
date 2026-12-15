@@ -4,6 +4,8 @@ import { useI18n } from '../../utils/i18n'
 import { lastPointer, trackPointer } from '../../utils/pointer'
 import { useModalFocus } from '../../utils/useModalFocus'
 import NButton from '../NButton.vue'
+import NebulaDropdown from '../NebulaDropdown.vue'
+import { windowMenuItems, type WindowExtent, type WindowPlace } from '../../utils/windowMenu'
 
 export type WindowSize = 'sm' | 'md' | 'lg'
 
@@ -15,7 +17,7 @@ const props = defineProps<{
   offset?: { x: number; y: number }
   describedby?: string
 }>()
-const emit = defineEmits<{ close: []; grab: [event: PointerEvent] }>()
+const emit = defineEmits<{ close: []; grab: [event: PointerEvent]; place: [where: WindowPlace, panel: HTMLElement]; extent: [size: WindowExtent] }>()
 const i18n = useI18n()
 trackPointer()
 const dlg = ref<HTMLElement>()
@@ -33,15 +35,23 @@ function onKeydown(event: KeyboardEvent) {
   if (event.repeat && event.key === 'Enter' && (event.target as Element).closest('button')) event.preventDefault()
 }
 const close = () => emit('close')
-const { level } = useModalFocus(() => props.modelValue, dlg, close)
+
+function chooseExtent(size: WindowExtent): void {
+  dlg.value?.style.removeProperty('width')
+  dlg.value?.style.removeProperty('height')
+  emit('extent', size)
+}
+
+const menuItems = () => windowMenuItems(i18n, (where) => emit('place', where, dlg.value!), chooseExtent)
+const { zIndex, onScrimClick } = useModalFocus(() => props.modelValue, dlg, close)
 </script>
 
 <template>
   <Teleport to="body">
     <Transition name="fade">
-      <div v-if="modelValue" class="scrim" data-modal-layer :style="{ zIndex: `calc(var(--z-modal) + ${level * 2})` }" @click.self="close" />
+      <div v-if="modelValue" class="scrim" data-modal-layer :style="{ zIndex: zIndex(0) }" @click.self="onScrimClick" />
     </Transition>
-    <div class="layer" data-modal-layer :class="{ on: modelValue }" :style="{ zIndex: `calc(var(--z-modal) + ${level * 2 + 1})` }">
+    <div class="layer" data-modal-layer :class="{ on: modelValue }" :style="{ zIndex: zIndex(1) }">
       <Transition name="pop" appear @enter="onEnter">
         <div
           v-if="modelValue"
@@ -58,6 +68,7 @@ const { level } = useModalFocus(() => props.modelValue, dlg, close)
         >
           <header class="dh" :class="{ grab: floating }" @pointerdown="emit('grab', $event)">
             <h3>{{ title }}</h3>
+            <NebulaDropdown v-if="floating" class="dh-menu" icon="more" align="right" :items="menuItems()" :title="i18n.t('nebula.window.menu', { title })" />
             <NButton icon="close" variant="bordered" size="sm" :label="i18n.t('nebula.window.close')" @click="close" />
           </header>
           <div class="db"><slot /></div>
@@ -70,14 +81,9 @@ const { level } = useModalFocus(() => props.modelValue, dlg, close)
 
 <style scoped src="../../styles/slot-buttons.css"></style>
 
+<style scoped src="../../styles/scrim.css"></style>
+
 <style scoped>
-.scrim {
-  position: fixed;
-  inset: 0;
-  background: var(--scrim);
-  backdrop-filter: blur(var(--scrim-blur));
-  -webkit-backdrop-filter: blur(var(--scrim-blur));
-}
 .layer {
   position: fixed;
   inset: 0;

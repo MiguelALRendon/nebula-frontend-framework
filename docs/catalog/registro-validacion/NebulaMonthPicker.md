@@ -37,6 +37,6 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-20 | no aplica | No es NebulaCounterBadge | - |
 | CL-21 | cumple | Radios por token, 0 bordes estructurales | Revisión de estilos |
 | CL-22 | cumple | Neumorfismo solo en interactivos; contenedores planos | Revisión de estilos |
-| CL-23 | cumple | Superficie flotante de vidrio con `--glass-bg-strong` y capa `--z-popover` | `packages/ui/e2e/NebulaMonthPicker.visual.spec.ts` |
+| CL-23 | cumple | Superficie flotante de vidrio con `--glass-bg-strong` y capa del servicio de capas (ADR 0026) | `packages/ui/e2e/NebulaMonthPicker.visual.spec.ts` |
 | CL-24 | cumple | Los nombres de mes siguen el formato regional y el idioma activo; no hay primer día de la semana | `packages/ui/tests/NebulaMonthPicker.test.ts` (Diciembre de 2026 en es y March 2026 en en/us) |
 | CL-25 | cumple | Usa los iconos `date`, `left` y `right`; no hay una prueba específica con y sin `registerIcons` | `packages/ui/tests/NebulaMonthPicker.test.ts` (icono date) |

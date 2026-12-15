@@ -428,6 +428,6 @@ describe('NebulaQueryBuilder: regresiones', () => {
     mobile(true)
     const layers = () => [...document.body.querySelectorAll<HTMLElement>('.panel-layer')].map((layer) => layer.getAttribute('style'))
     for (const wrapper of [builder(), builder()]) await wrapper.find('button.edit').trigger('click')
-    expect(layers()).toEqual([expect.stringContaining('var(--z-modal) + 1'), expect.stringContaining('var(--z-modal) + 3')])
+    expect(layers()).toEqual([expect.stringContaining('var(--z-layer-base) + 1)'), expect.stringContaining('var(--z-layer-base) + 11)')])
   })
 })

@@ -4,8 +4,8 @@ title: Componentes de @nebula/ui
 type: reference
 status: current
 source: code
-last_verified: 2026-12-13
-symbols: [NebulaStatusDot, NebulaCounterBadge, NebulaTag, NebulaChip, NebulaSkeletonGroup, NebulaProgressRing, NebulaNotificationCenter, NebulaNotification, NebulaAlert, NebulaBanner, NebulaResult, ResultVariant, NebulaConfirm, NebulaPrompt, NebulaTone, NebulaTabs, TabsItem, NebulaBreadcrumb, BreadcrumbItem, NebulaSteps, StepItem, NebulaAccordion, AccordionItem, NebulaDropdown, NebulaSplitButton, NebulaLink, NebulaPageHeader, PageHeaderStatus, NebulaAnchorNav, AnchorNavItem, NebulaSidebar, NavGroup, NavItem, NAV_MAX_DEPTH, NebulaTopbar, ShellCrumb, NebulaTabStrip, ShellTab, CollapsedGroups, NebulaAppContainer, NebulaShell, useShell, NEBULA_SHELL, NebulaList, ListItemData, NebulaListItem, NebulaDescriptionList, DescriptionItem, NebulaTree, TreeNode, NebulaTreeSelect, NebulaTransfer, TransferItem, NebulaEmptyState, NebulaSortableList, SortItem, NebulaTable, TableColumn, TableSort, NebulaPagination, NebulaTableToolbar, QuickFilter, BulkAction, NebulaColumnChooser, ColumnChoice, ColumnSelection, NebulaFilterChips, FilterChip, NebulaQueryBuilder, QueryField, QueryCondition, QueryGroup, NebulaForm, FormSchema, NebulaFormActions, NebulaAutosaveIndicator, AutosaveStatus, NebulaFormField, NebulaFormSection, NebulaReadonlyField, NebulaRadio, NebulaRadioGroup, NebulaCheckboxGroup, NebulaSlider, NebulaRangeSlider, NebulaNumberInput, NebulaCurrencyInput, NebulaPercentInput, NebulaMaskedInput, NebulaPasswordInput, NebulaSearchInput, NebulaTextarea, NebulaTimePicker, NebulaDateTimePicker, NebulaDateRangePicker, NebulaMonthPicker, NebulaCombobox, NebulaMultiSelect, NebulaTagInput, NebulaCascader, NebulaRating, NebulaOtpInput, NebulaFileUpload, NButton, NField, NSelect, NDatePicker, NObjectPicker, NebulaDialog, NebulaFloatingWindow, NCard, NBadge, NAvatar, NAvatarStack, NProgress, NSkeleton, NLoader, NIcon, NSwitch, NCheckbox, NSegmented, FloatingBar, NebulaProvider, AreaChart, BarChart, DonutChart, Sparkline]
+last_verified: 2026-12-14
+symbols: [NebulaWindowManager, WindowSpec, NebulaTour, TourStep, NebulaBottomSheet, NebulaLightbox, LightboxImage, NebulaHotkeysHelp, NebulaDrawer, NebulaPopover, NebulaContextMenu, FloatingPlacement, NebulaStatusDot, NebulaCounterBadge, NebulaTag, NebulaChip, NebulaSkeletonGroup, NebulaProgressRing, NebulaNotificationCenter, NebulaNotification, NebulaAlert, NebulaBanner, NebulaResult, ResultVariant, NebulaConfirm, NebulaPrompt, NebulaTone, NebulaTabs, TabsItem, NebulaBreadcrumb, BreadcrumbItem, NebulaSteps, StepItem, NebulaAccordion, AccordionItem, NebulaDropdown, NebulaSplitButton, NebulaLink, NebulaPageHeader, PageHeaderStatus, NebulaAnchorNav, AnchorNavItem, NebulaSidebar, NavGroup, NavItem, NAV_MAX_DEPTH, NebulaTopbar, ShellCrumb, NebulaTabStrip, ShellTab, CollapsedGroups, NebulaAppContainer, NebulaShell, useShell, NEBULA_SHELL, NebulaList, ListItemData, NebulaListItem, NebulaDescriptionList, DescriptionItem, NebulaTree, TreeNode, NebulaTreeSelect, NebulaTransfer, TransferItem, NebulaEmptyState, NebulaSortableList, SortItem, NebulaTable, TableColumn, TableSort, NebulaPagination, NebulaTableToolbar, QuickFilter, BulkAction, NebulaColumnChooser, ColumnChoice, ColumnSelection, NebulaFilterChips, FilterChip, NebulaQueryBuilder, QueryField, QueryCondition, QueryGroup, NebulaForm, FormSchema, NebulaFormActions, NebulaAutosaveIndicator, AutosaveStatus, NebulaFormField, NebulaFormSection, NebulaReadonlyField, NebulaRadio, NebulaRadioGroup, NebulaCheckboxGroup, NebulaSlider, NebulaRangeSlider, NebulaNumberInput, NebulaCurrencyInput, NebulaPercentInput, NebulaMaskedInput, NebulaPasswordInput, NebulaSearchInput, NebulaTextarea, NebulaTimePicker, NebulaDateTimePicker, NebulaDateRangePicker, NebulaMonthPicker, NebulaCombobox, NebulaMultiSelect, NebulaTagInput, NebulaCascader, NebulaRating, NebulaOtpInput, NebulaFileUpload, NButton, NField, NSelect, NDatePicker, NObjectPicker, NebulaDialog, NebulaFloatingWindow, NCard, NBadge, NAvatar, NAvatarStack, NProgress, NSkeleton, NLoader, NIcon, NSwitch, NCheckbox, NSegmented, FloatingBar, NebulaProvider, AreaChart, BarChart, DonutChart, Sparkline]
 related: [ref-ui-services, ref-design-tokens, adr-0009, skill-use-nebula]
 ---
 
@@ -62,7 +62,7 @@ Componentes nuevos con prefijo `Nebula`; los de arriba conservan su nombre hasta
 | `NebulaOtpInput` | `label`, `modelValue` (`string`), `length` (6), `inputType` (`numeric`\|`alphanumeric`), `error` (`string` o `true` para el mensaje genérico), `disabled` | `update:modelValue`, `complete(code)` una vez por cada código completo distinto. Avance automático, Backspace retrocede, pegado reparte los caracteres válidos |
 | `NebulaFileUpload` | `files` (`UploadFile[]`: `id`, `name`, `size`, `status` `en-cola`\|`subiendo`\|`completado`\|`fallido`, `progress`, `error`), `accept`, `maxSize` (bytes), `maxFiles`, `multiple`, `dragDrop`, `showList`, `showProgress` (todas `true`), `label`, `disabled` | `select(File[])`, `reject({ file, reason: 'type' \| 'size' \| 'count' })`, `remove(id)`, `retry(id)`, `cancel(id)` |
 
-Las superficies de los selectores, `NebulaCombobox`, `NebulaMultiSelect` y `NebulaCascader` usan `usePopoverLayer` (`utils/popoverLayer.ts`, opciones `takeFocus` y `field`) y el token `--z-popover` hasta que HITO-013 cree el servicio de capas. Ninguna cubre su campo: si no cabe debajo ni encima, se abre del lado con más sitio, recortada y con desplazamiento interno (también `NDatePicker`). `NebulaCombobox`, `NebulaMultiSelect` y `NSelect` comparten la navegación de listbox de `utils/useListbox.ts` (`handleNavKey`, `openList`, `onFieldClick`); las etiquetas de `NebulaMultiSelect` y `NebulaTagInput` salen de `internal/TagChip.vue`; etiqueta, nota, superficie y opciones comparten la hoja `styles/field-listbox.css` (`.n-field-*`, `.n-popover`, `.n-listbox`, `.n-option`). `CalendarGrid` y `TimeColumns` son internos y no se exportan.
+Las superficies de los selectores, `NebulaCombobox`, `NebulaMultiSelect` y `NebulaCascader` usan `usePopoverLayer` (`utils/popoverLayer.ts`, opciones `takeFocus` y `field`) , que toma su capa y su Escape del servicio de capas (`utils/layers.ts`, ADR 0026). Ninguna cubre su campo: si no cabe debajo ni encima, se abre del lado con más sitio, recortada y con desplazamiento interno (también `NDatePicker`). `NebulaCombobox`, `NebulaMultiSelect` y `NSelect` comparten la navegación de listbox de `utils/useListbox.ts` (`handleNavKey`, `openList`, `onFieldClick`); las etiquetas de `NebulaMultiSelect` y `NebulaTagInput` salen de `internal/TagChip.vue`; etiqueta, nota, superficie y opciones comparten la hoja `styles/field-listbox.css` (`.n-field-*`, `.n-popover`, `.n-listbox`, `.n-option`). `CalendarGrid` y `TimeColumns` son internos y no se exportan.
 
 Los campos numéricos comparten `utils/useNumericField.ts`; los separadores salen del formato regional (`region` o el activo).
 
@@ -245,9 +245,46 @@ Saneo: en cadenas quita caracteres de control (salvo salto de línea y tabulaci�
 |---|---|---|
 | `NCard` | `title`, `variant` (`card`\|`simple`), `padded`, `columns` (1–3), `flush` | por defecto, `head` |
 | `NebulaDialog` | `modelValue`, `title`, `size` (`sm`\|`md`\|`lg`; `md` por defecto), `describedby` (id del texto que describe el diálogo) | por defecto, `footer` |
-| `NebulaFloatingWindow` | las de `NebulaDialog` sin `describedby`; arrastrable por la cabecera y redimensionable | por defecto, `footer` |
+| `NebulaFloatingWindow` | las de `NebulaDialog` sin `describedby`; arrastrable por la cabecera y redimensionable; un menú en la cabecera la mueve (izquierda, centro, derecha) y cambia su tamaño (`sm`, `md`, `lg`) sin arrastrar | por defecto, `footer` |
 
 Ambas son modales: escalan desde el último punto de interacción, atrapan el foco y cierran con Esc o con clic en el fondo. Los anchos salen de `--window-w-sm`, `--window-w-md` y `--window-w-lg`; a 640 px o menos ocupan todo el ancho disponible. `NebulaDialog` sustituye al antiguo `NModal`, y `NebulaFloatingWindow` a `NModal` con `floating`; la prop `width` pasa a ser `size`.
+
+## Panel lateral, superficie anclada y menú contextual
+
+| Componente | Props | Eventos | Slots |
+|---|---|---|---|
+| `NebulaDrawer` | `modelValue`, `side` (`left`\|`right`; `right` por defecto y para cualquier otro valor), `title` (encabezado y nombre accesible), `width` (`--window-w-sm` por defecto) | `update:modelValue`, `close` | por defecto, `header`, `footer` |
+| `NebulaPopover` | `modelValue`, `placement` (`top`\|`bottom`\|`left`\|`right`; `bottom` por defecto), `offset` (8), `anchor` (ancla externa sin slot `trigger`), `dismissible` (`true`) | `update:modelValue` | `trigger` (`{ open, toggle }`), por defecto |
+| `NebulaContextMenu` | `items` (`MenuItem[]` o función como la de `v-ctx`), `title`, `disabled` | `open`, `close` | por defecto (área sensible) |
+
+- `NebulaDrawer` es modal: atrapa el foco, cierra con Esc, con el velo o con su botón, y devuelve el foco a quien lo abrió. A 320 px ocupa todo el ancho.
+- `NebulaPopover` no es modal ni atrapa el foco. Se voltea al lado opuesto si no cabe. El primer elemento enfocable del slot `trigger` recibe `aria-expanded` y `aria-controls`; al abrirse con `trigger`, el foco pasa a la superficie, y Tab desde el último elemento la cierra y sigue desde el disparador. Esc y el botón de cerrar devuelven el foco; el clic fuera no. Con `dismissible` en `false` no cierra sola. El nombre accesible se sustituye con `aria-label`.
+- `NebulaContextMenu` abre el mismo menú que `v-ctx` (lo dibuja `GlassMenu`, montado por `NebulaProvider`) y respeta el menú nativo en campos de texto. El área recibe `tabindex="0"` solo si su contenido no es enfocable.
+
+## Hoja inferior, vista ampliada y ayuda de atajos
+
+| Componente | Props | Eventos | Slots |
+|---|---|---|---|
+| `NebulaBottomSheet` | `modelValue`, `title` (encabezado y nombre accesible), `closeThreshold` (fracción de la altura; 0.4) | `update:modelValue` | por defecto, `footer` |
+| `NebulaLightbox` | `modelValue`, `images` (`LightboxImage[]`: `src`, `alt`, `caption?`, `mimeType?`), `index` (posición en `images`; admite `v-model:index`) | `update:modelValue`, `update:index`, `invalid-source` (índice) | `caption` (`{ image, index }`) |
+| `NebulaHotkeysHelp` | `modelValue`, `items` (`Hotkey[]`, sustituye al registro), `scope` (filtra el registro), `title` | `update:modelValue` | - |
+
+- Las tres son modales: atrapan el foco, cierran con Esc, con el velo o con su botón, y devuelven el foco a quien las abrió.
+- `NebulaBottomSheet` es una hoja pegada abajo con viewport de 720 px o menos y un panel centrado sin asa en pantallas mayores. Se cierra al bajar el asa más de `closeThreshold` de su altura o al soltarla con más de 0.5 px/ms; si la aplicación no cambia `modelValue`, vuelve a su sitio.
+- `NebulaLightbox` solo muestra imágenes: decide por `mimeType` y, sin él, por `data:image/` o la extensión (`png`, `jpg`, `jpeg`, `gif`, `webp`, `avif`, `svg`). Lo demás se omite y se avisa con `invalid-source`; el contador cuenta solo las válidas. Las flechas no dan la vuelta. Una imagen sin `alt` se trata como decorativa y avisa en consola.
+- `NebulaHotkeysHelp` agrupa por `scope` (los generales primero) y separa cada combinación por `+` o espacio; `Ctrl`, `Shift` y `Alt` salen del diccionario. No enlaza el teclado: lo hace la aplicación.
+
+## Administrador de ventanas y recorrido guiado
+
+| Componente | Props | Eventos | Slots |
+|---|---|---|---|
+| `NebulaWindowManager` | `windows` (`WindowSpec[]`: `id`, `title`, `x?`, `y?`, `w?`, `h?`; admite `v-model:windows`), `minWidth` (240), `minHeight` (160) | `update:windows`, `focus` (id), `close` (id) | `title-<id>`, `window-<id>` (`{ window }`) |
+| `NebulaTour` | `modelValue`, `steps` (`TourStep[]`: `target` como selector CSS, `title`, `text`), `index` (admite `v-model:index`) | `update:modelValue`, `update:index`, `finish`, `skip`, `step-missing` (índice) | `step` (`{ step, index, next, prev }`) |
+
+- `NebulaWindowManager` ocupa el ancho y alto de su padre (mínimo `--window-min-h`) y mantiene cada ventana dentro. No son modales; la pulsada o enfocada pasa al frente. Se mueven por la barra de título o con las flechas sobre el título (8 px) y se redimensionan con el asa o con Mayús y flechas. Un menú en la cabecera mueve (izquierda, centro, derecha) y redimensiona (pequeño, mediano, grande) sin arrastrar. El anfitrión no es una capa: no tapa lo que hay debajo ni a los diálogos abiertos. Un `id` repetido se descarta con aviso. No hay minimizar ni maximizar.
+- Con viewport de 720 px o menos, la ventana activa que no cabe se muestra a pantalla completa; si no es móvil y el contenedor mide menos de 480 px, la activa es una emergente centrada. En ambos casos es modal, sin mover ni redimensionar, y Esc la cierra. La geometría guardada no se pierde al recortar.
+- `NebulaTour` resalta el elemento del paso y lo lleva a la vista. Las flechas cambian de paso desde el globo, Esc y «Omitir» emiten `skip`, y el foco vuelve a quien lo abrió. Un paso sin elemento o no visible se salta con `step-missing`.
+- El globo de `NebulaTour` queda anclado si cabe; si no, ocupa la pantalla en móvil o es una emergente centrada cuando el contenedor del componente mide menos de 480 px.
 
 ## Indicadores
 

@@ -36,12 +36,6 @@ async function toggle(): Promise<void> {
   await layer.show()
 }
 
-function onEscape(event: KeyboardEvent): void {
-  event.preventDefault()
-  event.stopPropagation()
-  layer.hide()
-}
-
 function read(item: NebulaNotification): void {
   if (item.read) return
   if (!props.items) store.markRead(item.id)
@@ -92,9 +86,8 @@ async function remove(id: number, index: number): Promise<void> {
           top: `${layer.placement.value.y}px`,
           width: `${layer.placement.value.width}px`,
           maxHeight: `${layer.placement.value.maxHeight}px`,
-          zIndex: `max(var(--z-panel), ${floor})`,
+          zIndex: `max(${layer.zIndex(1)}, ${floor})`,
         }"
-        @keydown.esc="onEscape"
       >
         <header class="head">
           <h3>{{ i18n.t('nebula.notifications.title') }}</h3>

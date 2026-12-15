@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { nextTick } from 'vue'
+import { nextTick, h } from 'vue'
 import { enableAutoUnmount, flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -9,6 +9,7 @@ import { es } from '../src/utils/i18n/es'
 import { registerRegion, regionState, setRegion } from '../src/utils/region'
 import { echoI18n, provideI18n } from './support/echo-i18n'
 import { topLevelRules } from './support/css-rules'
+import { dialogLevel, escape, inDialog, levelOf, node } from './support/layers'
 
 enableAutoUnmount(afterEach)
 
@@ -711,5 +712,20 @@ describe('NDatePicker nunca cubre su campo', () => {
     await press(wrapper, 'ArrowDown')
     await flushPromises()
     expect(seen).toEqual(['22'])
+  })
+})
+
+describe('NDatePicker dentro de una ventana (capas)', () => {
+  it('la superficie queda encima y el primer Escape la cierra solo a ella', async () => {
+    const { view, open } = await inDialog(() => h(NDatePicker, { label: 'Fecha', today: '2026-03-15' }))
+    node('.is-date button.control')!.click()
+    await flushPromises()
+    expect(levelOf(node('.cal')!)).toBeGreaterThan(dialogLevel())
+    await escape()
+    expect(node('.cal')).toBeNull()
+    expect(open.value).toBe(true)
+    await escape()
+    expect(open.value).toBe(false)
+    view.unmount()
   })
 })

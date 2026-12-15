@@ -4,6 +4,7 @@ import FieldShell from './internal/FieldShell.vue'
 import NIcon from './NIcon.vue'
 import NButton from './NButton.vue'
 import { useI18n } from '../utils/i18n'
+import { useLayer } from '../utils/layers'
 import { isIso, parseIso, toIso } from '../utils/date/iso'
 import { monthCells } from '../utils/date/month'
 import { formatDate, useRegion } from '../utils/region'
@@ -32,6 +33,7 @@ const generatedId = useId()
 const controlId = computed(() => props.id ?? generatedId)
 const i18n = useI18n()
 const open = ref(false)
+const layer = useLayer(open, { restoreFocus: false, onEscape: () => hide() })
 const btn = ref<HTMLButtonElement>()
 const pop = ref<HTMLElement>()
 const pos = ref({ x: 0, y: 0, width: 0, maxHeight: 0, flip: false })
@@ -193,6 +195,7 @@ onBeforeUnmount(unlisten)
             :aria-label="i18n.t('nebula.datepicker.calendar', { month: monthLabel })"
             tabindex="-1"
             :style="{
+              zIndex: layer.zIndex(1),
               left: pos.x + 'px',
               top: pos.y + 'px',
               width: pos.width + 'px',
@@ -255,7 +258,6 @@ onBeforeUnmount(unlisten)
 }
 .cal {
   position: fixed;
-  z-index: var(--z-popover);
   overflow-y: auto;
   padding: var(--sp-4);
   border-radius: var(--r-card);

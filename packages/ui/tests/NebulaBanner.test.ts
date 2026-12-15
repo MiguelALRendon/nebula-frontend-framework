@@ -3,6 +3,8 @@ import { enableAutoUnmount, mount } from '@vue/test-utils'
 import NebulaBanner from '../src/components/NebulaBanner.vue'
 import NIcon from '../src/components/NIcon.vue'
 import { setLocale } from '../src/utils/i18n'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 
 enableAutoUnmount(afterEach)
 afterEach(() => setLocale('es'))
@@ -56,5 +58,11 @@ describe('NebulaBanner', () => {
 
   it('sin slot de acción no dibuja el contenedor', () => {
     expect(mount(NebulaBanner).find('.action').exists()).toBe(false)
+  })
+})
+
+describe('NebulaBanner y las capas', () => {
+  it('su apilado local sale del token, sin números propios', () => {
+    expect(readFileSync(resolve(__dirname, '../src/components/NebulaBanner.vue'), 'utf8')).toContain('z-index: var(--z-sticky);')
   })
 })

@@ -96,4 +96,12 @@ export const VARIANTS = {
   NebulaSkeletonGroup: ['list', 'card', 'table', 'form'],
   NebulaProgressRing: ['cero', 'cincuenta', 'cien', 'tamanos', 'tonos'],
   NebulaNotificationCenter: ['bandeja', 'vacio', 'muchas', 'largo', 'ingles'],
+  NebulaDrawer: ['cerrado', 'derecho', 'izquierdo', 'con-pie'],
+  NebulaPopover: ['cerrado', 'abierto', 'volteado', 'persistente'],
+  NebulaContextMenu: ['reposo', 'con-items', 'deshabilitado'],
+  NebulaBottomSheet: ['cerrado', 'abierto', 'con-pie'],
+  NebulaLightbox: ['cerrado', 'primera', 'ultima', 'invalida', 'vacio'],
+  NebulaHotkeysHelp: ['cerrado', 'con-atajos', 'sin-atajos'],
+  NebulaWindowManager: ['una', 'tres', 'activa', 'vacio'],
+  NebulaTour: ['cerrado', 'primero', 'intermedio', 'ultimo', 'ausente', 'grande'],
 } as const

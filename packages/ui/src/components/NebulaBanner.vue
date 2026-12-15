@@ -36,7 +36,7 @@ function close(): void {
 .banner {
   position: sticky;
   top: 0;
-  z-index: 1;
+  z-index: var(--z-sticky);
   box-sizing: border-box;
   width: 100%;
   padding: var(--sp-2) var(--sp-4);

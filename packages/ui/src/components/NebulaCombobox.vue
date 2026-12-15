@@ -244,6 +244,7 @@ onBeforeUnmount(cancel)
           class="glass n-popover n-popover-list cb-pop"
           :class="{ 'is-tight': layer.placement.value.tight }"
           :style="{
+            zIndex: layer.zIndex(1),
             left: `${layer.placement.value.x}px`,
             top: `${layer.placement.value.y}px`,
             width: `${layer.placement.value.width}px`,

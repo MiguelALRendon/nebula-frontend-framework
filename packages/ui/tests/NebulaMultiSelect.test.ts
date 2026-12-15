@@ -1,12 +1,13 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { mount, type VueWrapper } from '@vue/test-utils'
-import { nextTick } from 'vue'
+import { mount, type VueWrapper, flushPromises } from '@vue/test-utils'
+import { nextTick, h } from 'vue'
 import NIcon from '../src/components/NIcon.vue'
 import NebulaMultiSelect from '../src/components/NebulaMultiSelect.vue'
 import { createI18n } from '../src/utils/i18n'
 import { echoI18n, provideI18n } from './support/echo-i18n'
+import { dialogLevel, escape, inDialog, levelOf, node } from './support/layers'
 
 const OPTIONS = [
   { value: 'alv', label: 'Álvaro' },
@@ -586,5 +587,30 @@ describe('NebulaMultiSelect anuncios', () => {
     expect(live(w).text()).toBe('Added: María')
     await w.find('.tag-chip-remove').trigger('click')
     expect(live(w).text()).toBe('Removed: María')
+  })
+})
+
+describe('NebulaMultiSelect dentro de una ventana (capas)', () => {
+  it('la lista queda encima y el primer Escape la cierra solo a ella', async () => {
+    const { view, open } = await inDialog(() =>
+      h(NebulaMultiSelect, {
+        options: [
+          { value: 'a', label: 'Alfa' },
+          { value: 'b', label: 'Beta' },
+        ],
+        label: 'Letra',
+      }),
+    )
+    const input = node('[role=combobox]')!
+    input.focus()
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }))
+    await flushPromises()
+    expect(levelOf(node('.n-popover')!)).toBeGreaterThan(dialogLevel())
+    await escape(input)
+    expect(node('.n-popover')).toBeNull()
+    expect(open.value).toBe(true)
+    await escape(input)
+    expect(open.value).toBe(false)
+    view.unmount()
   })
 })

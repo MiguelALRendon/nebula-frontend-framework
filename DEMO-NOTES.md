@@ -217,8 +217,8 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 - Decisión del responsable: las migas de `NebulaTopbar` son enlaces navegables y la aplicación decide el destino (`href` de cada miga o evento `crumb-click`).
 - Decisión del responsable: las pestañas declaran `closable`; sustituye a la prop `pinned` del plan (se aplica en el increment de `NebulaTabStrip`).
 - Decisión del responsable: un cuarto nivel de la barra lateral no se pinta y deja aviso en consola.
-- Decisión del responsable: aprobado el resto de «Preguntas abiertas» del diseño con su recomendación: `provide`/`inject` con piezas utilizables sueltas, nombres del contrato mínimo, `NavNode` interno, tokens `--z-drawer*`, elegir un ítem abre la pestaña con `resolveTab` como escape, sin atajo global en la librería, barra contraída en `BP.tablet`, botones del `tablist` fuera del árbol accesible y `overflow: hidden` de `base.css` sin tocar. Capturas de referencia y lector de pantalla quedan pendientes.
-- Decisión del responsable: las capas de los paneles encajan en la escala existente de `tokens.css` (`--z-drawer`), no en los 850/851 del plan.
+- Decisión del responsable: aprobado el resto de «Preguntas abiertas» del diseño con su recomendación: `provide`/`inject` con piezas utilizables sueltas, nombres del contrato mínimo, `NavNode` interno, tokens de capa propios para el panel, elegir un ítem abre la pestaña con `resolveTab` como escape, sin atajo global en la librería, barra contraída en `BP.tablet`, botones del `tablist` fuera del árbol accesible y `overflow: hidden` de `base.css` sin tocar. Capturas de referencia y lector de pantalla quedan pendientes.
+- Decisión del responsable: las capas de los paneles encajan en la escala existente de `tokens.css`, no en los 850/851 del plan.
 - Forma de las migas: `{ id?, label, href? }`. Con `interactive`, una miga con `id` y sin `href` enlaza a `#`, cancela la navegación y solo avisa; sin `id` ni `href` (grupo) es texto.
 - Interpretación conservadora: un elemento deshabilitado de `NebulaSidebar` ni se elige ni se expande. `NebulaTree` sí expande sus nodos deshabilitados.
 - Decisión del responsable: `NebulaTopbar` admite `searchPlaceholder` para el texto de ejemplo del buscador; sin la prop sale del diccionario.
@@ -229,7 +229,7 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 - Decisión del responsable: un elemento deshabilitado de la barra lateral no se despliega.
 - `NebulaAppContainer` reemite `crumb-click` para que la aplicación decida el destino sin sustituir la barra superior.
 - `NebulaTabStrip` no declara `aria-controls`: no es dueña de ningún panel.
-- El panel móvil usa `--z-drawer`; HITO-013 lo migra al servicio de capas.
+- El panel móvil toma su capa del servicio de capas (HITO-013).
 
 ## Decisiones de HITO-010 (responsable, 2026-12-13)
 
@@ -282,10 +282,59 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 
 - La campana usa `NebulaNotificationCenter` sobre el historial de la librería: la actividad de ejemplo se siembra en él y los `notify()` de la demo aparecen en la bandeja. Se conservan la lista, lo no leído, «Marcar todo como leído», Escape y el ajuste en móvil; se ganan leer y quitar por aviso.
 - Cambia la presentación: en lugar de avatar, nombre en negrita e icono por tipo de actividad, cada fila lleva el icono del tono y la fecha regional sustituye al «hace N min». El contador pasa de 3 a 2: el tercer no leído del contador anterior (`a10`) no estaba entre los seis avisos listados.
-- La bandeja usa `--z-panel` en lugar del `z-index: 1` local del plan: la escala de capas ya existe en los tokens.
+- La bandeja toma su capa del servicio de capas en lugar del `z-index: 1` local del plan.
 
 ## Correcciones de la auditoría de HITO-012
 
 - Decisión del responsable: la campana de la demo se queda con el aspecto del componente; `NebulaNotificationCenter` no gana un slot.
 - Decisión del responsable: sin `substate` ni texto propio, `NebulaStatusDot`, `NebulaTag` y `NebulaChip` muestran el nombre del tono (Éxito, Información, Advertencia, Error); el botón de quitar del chip nunca queda sin nombre.
 - Las ventanas reciben el foco al montarse, no al terminar la transición, y un Enter que sigue pulsado no activa sus botones.
+
+## Decisiones de HITO-013 (responsable, 2026-12-13)
+
+- El ADR del servicio de capas queda aprobado: [ADR 0026](docs/adr/0026-servicio-de-capas.md), `accepted`.
+- Las ventanas flotantes no se minimizan ni se maximizan.
+- El recorrido guiado salta los pasos cuyo elemento no existe y emite `step-missing`.
+- Aprobado el resto de «Preguntas abiertas» del diseño de HITO-013 con su recomendación.
+- Los tres tokens de capa sin consumidor (panel, barra lateral y selectores) se borran: el paquete no está publicado. `--z-layer-base` sigue igual.
+
+## Panel lateral, superficie anclada y menú contextual (HITO-013, US-035)
+
+- El ancho por defecto de `NebulaDrawer` es `--window-w-sm`; sin `title` se nombra «Panel lateral».
+- `NebulaPopover` abierto desde su `trigger` recibe el foco, porque la superficie se monta en `body` y sin ello el teclado no la alcanza; Tab desde el último elemento la cierra. Con ancla externa también recibe el foco y marca el ancla con `aria-expanded` y `aria-controls`.
+- El catálogo de la demo muestra los tres en «Retroalimentación».
+- Resuelto: `useFloating` deja con el borde de la ventana el margen de los menús (12 px, `POINT_MARGIN`).
+
+## Hoja inferior, vista ampliada y ayuda de atajos (HITO-013, US-036)
+
+- `NebulaBottomSheet` y `NebulaLightbox` también cierran al pulsar el velo, como las demás ventanas modales.
+- La hoja no tiene puntos de anclaje intermedios: su altura es la del contenido, con desplazamiento interno. Con más de 720 px es un panel centrado sin asa.
+- `NebulaLightbox`: `index` es la posición en `images`; si apunta a una fuente omitida se muestra la siguiente válida. El contador «n / m» usa cifras tabulares y cuenta solo las válidas.
+- `NebulaHotkeysHelp` se compone sobre `NebulaDialog` (su botón se nombra «Cerrar ventana»). `scope` solo filtra el registro, no `items`.
+- El catálogo de la demo muestra los tres en «Retroalimentación» y registra ahí `Ctrl+K` y `T`, que la demo sigue enlazando.
+
+## Administrador de ventanas y recorrido guiado (HITO-013, US-037 y US-038)
+
+- Decisión del responsable: las ventanas no se minimizan ni maximizan y tienen tamaño mínimo (240 x 160 px).
+- Decisión del responsable: el recorrido salta los pasos sin elemento o no visibles y emite `step-missing`; en móvil el globo queda anclado si cabe y ocupa la pantalla si no.
+- Interpretación conservadora: la emergente de contenedor pequeño tiene velo que no cierra al pulsarlo; abrir una ventana no le mueve el foco.
+- Interpretación conservadora: al cerrar la última ventana el foco vuelve a quien lo tenía antes de entrar al administrador.
+- Interpretación conservadora: el recorrido no bloquea los clics de la página (el recorte es solo visual) y el contador cuenta todos los pasos, también los omitidos. Sin ningún elemento visible al abrir se cierra sin emitir `finish`.
+- Resuelto (decisión del responsable, 2026-12-15): mover y redimensionar ventanas tiene alternativa de un solo puntero sin arrastrar (WCAG 2.2, 2.5.7) con el menú de la cabecera, en `NebulaWindowManager` y en `NebulaFloatingWindow`; ver «Correcciones de la auditoría de HITO-013».
+- El catálogo de la demo muestra ambos en «Retroalimentación».
+
+## Correcciones de la auditoría de HITO-013 (responsable, 2026-12-15)
+
+- Decisión del responsable: mover y redimensionar ventanas sin arrastrar (WCAG 2.5.7). `NebulaWindowManager` y `NebulaFloatingWindow` llevan en la cabecera un menú con mover a la izquierda, al centro o a la derecha y tamaño pequeño, mediano o grande. En `NebulaWindowManager` los tamaños son 360 × 240, 540 × 360 y 720 × 480 px, ajustados al contenedor; en `NebulaFloatingWindow` son `sm`, `md` y `lg`, y elegir uno descarta el tamaño puesto con el asa. La ventana emergente o a pantalla completa de `NebulaWindowManager` no lo ofrece, porque no se mueve.
+- Decisión del responsable: el recorrido guiado no bloquea los clics, su contador incluye los pasos saltados y, si ningún paso tiene elemento visible, se cierra sin emitir `finish`.
+- Decisión del responsable: abrir una ventana de `NebulaWindowManager` no le mueve el foco.
+- Decisión del responsable: pulsar fuera del globo del recorrido no lo cierra (`dismissible` apagado).
+- Decisión del responsable: `NebulaBottomSheet` tiene una sola altura, la de su contenido.
+- Decisión del responsable: el anfitrión de `NebulaWindowManager` ya no es una capa: queda en el flujo con `isolation: isolate` y no tapa resultados de búsqueda, barras flotantes ni diálogos abiertos. El [ADR 0026](docs/adr/0026-servicio-de-capas.md) lo recoge.
+- Un clic en el velo cierra solo la capa de arriba: se decide al presionar, antes de que una capa que esté encima se cierre por pulsar fuera.
+- Al cerrarse una capa con otra encima, la de encima hereda el origen del foco; el foco no queda en `body` al cambiar una capa por otra en el mismo tick.
+- `NebulaPopover`: `dismissible` se lee en vivo; con el ancla fuera de pantalla se cierra (si no es descartable, sigue pegado al borde); un clic en un aviso no lo cierra; la etiqueta del asa de redimensionar menciona Mayús + flechas.
+- `NebulaTour` detecta con un observador de mutaciones que el elemento del paso desapareció, sin esperar a un desplazamiento.
+- `NebulaLightbox`: `index` se reaplica al reabrir, un valor no numérico abre en la primera imagen y al recortar `images` se emite `update:index`.
+- `NebulaWindowManager`: un `id` repetido se descarta con aviso en consola y las medidas no numéricas vuelven a su valor por defecto. `NebulaHotkeysHelp` ignora combinaciones sin teclas.
+

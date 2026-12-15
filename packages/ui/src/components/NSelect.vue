@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, ref, useId } from 'vue'
 import FieldShell from './internal/FieldShell.vue'
 import NIcon from './NIcon.vue'
 import { useI18n } from '../utils/i18n'
+import { useLayer } from '../utils/layers'
 import { useListbox } from '../utils/useListbox'
 import type { IconName } from '../icons/index'
 
@@ -34,6 +35,7 @@ const generatedId = useId()
 const i18n = useI18n()
 const controlId = computed(() => props.id ?? generatedId)
 const open = ref(false)
+const layer = useLayer(open, { restoreFocus: false, onEscape: () => hide() })
 const btn = ref<HTMLButtonElement>()
 const list = ref<HTMLElement | null>(null)
 const pos = ref({ x: 0, y: 0, w: 0, origin: 'top', maxH: 280 })
@@ -147,6 +149,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', away, true))
             tabindex="-1"
             :aria-activedescendant="optionId(active)"
             :style="{
+              zIndex: layer.zIndex(1),
               left: pos.x + 'px',
               top: pos.y + 'px',
               minWidth: pos.w + 'px',
@@ -205,7 +208,6 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', away, true))
 }
 .listbox {
   position: fixed;
-  z-index: var(--z-popover);
   max-width: calc(100vw - var(--sp-1) * 4);
   margin: 0;
   padding: var(--sp-2);

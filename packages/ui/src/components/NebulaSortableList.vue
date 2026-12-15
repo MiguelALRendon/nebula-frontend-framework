@@ -1,4 +1,5 @@
 <script lang="ts">
+import { useLayer } from '../utils/layers'
 export interface SortItem {
   id: string
   label: string
@@ -145,20 +146,14 @@ function step(index: number, delta: -1 | 1): void {
   if (commit(moveItem(model.value, index, to), index, to)) void focusIn(to, delta < 0 ? '.up' : '.down')
 }
 
-function onEscape(event: KeyboardEvent): void {
-  if (event.key !== 'Escape') return
-  event.preventDefault()
-  event.stopPropagation()
+function cancelTaken(): void {
   abort()
   void focusIn(origin, '.handle')
 }
 
-const unlisten = () => window.removeEventListener('keydown', onEscape, true)
-
-watch(
-  () => taken.value !== null,
-  (holding) => (holding ? window.addEventListener('keydown', onEscape, true) : unlisten()),
-  { flush: 'sync' },
+useLayer(
+  computed(() => taken.value !== null),
+  { restoreFocus: false, onEscape: cancelTaken },
 )
 
 function discard(): void {
@@ -203,10 +198,7 @@ async function close(): Promise<void> {
   root.value?.querySelector<HTMLElement>('.expand')?.focus()
 }
 
-onBeforeUnmount(() => {
-  unlisten()
-  observer?.disconnect()
-})
+onBeforeUnmount(() => observer?.disconnect())
 </script>
 
 <template>

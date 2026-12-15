@@ -1,4 +1,5 @@
 import { nextTick, onBeforeUnmount, ref, type Ref } from 'vue'
+import { useLayer } from './layers'
 
 export interface Placement {
   x: number
@@ -29,7 +30,7 @@ const GAP = 8
 const MAX_WIDTH = 332
 const MIN_LIST_HEIGHT = 68
 const TIGHT_LIST_HEIGHT = 60
-const POINT_MARGIN = 12
+export const POINT_MARGIN = 12
 export const ANCHOR_GAP = 4
 
 const clampX = (left: number, width: number, viewport: Viewport): number => Math.max(GAP, Math.min(left, viewport.width - width - GAP))
@@ -90,6 +91,7 @@ export function usePopoverLayer(
 ) {
   const takeFocus = options.takeFocus ?? true
   const open = ref(false)
+  const stacked = useLayer(open, { restoreFocus: false, onEscape: () => hide() })
   const widthOf = (): number => (typeof preferredWidth === 'function' ? preferredWidth() : preferredWidth)
   const placement = ref<Placement>({ x: 0, y: 0, width: widthOf(), maxHeight: 0, flip: false })
 
@@ -212,5 +214,5 @@ export function usePopoverLayer(
   }
 
   onBeforeUnmount(unlisten)
-  return { open, placement, show, hide, place }
+  return { open, placement, show, hide, place, zIndex: stacked.zIndex }
 }

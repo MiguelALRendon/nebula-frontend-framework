@@ -1,12 +1,13 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { mount, type VueWrapper } from '@vue/test-utils'
-import { nextTick } from 'vue'
+import { mount, type VueWrapper, flushPromises } from '@vue/test-utils'
+import { nextTick, h } from 'vue'
 import NIcon from '../src/components/NIcon.vue'
 import NebulaCascader from '../src/components/NebulaCascader.vue'
 import { createI18n } from '../src/utils/i18n'
 import { echoI18n, provideI18n } from './support/echo-i18n'
+import { dialogLevel, escape, inDialog, levelOf, node } from './support/layers'
 
 const TREE = [
   {
@@ -449,7 +450,7 @@ describe('NebulaCascader móvil', () => {
     const w = cascader()
     await open(w)
     expect(dialog()!.classList.contains('is-mobile')).toBe(true)
-    expect(dialog()!.getAttribute('style')).toBeNull()
+    expect(dialog()!.getAttribute('style')).toBe('z-index: calc(var(--z-layer-base) + 1);')
     expect(document.body.querySelector('.cs-back')).toBeNull()
     await click('México')
     expect(columns()).toHaveLength(1)
@@ -594,5 +595,20 @@ describe('NebulaCascader cierre táctil en móvil', () => {
     const w = cascader()
     await open(w)
     expect(closer()).toBeNull()
+  })
+})
+
+describe('NebulaCascader dentro de una ventana (capas)', () => {
+  it('la superficie queda encima y el primer Escape la cierra solo a ella', async () => {
+    const { view, open } = await inDialog(() => h(NebulaCascader, { label: 'País', options: [{ value: 'mx', label: 'México' }] }))
+    node('.cs-field')!.click()
+    await flushPromises()
+    expect(levelOf(node('.cs-pop')!)).toBeGreaterThan(dialogLevel())
+    await escape()
+    expect(node('.cs-pop')).toBeNull()
+    expect(open.value).toBe(true)
+    await escape()
+    expect(open.value).toBe(false)
+    view.unmount()
   })
 })

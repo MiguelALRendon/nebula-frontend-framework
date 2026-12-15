@@ -1,6 +1,7 @@
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
 import { h } from 'vue'
+import GlassMenu from '../src/components/GlassMenu.vue'
 import NebulaAppContainer from '../src/components/NebulaAppContainer.vue'
 import NebulaSidebar from '../src/components/NebulaSidebar.vue'
 import NebulaTabStrip from '../src/components/NebulaTabStrip.vue'
@@ -244,14 +245,18 @@ describe('NebulaAppContainer', () => {
     expect(document.activeElement).toBe(view.find('.tb-menu').element)
   })
 
-  it('Esc con un menú abierto no cierra el panel', async () => {
+  it('Esc con un menú abierto cierra solo el menú y deja el panel', async () => {
     await resize(PHONE)
     const view = render()
+    const host = mount(GlassMenu, { attachTo: document.body })
     await openDrawer(view)
     openMenu([{ label: 'x' }], 0, 0)
     await press('Escape')
+    expect(menu.open).toBe(false)
     expect(dialog()).not.toBeNull()
-    expect(menu.open).toBe(true)
+    await press('Escape')
+    expect(dialog()).toBeNull()
+    host.unmount()
   })
 
   it('el velo, el botón de cerrar y elegir un ítem cierran el panel', async () => {
@@ -264,6 +269,13 @@ describe('NebulaAppContainer', () => {
       expect(dialog()).toBeNull()
     }
     expect(tabTitles(view)).toEqual(['Proyectos'])
+  })
+
+  it('la capa del cajón móvil se declara modal para que los desplegables no la cuenten como ajena', async () => {
+    await resize(PHONE)
+    const view = render()
+    await openDrawer(view)
+    expect(document.querySelector('.drawer-layer')!.hasAttribute('data-modal-layer')).toBe(true)
   })
 
   it('el cajón móvil no despliega ni busca dentro de un ítem deshabilitado', async () => {

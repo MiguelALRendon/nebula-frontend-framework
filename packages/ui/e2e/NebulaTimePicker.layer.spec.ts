@@ -32,6 +32,6 @@ test(`@layer ${ID} la superficie queda por encima del contenido con el token de 
   await page.keyboard.press('ArrowDown')
   const dialog = await dialogFor(root.locator('.tp-input'))
   await expect(dialog).toBeVisible()
-  expect(await dialog.evaluate((element) => getComputedStyle(element).zIndex)).toBe('1200')
+  expect(await dialog.evaluate((element) => getComputedStyle(element).zIndex)).toBe('1101')
   expect(await dialog.evaluate((element) => getComputedStyle(element).position)).toBe('fixed')
 })

@@ -35,6 +35,9 @@ createApp(App).use(NebulaUI, { theme: { storageKey: 'mi-app' } }).mount('#app')
 | Navegación y menús | `NebulaTabs` (indicador líquido y paneles), `NebulaBreadcrumb` (se colapsa en móvil), `NebulaSteps`, `NebulaAccordion`, `NebulaDropdown`, `NebulaSplitButton`, `NebulaLink`, `NebulaPageHeader` (título, estado, acciones y migas), `NebulaAnchorNav` (índice que sigue las secciones) |
 | Tablas | `NebulaTable` (orden, selección, acciones, totales, filas expandibles y tarjetas en móvil), `NebulaPagination`, `NebulaTableToolbar`, `NebulaColumnChooser`, `NebulaFilterChips`, `NebulaQueryBuilder` |
 | Superficies | `NCard` (1–3 columnas), `NebulaDialog` y `NebulaFloatingWindow` (escalan desde el clic; la segunda es arrastrable y redimensionable) |
+| Panel, superficie y menú | `NebulaDrawer` (panel lateral a izquierda o derecha), `NebulaPopover` (superficie anclada que se voltea si no cabe) y `NebulaContextMenu` (versión como componente de `v-ctx`) |
+| Hoja, visor y atajos | `NebulaBottomSheet` (hoja inferior en teléfono, panel centrado en pantallas mayores), `NebulaLightbox` (imágenes ampliadas con navegación) y `NebulaHotkeysHelp` (atajos registrados con `registerHotkey`) |
+| Ventanas y recorrido | `NebulaWindowManager` (varias ventanas flotantes que se mueven y redimensionan) y `NebulaTour` (guía paso a paso que resalta elementos) |
 | Retroalimentación | `NebulaAlert`, `NebulaBanner`, `NebulaResult` (éxito, 403, 404, 500 y sin conexión), `NebulaConfirm` y `NebulaPrompt` (incluidos en `NebulaProvider`), `NebulaStatusDot`, `NebulaCounterBadge`, `NebulaTag`, `NebulaChip`, `NebulaSkeletonGroup`, `NebulaProgressRing`, `NebulaNotificationCenter` |
 | Indicadores | `NBadge`, `NProgress`, `NAvatar`, `NAvatarStack`, `NSkeleton`, `NLoader` (isotipo), `NIcon` |
 | Flotantes | `GlassMenu`, `ToastHost`, `TooltipHost` (incluidos en `NebulaProvider`) |
@@ -42,8 +45,8 @@ createApp(App).use(NebulaUI, { theme: { storageKey: 'mi-app' } }).mount('#app')
 | Servicios | `notify`, `pushNotification`, `confirm`, `prompt`, `openMenu`, `theme`, `toggleTheme`, `initTheme`, `registerIcons`, `useMedia` |
 | Directivas | `v-tooltip="'texto'"`, `v-ctx="() => ({ title, items })"` (clic derecho) |
 
-## Capas de los selectores
-Los selectores de hora, fecha y periodo comparten una capa provisional (`utils/popoverLayer.ts`, token `--z-popover`) que no cubre el campo: recorta el panel y lo desplaza por dentro. HITO-013 la integra al servicio de capas (ADR 0026).
+## Capas
+Ventanas, menús, desplegables, selectores y paneles comparten un servicio de capas (ADR 0026): cada superposición queda por encima de las abiertas antes y Escape cierra solo la superior. Los avisos, los tooltips y las barras usan tokens fijos. `registerHotkey` y `listHotkeys` declaran los atajos de una aplicación; no los enlazan al teclado.
 
 ## Iconos
 Registro basado en Lucide (trazo 2.5). Se amplía con `registerIcons({ nombre: Componente })`; `NIcon` acepta cualquier nombre registrado.

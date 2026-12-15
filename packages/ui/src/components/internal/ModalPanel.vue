@@ -8,7 +8,7 @@ const emit = defineEmits<{ close: [] }>()
 const titleId = useId()
 const dialog = ref<HTMLElement>()
 
-const { level } = useModalFocus(
+const { zIndex } = useModalFocus(
   () => true,
   dialog,
   () => emit('close'),
@@ -18,7 +18,7 @@ onMounted(() => dialog.value!.focus())
 
 <template>
   <Teleport to="body">
-    <div class="panel-layer" data-modal-layer :class="size" :style="{ zIndex: `calc(var(--z-modal) + ${level * 2 + 1})` }">
+    <div class="scrim panel-layer" data-modal-layer :class="size" :style="{ zIndex: zIndex(1) }">
       <Transition name="pop" appear>
         <div ref="dialog" class="modal-panel" role="dialog" aria-modal="true" tabindex="-1" :aria-labelledby="titleId">
           <h2 :id="titleId" class="title">{{ title }}</h2>
@@ -30,6 +30,8 @@ onMounted(() => dialog.value!.focus())
   </Teleport>
 </template>
 
+<style scoped src="../../styles/scrim.css"></style>
+
 <style scoped>
 .panel-layer {
   position: fixed;
@@ -37,9 +39,6 @@ onMounted(() => dialog.value!.focus())
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
-  background: var(--scrim);
-  backdrop-filter: blur(var(--scrim-blur));
-  -webkit-backdrop-filter: blur(var(--scrim-blur));
 }
 .modal-panel {
   display: flex;

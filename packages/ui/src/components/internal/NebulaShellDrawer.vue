@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { onMounted, provide, ref } from 'vue'
 import NButton from '../NButton.vue'
-import { menu } from '../../stores/menu'
 import { useI18n } from '../../utils/i18n'
 import { NEBULA_SHELL, useShell } from '../../utils/shell/context'
 import { useModalFocus } from '../../utils/useModalFocus'
@@ -13,19 +12,19 @@ const dialog = ref<HTMLElement>()
 const shell = useShell()
 if (shell) provide(NEBULA_SHELL, { ...shell, floating: ref(true) })
 
-function escape(): void {
-  if (!menu.open) emit('close')
-}
-
-useModalFocus(() => true, dialog, escape)
+const { zIndex, onScrimClick } = useModalFocus(
+  () => true,
+  dialog,
+  () => emit('close'),
+)
 onMounted(() => dialog.value!.focus())
 </script>
 
 <template>
   <Teleport to="body">
-    <div class="drawer-layer">
+    <div class="drawer-layer" data-modal-layer :style="{ zIndex: zIndex(1) }">
       <Transition name="fade" appear>
-        <div class="drawer-scrim" @click="emit('close')" />
+        <div class="scrim drawer-scrim" @click="onScrimClick" />
       </Transition>
       <Transition name="pop" appear>
         <div ref="dialog" class="glass drawer-panel" role="dialog" aria-modal="true" tabindex="-1" :aria-label="i18n.t('nebula.appcontainer.navigation')">
@@ -37,18 +36,12 @@ onMounted(() => dialog.value!.focus())
   </Teleport>
 </template>
 
+<style scoped src="../../styles/scrim.css"></style>
+
 <style scoped>
 .drawer-layer {
   position: fixed;
-  z-index: var(--z-drawer);
   inset: 0;
-}
-.drawer-scrim {
-  position: absolute;
-  inset: 0;
-  background: var(--scrim);
-  backdrop-filter: blur(var(--scrim-blur));
-  -webkit-backdrop-filter: blur(var(--scrim-blur));
 }
 .drawer-panel {
   position: absolute;

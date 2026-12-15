@@ -5,6 +5,7 @@ import { NebulaDialog, NebulaEmptyState, NebulaSortableList, NIcon } from '../sr
 import type { SortItem } from '../src'
 import { setLocale } from '../src/utils/i18n'
 import { fakeSurfaces, resizeTo, restoreSurfaces } from './support-surfaces'
+import { closeTop } from '../src/utils/layers'
 
 const items: SortItem[] = [
   { id: '1', label: 'Uno' },
@@ -343,5 +344,19 @@ describe('NebulaSortableList', () => {
     window.dispatchEvent(pointer('pointermove', { clientY: 110 }))
     await press(document.body, 'Escape')
     expect(outer).not.toHaveBeenCalled()
+  })
+})
+
+describe('NebulaSortableList como capa', () => {
+  it('tomar un elemento registra una capa que Escape libera aunque el foco esté fuera', async () => {
+    const wrapper = sortable()
+    expect(closeTop()).toBe(false)
+    await press(handle('1'), ' ')
+    await press(handle('1'), 'ArrowDown')
+    await press(document.body, 'Escape')
+    expect(order()).toEqual(['1', '2', '3'])
+    expect(document.activeElement).toBe(handle('1'))
+    expect(closeTop()).toBe(false)
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
   })
 })

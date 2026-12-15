@@ -219,8 +219,9 @@ const expanded = (level: number, node: CascaderNode): boolean => trail.value[lev
           :aria-label="i18n.t('nebula.cascader.dialog')"
           :style="
             mobile
-              ? undefined
+              ? { zIndex: layer.zIndex(1) }
               : {
+                  zIndex: layer.zIndex(1),
                   left: `${layer.placement.value.x}px`,
                   top: `${layer.placement.value.y}px`,
                   width: `${layer.placement.value.width}px`,

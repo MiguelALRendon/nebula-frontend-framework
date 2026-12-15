@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import { inject, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import { inject, nextTick, onBeforeUnmount, ref, toRef, watch } from 'vue'
 import { NEBULA_MENU, menuStore, type MenuItem } from '../stores/menu'
 import NIcon from './NIcon.vue'
 import { outsidePress, placeAtPoint } from '../utils/popoverLayer'
 import { useI18n } from '../utils/i18n'
+import { useLayer } from '../utils/layers'
 
 const { menu, closeMenu } = inject(NEBULA_MENU, menuStore)
 const i18n = useI18n()
+const layer = useLayer(toRef(menu, 'open'), { restoreFocus: false, onEscape: dismiss })
 const el = ref<HTMLElement>()
 const style = ref<Record<string, string>>({})
 const idx = ref(-1)
@@ -92,7 +94,7 @@ function key(e: KeyboardEvent) {
         role="menu"
         tabindex="-1"
         :aria-label="menu.title || i18n.t('nebula.glassmenu.label')"
-        :style="style"
+        :style="[style, { zIndex: layer.zIndex(1) }]"
         @keydown="key"
         @contextmenu.prevent
       >
@@ -123,7 +125,6 @@ function key(e: KeyboardEvent) {
 <style scoped>
 .gmenu {
   position: fixed;
-  z-index: var(--z-popover);
   min-width: 220px;
   max-width: 300px;
   padding: var(--sp-2);

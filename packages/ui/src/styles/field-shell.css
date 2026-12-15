@@ -165,7 +165,6 @@
 }
 .n-picker-pop {
   position: fixed;
-  z-index: var(--z-popover);
   max-width: calc(100vw - var(--sp-1) * 4);
   overflow-y: auto;
   padding: var(--sp-4);

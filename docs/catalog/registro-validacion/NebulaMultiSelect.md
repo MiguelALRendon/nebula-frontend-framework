@@ -37,6 +37,6 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-20 | no aplica | No es NebulaCounterBadge | - |
 | CL-21 | cumple | Radios por token, 0 bordes estructurales | Revisión de estilos |
 | CL-22 | cumple | Campo hundido, contenedores planos | Revisión de estilos |
-| CL-23 | cumple | Lista flotante de vidrio con `--glass-bg-strong` y capa `--z-popover` | `NebulaMultiSelect.visual.spec.ts` |
+| CL-23 | cumple | Lista flotante de vidrio con `--glass-bg-strong` y capa del servicio de capas (ADR 0026) | `NebulaMultiSelect.visual.spec.ts` |
 | CL-24 | no aplica | Sin fechas, importes ni números con formato regional | - |
 | CL-25 | cumple | `down`, `close`, `check` y `warning` del registro vía `NIcon` | `packages/ui/tests/NebulaMultiSelect.test.ts` (iconos y fuente sin Lucide) |

@@ -52,6 +52,20 @@ La trampa de foco de NModal vive en `NModal.vue:26-34` y su arrastre en `NModal.
 | HITO-012 | `z-index: 1` de NebulaBanner y NebulaNotificationCenter; apilado y captura de Escape de Confirm/Prompt | `--z-sticky`, `useLayer` | 1.26 |
 | HITO-012 | stores `notifications` y `dialogs` singleton (TD-13) | fabrica con `provide`/`inject` | 1.27 |
 
+### Apilado local y consumidores de Escape que no son capas (inventario del paso 1.14)
+
+| Elemento | Motivo |
+|---|---|
+| `z-index` 0 y 1 de `NebulaTable`, `NebulaAppContainer`, `NebulaTabs`, `NebulaTabStrip`, `NebulaRangeSlider`, `internal/PanelTab` y `base.css` | Orden dentro del propio componente o de la página, sin superficie flotante |
+| `z-index` por posición de las ventanas de `NebulaWindowManager` | Orden dentro del contexto de apilado del administrador, que ocupa una sola capa |
+| `NebulaBanner` (`--z-sticky`) | Aviso en flujo, se queda pegado al desplazar |
+| `NebulaTopbar` resultados (`--z-dropdown`) y su Escape | Lista anclada al buscador, por debajo de cualquier capa; consume Escape con `preventDefault` |
+| `FloatingBar` y `NebulaFormActions` (`--z-bar`, `--z-form-actions`) | Barras persistentes |
+| `ToastHost` y `TooltipHost` (`--z-toast`, `--z-tooltip`) | Fijos por encima de toda capa |
+| Escape de `NebulaSearchInput` | Limpia el texto y llama `preventDefault` |
+| Escape de `utils/useReorderDrag` | Cancela un arrastre en curso, no es una superposición; llama `preventDefault` |
+| Escape de `NSelect`, `NDatePicker`, `GlassMenu`, `useListbox` y los selectores | Su superficie ya es capa; el manejador local llama `preventDefault` |
+
 ## Requisitos comunes por componente
 
 Fuentes: densidad y 24 px, biblia US-051 AC-051.2 (`requerimientos.md:1198-1215`; AC-051.4 dice que 44 px no se exige) y `biblia/notas.md`; el ADR 0004 se cita solo para el mecanismo `--density` (superado en 44 px; lo reemplaza el ADR 0019 de HITO-001). Cuatro tonos: biblia y `notas.md`; ADR 0006 superado por ADR 0019.

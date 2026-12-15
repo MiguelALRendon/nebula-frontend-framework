@@ -1,4 +1,4 @@
-import { reactive } from 'vue'
+import { reactive, type InjectionKey } from 'vue'
 import type { NebulaTone } from '../utils/tones'
 
 export interface ConfirmOptions {
@@ -35,28 +35,36 @@ export interface PromptEntry extends EntryBase {
 
 export type DialogEntry = ConfirmEntry | PromptEntry
 
-export const dialogs = reactive<DialogEntry[]>([])
+export function createDialogsStore() {
+  const dialogs = reactive<DialogEntry[]>([])
+  let sequence = 0
 
-let sequence = 0
+  const entryBase = (): EntryBase => ({ id: ++sequence, opener: dialogs[0]?.opener ?? (document.activeElement as HTMLElement | null) })
 
-const entryBase = (): EntryBase => ({ id: ++sequence, opener: dialogs[0]?.opener ?? (document.activeElement as HTMLElement | null) })
+  function confirm(options: ConfirmOptions): Promise<boolean> {
+    return new Promise((settle) => dialogs.push({ ...entryBase(), kind: 'confirm', options, settle }))
+  }
 
-export function confirm(options: ConfirmOptions): Promise<boolean> {
-  return new Promise((settle) => dialogs.push({ ...entryBase(), kind: 'confirm', options, settle }))
+  function prompt(options: PromptOptions): Promise<string | null> {
+    return new Promise((settle) => dialogs.push({ ...entryBase(), kind: 'prompt', options, settle }))
+  }
+
+  function resolveDialog(id: number, value: boolean | string | null): void {
+    const index = dialogs.findIndex((entry) => entry.id === id)
+    if (index < 0) return
+    const [entry] = dialogs.splice(index, 1)
+    if (entry.kind === 'confirm') entry.settle(value === true)
+    else entry.settle(typeof value === 'string' ? value : null)
+  }
+
+  function resetDialogs(): void {
+    for (const { id } of [...dialogs]) resolveDialog(id, null)
+  }
+
+  return { dialogs, confirm, prompt, resolveDialog, resetDialogs }
 }
 
-export function prompt(options: PromptOptions): Promise<string | null> {
-  return new Promise((settle) => dialogs.push({ ...entryBase(), kind: 'prompt', options, settle }))
-}
-
-export function resolveDialog(id: number, value: boolean | string | null): void {
-  const index = dialogs.findIndex((entry) => entry.id === id)
-  if (index < 0) return
-  const [entry] = dialogs.splice(index, 1)
-  if (entry.kind === 'confirm') entry.settle(value === true)
-  else entry.settle(typeof value === 'string' ? value : null)
-}
-
-export function resetDialogs(): void {
-  for (const { id } of [...dialogs]) resolveDialog(id, null)
-}
+export type DialogsStore = ReturnType<typeof createDialogsStore>
+export const NEBULA_DIALOGS: InjectionKey<DialogsStore> = Symbol('nebula-dialogs')
+export const dialogsStore = createDialogsStore()
+export const { dialogs, confirm, prompt, resolveDialog, resetDialogs } = dialogsStore

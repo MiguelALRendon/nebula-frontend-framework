@@ -1,23 +1,35 @@
 <script setup lang="ts">
-import { nextTick, ref, useTemplateRef } from 'vue'
+import { nextTick, onBeforeUnmount, ref, useTemplateRef } from 'vue'
 import {
   NButton,
   NCard,
   NebulaAlert,
   NebulaBanner,
+  NebulaBottomSheet,
   NebulaChip,
+  NebulaContextMenu,
   NebulaCounterBadge,
+  NebulaDrawer,
+  NebulaHotkeysHelp,
+  NebulaLightbox,
   NebulaNotificationCenter,
+  NebulaPopover,
   NebulaProgressRing,
   NebulaResult,
   NebulaSkeletonGroup,
   NebulaStatusDot,
   NebulaTag,
+  NebulaTour,
+  NebulaWindowManager,
   confirm,
   notify,
   prompt,
+  registerHotkey,
+  type LightboxImage,
   type NebulaTone,
   type ResultVariant,
+  type TourStep,
+  type WindowSpec,
 } from '@nebula/ui'
 
 const alerts: { tone: NebulaTone; title: string; text: string }[] = [
@@ -51,6 +63,54 @@ const chosen = ref<string[]>(['Monterrey'])
 const pending = ref(98)
 const progress = ref(50)
 
+const drawer = ref(false)
+const side = ref<'left' | 'right'>('right')
+const popover = ref(false)
+const rowActions = [
+  { label: 'Editar', icon: 'edit' as const, action: () => notify('info', 'Editar pedido') },
+  { label: 'Duplicar', icon: 'copy' as const, action: () => notify('info', 'Pedido duplicado') },
+]
+
+const sheet = ref(false)
+const viewer = ref(false)
+const help = ref(false)
+const picture = (shape: string) =>
+  `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" fill="gray">${shape}</svg>`)}`
+const photos: LightboxImage[] = [
+  { src: picture('<circle cx="60" cy="40" r="30"/>'), alt: 'Sello circular del pedido', caption: 'Sello de recepción' },
+  { src: picture('<rect x="30" y="10" width="60" height="60" rx="12"/>'), alt: 'Caja del pedido', caption: 'Empaque' },
+]
+const shortcuts = [registerHotkey({ keys: 'Ctrl+K', label: 'Enfocar la búsqueda' }), registerHotkey({ keys: 'T', label: 'Cambiar de tema' })]
+onBeforeUnmount(() => shortcuts.forEach((unregister) => unregister()))
+
+const panes = ref<WindowSpec[]>([])
+const openPanes = () =>
+  (panes.value = [
+    { id: 'pedido', title: 'Pedido 1042', x: 0, y: 0 },
+    { id: 'entrega', title: 'Entrega del viernes', x: 120, y: 64 },
+  ])
+
+const tour = ref(false)
+const tourStep = ref(0)
+const tourSteps: TourStep[] = [
+  { target: '.tour-open', title: 'Ventanas', text: 'Abre dos ventanas que puedes mover y redimensionar.' },
+  { target: '.tour-start', title: 'Recorrido', text: 'Vuelve a empezar esta guía cuando quieras.' },
+]
+function startTour(): void {
+  tourStep.value = 0
+  tour.value = true
+}
+
+const openSheet = () => (sheet.value = true)
+const closeSheet = () => (sheet.value = false)
+const openViewer = () => (viewer.value = true)
+const openHelp = () => (help.value = true)
+
+function openDrawer(edge: 'left' | 'right'): void {
+  side.value = edge
+  drawer.value = true
+}
+const closeDrawer = () => (drawer.value = false)
 const choose = (city: string) => (chosen.value = chosen.value.includes(city) ? chosen.value.filter((item) => item !== city) : [...chosen.value, city])
 const chips = useTemplateRef<HTMLElement>('chips')
 
@@ -154,6 +214,51 @@ const acknowledge = () => notify('info', 'Aviso atendido')
         </div>
       </div>
     </NCard>
+    <NCard title="Panel lateral, superficie anclada y menú contextual">
+      <div class="span-all stack">
+        <div class="inline">
+          <NButton variant="bordered" @click="openDrawer('left')">Panel a la izquierda</NButton>
+          <NButton variant="bordered" @click="openDrawer('right')">Panel a la derecha</NButton>
+          <NebulaPopover v-model="popover">
+            <template #trigger="{ toggle }"><NButton variant="bordered" @click="toggle">Ver resumen</NButton></template>
+            <p>Pedido 1042: tres partidas, entrega el viernes.</p>
+          </NebulaPopover>
+        </div>
+        <NebulaContextMenu :items="rowActions" title="Pedido 1042">
+          <p class="context-row">Pedido 1042. Abre sus acciones con clic derecho o con la tecla de menú.</p>
+        </NebulaContextMenu>
+        <NebulaDrawer v-model="drawer" :side="side" title="Pedido 1042">
+          <p>Cliente ficticio, tres partidas y entrega programada para el viernes.</p>
+          <template #footer><NButton size="sm" @click="closeDrawer">Entendido</NButton></template>
+        </NebulaDrawer>
+      </div>
+    </NCard>
+    <NCard title="Hoja inferior, vista ampliada y ayuda de atajos">
+      <div class="span-all inline">
+        <NButton variant="bordered" @click="openSheet">Abrir hoja</NButton>
+        <NButton variant="bordered" @click="openViewer">Ver fotos</NButton>
+        <NButton variant="bordered" @click="openHelp">Ver atajos</NButton>
+        <NebulaBottomSheet v-model="sheet" title="Entrega del pedido 1042">
+          <p>Elige cómo recibirlo. En teléfono la hoja también se cierra arrastrándola hacia abajo.</p>
+          <template #footer><NButton size="sm" @click="closeSheet">Listo</NButton></template>
+        </NebulaBottomSheet>
+        <NebulaLightbox v-model="viewer" :images="photos" />
+        <NebulaHotkeysHelp v-model="help" />
+      </div>
+    </NCard>
+    <NCard title="Ventanas flotantes y recorrido guiado">
+      <div class="span-all stack">
+        <div class="inline">
+          <NButton class="tour-open" variant="bordered" @click="openPanes">Abrir ventanas</NButton>
+          <NButton class="tour-start" variant="bordered" @click="startTour">Iniciar recorrido</NButton>
+        </div>
+        <NebulaWindowManager v-model:windows="panes">
+          <template #window-pedido><p>Tres partidas para el cliente ficticio.</p></template>
+          <template #window-entrega><p>Entrega programada para el viernes.</p></template>
+        </NebulaWindowManager>
+        <NebulaTour v-model="tour" v-model:index="tourStep" :steps="tourSteps" />
+      </div>
+    </NCard>
     <NCard title="Centro de notificaciones">
       <div class="span-all inline history">
         <NebulaNotificationCenter :max-items="5" />
@@ -177,6 +282,13 @@ const acknowledge = () => notify('info', 'Aviso atendido')
   flex-wrap: wrap;
   align-items: center;
   gap: var(--sp-3);
+}
+.context-row {
+  padding: var(--sp-5);
+  border-radius: var(--r-md);
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+  text-align: center;
 }
 .restore {
   align-self: flex-start;

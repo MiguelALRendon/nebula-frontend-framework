@@ -5,6 +5,7 @@ import { NebulaDialog, NebulaTreeSelect } from '../src'
 import type { TreeNode } from '../src'
 import { setLocale } from '../src/utils/i18n'
 import { fakeSurfaces, resizeTo, restoreSurfaces } from './support-surfaces'
+import { dialogLevel, escape, inDialog, levelOf, node as surface } from './support/layers'
 
 const nodes: TreeNode[] = [
   { id: '1', label: 'Activo', children: [{ id: '11', label: 'Caja' }] },
@@ -316,5 +317,20 @@ describe('NebulaTreeSelect', () => {
     const event = new KeyboardEvent('keydown', { key: 'Escape', cancelable: true, bubbles: true })
     document.body.dispatchEvent(event)
     expect(event.defaultPrevented).toBe(false)
+  })
+})
+
+describe('NebulaTreeSelect dentro de una ventana (capas)', () => {
+  it('la superficie queda encima y el primer Escape la cierra solo a ella', async () => {
+    const { view, open } = await inDialog(() => h(NebulaTreeSelect, { label: 'Cuenta', nodes: [{ id: '1', label: 'Uno' }] }))
+    surface('.ts-field')!.click()
+    await flushPromises()
+    expect(levelOf(surface('.ts-pop')!)).toBeGreaterThan(dialogLevel())
+    await escape()
+    expect(surface('.ts-pop')).toBeNull()
+    expect(open.value).toBe(true)
+    await escape()
+    expect(open.value).toBe(false)
+    view.unmount()
   })
 })
