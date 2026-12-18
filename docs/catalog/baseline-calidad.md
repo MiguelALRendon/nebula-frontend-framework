@@ -4,14 +4,14 @@ title: Linea base de calidad de los componentes
 type: reference
 status: current
 source: code
-last_verified: 2026-12-15
+last_verified: 2026-12-18
 symbols: [scripts/baseline-report.mjs, stryker-config.json, vitest.config.ts]
 related: [adr-0012]
 ---
 
 # Linea base de calidad de los componentes
 
-Generada por `npm run baseline -w @nebula/ui` el 2026-12-13. Umbral exigido al cierre de la epica: 80 % de cobertura y 60 % de mutacion (AC-056.3). Las filas de HITO-006, HITO-007, HITO-008, HITO-009, HITO-010, HITO-012 y las de US-035 y US-036 de HITO-013 se añadieron a mano con la cobertura medida en local; su mutación se mide en CI. Las filas de las catorce gráficas y la leyenda de US-039 a US-042 de HITO-014 se añadieron a mano con la cobertura medida en local. Tras la auditoría del 2026-12-18 se actualizaron las filas de las gráficas y se añadieron las piezas internas `ChartCursorPlot`, `ChartDataTable`, `ChartThresholdList` y `ChartYAxis`. HITO-013 actualizó a mano la cobertura de los componentes que integró al servicio de capas y, tras la auditoría del 2026-12-15, la de `NebulaPopover`, `NebulaWindowManager`, `NebulaTour` y `NebulaFloatingWindow`.
+Generada por `npm run baseline -w @nebula/ui` el 2026-12-13. Umbral exigido al cierre de la epica: 80 % de cobertura y 60 % de mutacion (AC-056.3). Las filas de HITO-006, HITO-007, HITO-008, HITO-009, HITO-010, HITO-012 y las de US-035 y US-036 de HITO-013 se añadieron a mano con la cobertura medida en local; su mutación se mide en CI. Las filas de las catorce gráficas y la leyenda de US-039 a US-042 de HITO-014 se añadieron a mano con la cobertura medida en local. Tras la auditoría del 2026-12-18 se actualizaron las filas de las gráficas y se añadieron las piezas internas `ChartCursorPlot`, `ChartDataTable`, `ChartThresholdList` y `ChartYAxis`. Las filas de `NebulaStat`, `NebulaTimeline`, `NebulaStatusPipeline` y `NebulaApprovalTrail` de US-043 y US-044 de HITO-015 se añadieron a mano con la cobertura medida en local. HITO-013 actualizó a mano la cobertura de los componentes que integró al servicio de capas y, tras la auditoría del 2026-12-15, la de `NebulaPopover`, `NebulaWindowManager`, `NebulaTour` y `NebulaFloatingWindow`.
 
 | Componente | Archivo | lines | branches | functions | statements | Mutacion | Auditoria WCAG 2.2 AA |
 |---|---|---|---|---|---|---|---|
@@ -136,3 +136,12 @@ Generada por `npm run baseline -w @nebula/ui` el 2026-12-13. Umbral exigido al c
 | ChartDataTable | `packages/ui/src/components/internal/ChartDataTable.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
 | ChartThresholdList | `packages/ui/src/components/internal/ChartThresholdList.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
 | ChartYAxis | `packages/ui/src/components/internal/ChartYAxis.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaStat | `packages/ui/src/components/NebulaStat.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaTimeline | `packages/ui/src/components/NebulaTimeline.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaStatusPipeline | `packages/ui/src/components/NebulaStatusPipeline.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaApprovalTrail | `packages/ui/src/components/NebulaApprovalTrail.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaDiffViewer | `packages/ui/src/components/NebulaDiffViewer.vue` | 100.00 % | 98.50 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaActivityFeed | `packages/ui/src/components/NebulaActivityFeed.vue` | 100.00 % | 96.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaCommentThread | `packages/ui/src/components/NebulaCommentThread.vue` | 97.89 % | 97.14 % | 95.65 % | 98.24 % | pendiente de CI | pendiente |
+| CommentComposer | `packages/ui/src/components/internal/CommentComposer.vue` | 100.00 % | 86.00 % | 100.00 % | 95.58 % | pendiente de CI | pendiente |
+| CommentItem | `packages/ui/src/components/internal/CommentItem.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |

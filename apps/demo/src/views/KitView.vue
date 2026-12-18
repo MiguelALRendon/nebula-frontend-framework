@@ -13,6 +13,7 @@ const families: (TabsItem & { view: Component })[] = [
   { id: 'navigation', label: 'Navegación', icon: 'menu', view: lazy(() => import('./kit/KitNavigation.vue')) },
   { id: 'feedback', label: 'Retroalimentación', icon: 'info', view: lazy(() => import('./kit/KitFeedback.vue')) },
   { id: 'charts', label: 'Gráficas', icon: 'stats', view: lazy(() => import('./kit/KitCharts.vue')) },
+  { id: 'indicators', label: 'Indicadores y proceso', icon: 'activity', view: lazy(() => import('./kit/KitIndicators.vue')) },
 ]
 const family = ref('base')
 </script>

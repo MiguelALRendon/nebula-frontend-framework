@@ -17,6 +17,7 @@ import {
   NebulaStackedBarChart,
   NebulaTreemapChart,
   NebulaWaterfallChart,
+  Sparkline,
   type ChartThreshold,
 } from '@nebula/ui'
 
@@ -111,6 +112,7 @@ const toggleMix = () => (mix.value = mix.value === 'absolute' ? 'percent' : 'abs
 
 <template>
   <div class="kit-family">
+    <NCard title="Mini-gráfica"><Sparkline :data="[12, 18, 15, 22, 30, 28]" /></NCard>
     <NCard title="Líneas y combinada">
       <div class="span-all stack">
         <NebulaChartLegend v-model="shown" :items="lines" />

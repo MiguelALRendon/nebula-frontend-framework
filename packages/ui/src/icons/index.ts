@@ -53,6 +53,8 @@ import {
   User,
   Layers,
   Minus,
+  Reply,
+  Equal,
   ExternalLink,
   FolderOpen,
   Columns2,
@@ -219,6 +221,8 @@ const baseIcons = {
   grip: GripVertical,
   rightall: ChevronsRight,
   leftall: ChevronsLeft,
+  reply: Reply,
+  equal: Equal,
 } as const
 
 export interface NebulaIconRegistry {}

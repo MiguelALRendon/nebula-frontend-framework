@@ -42,6 +42,7 @@ createApp(App).use(NebulaUI, { theme: { storageKey: 'mi-app' } }).mount('#app')
 | Indicadores | `NBadge`, `NProgress`, `NAvatar`, `NAvatarStack`, `NSkeleton`, `NLoader` (isotipo), `NIcon` |
 | Flotantes | `GlassMenu`, `ToastHost`, `TooltipHost` (incluidos en `NebulaProvider`) |
 | Gráficas | `AreaChart`, `BarChart`, `DonutChart`, `Sparkline`, `NebulaLineChart`, `NebulaStackedBarChart`, `NebulaHorizontalBarChart`, `NebulaComboChart`, `NebulaGaugeChart`, `NebulaFunnelChart`, `NebulaWaterfallChart`, `NebulaBulletChart`, `NebulaHeatmapChart`, `NebulaTreemapChart`, `NebulaRadarChart`, `NebulaScatterChart`, `NebulaCalendarHeatmap`, `NebulaChartLegend` |
+| Indicadores y proceso | `NebulaStat` (indicador clave), `NebulaTimeline`, `NebulaStatusPipeline`, `NebulaApprovalTrail`, `NebulaDiffViewer`, `NebulaActivityFeed` y `NebulaCommentThread` |
 | Servicios | `notify`, `pushNotification`, `confirm`, `prompt`, `openMenu`, `theme`, `toggleTheme`, `initTheme`, `registerIcons`, `useMedia` |
 | Directivas | `v-tooltip="'texto'"`, `v-ctx="() => ({ title, items })"` (clic derecho) |
 
@@ -83,6 +84,13 @@ Las gráficas `Nebula*` son SVG propios, con color por serie y por punto (`color
 | `NebulaScatterChart` | `points` (`{ id, x, y, size?, color?, label? }[]`), `ariaLabel`, `region` | `select(id)`; slot `tooltip` |
 | `NebulaCalendarHeatmap` | `year`, `days` (`{ date: 'AAAA-MM-DD', value, color? }[]`), `ariaLabel`, `region` | `select(fecha)`; slot `tooltip` |
 | `NebulaChartLegend` | `items` (`{ id, label, color? }[]`), `v-model` (ids activos), `orientation`, `minActive`, `ariaLabel` | `update:modelValue`; slot `item` |
+| `NebulaStat` | `label`, `value`, `unit`, `trend`, `tone`, `comparison` (`{ value, label }`), `series`, `format`, `region` | slots `icon` y `footer` |
+| `NebulaTimeline` | `items` (`{ id, type, title, description?, at, icon?, tone?, substate?, stateLabel? }[]`), `region` | slot `item` |
+| `NebulaStatusPipeline` | `stages` (`{ id, label, state?, stateLabel?, tone?, icon? }[]`), `current` | slot `stage` |
+| `NebulaApprovalTrail` | `entries` (`{ id, approver, at, decision, decisionLabel?, tone?, icon?, note? }[]`), `region` | - |
+| `NebulaDiffViewer` | `fields` (`{ key, label, before?, after?, kind? }[]`), `onlyChanges`, `region` | - |
+| `NebulaActivityFeed` | `events` (`{ id, at, actor?, text, icon? }[]`), `region` | slot `event` |
+| `NebulaCommentThread` | `comments`, `attachments`, `pendingAttachments`, `mentions`, `mentionOptions`, `v-model`, `v-model:replyDraft`, `v-model:replyingTo`, `maxLength`, `region` | `submit`, `reply`, `attach`, `remove-attachment`, `retry-attachment`, `cancel-attachment`, `mention-query` |
 
 El mapa de calor y el calendario toman su intensidad de `rampColor(t)` (de 0 a 1); una celda con `color` propio la sustituye. El calendario empieza la semana según la región (`useRegion(region).firstDayOfWeek`), ignora las fechas inválidas o de otro año y mantiene celdas de 24 px con desplazamiento horizontal. En el árbol de áreas, los rectángulos diminutos conservan su proporción; se eligen igual desde la tabla de datos oculta.
 
@@ -101,6 +109,21 @@ const hidden = computed(() => series.filter((item) => !active.value.includes(ite
   <NebulaChartLegend v-model="active" :items="series" />
   <NebulaLineChart :categories="months" :series="series" :hiddenIds="hidden" ariaLabel="Ventas y costos" />
 </template>
+```
+
+`NebulaCommentThread` no guarda nada: la aplicación recibe los eventos, persiste comentarios y archivos y limpia los borradores. Un segundo envío del mismo texto se ignora hasta que el borrador cambia (edición o `v-model` de la aplicación), así que un doble clic no duplica el comentario; Ctrl+Enter envía y `maxLength` limita el largo con contador.
+
+```vue
+<NebulaCommentThread
+  v-model="draft"
+  :comments="comments"
+  :pending-attachments="pending"
+  :mentions="people"
+  :mention-options="options"
+  @mention-query="search"
+  @submit="(text, attachmentIds) => save(text, attachmentIds)"
+  @attach="upload"
+/>
 ```
 
 Los umbrales del medidor y los rangos de la bala toman su tono, icono y texto del sub-estado indicado en `status`; un `color` propio los sustituye.

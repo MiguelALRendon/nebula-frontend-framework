@@ -1,7 +1,17 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
-const families = ['Fundamentos', 'Selección', 'Formularios', 'Tablas', 'Listas y árboles', 'Navegación', 'Retroalimentación', 'Gráficas']
+const families = [
+  'Fundamentos',
+  'Selección',
+  'Formularios',
+  'Tablas',
+  'Listas y árboles',
+  'Navegación',
+  'Retroalimentación',
+  'Gráficas',
+  'Indicadores y proceso',
+]
 
 function watchConsole(page: Page): string[] {
   const problems: string[] = []
@@ -251,3 +261,28 @@ for (const { title, width } of [
     expect(problems).toEqual([])
   })
 }
+
+test('el hilo de comentarios del catálogo menciona, responde y publica sin guardar nada en la librería', async ({ page }) => {
+  const problems = watchConsole(page)
+  await page.goto('/')
+  await openKit(page, false)
+  await openFamily(page, 'Indicadores y proceso')
+  const panel = page.locator('.kit-tabs')
+  await expect(panel.getByRole('table', { name: 'Comparación de valores' })).toBeVisible()
+  await expect(panel.getByRole('heading', { name: '18 de noviembre de 2026' })).toBeVisible()
+  const thread = panel.getByRole('region', { name: 'Comentarios' })
+  await thread.getByRole('textbox', { name: 'Comentario nuevo' }).click()
+  await page.keyboard.type('Gracias @ma')
+  await expect(thread.getByRole('listbox', { name: 'Menciones' }).getByRole('option')).toHaveCount(2)
+  await page.keyboard.press('Enter')
+  await page.keyboard.type('por todo')
+  await thread.getByRole('button', { name: 'Enviar', exact: true }).click()
+  await expect(thread.locator('.body').last()).toContainText('Gracias @Marta Ríos por todo')
+  await thread.getByRole('button', { name: 'Responder a Ana Pérez' }).click()
+  await page.keyboard.type('Listo')
+  await thread.getByRole('button', { name: 'Enviar respuesta' }).click()
+  await expect(thread.locator('ul.replies').first().locator('.body').last()).toHaveText('Listo')
+  await thread.locator('input[type="file"]').setInputFiles({ name: 'nota.pdf', mimeType: 'application/pdf', buffer: Buffer.from('nota') })
+  await expect(thread.getByText('nota.pdf')).toBeVisible()
+  expect(problems).toEqual([])
+})

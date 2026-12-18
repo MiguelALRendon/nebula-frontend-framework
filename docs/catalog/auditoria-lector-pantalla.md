@@ -49,3 +49,30 @@ Se ejecuta con cada par de lector y navegador disponible sobre las historias de 
 | 8 | En el mapa de calor, el radar y la dispersión | Cada celda, vértice o punto se anuncia con su nombre y valores; una celda vacía lo dice |
 | 9 | En el árbol de áreas con rectángulos diminutos | La tabla de datos oculta permite elegir cualquier rectángulo |
 | 10 | En la leyenda, pulsar Enter o Espacio sobre un item | Se anuncia «botón, pulsado» o «no pulsado» y la gráfica asociada añade o quita la serie |
+
+## Guion de indicadores y proceso (HITO-015, US-043 y US-044)
+
+Se ejecuta con cada par de lector y navegador disponible sobre las historias de `NebulaStat`, `NebulaTimeline`, `NebulaStatusPipeline` y `NebulaApprovalTrail`. Ninguno tiene elementos enfocables: se recorren con el cursor virtual.
+
+| Paso | Acción | Lectura esperada |
+|---|---|---|
+| 1 | Leer un indicador | Se anuncia el artículo con la etiqueta, el valor con su unidad, la tendencia («sube», «baja» o «sin cambio») y la comparación con «Variación» y el porcentaje; el sparkline no se lee |
+| 2 | Leer un indicador con base cero | La variación se lee como un guion, nunca «NaN» |
+| 3 | Leer la línea de tiempo | Hay una lista con nombre «Línea de tiempo»; cada nodo lee título, estado con su texto, descripción y hora |
+| 4 | Leer las etapas | Cada etapa se anuncia «Etapa n de total»; la actual añade «actual» y se anuncia como paso actual |
+| 5 | Leer el historial | Cada fila lee «Responsable», «Fecha» y «Decisión» con sus valores y, si existe, la nota |
+| 6 | Activar movimiento reducido en el sistema y repetir | No hay animaciones apreciables |
+
+## Guion de comparación, actividad y comentarios (HITO-015, US-045 y US-046)
+
+Se ejecuta con cada par de lector y navegador disponible sobre las historias de `NebulaDiffViewer`, `NebulaActivityFeed` y `NebulaCommentThread`.
+
+| Paso | Acción | Lectura esperada |
+|---|---|---|
+| 1 | Recorrer la comparación celda a celda | Cada celda se anuncia con su encabezado de columna y de fila; el cambio se lee como texto («Agregado», «Quitado», «Modificado» o «Sin cambios») |
+| 2 | Leer el flujo de actividad | Un encabezado de nivel 3 por día y una lista de eventos con autor, texto y hora |
+| 3 | Leer el hilo | Región «Comentarios»; cada respuesta está en una lista «Respuestas a» su autor; las menciones se leen como `@etiqueta` |
+| 4 | Pulsar «Responder a» un autor | El foco pasa al campo de respuesta y el botón se anuncia expandido; Escape cierra y devuelve el foco al botón |
+| 5 | Escribir `@` y moverse con las flechas | La lista se anuncia como «Menciones» y cada flecha anuncia la opción activa; Enter la inserta y Escape cierra la lista sin salir del campo |
+| 6 | Publicar un comentario nuevo desde otra sesión | Se anuncia «Nuevo comentario de» su autor una sola vez; la carga inicial no se anuncia |
+| 7 | Activar movimiento reducido en el sistema y repetir | No hay animaciones apreciables |

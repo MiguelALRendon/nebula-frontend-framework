@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
 async function go(page: Page, name: string) {
@@ -235,3 +236,20 @@ test('los nombres de proyecto habituales no se parten a media palabra', async ({
   )
   expect(broken).toEqual([])
 })
+
+for (const width of [1280, 360]) {
+  test(`las tarjetas de Inicio son indicadores de la librería con sus datos y sin desbordar (${width} px)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/')
+    const stats = pane(page).locator('article.stat')
+    await expect(stats).toHaveCount(4)
+    await expect(stats.locator('.k')).toHaveText(['Proyectos activos', 'Tareas hechas · semana', 'Ingreso recurrente', 'Entregas a tiempo'])
+    await expect(stats.nth(1).locator('.sp')).toHaveCount(1)
+    await expect(stats.nth(2).getByRole('progressbar', { name: 'Avance de la meta mensual' })).toBeVisible()
+    await expect(stats.nth(3).locator('.num')).toHaveText('91 %')
+    for (const stat of await stats.all()) expect(await spill(stat)).toBeLessThanOrEqual(0)
+    expect(await spill(pane(page).locator('.grid').first())).toBeLessThanOrEqual(0)
+    const { violations } = await new AxeBuilder({ page }).include('article.stat').analyze()
+    expect(violations.filter((violation) => violation.impact === 'serious' || violation.impact === 'critical')).toEqual([])
+  })
+}

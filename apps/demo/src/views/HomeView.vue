@@ -2,7 +2,7 @@
 import { progressTone } from '@/utils/tones'
 import { isoDaysFromToday } from '@/data/clock'
 import { computed, onMounted, ref } from 'vue'
-import { NCard, NButton, NBadge, NProgress, NSkeleton, NLoader, NIcon, AreaChart, DonutChart, BarChart, Sparkline, notify } from '@nebula/ui'
+import { NCard, NButton, NBadge, NProgress, NSkeleton, NLoader, NIcon, AreaChart, DonutChart, BarChart, NebulaStat, notify } from '@nebula/ui'
 import UserAvatar from '@/components/UserAvatar.vue'
 import UserAvatarStack from '@/components/UserAvatarStack.vue'
 import { projects, tasks, activity, statusMeta, monthlyDelivery, weeklyActivity, me, userById, activityMeta, clientById, type ProjectStatus } from '@/data/mock'
@@ -93,35 +93,28 @@ function goFilter(s: string) {
 
       <div v-else key="ct" class="grid">
         <NCard class="s3 enter" style="--i: 0" v-ctx="cardMenu('Indicador')"
-          ><div class="metric"
-            ><span class="ic"><NIcon name="projects" :size="20" filled /></span
-            ><div class="kv"
-              ><span class="k">Proyectos activos</span><span class="num">{{ active }}</span></div
-            ><div class="foot"><NBadge tone="success" size="sm">+3 este mes</NBadge></div></div
-          ></NCard
+          ><NebulaStat label="Proyectos activos" :value="active">
+            <template #icon><NIcon name="projects" :size="20" filled /></template>
+            <template #footer><NBadge tone="success" size="sm">+3 este mes</NBadge></template>
+          </NebulaStat></NCard
         >
         <NCard class="s3 enter" style="--i: 1" v-ctx="cardMenu('Indicador')"
-          ><div class="metric"
-            ><span class="ic"><NIcon name="tasks" :size="20" filled /></span
-            ><div class="kv"
-              ><span class="k">Tareas hechas · semana</span><span class="num">{{ weeklyActivity.done.reduce((a, b) => a + b) }}</span></div
-            ><div class="foot"><Sparkline :data="weeklyActivity.done" /><NBadge tone="success" size="sm">+12 %</NBadge></div></div
-          ></NCard
+          ><NebulaStat label="Tareas hechas · semana" :value="weeklyActivity.done.reduce((a, b) => a + b)" :series="weeklyActivity.done">
+            <template #icon><NIcon name="tasks" :size="20" filled /></template>
+            <template #footer><NBadge tone="success" size="sm">+12 %</NBadge></template>
+          </NebulaStat></NCard
         >
         <NCard class="s3 enter" style="--i: 2" v-ctx="cardMenu('Indicador')"
-          ><div class="metric"
-            ><span class="ic"><NIcon name="wallet" :size="20" filled /></span
-            ><div class="kv"
-              ><span class="k">Ingreso recurrente</span><span class="num">{{ fmtMoney(mrr) }}</span></div
-            ><div class="foot"><NProgress :value="82" label="Avance de la meta mensual" /><small>82 % de la meta</small></div></div
-          ></NCard
+          ><NebulaStat label="Ingreso recurrente" :value="fmtMoney(mrr)">
+            <template #icon><NIcon name="wallet" :size="20" filled /></template>
+            <template #footer><NProgress class="meter" :value="82" label="Avance de la meta mensual" /><small>82 % de la meta</small></template>
+          </NebulaStat></NCard
         >
         <NCard class="s3 enter" style="--i: 3" v-ctx="cardMenu('Indicador')"
-          ><div class="metric"
-            ><span class="ic"><NIcon name="target" :size="20" filled /></span
-            ><div class="kv"><span class="k">Entregas a tiempo</span><span class="num">91 %</span></div
-            ><div class="foot"><NBadge tone="warning" size="sm">−2 pts vs. octubre</NBadge></div></div
-          ></NCard
+          ><NebulaStat label="Entregas a tiempo" value="91 %">
+            <template #icon><NIcon name="target" :size="20" filled /></template>
+            <template #footer><NBadge tone="warning" size="sm">−2 pts vs. octubre</NBadge></template>
+          </NebulaStat></NCard
         >
 
         <NCard class="s8 enter" style="--i: 4" title="Entregas planeadas vs. realizadas" v-ctx="cardMenu('Entregas planeadas vs. realizadas')">
@@ -209,40 +202,7 @@ function goFilter(s: string) {
 </template>
 
 <style scoped>
-.metric {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-4);
-}
-.ic {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: var(--s-600);
-  background: var(--primary-tint);
-}
-[data-theme='dark'] .ic {
-  color: var(--p-300);
-}
-.num {
-  font-family: var(--font-display);
-  font-size: clamp(var(--fs-xl), 19.5cqi, var(--fs-3xl));
-  font-variant-numeric: tabular-nums;
-  font-weight: var(--fw-bold);
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-}
-.foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-3);
-  min-height: 28px;
-  flex-wrap: wrap;
-}
-.foot :deep(.prog) {
+.meter {
   flex: 1;
   min-width: 60px;
 }
