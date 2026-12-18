@@ -338,3 +338,27 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 - `NebulaLightbox`: `index` se reaplica al reabrir, un valor no numérico abre en la primera imagen y al recortar `images` se emite `update:index`.
 - `NebulaWindowManager`: un `id` repetido se descarta con aviso en consola y las medidas no numéricas vuelven a su valor por defecto. `NebulaHotkeysHelp` ignora combinaciones sin teclas.
 
+
+## Decisiones de HITO-014 (responsable, 2026-12-18)
+
+- Los colores de las series ciclan variables existentes (`utils/chartPalette.ts`); no se crean tokens `--chart-*`. Un color pasado por el consumidor manda sobre el ciclo.
+- Los umbrales de `NebulaGaugeChart` y de los rangos de `NebulaBulletChart` usan los tonos de estado (icono, texto y color); un `color` propio los sustituye.
+- La alternativa accesible de cada gráfica es una tabla de datos visualmente oculta, hermana del `<svg>`.
+- Aprobado el resto de las «Preguntas abiertas»: nombres de props del plan (`series`, `values`, `hiddenIds`), `hiddenIds` en las gráficas de series para unirse a la leyenda, calendario compacto con celdas de 24 px y desplazamiento horizontal, primer día de la semana por región, marcas diminutas con proporción conservada y la misma selección desde un listado, y las cuatro gráficas existentes se actualizan en el paso correspondiente de HITO-019.
+
+## Gráficas de calor, jerarquía, radar, dispersión, calendario y leyenda (HITO-014, US-041 y US-042)
+
+- `rampColor(t)` mezcla `--link` con `--card-sunken` (de 0 a 1, recortado). Como la intensidad baja no llega a 3:1 contra el fondo, cada celda de `NebulaHeatmapChart` y de `NebulaCalendarHeatmap` lleva un contorno `--text-3`; las vacías lo llevan punteado.
+- Interpretación conservadora: una celda del mapa de calor sin dato es una marca más del teclado, pero no emite `select`; el calendario emite `select` también en días sin dato (el consumidor decide).
+- Interpretación conservadora: en `NebulaTreemapChart` solo las hojas son marcas; el padre es un contorno del color de su rama y los hijos heredan el color del padre. Las etiquetas aparecen solo en rectángulos de 64 × 24 unidades o más, con halo del color de la tarjeta; los diminutos conservan su proporción y se eligen desde la tabla de datos.
+- `useRovingMarks` admite pasos por eje (`across`, `down`): el mapa de calor usa 1 y el número de columnas, el calendario 7 y 1.
+- `NebulaChartLegend` suma una prop `ariaLabel` opcional (por defecto «Series») y un slot `item`; no permite duplicar ids y respeta `minActive` (0 por defecto).
+
+## Correcciones de la auditoría de HITO-014 (responsable, 2026-12-18)
+
+- Decisión del responsable: `NebulaStackedBarChart` y `NebulaWaterfallChart` ganan la prop opcional `dataToggle`. Con ella aparece el botón «Ver datos» (en inglés «View data»; «Ocultar datos» al abrir) que muestra una tabla visible con los mismos valores y, desde ella, también se elige; sirve a quien usa ratón o dedo y no alcanza los segmentos diminutos. Sin la prop la tabla sigue oculta para lector de pantalla.
+- Magnitudes: un valor con módulo mayor que 1e15 se trata como no válido en todas las gráficas (hueco, ceros o marca omitida) y avisa una vez en consola; en el treemap, además, un valor positivo menor que 1e-12 se descarta.
+- `NebulaTreemapChart` dibuja hasta 12 niveles; los nodos más profundos se recortan (el último nivel se dibuja como hoja) y se avisa una vez en consola.
+- Interpretación conservadora: en `NebulaStackedBarChart` las flechas siguen la forma de la pila. Arriba y abajo recorren los segmentos de la misma columna; izquierda y derecha pasan a la columna vecina con segmentos, a la serie más cercana. Inicio y Fin van al primer y último segmento: las celdas en cero no tienen marca, así que la primera parada es el primer segmento visible (sus valores en cero siguen en la tabla de datos).
+- Interno: `NebulaLineChart` y `NebulaComboChart` comparten `internal/ChartCursorPlot.vue`; los ejes verticales salen de `internal/ChartYAxis.vue`, las listas de umbrales de `internal/ChartThresholdList.vue`, las constantes de eje y `labelStep` de `utils/chartScale.ts`, `hasColor` e `intensityScale` de `utils/chartPalette.ts`, `formatShare` de `utils/chartFormat.ts` y la tríada de foco y teclado de `useActiveMark` (`utils/useRovingMarks.ts`).
+- Contraste de la paleta (responsable, 2026-12-18): `CHART_COLORS` sigue ciclando variables existentes y no cambia. Medido en Chromium, los ocho colores por defecto llegan a 3:1 en claro y oscuro (los specs `ocho-series` de `NebulaLineChart`, `NebulaStackedBarChart` y los demás pasan). Los fallos eran de los colores propios de las historias `NebulaChartLegend` «ocho» (2.36:1 en oscuro, `hsl(… 60% 38%)` fijo) y `NebulaScatterChart` «doce-puntos» (2.71:1 en claro). Esas historias ahora usan mezclas de `--*-ic`, `--link` y `--text-2`, que miden de 4.6:1 a 6.6:1 en claro y de 7.5:1 a 11.2:1 en oscuro; las series contiguas alternan tono (éxito, información, advertencia, error) y luego sus mezclas.

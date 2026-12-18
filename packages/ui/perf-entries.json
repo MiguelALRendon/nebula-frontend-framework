@@ -77,5 +77,19 @@
   "NebulaLightbox": "src/components/NebulaLightbox.vue",
   "NebulaHotkeysHelp": "src/components/NebulaHotkeysHelp.vue",
   "NebulaWindowManager": "src/components/NebulaWindowManager.vue",
-  "NebulaTour": "src/components/NebulaTour.vue"
+  "NebulaTour": "src/components/NebulaTour.vue",
+  "NebulaLineChart": "src/components/NebulaLineChart.vue",
+  "NebulaStackedBarChart": "src/components/NebulaStackedBarChart.vue",
+  "NebulaHorizontalBarChart": "src/components/NebulaHorizontalBarChart.vue",
+  "NebulaComboChart": "src/components/NebulaComboChart.vue",
+  "NebulaGaugeChart": "src/components/NebulaGaugeChart.vue",
+  "NebulaFunnelChart": "src/components/NebulaFunnelChart.vue",
+  "NebulaWaterfallChart": "src/components/NebulaWaterfallChart.vue",
+  "NebulaBulletChart": "src/components/NebulaBulletChart.vue",
+  "NebulaHeatmapChart": "src/components/NebulaHeatmapChart.vue",
+  "NebulaTreemapChart": "src/components/NebulaTreemapChart.vue",
+  "NebulaRadarChart": "src/components/NebulaRadarChart.vue",
+  "NebulaScatterChart": "src/components/NebulaScatterChart.vue",
+  "NebulaCalendarHeatmap": "src/components/NebulaCalendarHeatmap.vue",
+  "NebulaChartLegend": "src/components/NebulaChartLegend.vue"
 }

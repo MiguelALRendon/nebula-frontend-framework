@@ -1,0 +1,94 @@
+.chart {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+  color: var(--text);
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+.chart-scroll {
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: pan-y;
+}
+.chart-grid {
+  stroke: var(--divider);
+  stroke-width: 1;
+}
+.chart-label {
+  fill: var(--text-2);
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+}
+.chart-label.on {
+  fill: var(--text);
+  font-weight: var(--fw-heavy);
+}
+.chart-cursor {
+  stroke: var(--text-3);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.chart-mark {
+  fill: transparent;
+  outline: none;
+}
+.chart-mark:focus-visible {
+  stroke: var(--text);
+  stroke-width: 2;
+}
+.chart-empty {
+  margin: 0;
+  padding: var(--sp-5);
+  text-align: center;
+  color: var(--text-2);
+}
+.chart-tip {
+  position: absolute;
+  top: var(--sp-1);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-xs);
+  pointer-events: none;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.chart-tip-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.chart-swatch {
+  flex: none;
+  width: var(--sp-3);
+  height: var(--sp-3);
+  border-radius: 50%;
+}
+.chart-row {
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.chart-row:hover {
+  background: var(--card-sunken);
+}
+.chart-row:focus-visible {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 0;
+}

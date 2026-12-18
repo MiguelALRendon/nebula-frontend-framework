@@ -312,6 +312,20 @@ Nombres del registro de iconos: los de base son alias cortos en min√∫sculas seg√
 | `BarChart` | `labels`, `a`, `b?`, `aName`, `bName?`, `height` |
 | `DonutChart` | `items` (`{ label, value, color }[]`), `center`, `sub`, `size` |
 | `Sparkline` | `data`, `tone` |
+| `NebulaLineChart` | `categories`, `series` (`{ id, label, values, color?, axis?, pointColors? }[]`), `hiddenIds`, `ariaLabel`, `region`; evento `cursor`; slot `tooltip` |
+| `NebulaStackedBarChart` | `categories`, `series`, `mode` (`absolute`, `percent`), `hiddenIds`, `dataToggle`, `ariaLabel`, `region`; evento `select`; slot `tooltip` |
+| `NebulaHorizontalBarChart` | `items` (`{ id, label, value, color? }[]`), `sort`, `ariaLabel`, `region`; evento `select` |
+| `NebulaComboChart` | `categories`, `bars`, `line`, `hiddenIds`, `ariaLabel`, `region`; evento `cursor`; slot `tooltip` |
+| `NebulaGaugeChart` | `value`, `min`, `max`, `target`, `thresholds` (`{ upTo, label, color?, status? }[]`), `ariaLabel`, `region`; slot `center` |
+| `NebulaFunnelChart` | `stages` (`{ id, label, value, color? }[]`), `ariaLabel`, `region`; evento `select` |
+| `NebulaWaterfallChart` | `steps` (`{ id, label, value, kind?, color? }[]`), `ariaLabel`, `region`; evento `select` |
+| `NebulaBulletChart` | `value`, `target`, `ranges`, `label`, `region` |
+| `NebulaHeatmapChart` | `rows`, `cols`, `values` (`(number \| null)[][]`), `cellColors`, `ariaLabel`, `region`; evento `select({ row, col })`; slot `tooltip` |
+| `NebulaTreemapChart` | `nodes` (`{ id, label, value, children?, color? }[]`), `ariaLabel`, `region`; evento `select(id)`; slot `tooltip` |
+| `NebulaRadarChart` | `axes`, `series`, `max`, `hiddenIds`, `ariaLabel`, `region`; evento `select({ seriesId, axis })`; slot `tooltip` |
+| `NebulaScatterChart` | `points` (`{ id, x, y, size?, color?, label? }[]`), `ariaLabel`, `region`; evento `select(id)`; slot `tooltip` |
+| `NebulaCalendarHeatmap` | `year`, `days` (`{ date, value, color? }[]`), `ariaLabel`, `region`; evento `select(fecha)`; slot `tooltip` |
+| `NebulaChartLegend` | `items` (`{ id, label, color? }[]`), `v-model` (ids activos), `orientation`, `minActive`, `ariaLabel`; slot `item` |
 
 ## Estado
 

@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
-const families = ['Fundamentos', 'Selección', 'Formularios', 'Tablas', 'Listas y árboles', 'Navegación', 'Retroalimentación']
+const families = ['Fundamentos', 'Selección', 'Formularios', 'Tablas', 'Listas y árboles', 'Navegación', 'Retroalimentación', 'Gráficas']
 
 function watchConsole(page: Page): string[] {
   const problems: string[] = []
@@ -226,3 +226,28 @@ test('en móvil ni las columnas ni los totales de la tabla parten palabras o cif
   )
   expect(broken).toEqual([])
 })
+
+for (const { title, width } of [
+  { title: 'escritorio', width: 1280 },
+  { title: 'móvil', width: 360 },
+]) {
+  test(`«Ver datos» abre una tabla visible desde la que se elige y no desborda (${title})`, async ({ page }) => {
+    const problems = watchConsole(page)
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto('/')
+    await openKit(page, width < 720)
+    await openFamily(page, 'Gráficas')
+    const toggle = page.getByRole('button', { name: 'Ver datos' }).first()
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await toggle.click()
+    const table = page.getByRole('table', { name: 'Ventas por producto' })
+    await expect(table).toBeVisible()
+    await table.getByRole('button').first().click()
+    expect(await audit(page)).toEqual([])
+    expect(await overflow(page)).toBeLessThanOrEqual(0)
+    await page.getByRole('button', { name: 'Ocultar datos' }).first().click()
+    await expect(page.getByRole('button', { name: 'Ver datos' }).first()).toHaveAttribute('aria-expanded', 'false')
+    await expect(table.locator('xpath=..')).toHaveClass(/sr-only/)
+    expect(problems).toEqual([])
+  })
+}

@@ -108,6 +108,38 @@ export { default as AreaChart } from './charts/AreaChart.vue'
 export { default as BarChart } from './charts/BarChart.vue'
 export { default as DonutChart } from './charts/DonutChart.vue'
 export { default as Sparkline } from './charts/Sparkline.vue'
+export { default as NebulaLineChart } from './components/NebulaLineChart.vue'
+export { default as NebulaStackedBarChart } from './components/NebulaStackedBarChart.vue'
+export { default as NebulaHorizontalBarChart } from './components/NebulaHorizontalBarChart.vue'
+export { default as NebulaComboChart } from './components/NebulaComboChart.vue'
+export { default as NebulaGaugeChart } from './components/NebulaGaugeChart.vue'
+export { default as NebulaFunnelChart } from './components/NebulaFunnelChart.vue'
+export { default as NebulaWaterfallChart } from './components/NebulaWaterfallChart.vue'
+export { default as NebulaBulletChart } from './components/NebulaBulletChart.vue'
+export { default as NebulaHeatmapChart } from './components/NebulaHeatmapChart.vue'
+export { default as NebulaTreemapChart } from './components/NebulaTreemapChart.vue'
+export { default as NebulaRadarChart } from './components/NebulaRadarChart.vue'
+export { default as NebulaScatterChart } from './components/NebulaScatterChart.vue'
+export { default as NebulaCalendarHeatmap } from './components/NebulaCalendarHeatmap.vue'
+export { default as NebulaChartLegend } from './components/NebulaChartLegend.vue'
+export { seriesColor, rampColor, CHART_COLORS } from './utils/chartPalette'
+export type {
+  ChartAxis,
+  ChartCellSelection,
+  ChartDay,
+  ChartLegendItem,
+  ChartNode,
+  ChartPoint,
+  RadarSelection,
+  ChartItem,
+  ChartSelection,
+  ChartSeries,
+  ChartStep,
+  ChartThreshold,
+  ChartTooltipItem,
+  StackMode,
+  StepKind,
+} from './utils/chartTypes'
 
 export { notify, dismiss, toasts, createToastsStore, NEBULA_TOASTS } from './stores/toasts'
 export type { Toast, ToastTone, ToastsStore } from './stores/toasts'

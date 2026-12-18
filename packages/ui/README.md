@@ -41,7 +41,7 @@ createApp(App).use(NebulaUI, { theme: { storageKey: 'mi-app' } }).mount('#app')
 | Retroalimentación | `NebulaAlert`, `NebulaBanner`, `NebulaResult` (éxito, 403, 404, 500 y sin conexión), `NebulaConfirm` y `NebulaPrompt` (incluidos en `NebulaProvider`), `NebulaStatusDot`, `NebulaCounterBadge`, `NebulaTag`, `NebulaChip`, `NebulaSkeletonGroup`, `NebulaProgressRing`, `NebulaNotificationCenter` |
 | Indicadores | `NBadge`, `NProgress`, `NAvatar`, `NAvatarStack`, `NSkeleton`, `NLoader` (isotipo), `NIcon` |
 | Flotantes | `GlassMenu`, `ToastHost`, `TooltipHost` (incluidos en `NebulaProvider`) |
-| Gráficas | `AreaChart`, `BarChart`, `DonutChart`, `Sparkline` |
+| Gráficas | `AreaChart`, `BarChart`, `DonutChart`, `Sparkline`, `NebulaLineChart`, `NebulaStackedBarChart`, `NebulaHorizontalBarChart`, `NebulaComboChart`, `NebulaGaugeChart`, `NebulaFunnelChart`, `NebulaWaterfallChart`, `NebulaBulletChart`, `NebulaHeatmapChart`, `NebulaTreemapChart`, `NebulaRadarChart`, `NebulaScatterChart`, `NebulaCalendarHeatmap`, `NebulaChartLegend` |
 | Servicios | `notify`, `pushNotification`, `confirm`, `prompt`, `openMenu`, `theme`, `toggleTheme`, `initTheme`, `registerIcons`, `useMedia` |
 | Directivas | `v-tooltip="'texto'"`, `v-ctx="() => ({ title, items })"` (clic derecho) |
 
@@ -62,6 +62,48 @@ npm run build -w @nebula/ui   # dist/nebula-ui.js, dist/style.css, dist/**/*.d.t
 ## Documentación
 
 Referencia completa de componentes, servicios y tokens en `docs/catalog/` (`ui-components.md`, `ui-services-directives.md`, `design-tokens.md`) y guías en `docs/to-skills/` del repositorio.
+
+## Gráficas
+
+Las gráficas `Nebula*` son SVG propios, con color por serie y por punto (`color` o `pointColors`; sin color cicla variables de `@nebula/tokens` y `seriesColor(índice)` da el mismo color a quien lo necesite), cifras tabulares y formato regional (`region`). Cada una lleva una tabla de datos oculta para lector de pantalla, una sola parada de tabulación con flechas, `Home` y `End`, y un `ariaLabel` obligatorio. Los colores que pasa la aplicación son su responsabilidad: deben tener 3:1 contra el fondo.
+
+| Componente | Props principales | Eventos |
+|---|---|---|
+| `NebulaLineChart` | `categories`, `series` (`{ id, label, values, color?, axis?, pointColors? }[]`), `hiddenIds`, `ariaLabel`, `region` | `cursor(índice)`; slot `tooltip` |
+| `NebulaStackedBarChart` | `categories`, `series`, `mode` (`absolute`, `percent`), `hiddenIds`, `dataToggle`, `ariaLabel` | `select({ seriesId, index })`; slot `tooltip` |
+| `NebulaHorizontalBarChart` | `items` (`{ id, label, value, color? }[]`), `sort` (`none`, `asc`, `desc`), `ariaLabel` | `select(id)` |
+| `NebulaComboChart` | `categories`, `bars`, `line` (eje secundario), `hiddenIds`, `ariaLabel` | `cursor(índice)`; slot `tooltip` |
+| `NebulaGaugeChart` | `value`, `min`, `max`, `target`, `thresholds` (`{ upTo, label, color?, status? }[]`), `ariaLabel` | slot `center` |
+| `NebulaFunnelChart` | `stages` (`{ id, label, value, color? }[]`), `ariaLabel` | `select(id)` |
+| `NebulaWaterfallChart` | `steps` (`{ id, label, value, kind?, color? }[]`), `ariaLabel` | `select(id)` |
+| `NebulaBulletChart` | `value`, `target`, `ranges` (como los umbrales del medidor), `label` | - |
+| `NebulaHeatmapChart` | `rows`, `cols`, `values` (`(number \| null)[][]`), `cellColors`, `ariaLabel`, `region` | `select({ row, col })`; slot `tooltip` |
+| `NebulaTreemapChart` | `nodes` (`{ id, label, value, children?, color? }[]`), `ariaLabel`, `region` | `select(id)`; slot `tooltip` |
+| `NebulaRadarChart` | `axes` (al menos 3), `series`, `max`, `hiddenIds`, `ariaLabel`, `region` | `select({ seriesId, axis })`; slot `tooltip` |
+| `NebulaScatterChart` | `points` (`{ id, x, y, size?, color?, label? }[]`), `ariaLabel`, `region` | `select(id)`; slot `tooltip` |
+| `NebulaCalendarHeatmap` | `year`, `days` (`{ date: 'AAAA-MM-DD', value, color? }[]`), `ariaLabel`, `region` | `select(fecha)`; slot `tooltip` |
+| `NebulaChartLegend` | `items` (`{ id, label, color? }[]`), `v-model` (ids activos), `orientation`, `minActive`, `ariaLabel` | `update:modelValue`; slot `item` |
+
+El mapa de calor y el calendario toman su intensidad de `rampColor(t)` (de 0 a 1); una celda con `color` propio la sustituye. El calendario empieza la semana según la región (`useRegion(region).firstDayOfWeek`), ignora las fechas inválidas o de otro año y mantiene celdas de 24 px con desplazamiento horizontal. En el árbol de áreas, los rectángulos diminutos conservan su proporción; se eligen igual desde la tabla de datos oculta.
+
+La leyenda se une a una gráfica de series con `hiddenIds`:
+
+```vue
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import { NebulaChartLegend, NebulaLineChart } from '@nebula/ui'
+
+const active = ref(['ventas', 'costos'])
+const hidden = computed(() => series.filter((item) => !active.value.includes(item.id)).map((item) => item.id))
+</script>
+
+<template>
+  <NebulaChartLegend v-model="active" :items="series" />
+  <NebulaLineChart :categories="months" :series="series" :hiddenIds="hidden" ariaLabel="Ventas y costos" />
+</template>
+```
+
+Los umbrales del medidor y los rangos de la bala toman su tono, icono y texto del sub-estado indicado en `status`; un `color` propio los sustituye.
 
 ## Limitaciones conocidas
 - Los textos internos usan el diccionario inyectable (español por defecto, inglés incluido), salvo textos fijos en español en `ToastHost`, `FloatingBar`, `GlassMenu`, `NProgress`, `NLoader`, `AreaChart`, `BarChart` y `DonutChart`.

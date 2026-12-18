@@ -1,5 +1,7 @@
 # Plan — HITO-014 Gráficas
 
+> **HITO INCOMPLETO: falta el QA final (ultimo increment).** Excluido por decision del responsable (2026-12-05). SOLID, smoker y verificador ejecutados. Mutacion, Firefox, WebKit y capturas quedan en CI; lector de pantalla, pendiente de revision humana.
+
 > Nota (2026-12-12, ADR 0029): la comparación visual corre solo en CI. En local `test:visual` no compara ni escribe referencias; donde este plan pida capturas locales o una segunda corrida en verde, basta que los specs `@visual` pasen.
 
 > Producto de `/bossdream-plan`. Referencia: `spec.md` (QUE), `design.md` (diseno, API propuesta y tabla de requisitos comunes). Reescrito tras la revision adversarial del 2026-12-02.

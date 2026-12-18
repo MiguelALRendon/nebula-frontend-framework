@@ -11,7 +11,7 @@ related: [adr-0012]
 
 # Linea base de calidad de los componentes
 
-Generada por `npm run baseline -w @nebula/ui` el 2026-12-13. Umbral exigido al cierre de la epica: 80 % de cobertura y 60 % de mutacion (AC-056.3). Las filas de HITO-006, HITO-007, HITO-008, HITO-009, HITO-010, HITO-012 y las de US-035 y US-036 de HITO-013 se añadieron a mano con la cobertura medida en local; su mutación se mide en CI. HITO-013 actualizó a mano la cobertura de los componentes que integró al servicio de capas y, tras la auditoría del 2026-12-15, la de `NebulaPopover`, `NebulaWindowManager`, `NebulaTour` y `NebulaFloatingWindow`.
+Generada por `npm run baseline -w @nebula/ui` el 2026-12-13. Umbral exigido al cierre de la epica: 80 % de cobertura y 60 % de mutacion (AC-056.3). Las filas de HITO-006, HITO-007, HITO-008, HITO-009, HITO-010, HITO-012 y las de US-035 y US-036 de HITO-013 se añadieron a mano con la cobertura medida en local; su mutación se mide en CI. Las filas de las catorce gráficas y la leyenda de US-039 a US-042 de HITO-014 se añadieron a mano con la cobertura medida en local. Tras la auditoría del 2026-12-18 se actualizaron las filas de las gráficas y se añadieron las piezas internas `ChartCursorPlot`, `ChartDataTable`, `ChartThresholdList` y `ChartYAxis`. HITO-013 actualizó a mano la cobertura de los componentes que integró al servicio de capas y, tras la auditoría del 2026-12-15, la de `NebulaPopover`, `NebulaWindowManager`, `NebulaTour` y `NebulaFloatingWindow`.
 
 | Componente | Archivo | lines | branches | functions | statements | Mutacion | Auditoria WCAG 2.2 AA |
 |---|---|---|---|---|---|---|---|
@@ -118,3 +118,21 @@ Generada por `npm run baseline -w @nebula/ui` el 2026-12-13. Umbral exigido al c
 | NebulaHotkeysHelp | `packages/ui/src/components/NebulaHotkeysHelp.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
 | NebulaWindowManager | `packages/ui/src/components/NebulaWindowManager.vue` | 100.00 % | 92.03 % | 100.00 % | 97.63 % | pendiente de CI | pendiente |
 | NebulaTour | `packages/ui/src/components/NebulaTour.vue` | 100.00 % | 95.18 % | 100.00 % | 97.90 % | pendiente de CI | pendiente |
+| NebulaLineChart | `packages/ui/src/components/NebulaLineChart.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaStackedBarChart | `packages/ui/src/components/NebulaStackedBarChart.vue` | 99.10 % | 96.22 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaHorizontalBarChart | `packages/ui/src/components/NebulaHorizontalBarChart.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaComboChart | `packages/ui/src/components/NebulaComboChart.vue` | 100.00 % | 92.59 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaGaugeChart | `packages/ui/src/components/NebulaGaugeChart.vue` | 100.00 % | 90.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaFunnelChart | `packages/ui/src/components/NebulaFunnelChart.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaWaterfallChart | `packages/ui/src/components/NebulaWaterfallChart.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaBulletChart | `packages/ui/src/components/NebulaBulletChart.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaHeatmapChart | `packages/ui/src/components/NebulaHeatmapChart.vue` | 100.00 % | 97.29 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaTreemapChart | `packages/ui/src/components/NebulaTreemapChart.vue` | 100.00 % | 88.88 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaRadarChart | `packages/ui/src/components/NebulaRadarChart.vue` | 100.00 % | 97.82 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaScatterChart | `packages/ui/src/components/NebulaScatterChart.vue` | 100.00 % | 94.44 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaCalendarHeatmap | `packages/ui/src/components/NebulaCalendarHeatmap.vue` | 100.00 % | 95.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaChartLegend | `packages/ui/src/components/NebulaChartLegend.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| ChartCursorPlot | `packages/ui/src/components/internal/ChartCursorPlot.vue` | 100.00 % | 95.45 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| ChartDataTable | `packages/ui/src/components/internal/ChartDataTable.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| ChartThresholdList | `packages/ui/src/components/internal/ChartThresholdList.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| ChartYAxis | `packages/ui/src/components/internal/ChartYAxis.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
