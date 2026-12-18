@@ -86,7 +86,7 @@ describe('NIcon con nombres que no están registrados', () => {
 
 describe('registro de fábrica, sin AnimateIcons', () => {
   it('declara exactamente los 110 nombres esperados, sin sobrantes ni faltantes', () => {
-    expect(BUILT_IN_ICONS).toHaveLength(110)
+    expect(BUILT_IN_ICONS).toHaveLength(111)
     expect(Object.keys(registry.icons).sort()).toEqual(BUILT_IN_ICONS.map(([name]) => name).sort())
   })
 
@@ -115,9 +115,9 @@ describe('registro de fábrica, sin AnimateIcons', () => {
     expect(draw('home').element.classList.contains('is-filled')).toBe(false)
   })
 
-  it('la única dependencia de ejecución es @lucide/vue', () => {
+  it('las dependencias de ejecución son @lucide/vue y pdfjs-dist, este solo para el visor', () => {
     const manifest = JSON.parse(readFileSync(resolve(here, '../package.json'), 'utf8'))
-    expect(Object.keys(manifest.dependencies)).toEqual(['@lucide/vue'])
+    expect(Object.keys(manifest.dependencies)).toEqual(['@lucide/vue', 'pdfjs-dist'])
   })
 })
 

@@ -24,6 +24,7 @@ Formato MADR. Los ADR `accepted` son inmutables: un cambio se registra con un AD
 | [0018](0018-paleta-de-comandos.md) | Paleta de comandos de navegación y acciones | accepted | aplicada |
 | [0019](0019-cuatro-tonos-y-objetivo-tactil-24px.md) | Cuatro tonos de estado y objetivo táctil de 24 px | accepted | aplicada |
 | [0020](0020-lucide-vue-y-animateicons-punto-de-extension.md) | `@lucide/vue` como registro base y AnimateIcons solo como punto de extensión | accepted | — |
+| [0022](0022-pdfjs-dist-visor-de-documentos.md) | `pdfjs-dist` para el visor de documentos | accepted | — |
 | [0026](0026-servicio-de-capas.md) | Servicio de capas para las superposiciones | accepted | — |
 | [0028](0028-contraste-de-los-tratamientos-del-boton.md) | Tokens de contraste de los tratamientos del botón | accepted | aplicada |
 | [0029](0029-referencias-de-capturas-versionadas-y-comparacion-en-ci.md) | Referencias de capturas versionadas y comparación visual solo en CI | accepted | — |

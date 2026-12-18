@@ -124,6 +124,13 @@ export const VARIANTS = {
   NebulaApprovalTrail: ['una', 'muchas', 'sin-nota', 'sin-responsable', 'vacio', 'largo', 'ingles', 'extremo'],
   NebulaDiffViewer: ['sin-cambios', 'todo-cambia', 'vacios', 'numeros', 'solo-cambios', 'largo', 'ingles', 'extremo'],
   NebulaActivityFeed: ['un-dia', 'varios-dias', 'vacio', 'largo', 'ingles', 'extremo'],
+  NebulaDivider: ['horizontal', 'horizontal-etiqueta', 'vertical', 'vertical-etiqueta', 'largo'],
+  NebulaStack: ['gap-2', 'gap-4', 'gap-6', 'horizontal', 'envuelto', 'con-separador', 'largo'],
+  NebulaGrid: ['una', 'tres', 'gap-2', 'gap-6', 'auto', 'palabras', 'largo'],
+  NebulaScrollArea: ['sin-desbordamiento', 'vertical', 'horizontal', 'ambos', 'largo'],
+  NebulaKbd: ['una', 'varias', 'especiales', 'ingles', 'largo'],
+  NebulaPrintView: ['con-boton', 'sin-boton', 'contenido-largo', 'extremo'],
+  NebulaDocumentViewer: ['cargando', 'pagina-1', 'intermedia', 'ultima', 'error', 'ingles'],
   NebulaCommentThread: [
     'sin-comentarios',
     'con-respuestas',

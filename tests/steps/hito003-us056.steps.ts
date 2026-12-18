@@ -127,7 +127,16 @@ When('se leen los renglones de la línea base', function (this: BaselineWorld & 
 
 Then('hay un renglón por cada componente exportado', function (this: BaselineWorld) {
   assert.ok(this.exported && this.exported.length > 0, 'no hay componentes exportados')
-  assert.deepEqual(this.rows?.map((row) => row[0]).sort(), this.exported.map((component) => component.name).sort())
+  const exported = this.exported.map((component) => component.name).sort()
+  const rows = this.rows ?? []
+  const internal = rows.filter((row) => row[1].startsWith('`packages/ui/src/components/internal/'))
+  assert.deepEqual(
+    rows
+      .filter((row) => !internal.includes(row))
+      .map((row) => row[0])
+      .sort(),
+    exported,
+  )
 })
 
 Then('cada renglón trae cobertura, mutación y auditoría WCAG', function (this: BaselineWorld) {

@@ -73,14 +73,15 @@ Un cambio está terminado cuando:
 
 ## Alcance de la v1
 
-**Dentro:** tokens y estilos; primitivos (botones, campos, selectores, fecha, interruptores, etiquetas, avatares, indicadores, esqueletos, isotipo); flotantes (menús de vidrio, tooltips, notificaciones, modales, cajones, barras flotantes); patrones de alto nivel (tabla genérica, tabla dinámica y virtualizada, árbol, formulario declarativo por props, rejilla de renglones editable, constructor de consultas, carcasa con sidebar y pestañas); gráficas; planeación (Gantt, agenda de recursos, organigramas); editor de texto enriquecido y editor de flujos; modo compacto; i18n inyectable; catálogo y regresión visual.
+> Enmienda del 2026-12-18, aprobada expresamente por el responsable: «Impresión y PDF» sale de «Fuera de alcance» y la vista de impresión y el visor de documentos PDF entran en el alcance de la v1 (US-047 y US-065 de los requisitos).
+
+**Dentro:** tokens y estilos; primitivos (botones, campos, selectores, fecha, interruptores, etiquetas, avatares, indicadores, esqueletos, isotipo); flotantes (menús de vidrio, tooltips, notificaciones, modales, cajones, barras flotantes); patrones de alto nivel (tabla genérica, tabla dinámica y virtualizada, árbol, formulario declarativo por props, rejilla de renglones editable, constructor de consultas, carcasa con sidebar y pestañas); gráficas; planeación (Gantt, agenda de recursos, organigramas); editor de texto enriquecido y editor de flujos; vista de impresión (hoja de estilo de impresión que fuerza el tema claro) y visor de documentos PDF; modo compacto; i18n inyectable; catálogo y regresión visual.
 
 **Con excepción aprobada por ADR:** tablero de widgets (modo de edición acotado, ADR 0017) y paleta de comandos (navegación y acciones, ADR 0018).
 
 ## Fuera de alcance
 
 - Escritura de derecha a izquierda (RTL).
-- Impresión y PDF (hojas de estilo de impresión y vistas de documento).
 - El motor de generación de interfaces por metadatos: pertenece a otro repositorio.
 - Backend, autenticación real o lógica de negocio dentro de la librería.
 - Efectos de cristal líquido o distorsiones costosas.

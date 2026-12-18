@@ -76,3 +76,19 @@ Se ejecuta con cada par de lector y navegador disponible sobre las historias de 
 | 5 | Escribir `@` y moverse con las flechas | La lista se anuncia como «Menciones» y cada flecha anuncia la opción activa; Enter la inserta y Escape cierra la lista sin salir del campo |
 | 6 | Publicar un comentario nuevo desde otra sesión | Se anuncia «Nuevo comentario de» su autor una sola vez; la carga inicial no se anuncia |
 | 7 | Activar movimiento reducido en el sistema y repetir | No hay animaciones apreciables |
+
+## Guion de disposición, impresión y documento (HITO-016, US-047 y US-065)
+
+Se ejecuta con cada par de lector y navegador disponible sobre las historias de `NebulaDivider`, `NebulaStack`, `NebulaGrid`, `NebulaScrollArea`, `NebulaKbd`, `NebulaPrintView` y `NebulaDocumentViewer`.
+
+| Paso | Acción | Lectura esperada |
+|---|---|---|
+| 1 | Leer un separador con etiqueta y uno sin ella | Se anuncia «separador» con la orientación; el que tiene etiqueta se lee con su texto y el otro no lee nada más |
+| 2 | Tab hasta la zona desplazable | Se anuncia la región con su nombre; las flechas, RePág, AvPág, Inicio y Fin la desplazan y las sombras no se leen |
+| 3 | Leer un atajo como Ctrl K | Se lee «Control + K» una sola vez, sin repetir «Ctrl» |
+| 4 | Tab hasta «Imprimir» y pulsarlo | Se anuncia «Imprimir, botón»; el diálogo de impresión del navegador se abre una vez |
+| 5 | Tab hasta el visor de documentos | Se anuncia la región con su nombre; el lienzo se anuncia como imagen «Página X de Y» |
+| 6 | Pulsar Siguiente o la flecha derecha | Se anuncia «Página X de Y» una sola vez y el foco no se pierde cuando el botón queda deshabilitado |
+| 7 | Leer el contenedor «Texto de la página» con el cursor virtual | Se lee el texto de la página actual; en un PDF escaneado, sin capa de texto, solo se lee «Esta página no tiene texto disponible» y no hay otra alternativa (limitación declarada en el ADR 0022) |
+| 8 | Abrir un PDF corrupto o protegido | Se anuncia el aviso de error («No se pudo abrir el documento» o «protegido con contraseña») |
+| 9 | Activar movimiento reducido en el sistema y repetir | Las sombras de la zona desplazable cambian sin transición |

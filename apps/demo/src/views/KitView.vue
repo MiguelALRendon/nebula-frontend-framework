@@ -14,6 +14,7 @@ const families: (TabsItem & { view: Component })[] = [
   { id: 'feedback', label: 'Retroalimentación', icon: 'info', view: lazy(() => import('./kit/KitFeedback.vue')) },
   { id: 'charts', label: 'Gráficas', icon: 'stats', view: lazy(() => import('./kit/KitCharts.vue')) },
   { id: 'indicators', label: 'Indicadores y proceso', icon: 'activity', view: lazy(() => import('./kit/KitIndicators.vue')) },
+  { id: 'documents', label: 'Disposición y documento', icon: 'file', view: lazy(() => import('./kit/KitDocuments.vue')) },
 ]
 const family = ref('base')
 </script>

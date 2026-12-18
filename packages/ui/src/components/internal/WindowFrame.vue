@@ -66,13 +66,13 @@ const { zIndex, onScrimClick } = useModalFocus(() => props.modelValue, dlg, clos
           @keydown="onKeydown"
           :style="{ transformOrigin: origin, translate: offset ? `${offset.x}px ${offset.y}px` : undefined }"
         >
-          <header class="dh" :class="{ grab: floating }" @pointerdown="emit('grab', $event)">
+          <div class="dh" :class="{ grab: floating }" @pointerdown="emit('grab', $event)">
             <h3>{{ title }}</h3>
             <NebulaDropdown v-if="floating" class="dh-menu" icon="more" align="right" :items="menuItems()" :title="i18n.t('nebula.window.menu', { title })" />
             <NButton icon="close" variant="bordered" size="sm" :label="i18n.t('nebula.window.close')" @click="close" />
-          </header>
+          </div>
           <div class="db"><slot /></div>
-          <footer v-if="$slots.footer" class="df slot-buttons"><slot name="footer" /></footer>
+          <div v-if="$slots.footer" class="df slot-buttons"><slot name="footer" /></div>
         </div>
       </Transition>
     </div>

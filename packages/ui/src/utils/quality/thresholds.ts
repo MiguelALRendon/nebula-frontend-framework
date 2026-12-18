@@ -6,6 +6,7 @@ export const COVERAGE_METRICS = ['lines', 'branches', 'functions', 'statements']
 
 const SOURCE_PREFIX = 'packages/ui/src/'
 const ENTRY_POINT = 'packages/ui/src/index.ts'
+const ENTRIES_PREFIX = 'packages/ui/src/entries/'
 const VALID_STATUSES = new Set(['Killed', 'Timeout', 'Survived', 'NoCoverage'])
 const DETECTED_STATUSES = new Set(['Killed', 'Timeout'])
 
@@ -23,7 +24,7 @@ const normalize = (path: string): string => path.replace(/\\/g, '/').replace(/^\
 
 export function isTrackedSource(path: string): boolean {
   const file = normalize(path)
-  if (!file.startsWith(SOURCE_PREFIX) || file === ENTRY_POINT) return false
+  if (!file.startsWith(SOURCE_PREFIX) || file === ENTRY_POINT || file.startsWith(ENTRIES_PREFIX)) return false
   if (file.endsWith('.story.vue') || file.endsWith('.d.ts')) return false
   return file.endsWith('.ts') || file.endsWith('.vue')
 }

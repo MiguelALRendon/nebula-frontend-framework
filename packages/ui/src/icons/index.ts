@@ -109,6 +109,7 @@ import {
   GripVertical,
   ChevronsRight,
   ChevronsLeft,
+  Printer,
 } from '@lucide/vue'
 import { shallowRef, type Component } from 'vue'
 
@@ -222,6 +223,7 @@ const baseIcons = {
   rightall: ChevronsRight,
   leftall: ChevronsLeft,
   reply: Reply,
+  printer: Printer,
   equal: Equal,
 } as const
 

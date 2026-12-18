@@ -128,6 +128,21 @@ const hidden = computed(() => series.filter((item) => !active.value.includes(ite
 
 Los umbrales del medidor y los rangos de la bala toman su tono, icono y texto del sub-estado indicado en `status`; un `color` propio los sustituye.
 
+## Disposición, impresión y documento
+
+`NebulaDivider`, `NebulaStack`, `NebulaGrid` (el `gap` es el índice 1 a 9 de `--sp-N`), `NebulaScrollArea` (con `label`) y `NebulaKbd` ordenan el contenido con tokens. `NebulaPrintView` imprime su contenido: fuerza el tema claro mientras dura y oculta el resto de la página con `@media print`; imprimir desde el menú del navegador, sin el botón del componente, no aísla el contenido.
+
+`NebulaDocumentViewer` muestra PDF con navegación de páginas y vive en una subruta para que `pdfjs-dist` solo se cargue (de forma diferida) al usarlo. La aplicación aporta el worker:
+
+```ts
+import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
+import { NebulaDocumentViewer, configurePdfViewer } from '@nebula/ui/document-viewer'
+
+configurePdfViewer({ workerSrc })
+```
+
+Al añadir una entrada a la librería se declara en `packages/ui/lib-entries.ts`, se crea `src/entries/<clave>.ts` y se añade `exports["./<clave>"]` al `package.json`; `tests/entries.test.ts` valida las tres cosas.
+
 ## Limitaciones conocidas
 - Los textos internos usan el diccionario inyectable (español por defecto, inglés incluido), salvo textos fijos en español en `ToastHost`, `FloatingBar`, `GlassMenu`, `NProgress`, `NLoader`, `AreaChart`, `BarChart` y `DonutChart`.
 - Falta la auditoría formal de accesibilidad. La automática con axe (`e2e/*.a11y.spec.ts`) cubre los componentes `Nebula*` (salvo `NebulaProvider`), `NButton` y `NField`, no el resto.

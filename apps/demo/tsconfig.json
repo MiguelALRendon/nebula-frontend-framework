@@ -12,7 +12,11 @@
     "skipLibCheck": true,
     "noEmit": true,
     "types": ["vite/client", "node"],
-    "paths": { "@/*": ["./src/*"], "@nebula/ui": ["../../packages/ui/src/index.ts"] }
+    "paths": {
+      "@/*": ["./src/*"],
+      "@nebula/ui": ["../../packages/ui/src/index.ts"],
+      "@nebula/ui/document-viewer": ["../../packages/ui/src/entries/document-viewer.ts"]
+    }
   },
   "include": ["src/**/*.ts", "src/**/*.vue", "vite.config.ts"]
 }

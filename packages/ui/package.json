@@ -15,10 +15,15 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/nebula-ui.js"
     },
+    "./document-viewer": {
+      "types": "./dist/entries/document-viewer.d.ts",
+      "import": "./dist/document-viewer.js"
+    },
     "./style.css": "./dist/style.css"
   },
   "sideEffects": [
-    "**/*.css"
+    "**/*.css",
+    "./dist/chunks/*.js"
   ],
   "scripts": {
     "build": "vite build && vue-tsc -p tsconfig.build.json",
@@ -57,6 +62,7 @@
     "vue-tsc": "^3.3.14"
   },
   "dependencies": {
-    "@lucide/vue": "1.86.0"
+    "@lucide/vue": "1.86.0",
+    "pdfjs-dist": "6.5.438"
   }
 }

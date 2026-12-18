@@ -75,14 +75,14 @@ async function release(velocity: Point | null): Promise<void> {
           <div v-if="mobile" ref="handle" class="sheet-handle" :title="i18n.t('nebula.bottomsheet.handle')" @pointerdown="grab">
             <NIcon name="minus" :size="40" />
           </div>
-          <header class="sheet-head">
+          <div class="sheet-head">
             <div class="sheet-heading">
               <h3 v-if="title">{{ title }}</h3>
             </div>
             <NButton class="sheet-close" icon="close" variant="bordered" size="sm" :label="i18n.t('nebula.bottomsheet.close')" @click="close" />
-          </header>
+          </div>
           <div class="sheet-body" tabindex="0"><slot /></div>
-          <footer v-if="$slots.footer" class="sheet-foot slot-buttons"><slot name="footer" /></footer>
+          <div v-if="$slots.footer" class="sheet-foot slot-buttons"><slot name="footer" /></div>
         </div>
       </Transition>
     </div>

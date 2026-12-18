@@ -75,7 +75,7 @@ Then('el icono animado recibe el tamaño {string} y el trazo {string}', function
 })
 
 Then('cada uno es un svg de Lucide con su dibujo', function (this: IconWorld) {
-  assert.equal(this.all.length, 108)
+  assert.equal(this.all.length, BUILT_IN_ICONS.length)
   assert.deepEqual(Object.keys(icons).sort(), BUILT_IN_ICONS.map(([name]) => name).sort())
   this.all.forEach(([name, wrapper], index) => {
     const reference = mount(glyphs[BUILT_IN_ICONS[index][1]])

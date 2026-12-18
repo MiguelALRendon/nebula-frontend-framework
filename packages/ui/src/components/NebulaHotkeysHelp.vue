@@ -1,17 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import NebulaDialog from './NebulaDialog.vue'
+import NebulaKbd from './NebulaKbd.vue'
 import { listHotkeys, type Hotkey } from '../utils/hotkeys'
 import { useI18n } from '../utils/i18n'
-
-const MODIFIERS: Record<string, string> = {
-  ctrl: 'nebula.hotkeys.ctrl',
-  control: 'nebula.hotkeys.ctrl',
-  shift: 'nebula.hotkeys.shift',
-  mayus: 'nebula.hotkeys.shift',
-  mayús: 'nebula.hotkeys.shift',
-  alt: 'nebula.hotkeys.alt',
-}
+import { splitKeys } from '../utils/kbd'
 
 const props = defineProps<{ modelValue: boolean; items?: Hotkey[]; scope?: string; title?: string }>()
 const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>()
@@ -26,13 +19,6 @@ const groups = computed(() => {
   }
   return [...byScope].filter(([, hotkeys]) => hotkeys.length)
 })
-
-function partsOf(keys: string): string[] {
-  return keys
-    .split(/\s*\+\s*(?=\S)|\s+/)
-    .filter(Boolean)
-    .map((key) => (Object.hasOwn(MODIFIERS, key.toLowerCase()) ? i18n.t(MODIFIERS[key.toLowerCase()]) : key))
-}
 </script>
 
 <template>
@@ -43,9 +29,7 @@ function partsOf(keys: string): string[] {
         <h4 v-if="scope" class="hotkeys-scope">{{ scope }}</h4>
         <dl class="hotkeys-list">
           <div v-for="(hotkey, index) in hotkeys" :key="index" class="hotkeys-row">
-            <dt class="hotkeys-keys">
-              <kbd v-for="(part, order) in partsOf(hotkey.keys)" :key="order" class="hotkeys-key">{{ part }}</kbd>
-            </dt>
+            <dt class="hotkeys-keys"><NebulaKbd :keys="splitKeys(hotkey.keys)" /></dt>
             <dd class="hotkeys-label">{{ hotkey.label }}</dd>
           </div>
         </dl>
@@ -81,18 +65,7 @@ function partsOf(keys: string): string[] {
   gap: var(--sp-2) var(--sp-4);
 }
 .hotkeys-keys {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-1);
-}
-.hotkeys-key {
-  min-width: var(--tap);
-  padding: var(--sp-1) var(--sp-2);
-  border-radius: var(--r-sm);
-  background: var(--glass-hover);
-  font-family: var(--font-mono);
-  font-size: var(--fs-sm);
-  text-align: center;
+  min-width: 0;
 }
 .hotkeys-label {
   flex: 1;

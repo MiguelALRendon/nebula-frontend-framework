@@ -23,7 +23,8 @@ export function windowA11ySuite({ storyId, variants }: SuiteSpec, title: string)
         await expectDialogClean(page, dialog)
         await expectContrast(page, dialog.locator('.dh h3'), 'texto', 1)
         await expectContrast(page, dialog.locator('.db p'), 'texto', 1)
-        await expectContrast(page, dialog.locator('.dh .n-icon'), 'icono', 1)
+        const icons = dialog.locator('.dh .n-icon')
+        await expectContrast(page, icons, 'icono', storyId === 'nebulafloatingwindow' ? 2 : 1)
       })
     }
   }
@@ -43,9 +44,11 @@ export function windowA11ySuite({ storyId, variants }: SuiteSpec, title: string)
 
   test(`@a11y ${storyId} el boton de cierre muestra anillo de foco con teclado`, async ({ page }) => {
     const dialog = await openWindow(page, storyId, 'con-pie', title)
-    await page.keyboard.press('Tab')
+    const close = dialog.getByRole('button', { name: CLOSE })
+    await close.focus()
     await page.keyboard.press('Shift+Tab')
-    await expectFocusRing(page, dialog.getByRole('button', { name: CLOSE }))
+    await page.keyboard.press('Tab')
+    await expectFocusRing(page, close)
   })
 
   for (const combo of buildMatrix().filter((item) => item.motion === 'reduce')) {

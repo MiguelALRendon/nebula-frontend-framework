@@ -79,4 +79,12 @@ describe('NebulaFloatingWindow: menú de la cabecera', () => {
     await choose('Tamaño pequeño')
     expect(panel.classList).toContain('s-sm')
   })
+
+  it('las cabeceras de los marcos no son un banner', async () => {
+    mount(NebulaDialog, { props: { modelValue: true, title: 'Uno' }, attachTo: document.body })
+    mount(NebulaFloatingWindow, { props: { modelValue: true, title: 'Dos' }, attachTo: document.body })
+    await flushPromises()
+    expect(document.body.querySelectorAll('[role="dialog"] header')).toHaveLength(0)
+    expect(document.body.querySelectorAll('.dh')).toHaveLength(2)
+  })
 })

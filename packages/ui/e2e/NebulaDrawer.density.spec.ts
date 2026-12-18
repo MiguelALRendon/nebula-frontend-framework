@@ -20,7 +20,7 @@ test('@density nebuladrawer el modo compacto reduce la altura del pie', async ({
   const heights: number[] = []
   for (const combo of densityCombos()) {
     await applyCombo(page, combo)
-    heights.push(await drawer.locator('footer').evaluate((element) => (element as HTMLElement).offsetHeight))
+    heights.push(await drawer.locator('.drawer-foot').evaluate((element) => (element as HTMLElement).offsetHeight))
   }
   expect(heights[1]).toBeLessThan(heights[0])
 })

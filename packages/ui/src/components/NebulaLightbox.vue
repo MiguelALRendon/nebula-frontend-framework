@@ -110,9 +110,9 @@ function onKeydown(event: KeyboardEvent): void {
           :aria-label="i18n.t('nebula.lightbox.label')"
           @keydown="onKeydown"
         >
-          <header class="lightbox-head">
+          <div class="lightbox-head">
             <NButton class="lightbox-close" icon="close" variant="bordered" size="sm" :label="i18n.t('nebula.lightbox.close')" @click="close" />
-          </header>
+          </div>
           <figure v-if="shown" class="lightbox-figure">
             <img :key="shown.index" class="lightbox-image" :src="shown.image.src" :alt="shown.image.alt ?? ''" />
             <figcaption v-if="$slots.caption || shown.image.caption" class="lightbox-caption" tabindex="0">
@@ -120,7 +120,7 @@ function onKeydown(event: KeyboardEvent): void {
             </figcaption>
           </figure>
           <p v-else class="lightbox-empty">{{ i18n.t('nebula.lightbox.empty') }}</p>
-          <footer v-if="shown" class="lightbox-foot">
+          <div v-if="shown" class="lightbox-foot">
             <NButton
               class="lightbox-step previous"
               icon="left"
@@ -139,7 +139,7 @@ function onKeydown(event: KeyboardEvent): void {
               :disabled="counter.n === counter.total"
               @click="step(1)"
             />
-          </footer>
+          </div>
         </div>
       </Transition>
     </div>

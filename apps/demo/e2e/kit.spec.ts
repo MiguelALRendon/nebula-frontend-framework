@@ -11,6 +11,7 @@ const families = [
   'Retroalimentación',
   'Gráficas',
   'Indicadores y proceso',
+  'Disposición y documento',
 ]
 
 function watchConsole(page: Page): string[] {
@@ -284,5 +285,34 @@ test('el hilo de comentarios del catálogo menciona, responde y publica sin guar
   await expect(thread.locator('ul.replies').first().locator('.body').last()).toHaveText('Listo')
   await thread.locator('input[type="file"]').setInputFiles({ name: 'nota.pdf', mimeType: 'application/pdf', buffer: Buffer.from('nota') })
   await expect(thread.getByText('nota.pdf')).toBeVisible()
+  expect(problems).toEqual([])
+})
+
+test('el catálogo muestra la disposición, imprime y navega un PDF de ejemplo', async ({ page }) => {
+  const problems = watchConsole(page)
+  await page.addInitScript(() => {
+    const calls = { count: 0 }
+    Object.assign(window, { __printCalls: calls })
+    window.print = () => {
+      calls.count += 1
+    }
+  })
+  await page.goto('/')
+  await openKit(page, false)
+  await openFamily(page, 'Disposición y documento')
+  const panel = page.locator('.kit-tabs')
+  await expect(panel.getByRole('region', { name: 'Libro de movimientos' })).toBeVisible()
+  await expect(panel.getByRole('separator').first()).toBeVisible()
+  await expect(panel.locator('kbd').first()).toBeVisible()
+
+  await panel.getByRole('button', { name: 'Imprimir' }).click()
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __printCalls: { count: number } }).__printCalls.count)).toBe(1)
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')))
+  await expect(page.locator('html')).not.toHaveAttribute('data-nebula-printing', '')
+
+  const viewer = panel.getByRole('region', { name: 'Informe de ejemplo' })
+  await expect(viewer.locator('.status')).toHaveText('Página 1 de 3', { timeout: 20_000 })
+  await viewer.getByRole('button', { name: 'Página siguiente' }).click()
+  await expect(viewer.locator('.status')).toHaveText('Página 2 de 3')
   expect(problems).toEqual([])
 })

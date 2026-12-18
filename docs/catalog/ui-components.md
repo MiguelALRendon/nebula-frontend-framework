@@ -5,7 +5,7 @@ type: reference
 status: current
 source: code
 last_verified: 2026-12-18
-symbols: [NebulaWindowManager, WindowSpec, NebulaTour, TourStep, NebulaBottomSheet, NebulaLightbox, LightboxImage, NebulaHotkeysHelp, NebulaDrawer, NebulaPopover, NebulaContextMenu, FloatingPlacement, NebulaStatusDot, NebulaCounterBadge, NebulaTag, NebulaChip, NebulaSkeletonGroup, NebulaProgressRing, NebulaNotificationCenter, NebulaNotification, NebulaAlert, NebulaBanner, NebulaResult, ResultVariant, NebulaConfirm, NebulaPrompt, NebulaTone, NebulaTabs, TabsItem, NebulaBreadcrumb, BreadcrumbItem, NebulaSteps, StepItem, NebulaAccordion, AccordionItem, NebulaDropdown, NebulaSplitButton, NebulaLink, NebulaPageHeader, PageHeaderStatus, NebulaAnchorNav, AnchorNavItem, NebulaSidebar, NavGroup, NavItem, NAV_MAX_DEPTH, NebulaTopbar, ShellCrumb, NebulaTabStrip, ShellTab, CollapsedGroups, NebulaAppContainer, NebulaShell, useShell, NEBULA_SHELL, NebulaList, ListItemData, NebulaListItem, NebulaDescriptionList, DescriptionItem, NebulaTree, TreeNode, NebulaTreeSelect, NebulaTransfer, TransferItem, NebulaEmptyState, NebulaSortableList, SortItem, NebulaTable, TableColumn, TableSort, NebulaPagination, NebulaTableToolbar, QuickFilter, BulkAction, NebulaColumnChooser, ColumnChoice, ColumnSelection, NebulaFilterChips, FilterChip, NebulaQueryBuilder, QueryField, QueryCondition, QueryGroup, NebulaForm, FormSchema, NebulaFormActions, NebulaAutosaveIndicator, AutosaveStatus, NebulaFormField, NebulaFormSection, NebulaReadonlyField, NebulaRadio, NebulaRadioGroup, NebulaCheckboxGroup, NebulaSlider, NebulaRangeSlider, NebulaNumberInput, NebulaCurrencyInput, NebulaPercentInput, NebulaMaskedInput, NebulaPasswordInput, NebulaSearchInput, NebulaTextarea, NebulaTimePicker, NebulaDateTimePicker, NebulaDateRangePicker, NebulaMonthPicker, NebulaCombobox, NebulaMultiSelect, NebulaTagInput, NebulaCascader, NebulaRating, NebulaOtpInput, NebulaFileUpload, NButton, NField, NSelect, NDatePicker, NObjectPicker, NebulaDialog, NebulaFloatingWindow, NCard, NBadge, NAvatar, NAvatarStack, NProgress, NSkeleton, NLoader, NIcon, NSwitch, NCheckbox, NSegmented, FloatingBar, NebulaProvider, AreaChart, BarChart, DonutChart, Sparkline, NebulaStat, StatTrend, StatComparison, NebulaTimeline, TimelineItem, NebulaStatusPipeline, PipelineStage, NebulaApprovalTrail, ApprovalEntry, NebulaDiffViewer, DiffField, DiffChange, NebulaActivityFeed, FeedEvent, NebulaCommentThread, ThreadComment, ThreadAttachment, MentionOption]
+symbols: [NebulaWindowManager, WindowSpec, NebulaTour, TourStep, NebulaBottomSheet, NebulaLightbox, LightboxImage, NebulaHotkeysHelp, NebulaDrawer, NebulaPopover, NebulaContextMenu, FloatingPlacement, NebulaStatusDot, NebulaCounterBadge, NebulaTag, NebulaChip, NebulaSkeletonGroup, NebulaProgressRing, NebulaNotificationCenter, NebulaNotification, NebulaAlert, NebulaBanner, NebulaResult, ResultVariant, NebulaConfirm, NebulaPrompt, NebulaTone, NebulaTabs, TabsItem, NebulaBreadcrumb, BreadcrumbItem, NebulaSteps, StepItem, NebulaAccordion, AccordionItem, NebulaDropdown, NebulaSplitButton, NebulaLink, NebulaPageHeader, PageHeaderStatus, NebulaAnchorNav, AnchorNavItem, NebulaSidebar, NavGroup, NavItem, NAV_MAX_DEPTH, NebulaTopbar, ShellCrumb, NebulaTabStrip, ShellTab, CollapsedGroups, NebulaAppContainer, NebulaShell, useShell, NEBULA_SHELL, NebulaList, ListItemData, NebulaListItem, NebulaDescriptionList, DescriptionItem, NebulaTree, TreeNode, NebulaTreeSelect, NebulaTransfer, TransferItem, NebulaEmptyState, NebulaSortableList, SortItem, NebulaTable, TableColumn, TableSort, NebulaPagination, NebulaTableToolbar, QuickFilter, BulkAction, NebulaColumnChooser, ColumnChoice, ColumnSelection, NebulaFilterChips, FilterChip, NebulaQueryBuilder, QueryField, QueryCondition, QueryGroup, NebulaForm, FormSchema, NebulaFormActions, NebulaAutosaveIndicator, AutosaveStatus, NebulaFormField, NebulaFormSection, NebulaReadonlyField, NebulaRadio, NebulaRadioGroup, NebulaCheckboxGroup, NebulaSlider, NebulaRangeSlider, NebulaNumberInput, NebulaCurrencyInput, NebulaPercentInput, NebulaMaskedInput, NebulaPasswordInput, NebulaSearchInput, NebulaTextarea, NebulaTimePicker, NebulaDateTimePicker, NebulaDateRangePicker, NebulaMonthPicker, NebulaCombobox, NebulaMultiSelect, NebulaTagInput, NebulaCascader, NebulaRating, NebulaOtpInput, NebulaFileUpload, NButton, NField, NSelect, NDatePicker, NObjectPicker, NebulaDialog, NebulaFloatingWindow, NCard, NBadge, NAvatar, NAvatarStack, NProgress, NSkeleton, NLoader, NIcon, NSwitch, NCheckbox, NSegmented, FloatingBar, NebulaProvider, AreaChart, BarChart, DonutChart, Sparkline, NebulaStat, StatTrend, StatComparison, NebulaTimeline, TimelineItem, NebulaStatusPipeline, PipelineStage, NebulaApprovalTrail, ApprovalEntry, NebulaDiffViewer, DiffField, DiffChange, NebulaActivityFeed, FeedEvent, NebulaCommentThread, ThreadComment, ThreadAttachment, MentionOption, NebulaDivider, NebulaStack, NebulaGrid, NebulaScrollArea, NebulaKbd, NebulaPrintView, NebulaDocumentViewer, configurePdfViewer]
 related: [ref-ui-services, ref-design-tokens, adr-0009, skill-use-nebula]
 ---
 
@@ -272,7 +272,7 @@ Ambas son modales: escalan desde el último punto de interacción, atrapan el fo
 - Las tres son modales: atrapan el foco, cierran con Esc, con el velo o con su botón, y devuelven el foco a quien las abrió.
 - `NebulaBottomSheet` es una hoja pegada abajo con viewport de 720 px o menos y un panel centrado sin asa en pantallas mayores. Se cierra al bajar el asa más de `closeThreshold` de su altura o al soltarla con más de 0.5 px/ms; si la aplicación no cambia `modelValue`, vuelve a su sitio.
 - `NebulaLightbox` solo muestra imágenes: decide por `mimeType` y, sin él, por `data:image/` o la extensión (`png`, `jpg`, `jpeg`, `gif`, `webp`, `avif`, `svg`). Lo demás se omite y se avisa con `invalid-source`; el contador cuenta solo las válidas. Las flechas no dan la vuelta. Una imagen sin `alt` se trata como decorativa y avisa en consola.
-- `NebulaHotkeysHelp` agrupa por `scope` (los generales primero) y separa cada combinación por `+` o espacio; `Ctrl`, `Shift` y `Alt` salen del diccionario. No enlaza el teclado: lo hace la aplicación.
+- `NebulaHotkeysHelp` agrupa por `scope` (los generales primero) y separa cada combinación por `+` o espacio y dibuja las teclas con `NebulaKbd` (nombres y textos de `nebula.kbd.*` del diccionario). No enlaza el teclado: lo hace la aplicación.
 
 ## Administrador de ventanas y recorrido guiado
 
@@ -355,6 +355,33 @@ La librería no conoce estados de negocio. El consumidor define las etapas, los 
 
 ```vue
 <NebulaStatusPipeline :stages="[{ id: 'a', label: 'Captura', state: 'completado' }, { id: 'b', label: 'Cierre', tone: 'warning', stateLabel: 'Con retraso' }]" current="b" />
+```
+
+## Disposición, impresión y documento
+
+| Componente | Props | Eventos / slots |
+|---|---|---|
+| `NebulaDivider` | `orientation` (`horizontal`\|`vertical`), `label` | slot por defecto (etiqueta rica). `role="separator"` con `aria-orientation`; con etiqueta se nombra con ella |
+| `NebulaStack` | `direction` (`vertical`\|`horizontal`), `gap` (1 a 9, índice de `--sp-N`; fuera de rango se acota, no numérico usa 4), `align`, `justify`, `wrap` | slot por defecto |
+| `NebulaGrid` | `columns` (número o plantilla), `gap`, `minItemWidth` (`repeat(auto-fill, minmax(min(…, 100%), 1fr))`, manda sobre `columns`) | slot por defecto |
+| `NebulaScrollArea` | `axis` (`y`\|`x`\|`both`), `maxHeight`, `label` (obligatoria) | evento `scroll`. Región con foco y teclado (sin `label` no se declara región y se avisa en consola); sombras de borde solo con desbordamiento en esa dirección |
+| `NebulaKbd` | `keys` (`string[]`), `separator` (`+`) | slot por defecto (una sola tecla). `Ctrl`, `Shift`, `Alt`, `Meta`, `Enter`, `Escape` y flechas toman texto y nombre accesible del diccionario (`nebula.kbd.*`) |
+| `NebulaPrintView` | `documentTitle`, `showButton` (`true`) | eventos `before-print` y `after-print`; slots por defecto (contenido) y `actions` (`{ print, printing }`) |
+| `NebulaDocumentViewer` (`@nebula/ui/document-viewer`) | `src` (`string \| ArrayBuffer \| Uint8Array`), `page` (`v-model:page`), `scale` (1), `label` | eventos `update:page`, `load({ pages })` y `error(Error)`; slots `loading` y `error` (`{ error }`) |
+
+`NebulaPrintView` no aplica un tema propio: al imprimir con su `print()` o su botón marca `<html>` con `data-nebula-printing`, fuerza `data-theme="light"` y oculta con `@media print` todo lo que no sea su contenido (ni ancestros ni descendientes), neutralizando el recorte de los ancestros; `afterprint`, un error de `print()` o desmontar restauran atributos, tema y título. Si el navegador no dispara `afterprint`, restaura 1 s después de que `print()` vuelva con la ventana enfocada, o al recuperar el foco. Imprimir desde el menú del navegador, sin pasar por el componente, **no aísla el contenido ni fuerza el tema claro**.
+
+`NebulaDocumentViewer` solo abre PDF (ADR 0022). Está fuera de la raíz del paquete para que `pdfjs-dist` no pese a quien no lo use: se importa de `@nebula/ui/document-viewer` y la aplicación aporta el worker con `configurePdfViewer({ workerSrc })`. En Vite: `import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url'`. Sin worker configurado el fallo de pdfjs cae en el slot `error`. Un documento corrupto, sin páginas o protegido con contraseña muestra el aviso de error; una página fuera de rango se acota y se emite `update:page`. El texto de la página actual va en un contenedor solo para lectores; un PDF escaneado, sin texto, declara «Esta página no tiene texto disponible» y no tiene otra alternativa. `page` y `scale` aceptan también texto numérico. Teclas con el visor enfocado: ←/→, RePág/AvPág, Inicio y Fin.
+
+```vue
+<script setup lang="ts">
+import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
+import { NebulaDocumentViewer, configurePdfViewer } from '@nebula/ui/document-viewer'
+
+configurePdfViewer({ workerSrc })
+</script>
+
+<template><NebulaDocumentViewer v-model:page="page" src="/contrato.pdf" /></template>
 ```
 
 ## Estado

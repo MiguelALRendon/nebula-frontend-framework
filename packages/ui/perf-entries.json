@@ -98,5 +98,12 @@
   "NebulaApprovalTrail": "src/components/NebulaApprovalTrail.vue",
   "NebulaDiffViewer": "src/components/NebulaDiffViewer.vue",
   "NebulaActivityFeed": "src/components/NebulaActivityFeed.vue",
-  "NebulaCommentThread": "src/components/NebulaCommentThread.vue"
+  "NebulaCommentThread": "src/components/NebulaCommentThread.vue",
+  "NebulaDivider": "src/components/NebulaDivider.vue",
+  "NebulaStack": "src/components/NebulaStack.vue",
+  "NebulaGrid": "src/components/NebulaGrid.vue",
+  "NebulaScrollArea": "src/components/NebulaScrollArea.vue",
+  "NebulaKbd": "src/components/NebulaKbd.vue",
+  "NebulaPrintView": "src/components/NebulaPrintView.vue",
+  "NebulaDocumentViewer": "src/entries/document-viewer.ts"
 }

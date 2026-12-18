@@ -129,6 +129,12 @@ export { default as NebulaApprovalTrail } from './components/NebulaApprovalTrail
 export { default as NebulaDiffViewer } from './components/NebulaDiffViewer.vue'
 export { default as NebulaActivityFeed } from './components/NebulaActivityFeed.vue'
 export { default as NebulaCommentThread } from './components/NebulaCommentThread.vue'
+export { default as NebulaDivider } from './components/NebulaDivider.vue'
+export { default as NebulaStack } from './components/NebulaStack.vue'
+export { default as NebulaGrid } from './components/NebulaGrid.vue'
+export { default as NebulaScrollArea } from './components/NebulaScrollArea.vue'
+export { default as NebulaKbd } from './components/NebulaKbd.vue'
+export { default as NebulaPrintView } from './components/NebulaPrintView.vue'
 export { seriesColor, rampColor, CHART_COLORS } from './utils/chartPalette'
 export type {
   ChartAxis,

@@ -65,7 +65,7 @@ describe('NebulaDrawer', () => {
     expect(panel.querySelector('.drawer-head .propio')).not.toBeNull()
     expect(panel.querySelector('h3')).toBeNull()
     expect(panel.querySelector('.drawer-body .cuerpo')).not.toBeNull()
-    expect(panel.querySelector('footer .pie')).not.toBeNull()
+    expect(panel.querySelector('.drawer-foot .pie')).not.toBeNull()
     expect(panel.style.width).toBe('30rem')
   })
 

@@ -36,16 +36,16 @@ function close(): void {
           :aria-label="title || i18n.t('nebula.drawer.label')"
           :style="{ width }"
         >
-          <header class="drawer-head">
+          <div class="drawer-head">
             <div class="drawer-heading">
               <slot name="header"
                 ><h3 v-if="title">{{ title }}</h3></slot
               >
             </div>
             <NButton class="drawer-close" icon="close" variant="bordered" size="sm" :label="i18n.t('nebula.drawer.close')" @click="close" />
-          </header>
+          </div>
           <div class="drawer-body" tabindex="0"><slot /></div>
-          <footer v-if="$slots.footer" class="drawer-foot slot-buttons"><slot name="footer" /></footer>
+          <div v-if="$slots.footer" class="drawer-foot slot-buttons"><slot name="footer" /></div>
         </aside>
       </Transition>
     </div>

@@ -30,6 +30,7 @@ describe('isTrackedSource', () => {
     ['una historia', 'packages/ui/src/components/NButton.story.vue'],
     ['una declaracion de tipos', 'packages/ui/src/env.d.ts'],
     ['el punto de entrada', 'packages/ui/src/index.ts'],
+    ['una entrada de subruta', 'packages/ui/src/entries/document-viewer.ts'],
     ['una prueba', 'packages/ui/tests/NButton.test.ts'],
     ['un archivo de otro paquete', 'packages/tokens/src/index.ts'],
     ['una hoja de estilos de la libreria', 'packages/ui/src/style.css'],

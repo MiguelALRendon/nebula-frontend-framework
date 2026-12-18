@@ -14,7 +14,7 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'html', 'json-summary'],
       include: ['src/**/*.{ts,vue}'],
-      exclude: ['src/**/*.story.vue', 'src/**/*.d.ts', 'src/index.ts'],
+      exclude: ['src/**/*.story.vue', 'src/**/*.d.ts', 'src/index.ts', 'src/entries/**'],
     },
   },
 })

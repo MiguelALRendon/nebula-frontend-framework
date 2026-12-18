@@ -15,6 +15,7 @@ export default defineConfig({
         ? []
         : [
             { find: '@nebula/ui/style.css', replacement: r('./empty.css') },
+            { find: '@nebula/ui/document-viewer', replacement: r('../../packages/ui/src/entries/document-viewer.ts') },
             { find: '@nebula/ui', replacement: r('../../packages/ui/src/index.ts') },
           ]),
     ],

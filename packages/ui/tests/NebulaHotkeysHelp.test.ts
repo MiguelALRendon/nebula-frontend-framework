@@ -21,7 +21,7 @@ async function open(props: Record<string, unknown> = {}) {
 
 const all = (selector: string) => [...document.body.querySelectorAll(selector)]
 const texts = (selector: string) => all(selector).map((element) => element.textContent)
-const keys = () => all('dt').map((row) => [...row.querySelectorAll('kbd')].map((key) => key.textContent))
+const keys = () => all('dt').map((row) => [...row.querySelectorAll('kbd')].map((key) => key.querySelector('[aria-hidden]')?.textContent))
 
 describe('NebulaHotkeysHelp', () => {
   it('cerrado no pinta el diálogo', async () => {

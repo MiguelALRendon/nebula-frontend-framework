@@ -13,6 +13,7 @@
   "dependencies": {
     "@nebula/tokens": "*",
     "@nebula/ui": "*",
+    "pdfjs-dist": "6.5.438",
     "vue": "^3.5.45"
   },
   "devDependencies": {
