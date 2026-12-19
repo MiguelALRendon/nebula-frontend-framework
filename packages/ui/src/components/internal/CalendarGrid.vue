@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue'
 import NButton from '../NButton.vue'
-import { addDays, parseIso, toIso } from '../../utils/date/iso'
+import { addDays, parseIso, toIso, weekdayOffset } from '../../utils/date/iso'
 import { addMonths, monthCells } from '../../utils/date/month'
 import { isDisabled, orderRange } from '../../utils/date/range'
 import { useI18n } from '../../utils/i18n'
@@ -67,7 +67,7 @@ function pick(iso: string): void {
 function onKeydown(event: KeyboardEvent): void {
   const date = parseIso(props.focusDay)
   if (!date) return
-  const offset = (date.getDay() - weekStart.value + 7) % 7
+  const offset = weekdayOffset(date.getDay(), weekStart.value)
   const moves: Record<string, () => void> = {
     ArrowLeft: () => goTo(addDays(props.focusDay, -1)),
     ArrowRight: () => goTo(addDays(props.focusDay, 1)),

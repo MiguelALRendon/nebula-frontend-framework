@@ -5,7 +5,7 @@ type: reference
 status: current
 source: code
 last_verified: 2026-12-18
-symbols: [NebulaWindowManager, WindowSpec, NebulaTour, TourStep, NebulaBottomSheet, NebulaLightbox, LightboxImage, NebulaHotkeysHelp, NebulaDrawer, NebulaPopover, NebulaContextMenu, FloatingPlacement, NebulaStatusDot, NebulaCounterBadge, NebulaTag, NebulaChip, NebulaSkeletonGroup, NebulaProgressRing, NebulaNotificationCenter, NebulaNotification, NebulaAlert, NebulaBanner, NebulaResult, ResultVariant, NebulaConfirm, NebulaPrompt, NebulaTone, NebulaTabs, TabsItem, NebulaBreadcrumb, BreadcrumbItem, NebulaSteps, StepItem, NebulaAccordion, AccordionItem, NebulaDropdown, NebulaSplitButton, NebulaLink, NebulaPageHeader, PageHeaderStatus, NebulaAnchorNav, AnchorNavItem, NebulaSidebar, NavGroup, NavItem, NAV_MAX_DEPTH, NebulaTopbar, ShellCrumb, NebulaTabStrip, ShellTab, CollapsedGroups, NebulaAppContainer, NebulaShell, useShell, NEBULA_SHELL, NebulaList, ListItemData, NebulaListItem, NebulaDescriptionList, DescriptionItem, NebulaTree, TreeNode, NebulaTreeSelect, NebulaTransfer, TransferItem, NebulaEmptyState, NebulaSortableList, SortItem, NebulaTable, TableColumn, TableSort, NebulaPagination, NebulaTableToolbar, QuickFilter, BulkAction, NebulaColumnChooser, ColumnChoice, ColumnSelection, NebulaFilterChips, FilterChip, NebulaQueryBuilder, QueryField, QueryCondition, QueryGroup, NebulaForm, FormSchema, NebulaFormActions, NebulaAutosaveIndicator, AutosaveStatus, NebulaFormField, NebulaFormSection, NebulaReadonlyField, NebulaRadio, NebulaRadioGroup, NebulaCheckboxGroup, NebulaSlider, NebulaRangeSlider, NebulaNumberInput, NebulaCurrencyInput, NebulaPercentInput, NebulaMaskedInput, NebulaPasswordInput, NebulaSearchInput, NebulaTextarea, NebulaTimePicker, NebulaDateTimePicker, NebulaDateRangePicker, NebulaMonthPicker, NebulaCombobox, NebulaMultiSelect, NebulaTagInput, NebulaCascader, NebulaRating, NebulaOtpInput, NebulaFileUpload, NButton, NField, NSelect, NDatePicker, NObjectPicker, NebulaDialog, NebulaFloatingWindow, NCard, NBadge, NAvatar, NAvatarStack, NProgress, NSkeleton, NLoader, NIcon, NSwitch, NCheckbox, NSegmented, FloatingBar, NebulaProvider, AreaChart, BarChart, DonutChart, Sparkline, NebulaStat, StatTrend, StatComparison, NebulaTimeline, TimelineItem, NebulaStatusPipeline, PipelineStage, NebulaApprovalTrail, ApprovalEntry, NebulaDiffViewer, DiffField, DiffChange, NebulaActivityFeed, FeedEvent, NebulaCommentThread, ThreadComment, ThreadAttachment, MentionOption, NebulaDivider, NebulaStack, NebulaGrid, NebulaScrollArea, NebulaKbd, NebulaPrintView, NebulaDocumentViewer, configurePdfViewer]
+symbols: [NebulaRichTextEditor, RichTextTool, RichTextErrorReason, NebulaFlowEditor, FlowModel, FlowNode, FlowEdge, FlowErrorReason, NebulaGanttChart, NebulaResourceScheduler, SchedulerResource, SchedulerEvent, SchedulerView, SchedulerErrorReason, NebulaOrgChart, OrgNode, OrgErrorReason, GanttTask, GanttTaskChange, GanttDependencyChange, GanttViewMode, GanttErrorReason, NebulaWindowManager, WindowSpec, NebulaTour, TourStep, NebulaBottomSheet, NebulaLightbox, LightboxImage, NebulaHotkeysHelp, NebulaDrawer, NebulaPopover, NebulaContextMenu, FloatingPlacement, NebulaStatusDot, NebulaCounterBadge, NebulaTag, NebulaChip, NebulaSkeletonGroup, NebulaProgressRing, NebulaNotificationCenter, NebulaNotification, NebulaAlert, NebulaBanner, NebulaResult, ResultVariant, NebulaConfirm, NebulaPrompt, NebulaTone, NebulaTabs, TabsItem, NebulaBreadcrumb, BreadcrumbItem, NebulaSteps, StepItem, NebulaAccordion, AccordionItem, NebulaDropdown, NebulaSplitButton, NebulaLink, NebulaPageHeader, PageHeaderStatus, NebulaAnchorNav, AnchorNavItem, NebulaSidebar, NavGroup, NavItem, NAV_MAX_DEPTH, NebulaTopbar, ShellCrumb, NebulaTabStrip, ShellTab, CollapsedGroups, NebulaAppContainer, NebulaShell, useShell, NEBULA_SHELL, NebulaList, ListItemData, NebulaListItem, NebulaDescriptionList, DescriptionItem, NebulaTree, TreeNode, NebulaTreeSelect, NebulaTransfer, TransferItem, NebulaEmptyState, NebulaSortableList, SortItem, NebulaTable, TableColumn, TableSort, NebulaPagination, NebulaTableToolbar, QuickFilter, BulkAction, NebulaColumnChooser, ColumnChoice, ColumnSelection, NebulaFilterChips, FilterChip, NebulaQueryBuilder, QueryField, QueryCondition, QueryGroup, NebulaForm, FormSchema, NebulaFormActions, NebulaAutosaveIndicator, AutosaveStatus, NebulaFormField, NebulaFormSection, NebulaReadonlyField, NebulaRadio, NebulaRadioGroup, NebulaCheckboxGroup, NebulaSlider, NebulaRangeSlider, NebulaNumberInput, NebulaCurrencyInput, NebulaPercentInput, NebulaMaskedInput, NebulaPasswordInput, NebulaSearchInput, NebulaTextarea, NebulaTimePicker, NebulaDateTimePicker, NebulaDateRangePicker, NebulaMonthPicker, NebulaCombobox, NebulaMultiSelect, NebulaTagInput, NebulaCascader, NebulaRating, NebulaOtpInput, NebulaFileUpload, NButton, NField, NSelect, NDatePicker, NObjectPicker, NebulaDialog, NebulaFloatingWindow, NCard, NBadge, NAvatar, NAvatarStack, NProgress, NSkeleton, NLoader, NIcon, NSwitch, NCheckbox, NSegmented, FloatingBar, NebulaProvider, AreaChart, BarChart, DonutChart, Sparkline, NebulaStat, StatTrend, StatComparison, NebulaTimeline, TimelineItem, NebulaStatusPipeline, PipelineStage, NebulaApprovalTrail, ApprovalEntry, NebulaDiffViewer, DiffField, DiffChange, NebulaActivityFeed, FeedEvent, NebulaCommentThread, ThreadComment, ThreadAttachment, MentionOption, NebulaDivider, NebulaStack, NebulaGrid, NebulaScrollArea, NebulaKbd, NebulaPrintView, NebulaDocumentViewer, configurePdfViewer]
 related: [ref-ui-services, ref-design-tokens, adr-0009, skill-use-nebula]
 ---
 
@@ -382,6 +382,81 @@ configurePdfViewer({ workerSrc })
 </script>
 
 <template><NebulaDocumentViewer v-model:page="page" src="/contrato.pdf" /></template>
+```
+
+## Planeación
+
+| Componente | Props | Eventos / slots |
+|---|---|---|
+| `NebulaGanttChart` (`@nebula/ui/gantt-chart` y raíz) | `tasks` (`{ id, name, start, end, progress?, dependencies? }[]`, fechas ISO `YYYY-MM-DD`), `viewMode` (`v-model:viewMode`: `day`\|`week`\|`month`, por defecto `week`), `readonly`, `region`, `label` | eventos `update:viewMode`, `task-change({ id, start, end })`, `task-select(id)`, `dependency-add({ id, dependsOn })`, `dependency-remove({ id, dependsOn })` y `error(reason)` |
+
+`NebulaGanttChart` envuelve `frappe-gantt` (ADR 0023), que se carga con `import()` al montar; mientras tanto muestra un esqueleto y, si la carga falla, una alerta y `error('load-failed')`. Importarlo de la raíz no carga la biblioteca: solo `utils/lazy/gantt.ts` la referencia. El componente no muta `tasks`: el padre aplica `task-change`, `dependency-add` y `dependency-remove`.
+
+- **Mover y redimensionar:** con el ratón se arrastra la barra o sus bordes y el cambio se emite al soltar (Escape durante el arrastre lo cancela). Con teclado, cada barra es un botón con nombre, fechas, avance y dependencias; flecha izquierda o derecha mueve la tarea un día, Alt más flecha cambia el fin, flecha arriba, abajo, Inicio y Fin recorren las barras y Enter o Espacio la eligen. Al elegir una barra aparece un panel con botones para mover la tarea, el inicio y el fin un día, sin arrastrar. Una región en vivo anuncia las fechas nuevas.
+- **Dependencias:** se muestran como flechas. Se crean arrastrando el asa de la esquina inferior derecha de una barra hasta otra (la segunda pasa a depender de la primera) o con el selector «Depende de» del panel, y se quitan con el botón de cada dependencia. Un ciclo, una dependencia repetida o sobre sí misma no se crean y se reportan.
+- **Datos hostiles:** una tarea con fecha inexistente o fin anterior al inicio, un id repetido o vacío se omiten (`invalid-task`); una dependencia a un id inexistente se ignora (`unknown-dependency`); un ciclo se rompe (`dependency-cycle`); más de 5 000 tareas o un rango de más de 3 650 días se recortan (`too-many-tasks`, `invalid-task`). El nombre se escapa antes de llegar a la biblioteca.
+- **Región:** los encabezados, las fechas y el primer día de la semana salen de `region` (por defecto la activa); la escala semanal marca la semana donde empieza según la región.
+- **Presupuesto:** la entrada estática pesa 34.82 kB de JS y 4.12 kB de CSS gzip; el fragmento diferido de `frappe-gantt`, 14.58 kB.
+
+```vue
+<script setup lang="ts">
+import { NebulaGanttChart, type GanttTask, type GanttTaskChange } from '@nebula/ui/gantt-chart'
+
+const tasks = ref<GanttTask[]>([{ id: 'a', name: 'Análisis', start: '2026-12-01', end: '2026-12-04' }])
+const move = (change: GanttTaskChange) => {
+  tasks.value = tasks.value.map((task) => (task.id === change.id ? { ...task, ...change } : task))
+}
+</script>
+
+<template><NebulaGanttChart :tasks="tasks" @task-change="move" /></template>
+```
+
+| Componente | Props | Eventos / slots |
+|---|---|---|
+| `NebulaResourceScheduler` (`@nebula/ui/resource-scheduler` y raíz) | `resources` (`{ id, name }[]`), `events` (`{ id, resourceId, start, end, title }[]`, fecha-hora local ISO `YYYY-MM-DDTHH:mm[:ss]`), `view` (`v-model:view`: `day`\|`week`, por defecto `week`), `date` (`v-model:date`, fecha ancla ISO, por defecto hoy), `dayStartHour` (8), `dayEndHour` (18), `slotMinutes` (30), `region`, `label` | eventos `update:view`, `update:date`, `event-select(id)` y `error(reason)` |
+| `NebulaOrgChart` (`@nebula/ui/org-chart` y raíz) | `nodes` (`{ id, parentId, name, title?, hue? }[]`), `expanded` (`v-model:expanded`, ids abiertos; por defecto todo abierto), `label` | slot `node` (`{ node, expanded }`: sustituye el avatar y el texto, por ejemplo con una foto), eventos `update:expanded`, `node-select(id)` y `error(reason)` |
+
+`NebulaResourceScheduler` y `NebulaOrgChart` son HTML y CSS con roles ARIA (`grid` y `tree`), sin biblioteca externa ni carga diferida. Ninguno muta sus datos.
+
+- **Agenda, vistas:** la vista día muestra una columna por ranura (20 de 30 minutos entre 08:00 y 18:00 por defecto) y la semana siete columnas, que empiezan en lunes o domingo según la región. Anterior, siguiente y Hoy cambian el periodo (un día o una semana) y emiten `update:date`; Día y Semana emiten `update:view`. Funciona con o sin `v-model`.
+- **Agenda, eventos:** uno por recurso y carril; los traslapados del mismo recurso se apilan en carriles. Un evento fuera del horario visible se recorta u omite; uno que cruza días aparece una vez por día y elegirlo emite el mismo `id`. No se arrastran ni se redimensionan. Teclado: Tab entra al primer evento, las flechas recorren los eventos (arriba y abajo saltan de recurso), Inicio y Fin van al primero y al último, Enter lo elige y RePág y AvPág cambian de periodo.
+- **Agenda, datos hostiles:** `end <= start`, recurso desconocido, fecha inexistente, id repetido o vacío se omiten con `error('invalid-event')`; recursos sin id o repetidos, `error('invalid-resource')`; `dayStartHour >= dayEndHour`, `slotMinutes <= 0` o que no divida el rango, `error('invalid-range')` y vuelven a 08:00–18:00 y 30 minutos; una fecha ancla inválida usa hoy y emite `error('invalid-date')`; más de 5 000 recursos o eventos se recortan con `error('too-many-items')`.
+- **Organigrama:** árbol con `role="tree"`; cada nodo es un `treeitem` con nivel, posición y `aria-expanded`. Un `parentId` inexistente trata al nodo como raíz (`error('orphan-node')`); un ciclo omite sus nodos y descendientes (`error('cycle')`); varias raíces se pintan como bosque; sin nodos muestra un texto. Más de 5 000 nodos se recortan (`too-many-nodes`) y la jerarquía se corta a 50 niveles (`too-deep`). Teclado: abajo y arriba recorren los visibles, derecha expande o baja al primer hijo, izquierda contrae o sube al padre, Inicio y Fin, Enter o Espacio emiten `node-select`; el botón de cada nodo expande y contrae con ratón o toque.
+- **Presupuesto:** la entrada de la agenda pesa 28.71 kB de JS y 2.18 kB de CSS gzip y la del organigrama 26.69 kB y 2.06 kB.
+
+```vue
+<NebulaResourceScheduler v-model:view="view" v-model:date="date" :resources="rooms" :events="bookings" @event-select="open" />
+<NebulaOrgChart :nodes="people" @node-select="open">
+  <template #node="{ node }"><img :src="photoOf(node.id)" alt="" />{{ node.name }}</template>
+</NebulaOrgChart>
+```
+
+| Componente | Props | Eventos / slots |
+|---|---|---|
+| `NebulaRichTextEditor` (`@nebula/ui/rich-text-editor` y raíz) | `modelValue` (`v-model`, HTML), `label` (nombre accesible), `placeholder`, `disabled`, `toolbar` (`('bold'\|'italic'\|'underline'\|'h2'\|'h3'\|'bulletList'\|'orderedList'\|'link'\|'undo'\|'redo')[]`, por defecto todas) | eventos `update:modelValue(html)`, `ready` y `error(reason)` (`invalid-link`, `load-failed`) |
+| `NebulaFlowEditor` (`@nebula/ui/flow-editor` y raíz) | `modelValue` (`v-model`, `{ nodes: { id, label, position: { x, y } }[], edges: { id, source, target }[] }`), `label`, `readonly` | eventos `update:modelValue`, `node-select(id)` y `error(reason)` (`invalid-edge`, `duplicate-node`, `load-failed`) |
+
+`NebulaRichTextEditor` envuelve Tiptap (`@tiptap/vue-3` y `@tiptap/starter-kit` 3.35.1, ADR 0024) y `NebulaFlowEditor` Vue Flow (`@vue-flow/core` 1.48.2, ADR 0025). Ambas bibliotecas se cargan con `import()` al montar (esqueleto mientras tanto; si falla, una alerta y `error('load-failed')`) y solo `utils/lazy/richText.ts` y `utils/lazy/flow.ts` las referencian. Importar los componentes de la raíz no las carga. Sus estilos son reglas propias con tokens: no se importa ninguna hoja de las bibliotecas.
+
+- **Editor de texto, formato:** negrita, cursiva, subrayado, encabezados 2 y 3, listas con viñetas y numeradas, enlace, deshacer y rehacer. La barra es `role="toolbar"` con tabindex itinerante (flechas, Inicio y Fin) y `aria-pressed` en cada formato; Tab sale al contenido, que es un `role="textbox"` multilínea.
+- **Editor de texto, enlace y saneamiento:** el botón de enlace abre una fila en línea con el campo, aplicar, quitar (si el cursor está en un enlace) y cancelar; solo se aceptan `http:`, `https:` y `mailto:`, y cualquier otro esquema (`javascript:`) muestra el mensaje y emite `error('invalid-link')`. El `v-model` es siempre HTML saneado: el HTML de entrada y el pegado pasan por una lista blanca (`p`, `br`, `strong`, `em`, `u`, `h2`, `h3`, `ul`, `ol`, `li`, `a`; los enlaces llevan `rel="noopener noreferrer nofollow"`) que elimina scripts, estilos, imágenes, manejadores y atributos. Un contenido vacío emite `''`.
+- **Editor de flujos:** nodos de una etiqueta, conexión arrastrando de la asa inferior de un nodo a la superior de otro, zoom y ajustar vista. El componente no muta `modelValue`: emite una copia nueva en cada cambio. Un id de nodo repetido se omite (`duplicate-node`); una arista a un nodo inexistente, de un nodo consigo mismo o duplicada se rechaza con `error('invalid-edge')` y se anuncia; borrar un nodo borra sus aristas.
+- **Editor de flujos, teclado y sin arrastrar:** cada nodo es enfocable; las flechas lo mueven 10 px (Mayús, 50), Supr o Retroceso lo borran, Enter o Espacio lo eligen y `C` marca el origen y, sobre otro nodo, conecta (Escape cancela). Al elegir un nodo aparece un panel con botones para moverlo en las cuatro direcciones, «Conectar» (seguido de un clic en el destino), eliminarlo y quitar cada una de sus conexiones. Cada acción se anuncia en una región `aria-live`. El teclado de Vue Flow se desactiva para no duplicarlo. «Añadir nodo» pone un nodo con id único y ajusta la vista para que se vea. `readonly` oculta añadir y el panel y no emite; zoom y ajustar vista siguen disponibles.
+- **Presupuesto:** la entrada del editor de texto pesa 31.6 kB de JS y 3.35 kB de CSS gzip y su parte diferida (Tiptap y ProseMirror) 152.6 kB de JS, por encima de 100 kB con motivo (ADR 0024); la del flujo, 30.98 kB y 2.59 kB, con 56.59 kB diferidos (ADR 0025).
+
+```vue
+<script setup lang="ts">
+import { NebulaRichTextEditor } from '@nebula/ui/rich-text-editor'
+import { NebulaFlowEditor, type FlowModel } from '@nebula/ui/flow-editor'
+
+const note = ref('<p>Hola</p>')
+const flow = ref<FlowModel>({ nodes: [], edges: [] })
+</script>
+
+<template>
+  <NebulaRichTextEditor v-model="note" label="Acta" />
+  <NebulaFlowEditor v-model="flow" label="Flujo de aprobación" />
+</template>
 ```
 
 ## Estado

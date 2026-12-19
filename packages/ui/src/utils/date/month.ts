@@ -1,4 +1,4 @@
-import { pad2, toIso } from './iso'
+import { DAYS_PER_WEEK, pad2, toIso, weekdayOffset } from './iso'
 
 const MONTH = /^(\d{4})-(\d{2})$/
 
@@ -8,9 +8,9 @@ export function addMonths(year: number, month: number, delta: number): { year: n
 }
 
 export function monthCells(year: number, month: number, weekStart: 0 | 1): (string | null)[] {
-  const first = (new Date(year, month, 1).getDay() - weekStart + 7) % 7
+  const first = weekdayOffset(new Date(year, month, 1).getDay(), weekStart)
   const days = new Date(year, month + 1, 0).getDate()
-  return Array.from({ length: Math.ceil((first + days) / 7) * 7 }, (_, index) => {
+  return Array.from({ length: Math.ceil((first + days) / DAYS_PER_WEEK) * DAYS_PER_WEEK }, (_, index) => {
     const day = index - first + 1
     return day < 1 || day > days ? null : toIso(new Date(year, month, day))
   })

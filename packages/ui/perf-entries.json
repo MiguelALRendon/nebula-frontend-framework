@@ -105,5 +105,10 @@
   "NebulaScrollArea": "src/components/NebulaScrollArea.vue",
   "NebulaKbd": "src/components/NebulaKbd.vue",
   "NebulaPrintView": "src/components/NebulaPrintView.vue",
-  "NebulaDocumentViewer": "src/entries/document-viewer.ts"
+  "NebulaDocumentViewer": "src/entries/document-viewer.ts",
+  "NebulaGanttChart": "src/entries/gantt-chart.ts",
+  "NebulaResourceScheduler": "src/entries/resource-scheduler.ts",
+  "NebulaOrgChart": "src/entries/org-chart.ts",
+  "NebulaRichTextEditor": "src/entries/rich-text-editor.ts",
+  "NebulaFlowEditor": "src/entries/flow-editor.ts"
 }

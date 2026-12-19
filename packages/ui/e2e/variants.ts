@@ -131,6 +131,11 @@ export const VARIANTS = {
   NebulaKbd: ['una', 'varias', 'especiales', 'ingles', 'largo'],
   NebulaPrintView: ['con-boton', 'sin-boton', 'contenido-largo', 'extremo'],
   NebulaDocumentViewer: ['cargando', 'pagina-1', 'intermedia', 'ultima', 'error', 'ingles'],
+  NebulaResourceScheduler: ['vacio', 'semana', 'dia', 'solapados', 'ingles', 'extremo', 'muchas'],
+  NebulaOrgChart: ['vacio', 'tres-niveles', 'colapsado', 'varias-raices', 'ingles', 'extremo', 'muchas'],
+  NebulaRichTextEditor: ['vacio', 'con-contenido', 'deshabilitado', 'cargando', 'error', 'error-enlace', 'ingles', 'extremo'],
+  NebulaFlowEditor: ['vacio', 'con-nodos', 'solo-lectura', 'cargando', 'error', 'ingles', 'extremo', 'muchas'],
+  NebulaGanttChart: ['cargando', 'vacio', 'con-datos', 'dia', 'mes', 'solo-lectura', 'error', 'ingles', 'extremo', 'muchas'],
   NebulaCommentThread: [
     'sin-comentarios',
     'con-respuestas',

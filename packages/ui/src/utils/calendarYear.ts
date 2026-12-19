@@ -1,3 +1,5 @@
+import { DAYS_PER_WEEK, weekdayOffset } from './date/iso'
+
 export interface CalendarDay {
   date: string
   week: number
@@ -7,7 +9,6 @@ export interface CalendarDay {
 
 const YEAR_MIN = 1000
 const YEAR_MAX = 9999
-const DAYS_PER_WEEK = 7
 const NOON = 12
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
 
@@ -24,7 +25,7 @@ export function parseIsoDate(value: unknown): Date | null {
 export function calendarYear(year: number, firstDay: 0 | 1): CalendarDay[] {
   if (!Number.isInteger(year) || year < YEAR_MIN || year > YEAR_MAX) return []
   const cursor = new Date(year, 0, 1, NOON)
-  const offset = (cursor.getDay() - firstDay + DAYS_PER_WEEK) % DAYS_PER_WEEK
+  const offset = weekdayOffset(cursor.getDay(), firstDay)
   const days: CalendarDay[] = []
   while (cursor.getFullYear() === year) {
     const slot = offset + days.length

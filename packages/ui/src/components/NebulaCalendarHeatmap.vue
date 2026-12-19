@@ -5,6 +5,7 @@ import { calendarYear, parseIsoDate } from '../utils/calendarYear'
 import { isFiniteNumber } from '../utils/chartScale'
 import { hasColor, intensityScale, rampColor } from '../utils/chartPalette'
 import type { ChartDay, ChartTooltipItem } from '../utils/chartTypes'
+import { DAYS_PER_WEEK } from '../utils/date/iso'
 import { formatDate, formatNumber, useRegion } from '../utils/region'
 import { useActiveMark, useRovingMarks } from '../utils/useRovingMarks'
 import ChartDataTable from './internal/ChartDataTable.vue'
@@ -16,7 +17,6 @@ const HEAD_HEIGHT = 24
 const LABEL_BASELINE = 4
 const LABEL_GAP = 8
 const EDGE = 8
-const DAYS_PER_WEEK = 7
 const SAMPLE_SUNDAY = 3
 
 const props = defineProps<{ year: number; days: ChartDay[]; ariaLabel: string; region?: string }>()

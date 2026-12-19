@@ -141,6 +141,28 @@ import { NebulaDocumentViewer, configurePdfViewer } from '@nebula/ui/document-vi
 configurePdfViewer({ workerSrc })
 ```
 
+## Planeación
+
+`NebulaGanttChart` muestra tareas con dependencias en una escala de día, semana o mes (`frappe-gantt`, cargada de forma diferida; subruta `@nebula/ui/gantt-chart`). Mover, redimensionar y crear o quitar dependencias se pide con eventos y el padre decide: el componente no modifica `tasks`.
+
+`NebulaResourceScheduler` (subruta `@nebula/ui/resource-scheduler`) muestra una agenda de recursos por día o semana con ranuras de 30 minutos y `NebulaOrgChart` (`@nebula/ui/org-chart`) un organigrama jerárquico con árbol accesible, foto opcional por el slot `node` y expandir y contraer; ambos son HTML y CSS con roles ARIA y no modifican sus datos.
+
+```vue
+<NebulaResourceScheduler v-model:view="view" v-model:date="date" :resources="rooms" :events="bookings" @event-select="open" />
+<NebulaOrgChart :nodes="people" @node-select="open" />
+```
+
+```vue
+<NebulaGanttChart :tasks="tasks" v-model:view-mode="view" @task-change="move" @dependency-add="link" @dependency-remove="unlink" />
+```
+
+`NebulaRichTextEditor` (subruta `@nebula/ui/rich-text-editor`, Tiptap cargado de forma diferida) edita texto con negrita, cursiva, subrayado, encabezados 2 y 3, listas, enlace, deshacer y rehacer; su `v-model` es HTML saneado y los enlaces solo admiten `http`, `https` y `mailto`. `NebulaFlowEditor` (subruta `@nebula/ui/flow-editor`, Vue Flow cargado de forma diferida) edita un flujo de nodos y conexiones con `v-model="{ nodes, edges }"`, zoom, ajustar vista, teclado y una alternativa sin arrastrar; rechaza aristas duplicadas, a sí mismo o a nodos inexistentes.
+
+```vue
+<NebulaRichTextEditor v-model="note" label="Acta" />
+<NebulaFlowEditor v-model="flow" label="Flujo de aprobación" />
+```
+
 Al añadir una entrada a la librería se declara en `packages/ui/lib-entries.ts`, se crea `src/entries/<clave>.ts` y se añade `exports["./<clave>"]` al `package.json`; `tests/entries.test.ts` valida las tres cosas.
 
 ## Limitaciones conocidas

@@ -16,6 +16,11 @@ export default defineConfig({
         : [
             { find: '@nebula/ui/style.css', replacement: r('./empty.css') },
             { find: '@nebula/ui/document-viewer', replacement: r('../../packages/ui/src/entries/document-viewer.ts') },
+            { find: '@nebula/ui/gantt-chart', replacement: r('../../packages/ui/src/entries/gantt-chart.ts') },
+            { find: '@nebula/ui/resource-scheduler', replacement: r('../../packages/ui/src/entries/resource-scheduler.ts') },
+            { find: '@nebula/ui/org-chart', replacement: r('../../packages/ui/src/entries/org-chart.ts') },
+            { find: '@nebula/ui/rich-text-editor', replacement: r('../../packages/ui/src/entries/rich-text-editor.ts') },
+            { find: '@nebula/ui/flow-editor', replacement: r('../../packages/ui/src/entries/flow-editor.ts') },
             { find: '@nebula/ui', replacement: r('../../packages/ui/src/index.ts') },
           ]),
     ],

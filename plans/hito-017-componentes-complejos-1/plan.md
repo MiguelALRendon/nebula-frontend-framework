@@ -1,5 +1,7 @@
 # Plan — HITO-017 Componentes complejos I
 
+> **HITO INCOMPLETO: falta el QA final (ultimo increment).** Excluido por decision del responsable (2026-12-05). SOLID, smoker y verificador ejecutados. Mutacion, Firefox, WebKit y capturas quedan en CI; lector de pantalla, pendiente de revision humana.
+
 > Nota (2026-12-12, ADR 0029): la comparación visual corre solo en CI. En local `test:visual` no compara ni escribe referencias; donde este plan pida capturas locales o una segunda corrida en verde, basta que los specs `@visual` pasen.
 
 > Producto de `/bossdream-plan`, reescrito tras revision adversarial 2026-12-02. Referencia: `spec.md` (QUE), `design.md` (diseno, tabla de requisitos comunes y preguntas abiertas). Agrupamiento: propuesta del planner confirmada por el usuario.

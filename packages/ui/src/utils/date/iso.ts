@@ -27,3 +27,22 @@ export function addDays(iso: string, days: number): string {
   date.setDate(date.getDate() + days)
   return toIso(date)
 }
+
+const DAY_MS = 86_400_000
+
+export function dayNumber(iso: string): number {
+  const date = parseIso(iso)
+  return date ? Math.round(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / DAY_MS) : Number.NaN
+}
+
+export const MIN_ISO = '1000-01-01'
+export const DAYS_PER_WEEK = 7
+
+export const inRange = (iso: string | undefined): iso is string => isIso(iso) && iso >= MIN_ISO
+
+export const weekdayOffset = (day: number, firstDay: number): number => (day - firstDay + DAYS_PER_WEEK) % DAYS_PER_WEEK
+
+export function startOfWeek(iso: string, firstDay: number): string {
+  const date = parseIso(iso)
+  return date ? addDays(iso, -weekdayOffset(date.getDay(), firstDay)) : iso
+}

@@ -110,6 +110,18 @@ import {
   ChevronsRight,
   ChevronsLeft,
   Printer,
+  Bold,
+  Italic,
+  Underline,
+  Heading2,
+  Heading3,
+  List,
+  Link,
+  Undo2,
+  Redo2,
+  ZoomIn,
+  ZoomOut,
+  Maximize,
 } from '@lucide/vue'
 import { shallowRef, type Component } from 'vue'
 
@@ -225,6 +237,18 @@ const baseIcons = {
   reply: Reply,
   printer: Printer,
   equal: Equal,
+  bold: Bold,
+  italic: Italic,
+  underline: Underline,
+  'heading-2': Heading2,
+  'heading-3': Heading3,
+  list: List,
+  link: Link,
+  undo: Undo2,
+  redo: Redo2,
+  'zoom-in': ZoomIn,
+  'zoom-out': ZoomOut,
+  maximize: Maximize,
 } as const
 
 export interface NebulaIconRegistry {}

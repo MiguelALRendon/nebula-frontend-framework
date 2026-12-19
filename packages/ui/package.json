@@ -19,6 +19,26 @@
       "types": "./dist/entries/document-viewer.d.ts",
       "import": "./dist/document-viewer.js"
     },
+    "./gantt-chart": {
+      "types": "./dist/entries/gantt-chart.d.ts",
+      "import": "./dist/gantt-chart.js"
+    },
+    "./resource-scheduler": {
+      "types": "./dist/entries/resource-scheduler.d.ts",
+      "import": "./dist/resource-scheduler.js"
+    },
+    "./org-chart": {
+      "types": "./dist/entries/org-chart.d.ts",
+      "import": "./dist/org-chart.js"
+    },
+    "./rich-text-editor": {
+      "types": "./dist/entries/rich-text-editor.d.ts",
+      "import": "./dist/rich-text-editor.js"
+    },
+    "./flow-editor": {
+      "types": "./dist/entries/flow-editor.d.ts",
+      "import": "./dist/flow-editor.js"
+    },
     "./style.css": "./dist/style.css"
   },
   "sideEffects": [
@@ -63,6 +83,11 @@
   },
   "dependencies": {
     "@lucide/vue": "1.86.0",
+    "@tiptap/pm": "3.35.1",
+    "@tiptap/starter-kit": "3.35.1",
+    "@tiptap/vue-3": "3.35.1",
+    "@vue-flow/core": "1.48.2",
+    "frappe-gantt": "1.2.2",
     "pdfjs-dist": "6.5.438"
   }
 }

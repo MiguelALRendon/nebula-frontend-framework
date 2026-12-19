@@ -64,6 +64,13 @@
   --shell-tab-max: 240px;
   --shell-drawer-w: 340px;
   --shell-line: 1px;
+  --stroke-hair: 0.4px;
+  --stroke-fine: 0.7px;
+  --stroke-base: 1.5px;
+  --stroke-strong: 2px;
+  --node-w: 224px;
+  --avatar-size: 34px;
+  --gantt-header-gap: 10px;
   --window-min-w: 360px;
   --window-min-h: 320px;
   --window-w-sm: 460px;

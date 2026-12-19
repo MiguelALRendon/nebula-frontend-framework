@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addDays, isIso, pad2, parseIso, toIso, dateFrom } from '../src/utils/date/iso'
+import { addDays, dateFrom, DAYS_PER_WEEK, inRange, isIso, MIN_ISO, pad2, parseIso, startOfWeek, toIso, weekdayOffset } from '../src/utils/date/iso'
 import { addMonths, monthCells, monthIso, parseMonth } from '../src/utils/date/month'
 import { clampDateTime, snapTimeToStep, isTimeDisabled, minuteOptions, normalizeTime, splitTime } from '../src/utils/date/time'
 import { isDisabled, orderRange, rangeShortcut } from '../src/utils/date/range'
@@ -255,5 +255,30 @@ describe('dateFrom', () => {
   it('deja el resto a Date', () => {
     expect(dateFrom(0).getTime()).toBe(0)
     expect(dateFrom('2026-03-01T10:30:00').getHours()).toBe(10)
+  })
+})
+
+describe('semana y rango compartidos', () => {
+  it('la semana empieza en lunes o domingo segun la region', () => {
+    expect(startOfWeek('2026-12-16', 1)).toBe('2026-12-14')
+    expect(startOfWeek('2026-12-16', 0)).toBe('2026-12-13')
+    expect(startOfWeek('2026-12-14', 1)).toBe('2026-12-14')
+    expect(startOfWeek('2026-12-13', 1)).toBe('2026-12-07')
+    expect(startOfWeek('basura', 1)).toBe('basura')
+  })
+
+  it('el desfase de dia respeta el primer dia', () => {
+    expect(weekdayOffset(0, 1)).toBe(6)
+    expect(weekdayOffset(1, 1)).toBe(0)
+    expect(weekdayOffset(6, 0)).toBe(6)
+    expect(DAYS_PER_WEEK).toBe(7)
+  })
+
+  it('inRange exige fecha valida desde el ano 1000', () => {
+    expect(MIN_ISO).toBe('1000-01-01')
+    expect(inRange('1000-01-01')).toBe(true)
+    expect(inRange('0999-12-31')).toBe(false)
+    expect(inRange('2026-02-30')).toBe(false)
+    expect(inRange(undefined)).toBe(false)
   })
 })

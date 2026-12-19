@@ -25,6 +25,9 @@ Formato MADR. Los ADR `accepted` son inmutables: un cambio se registra con un AD
 | [0019](0019-cuatro-tonos-y-objetivo-tactil-24px.md) | Cuatro tonos de estado y objetivo táctil de 24 px | accepted | aplicada |
 | [0020](0020-lucide-vue-y-animateicons-punto-de-extension.md) | `@lucide/vue` como registro base y AnimateIcons solo como punto de extensión | accepted | — |
 | [0022](0022-pdfjs-dist-visor-de-documentos.md) | `pdfjs-dist` para el visor de documentos | accepted | — |
+| [0023](0023-biblioteca-del-gantt.md) | `frappe-gantt` para el diagrama de Gantt | accepted | — |
+| [0024](0024-tiptap-editor-de-texto-enriquecido.md) | Tiptap para el editor de texto enriquecido | accepted | — |
+| [0025](0025-vue-flow-editor-de-flujos.md) | Vue Flow para el editor de flujos | accepted | — |
 | [0026](0026-servicio-de-capas.md) | Servicio de capas para las superposiciones | accepted | — |
 | [0028](0028-contraste-de-los-tratamientos-del-boton.md) | Tokens de contraste de los tratamientos del botón | accepted | aplicada |
 | [0029](0029-referencias-de-capturas-versionadas-y-comparacion-en-ci.md) | Referencias de capturas versionadas y comparación visual solo en CI | accepted | — |

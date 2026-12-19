@@ -15,8 +15,13 @@
     "paths": {
       "@/*": ["./src/*"],
       "@nebula/ui": ["../../packages/ui/src/index.ts"],
-      "@nebula/ui/document-viewer": ["../../packages/ui/src/entries/document-viewer.ts"]
+      "@nebula/ui/document-viewer": ["../../packages/ui/src/entries/document-viewer.ts"],
+      "@nebula/ui/gantt-chart": ["../../packages/ui/src/entries/gantt-chart.ts"],
+      "@nebula/ui/resource-scheduler": ["../../packages/ui/src/entries/resource-scheduler.ts"],
+      "@nebula/ui/org-chart": ["../../packages/ui/src/entries/org-chart.ts"],
+      "@nebula/ui/rich-text-editor": ["../../packages/ui/src/entries/rich-text-editor.ts"],
+      "@nebula/ui/flow-editor": ["../../packages/ui/src/entries/flow-editor.ts"]
     }
   },
-  "include": ["src/**/*.ts", "src/**/*.vue", "vite.config.ts"]
+  "include": ["src/**/*.ts", "src/**/*.vue", "vite.config.ts", "../../packages/ui/src/types/frappe-gantt.d.ts"]
 }

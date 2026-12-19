@@ -85,8 +85,8 @@ describe('NIcon con nombres que no están registrados', () => {
 })
 
 describe('registro de fábrica, sin AnimateIcons', () => {
-  it('declara exactamente los 110 nombres esperados, sin sobrantes ni faltantes', () => {
-    expect(BUILT_IN_ICONS).toHaveLength(111)
+  it('declara exactamente los 123 nombres esperados, sin sobrantes ni faltantes', () => {
+    expect(BUILT_IN_ICONS).toHaveLength(123)
     expect(Object.keys(registry.icons).sort()).toEqual(BUILT_IN_ICONS.map(([name]) => name).sort())
   })
 
@@ -115,9 +115,17 @@ describe('registro de fábrica, sin AnimateIcons', () => {
     expect(draw('home').element.classList.contains('is-filled')).toBe(false)
   })
 
-  it('las dependencias de ejecución son @lucide/vue y pdfjs-dist, este solo para el visor', () => {
+  it('las dependencias de ejecución son @lucide/vue y las diferidas de cada subruta: Tiptap, Vue Flow, frappe-gantt y pdfjs-dist', () => {
     const manifest = JSON.parse(readFileSync(resolve(here, '../package.json'), 'utf8'))
-    expect(Object.keys(manifest.dependencies)).toEqual(['@lucide/vue', 'pdfjs-dist'])
+    expect(Object.keys(manifest.dependencies)).toEqual([
+      '@lucide/vue',
+      '@tiptap/pm',
+      '@tiptap/starter-kit',
+      '@tiptap/vue-3',
+      '@vue-flow/core',
+      'frappe-gantt',
+      'pdfjs-dist',
+    ])
   })
 })
 
