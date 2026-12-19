@@ -1,11 +1,31 @@
 {
-  "name": "@nebula/tokens",
+  "name": "@nebulafrw/tokens",
   "version": "0.1.0",
   "description": "Tokens CSS y estilos base del sistema de diseño Nébula (claro y oscuro).",
+  "license": "MIT",
+  "keywords": [
+    "design-system",
+    "css-variables",
+    "design-tokens",
+    "neumorphism"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MiguelALRendon/nebula-frontend-framework.git",
+    "directory": "packages/tokens"
+  },
+  "homepage": "https://github.com/MiguelALRendon/nebula-frontend-framework#readme",
+  "bugs": {
+    "url": "https://github.com/MiguelALRendon/nebula-frontend-framework/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "files": [
     "css",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "exports": {
     ".": "./css/index.css",
@@ -13,7 +33,8 @@
     "./tokens.css": "./css/tokens.css",
     "./base.css": "./css/base.css",
     "./motion.css": "./css/motion.css",
-    "./layout.css": "./css/layout.css"
+    "./layout.css": "./css/layout.css",
+    "./package.json": "./package.json"
   },
   "sideEffects": [
     "**/*.css"

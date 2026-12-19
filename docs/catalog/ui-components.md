@@ -1,6 +1,6 @@
 ---
 id: ref-ui-components
-title: Componentes de @nebula/ui
+title: Componentes de @nebulafrw/ui
 type: reference
 status: current
 source: code
@@ -9,7 +9,7 @@ symbols: [NebulaWidgetBoard, BoardWidget, NebulaCommandPalette, CommandAction, C
 related: [ref-ui-services, ref-design-tokens, adr-0009, skill-use-nebula]
 ---
 
-# Componentes de @nebula/ui
+# Componentes de @nebulafrw/ui
 
 Fuente: `packages/ui/src/index.ts` y cada `.vue`. Todos los textos internos están hoy fijos en español (ver ADR 0008, i18n pendiente).
 
@@ -367,16 +367,16 @@ La librería no conoce estados de negocio. El consumidor define las etapas, los 
 | `NebulaScrollArea` | `axis` (`y`\|`x`\|`both`), `maxHeight`, `label` (obligatoria) | evento `scroll`. Región con foco y teclado (sin `label` no se declara región y se avisa en consola); sombras de borde solo con desbordamiento en esa dirección |
 | `NebulaKbd` | `keys` (`string[]`), `separator` (`+`) | slot por defecto (una sola tecla). `Ctrl`, `Shift`, `Alt`, `Meta`, `Enter`, `Escape` y flechas toman texto y nombre accesible del diccionario (`nebula.kbd.*`) |
 | `NebulaPrintView` | `documentTitle`, `showButton` (`true`) | eventos `before-print` y `after-print`; slots por defecto (contenido) y `actions` (`{ print, printing }`) |
-| `NebulaDocumentViewer` (`@nebula/ui/document-viewer`) | `src` (`string \| ArrayBuffer \| Uint8Array`), `page` (`v-model:page`), `scale` (1), `label` | eventos `update:page`, `load({ pages })` y `error(Error)`; slots `loading` y `error` (`{ error }`) |
+| `NebulaDocumentViewer` (`@nebulafrw/ui/document-viewer`) | `src` (`string \| ArrayBuffer \| Uint8Array`), `page` (`v-model:page`), `scale` (1), `label` | eventos `update:page`, `load({ pages })` y `error(Error)`; slots `loading` y `error` (`{ error }`) |
 
 `NebulaPrintView` no aplica un tema propio: al imprimir con su `print()` o su botón marca `<html>` con `data-nebula-printing`, fuerza `data-theme="light"` y oculta con `@media print` todo lo que no sea su contenido (ni ancestros ni descendientes), neutralizando el recorte de los ancestros; `afterprint`, un error de `print()` o desmontar restauran atributos, tema y título. Si el navegador no dispara `afterprint`, restaura 1 s después de que `print()` vuelva con la ventana enfocada, o al recuperar el foco. Imprimir desde el menú del navegador, sin pasar por el componente, **no aísla el contenido ni fuerza el tema claro**.
 
-`NebulaDocumentViewer` solo abre PDF (ADR 0022). Está fuera de la raíz del paquete para que `pdfjs-dist` no pese a quien no lo use: se importa de `@nebula/ui/document-viewer` y la aplicación aporta el worker con `configurePdfViewer({ workerSrc })`. En Vite: `import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url'`. Sin worker configurado el fallo de pdfjs cae en el slot `error`. Un documento corrupto, sin páginas o protegido con contraseña muestra el aviso de error; una página fuera de rango se acota y se emite `update:page`. El texto de la página actual va en un contenedor solo para lectores; un PDF escaneado, sin texto, declara «Esta página no tiene texto disponible» y no tiene otra alternativa. `page` y `scale` aceptan también texto numérico. Teclas con el visor enfocado: ←/→, RePág/AvPág, Inicio y Fin.
+`NebulaDocumentViewer` solo abre PDF (ADR 0022). Está fuera de la raíz del paquete para que `pdfjs-dist` no pese a quien no lo use: se importa de `@nebulafrw/ui/document-viewer` y la aplicación aporta el worker con `configurePdfViewer({ workerSrc })`. En Vite: `import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url'`. Sin worker configurado el fallo de pdfjs cae en el slot `error`. Un documento corrupto, sin páginas o protegido con contraseña muestra el aviso de error; una página fuera de rango se acota y se emite `update:page`. El texto de la página actual va en un contenedor solo para lectores; un PDF escaneado, sin texto, declara «Esta página no tiene texto disponible» y no tiene otra alternativa. `page` y `scale` aceptan también texto numérico. Teclas con el visor enfocado: ←/→, RePág/AvPág, Inicio y Fin.
 
 ```vue
 <script setup lang="ts">
 import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
-import { NebulaDocumentViewer, configurePdfViewer } from '@nebula/ui/document-viewer'
+import { NebulaDocumentViewer, configurePdfViewer } from '@nebulafrw/ui/document-viewer'
 
 configurePdfViewer({ workerSrc })
 </script>
@@ -388,7 +388,7 @@ configurePdfViewer({ workerSrc })
 
 | Componente | Props | Eventos / slots |
 |---|---|---|
-| `NebulaGanttChart` (`@nebula/ui/gantt-chart` y raíz) | `tasks` (`{ id, name, start, end, progress?, dependencies? }[]`, fechas ISO `YYYY-MM-DD`), `viewMode` (`v-model:viewMode`: `day`\|`week`\|`month`, por defecto `week`), `readonly`, `region`, `label` | eventos `update:viewMode`, `task-change({ id, start, end })`, `task-select(id)`, `dependency-add({ id, dependsOn })`, `dependency-remove({ id, dependsOn })` y `error(reason)` |
+| `NebulaGanttChart` (`@nebulafrw/ui/gantt-chart` y raíz) | `tasks` (`{ id, name, start, end, progress?, dependencies? }[]`, fechas ISO `YYYY-MM-DD`), `viewMode` (`v-model:viewMode`: `day`\|`week`\|`month`, por defecto `week`), `readonly`, `region`, `label` | eventos `update:viewMode`, `task-change({ id, start, end })`, `task-select(id)`, `dependency-add({ id, dependsOn })`, `dependency-remove({ id, dependsOn })` y `error(reason)` |
 
 `NebulaGanttChart` envuelve `frappe-gantt` (ADR 0023), que se carga con `import()` al montar; mientras tanto muestra un esqueleto y, si la carga falla, una alerta y `error('load-failed')`. Importarlo de la raíz no carga la biblioteca: solo `utils/lazy/gantt.ts` la referencia. El componente no muta `tasks`: el padre aplica `task-change`, `dependency-add` y `dependency-remove`.
 
@@ -400,7 +400,7 @@ configurePdfViewer({ workerSrc })
 
 ```vue
 <script setup lang="ts">
-import { NebulaGanttChart, type GanttTask, type GanttTaskChange } from '@nebula/ui/gantt-chart'
+import { NebulaGanttChart, type GanttTask, type GanttTaskChange } from '@nebulafrw/ui/gantt-chart'
 
 const tasks = ref<GanttTask[]>([{ id: 'a', name: 'Análisis', start: '2026-12-01', end: '2026-12-04' }])
 const move = (change: GanttTaskChange) => {
@@ -413,8 +413,8 @@ const move = (change: GanttTaskChange) => {
 
 | Componente | Props | Eventos / slots |
 |---|---|---|
-| `NebulaResourceScheduler` (`@nebula/ui/resource-scheduler` y raíz) | `resources` (`{ id, name }[]`), `events` (`{ id, resourceId, start, end, title }[]`, fecha-hora local ISO `YYYY-MM-DDTHH:mm[:ss]`), `view` (`v-model:view`: `day`\|`week`, por defecto `week`), `date` (`v-model:date`, fecha ancla ISO, por defecto hoy), `dayStartHour` (8), `dayEndHour` (18), `slotMinutes` (30), `region`, `label` | eventos `update:view`, `update:date`, `event-select(id)` y `error(reason)` |
-| `NebulaOrgChart` (`@nebula/ui/org-chart` y raíz) | `nodes` (`{ id, parentId, name, title?, hue? }[]`), `expanded` (`v-model:expanded`, ids abiertos; por defecto todo abierto), `label` | slot `node` (`{ node, expanded }`: sustituye el avatar y el texto, por ejemplo con una foto), eventos `update:expanded`, `node-select(id)` y `error(reason)` |
+| `NebulaResourceScheduler` (`@nebulafrw/ui/resource-scheduler` y raíz) | `resources` (`{ id, name }[]`), `events` (`{ id, resourceId, start, end, title }[]`, fecha-hora local ISO `YYYY-MM-DDTHH:mm[:ss]`), `view` (`v-model:view`: `day`\|`week`, por defecto `week`), `date` (`v-model:date`, fecha ancla ISO, por defecto hoy), `dayStartHour` (8), `dayEndHour` (18), `slotMinutes` (30), `region`, `label` | eventos `update:view`, `update:date`, `event-select(id)` y `error(reason)` |
+| `NebulaOrgChart` (`@nebulafrw/ui/org-chart` y raíz) | `nodes` (`{ id, parentId, name, title?, hue? }[]`), `expanded` (`v-model:expanded`, ids abiertos; por defecto todo abierto), `label` | slot `node` (`{ node, expanded }`: sustituye el avatar y el texto, por ejemplo con una foto), eventos `update:expanded`, `node-select(id)` y `error(reason)` |
 
 `NebulaResourceScheduler` y `NebulaOrgChart` son HTML y CSS con roles ARIA (`grid` y `tree`), sin biblioteca externa ni carga diferida. Ninguno muta sus datos.
 
@@ -433,8 +433,8 @@ const move = (change: GanttTaskChange) => {
 
 | Componente | Props | Eventos / slots |
 |---|---|---|
-| `NebulaRichTextEditor` (`@nebula/ui/rich-text-editor` y raíz) | `modelValue` (`v-model`, HTML), `label` (nombre accesible), `placeholder`, `disabled`, `toolbar` (`('bold'\|'italic'\|'underline'\|'h2'\|'h3'\|'bulletList'\|'orderedList'\|'link'\|'undo'\|'redo')[]`, por defecto todas) | eventos `update:modelValue(html)`, `ready` y `error(reason)` (`invalid-link`, `load-failed`) |
-| `NebulaFlowEditor` (`@nebula/ui/flow-editor` y raíz) | `modelValue` (`v-model`, `{ nodes: { id, label, position: { x, y } }[], edges: { id, source, target }[] }`), `label`, `readonly` | eventos `update:modelValue`, `node-select(id)` y `error(reason)` (`invalid-edge`, `duplicate-node`, `load-failed`) |
+| `NebulaRichTextEditor` (`@nebulafrw/ui/rich-text-editor` y raíz) | `modelValue` (`v-model`, HTML), `label` (nombre accesible), `placeholder`, `disabled`, `toolbar` (`('bold'\|'italic'\|'underline'\|'h2'\|'h3'\|'bulletList'\|'orderedList'\|'link'\|'undo'\|'redo')[]`, por defecto todas) | eventos `update:modelValue(html)`, `ready` y `error(reason)` (`invalid-link`, `load-failed`) |
+| `NebulaFlowEditor` (`@nebulafrw/ui/flow-editor` y raíz) | `modelValue` (`v-model`, `{ nodes: { id, label, position: { x, y } }[], edges: { id, source, target }[] }`), `label`, `readonly` | eventos `update:modelValue`, `node-select(id)` y `error(reason)` (`invalid-edge`, `duplicate-node`, `load-failed`) |
 
 `NebulaRichTextEditor` envuelve Tiptap (`@tiptap/vue-3` y `@tiptap/starter-kit` 3.35.1, ADR 0024) y `NebulaFlowEditor` Vue Flow (`@vue-flow/core` 1.48.2, ADR 0025). Ambas bibliotecas se cargan con `import()` al montar (esqueleto mientras tanto; si falla, una alerta y `error('load-failed')`) y solo `utils/lazy/richText.ts` y `utils/lazy/flow.ts` las referencian. Importar los componentes de la raíz no las carga. Sus estilos son reglas propias con tokens: no se importa ninguna hoja de las bibliotecas.
 
@@ -446,8 +446,8 @@ const move = (change: GanttTaskChange) => {
 
 ```vue
 <script setup lang="ts">
-import { NebulaRichTextEditor } from '@nebula/ui/rich-text-editor'
-import { NebulaFlowEditor, type FlowModel } from '@nebula/ui/flow-editor'
+import { NebulaRichTextEditor } from '@nebulafrw/ui/rich-text-editor'
+import { NebulaFlowEditor, type FlowModel } from '@nebulafrw/ui/flow-editor'
 
 const note = ref('<p>Hola</p>')
 const flow = ref<FlowModel>({ nodes: [], edges: [] })
@@ -463,9 +463,9 @@ const flow = ref<FlowModel>({ nodes: [], edges: [] })
 
 | Componente | Props | Eventos / slots |
 |---|---|---|
-| `NebulaVirtualTable` (`@nebula/ui/nebula-virtual-table` y raíz) | `columns` (`TableColumn[]`), `rows`, `rowKey`, `ariaLabel`, `height` (px, por defecto 400), `overscan` (5), `rowHeight?` (px), `sort` (`v-model:sort`), `manualSort`, `region` | eventos `update:sort` y `row-click(row)`; slots `cell-<clave>` (`{ row, value }`) y `empty` |
-| `NebulaPivotTable` (`@nebula/ui/nebula-pivot-table` y raíz) | `rows`, `rowFields`, `colFields`, `valueField`, `aggregate` (`sum`\|`count`\|`avg`\|`min`\|`max`, por defecto `sum`), `valueFormat` (`number`\|`money`), `fieldLabels`, `ariaLabel`, `region` | evento `error(reason)` (`too-many-columns`, `overflow`) |
-| `NebulaEditableLineGrid` (`@nebula/ui/nebula-editable-line-grid` y raíz) | `modelValue` (`v-model`, `LineRow[]`), `rowKey`, `columns` (`LineColumn[]`: `key`, `label`, `type` `text`\|`number`\|`select`, `options?`, `editable?`, `required?`, `compute?(row)`, `total?`, `format?` `number`\|`money`), `newRow()`, `maxRows` (tope de renglones, por defecto 500), `ariaLabel`, `region` | eventos `error(reason)` (`too-many-rows`), `update:modelValue`, `update:valid(valid)` (`v-model:valid`: falso si alguna celda es inválida; se emite al montar), `add-line(row)` y `remove-line(row, index)` |
+| `NebulaVirtualTable` (`@nebulafrw/ui/nebula-virtual-table` y raíz) | `columns` (`TableColumn[]`), `rows`, `rowKey`, `ariaLabel`, `height` (px, por defecto 400), `overscan` (5), `rowHeight?` (px), `sort` (`v-model:sort`), `manualSort`, `region` | eventos `update:sort` y `row-click(row)`; slots `cell-<clave>` (`{ row, value }`) y `empty` |
+| `NebulaPivotTable` (`@nebulafrw/ui/nebula-pivot-table` y raíz) | `rows`, `rowFields`, `colFields`, `valueField`, `aggregate` (`sum`\|`count`\|`avg`\|`min`\|`max`, por defecto `sum`), `valueFormat` (`number`\|`money`), `fieldLabels`, `ariaLabel`, `region` | evento `error(reason)` (`too-many-columns`, `overflow`) |
+| `NebulaEditableLineGrid` (`@nebulafrw/ui/nebula-editable-line-grid` y raíz) | `modelValue` (`v-model`, `LineRow[]`), `rowKey`, `columns` (`LineColumn[]`: `key`, `label`, `type` `text`\|`number`\|`select`, `options?`, `editable?`, `required?`, `compute?(row)`, `total?`, `format?` `number`\|`money`), `newRow()`, `maxRows` (tope de renglones, por defecto 500), `ariaLabel`, `region` | eventos `error(reason)` (`too-many-rows`), `update:modelValue`, `update:valid(valid)` (`v-model:valid`: falso si alguna celda es inválida; se emite al montar), `add-line(row)` y `remove-line(row, index)` |
 
 - **`NebulaVirtualTable`:** markup propio con `role="grid"` (no compone `NebulaTable`). Solo pinta la ventana visible: a lo sumo `ceil(height / alto de fila) + 2 * overscan` filas de datos, con relleno arriba y abajo que conserva el alto total; con 10 000 o 100 000 filas el DOM sigue acotado. El alto de fila es fijo y sale de `--h-row` (se mide con una fila sonda y se recalcula al cambiar la densidad) o de `rowHeight`. `aria-rowcount` es filas más la cabecera y cada fila lleva `aria-rowindex`. Teclado (una sola parada de tabulación): flechas, Inicio, Fin, Ctrl+Inicio, Ctrl+Fin, RePág y AvPág desplazan la ventana al destino; Enter sobre una celda emite `row-click`. Si la fila enfocada sale de la ventana al desplazar con el ratón, el foco pasa al contenedor y conserva la posición. En móvil se desplaza de lado, sin tarjetas. No tiene selección, totales ni filas expandibles. Ordena localmente (o emite con `manualSort`).
 - **`NebulaPivotTable`:** `buildPivot` (`utils/pivot.ts`) agrupa por `rowFields` y `colFields`, agrega `valueField` y calcula totales por fila, por columna y general sobre las filas originales (promedio, mínimo y máximo no se suman). Varios `colFields` se aplanan en una cabecera («2026 / Enero»). Los valores no finitos se ignoran. Con suma, una celda sin números da 0; con promedio, mínimo y máximo queda vacía (también en los totales), nunca `NaN` ni `Infinity`. Una suma desbordada se muestra como «—» y emite `error('overflow')`; un importe de 1e15 o más se escribe en notación científica. Las filas `null` o que no son objeto se ignoran. Compone `NebulaTable` (tarjetas en móvil, pie de totales). Los ejes se cambian por props; sin arrastrar campos, sin cabeceras agrupadas ni orden. Más de 200 combinaciones de columna se recortan y se emite `error('too-many-columns')`; los totales siguen siendo de todas las filas.
@@ -482,8 +482,8 @@ const flow = ref<FlowModel>({ nodes: [], edges: [] })
 
 | Componente | Props | Eventos / slots |
 |---|---|---|
-| `NebulaWidgetBoard` (`@nebula/ui/nebula-widget-board` y raíz) | `modelValue` (`v-model`, `BoardWidget[]`: `id`, `x`, `y`, `w`, `h`, `title?`), `editing` (`v-model:editing`), `columns` (12 por defecto, de 1 a 24), `ariaLabel` | eventos `update:modelValue`, `update:editing`, `commit(widgets)` y `cancel`; slot `widget-<id>` (`{ widget }`) |
-| `NebulaCommandPalette` (`@nebula/ui/nebula-command-palette` y raíz) | `open` (`v-model:open`), `modules` (`NavGroup[]`, el mismo valor que la barra lateral), `actions` (`CommandAction[]`: `id`, `label`, `icon?`, `run`), `hotkey` (`mod+k` por defecto; vacío lo desactiva), `maxResults` (50) | eventos `update:open` y `select(choice)` con `{ kind: 'module', item }` o `{ kind: 'action', action }` |
+| `NebulaWidgetBoard` (`@nebulafrw/ui/nebula-widget-board` y raíz) | `modelValue` (`v-model`, `BoardWidget[]`: `id`, `x`, `y`, `w`, `h`, `title?`), `editing` (`v-model:editing`), `columns` (12 por defecto, de 1 a 24), `ariaLabel` | eventos `update:modelValue`, `update:editing`, `commit(widgets)` y `cancel`; slot `widget-<id>` (`{ widget }`) |
+| `NebulaCommandPalette` (`@nebulafrw/ui/nebula-command-palette` y raíz) | `open` (`v-model:open`), `modules` (`NavGroup[]`, el mismo valor que la barra lateral), `actions` (`CommandAction[]`: `id`, `label`, `icon?`, `run`), `hotkey` (`mod+k` por defecto; vacío lo desactiva), `maxResults` (50) | eventos `update:open` y `select(choice)` con `{ kind: 'module', item }` o `{ kind: 'action', action }` |
 
 - **`NebulaWidgetBoard`:** solo se reorganiza en el modo de edición (botón «Editar disposición» o `editing`); fuera de él no hay agarre ni controles y un arrastre no cambia `modelValue`. Rejilla de 12 columnas: al mover o redimensionar, el widget movido queda fijo y los que choquen bajan (en orden `y`, `x`) hasta no solapar. En edición cada widget es enfocable: flechas mueven una celda, Mayús + flechas redimensionan, Intro guarda y Escape cancela (con `preventDefault`); además cada widget trae botones de mover y de ancho y alto para un solo puntero (WCAG 2.5.7) y una región `aria-live` anuncia la posición. Al entrar en edición se toma una copia: «Cancelar» o Escape restauran el layout y emiten `cancel`; «Guardar disposición» o Intro emiten `commit`. El arrastre registra `pointermove`, `pointerup` y `pointercancel` en `window` solo mientras dura (`pointercancel` revierte); el componente no registra `keydown` global ni usa capas. Con `BP.mobile` apila en una columna por orden `y`, `x` y en edición solo reordena con subir y bajar. Datos hostiles: ids repetidos (se conserva el primero, con aviso), posiciones fuera de la rejilla, solapes y medidas no finitas se normalizan al mostrar sin mutar `modelValue`.
 - **`NebulaCommandPalette`:** diálogo modal de vidrio flotante (capa del servicio de capas, velo, foco atrapado y retorno de foco) que escala desde `lastPointer`. Solo busca en `modules` y `actions`, nunca en registros (ADR 0018): lista los módulos navegables y no deshabilitados (los hijos de un módulo deshabilitado tampoco), sin distinguir acentos ni mayúsculas, y luego las acciones. Combobox y listbox con `aria-activedescendant`: flechas con vuelta, Intro elige, Escape limpia el texto y, con el campo vacío, cierra; una región `aria-live` anuncia el número de resultados. Pinta como máximo `maxResults` opciones y avisa cuando hay más. Escucha su `hotkey` en `window` mientras está montada y la declara en el registro de atajos. Elegir una acción llama `run`; en ambos casos emite `select` y cierra.

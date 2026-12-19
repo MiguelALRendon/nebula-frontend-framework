@@ -50,7 +50,7 @@ export function initDensity(options?: DensityOptions): void
 ```
 
 - `density` es reactivo. `applyDensity()` escribe `document.documentElement.dataset.density` y no hace nada si no existe `document`. `initDensity` aplica la precedencia guardado en `${storageKey}-density` > `options.mode` > `comfortable`, observa `density.mode` para aplicar y guardar, y trata todo valor invalido como `comfortable`. `storageKey` por defecto `nebula`.
-- CSS (`@nebula/tokens`): atributo `data-density="comfortable|compact"` en `<html>` o en cualquier contenedor; tokens `--density` (informativo: `comfortable` o `compact`), `--h-control`, `--h-control-sm`, `--h-control-lg`, `--h-row`, `--sp-2` a `--sp-6` y `--tap` (objetivo tactil minimo, 24px en ambos modos). No existen `--target-min` ni ningun otro token tactil. Los componentes consumen los tokens derivados; `--density` no se usa en calculos.
+- CSS (`@nebulafrw/tokens`): atributo `data-density="comfortable|compact"` en `<html>` o en cualquier contenedor; tokens `--density` (informativo: `comfortable` o `compact`), `--h-control`, `--h-control-sm`, `--h-control-lg`, `--h-row`, `--sp-2` a `--sp-6` y `--tap` (objetivo tactil minimo, 24px en ambos modos). No existen `--target-min` ni ningun otro token tactil. Los componentes consumen los tokens derivados; `--density` no se usa en calculos.
 
 ### Textos — `packages/ui/src/utils/i18n.ts` y `utils/i18n/{es,en}.ts` (US-052)
 

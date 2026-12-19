@@ -8,7 +8,7 @@ describe('aislamiento de la librería respecto a la demo', () => {
   it.each([
     "import { x } from '@/stores/ui'",
     "import App from '../../../apps/demo/src/App.vue'",
-    "import y from '@nebula/demo'",
+    "import y from '@nebulafrw/demo'",
     "import { projects } from '../data/mock'",
     "import { ws } from '../stores/workspace'",
   ])('detecta %s', (line) => {

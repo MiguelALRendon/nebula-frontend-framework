@@ -27,7 +27,7 @@ Dependencias por historia (biblia):
 
 ## Criterios de aceptacion
 
-- [ ] AC-050.1 (US-050): NebulaSidebar, NebulaTopbar, NebulaTabStrip, NebulaAppContainer y NebulaTable están en @nebula/ui.
+- [ ] AC-050.1 (US-050): NebulaSidebar, NebulaTopbar, NebulaTabStrip, NebulaAppContainer y NebulaTable están en @nebulafrw/ui.
 - [ ] AC-050.2 (US-050): Estos cinco componentes se controlan por props, slots y servicios, sin importar datos de ejemplo ni el estado compartido de la demo.
 - [ ] AC-069.1 (US-069): La demo elimina sus copias locales de la barra lateral, las pestañas, la barra superior, la tabla y el formulario.
 - [ ] AC-069.2 (US-069): La demo usa los nuevos componentes con sus nombres reales, sin alias.
@@ -38,7 +38,7 @@ Interpretacion de AC-069.1 (supuesto — verificar con el usuario): «copia loca
 ## Criterio de pruebas del hito
 
 - [ ] Directiva del usuario (prueba de multitesting simultaneo): en el QA Increment, todas las pruebas que puedan probarse en simultaneo se prueban en simultaneo. Con `qa.mode = costoso` (decision del usuario: ningun componente sin probar) `qa-run` orquesta los casos obligatorios uno por uno, asi que el paralelismo se exige dentro de cada ejecutor: Vitest con archivos en paralelo, Playwright con varios workers (accesibilidad y regresion visual en la misma tanda de navegador) y Stryker con concurrencia. Lo que comparte estado o depende de orden se serializa con motivo escrito. El reporte declara que corrio en paralelo, que en serie y por que, con tiempos.
-- [ ] `apps/demo` no tiene pruebas ni script de test (`apps/demo/package.json` solo declara `typecheck`; `tests/` no existe). La adopcion se prueba con: (a) `npm run typecheck`; (b) `NEBULA_DIST=1 npm run build -w @nebula/demo`; (c) escenarios Gherkin con `fs` en `tests/features/hito-011-us-069.feature`; (d) Playwright sobre la demo en `http://localhost:5173` (`apps/demo/vite.config.ts:21`); (e) pruebas de aislamiento de la libreria en `packages/ui/tests/`.
+- [ ] `apps/demo` no tiene pruebas ni script de test (`apps/demo/package.json` solo declara `typecheck`; `tests/` no existe). La adopcion se prueba con: (a) `npm run typecheck`; (b) `NEBULA_DIST=1 npm run build -w @nebulafrw/demo`; (c) escenarios Gherkin con `fs` en `tests/features/hito-011-us-069.feature`; (d) Playwright sobre la demo en `http://localhost:5173` (`apps/demo/vite.config.ts:21`); (e) pruebas de aislamiento de la libreria en `packages/ui/tests/`.
 
 ## Fuera de alcance
 

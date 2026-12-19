@@ -13,7 +13,7 @@ import {
   type ComboboxOption,
   type UploadFile,
   type UploadRejection,
-} from '@nebula/ui'
+} from '@nebulafrw/ui'
 import { clientOptions, peopleOptions, places } from '@/data/kit'
 
 const value = reactive({

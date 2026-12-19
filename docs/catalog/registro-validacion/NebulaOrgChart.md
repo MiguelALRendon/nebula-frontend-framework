@@ -17,7 +17,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebula/tokens`; conectores con `--text-3` y `--shell-line` | `node scripts/check-vue-styles.mjs` |
+| CL-01 | cumple | Solo variables de `@nebulafrw/tokens`; conectores con `--text-3` y `--shell-line` | `node scripts/check-vue-styles.mjs` |
 | CL-02 | cumple | Alto de nodo por `--h-row` y botón por `--h-control-sm`; el ancho no depende de la densidad | `e2e/NebulaOrgChart.density.spec.ts` |
 | CL-03 | cumple | Nodos y botones de expandir miden al menos 24×24 px en cómodo y compacto | `e2e/NebulaOrgChart.density.spec.ts` |
 | CL-04 | cumple | Nombre y cargo 4.5:1, conectores e iconos 3:1 y anillo de foco 3:1, en claro y oscuro | `e2e/NebulaOrgChart.a11y.spec.ts` |
@@ -31,8 +31,8 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-12 | cumple | Claro y oscuro legibles | `e2e/NebulaOrgChart.a11y.spec.ts`; comparación visual en CI (referencias pendientes) |
 | CL-13 | cumple | Sin desbordamiento a 320 px: el árbol desplaza dentro de su caja | `e2e/NebulaOrgChart.browsers.spec.ts` |
 | CL-14 | cumple | Vacío, huérfano, ciclo, varias raíces, colapsado, datos hostiles y foco | `tests/NebulaOrgChart.test.ts` |
-| CL-15 | no cumple | Cobertura 100 % líneas, 95.34 % ramas, 100 % funciones y 100 % sentencias (`OrgBranch` y `orgModel.ts` 100 %); la mutación se mide solo en CI | `npm run check:changed -w @nebula/ui -- --base 827b56a` |
-| CL-16 | cumple | Entrada estática: JS 26.69 kB y CSS 2.06 kB gzip, sin fragmento diferido | `npm run perf -w @nebula/ui -- NebulaOrgChart` |
+| CL-15 | no cumple | Cobertura 100 % líneas, 95.34 % ramas, 100 % funciones y 100 % sentencias (`OrgBranch` y `orgModel.ts` 100 %); la mutación se mide solo en CI | `npm run check:changed -w @nebulafrw/ui -- --base 827b56a` |
+| CL-16 | cumple | Entrada estática: JS 26.69 kB y CSS 2.06 kB gzip, sin fragmento diferido | `npm run perf -w @nebulafrw/ui -- NebulaOrgChart` |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `e2e/NebulaOrgChart.visual.spec.ts` y `NebulaOrgChart.story.vue` |
 | CL-18 | cumple | Solo props, slot y eventos; prefijo `Nebula`; no muta `nodes` | `src/entries/org-chart.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

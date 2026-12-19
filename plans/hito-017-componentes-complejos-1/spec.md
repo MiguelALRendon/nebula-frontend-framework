@@ -16,16 +16,16 @@ El generador de interfaces del ERP necesita cinco componentes de mayor complejid
 - [ ] AC-061.1 (US-061): NebulaGanttChart muestra un diagrama de Gantt con dependencias y arrastre.
 - [ ] AC-061.2 (US-061): NebulaResourceScheduler muestra una agenda de recursos por día o por semana.
 - [ ] AC-061.3 (US-061): NebulaOrgChart muestra un organigrama jerárquico.
-- [ ] AC-061.4 (US-061): NebulaGanttChart envuelve su biblioteca externa pesada, la viste con los tokens, la mantiene dentro de @nebula/ui y la carga de forma diferida.
+- [ ] AC-061.4 (US-061): NebulaGanttChart envuelve su biblioteca externa pesada, la viste con los tokens, la mantiene dentro de @nebulafrw/ui y la carga de forma diferida.
 - [ ] AC-061.5 (US-061): Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.
 - [ ] AC-062.1 (US-062): NebulaRichTextEditor ofrece un editor de texto enriquecido.
 - [ ] AC-062.2 (US-062): NebulaFlowEditor ofrece un editor visual de flujos.
-- [ ] AC-062.3 (US-062): NebulaRichTextEditor y NebulaFlowEditor envuelven su biblioteca externa pesada, la visten con los tokens, la mantienen dentro de @nebula/ui y la cargan de forma diferida.
+- [ ] AC-062.3 (US-062): NebulaRichTextEditor y NebulaFlowEditor envuelven su biblioteca externa pesada, la visten con los tokens, la mantienen dentro de @nebulafrw/ui y la cargan de forma diferida.
 - [ ] AC-062.4 (US-062): Cada componente de esta historia cumple los requisitos comunes de US-051 a US-057 y pasa el checklist obligatorio de US-066.
 
 ### Interpretacion medible de AC-061.4 (cubre la rama alterna del Gantt)
 
-La biblioteca del Gantt se decide con una puerta medible (design.md, «Puerta del Gantt»). Si `frappe-gantt` pasa, AC-061.4 se cumple literalmente. Si no pasa, el Gantt es SVG/HTML propio y no hay biblioteca externa que envolver: AC-061.4 se cumple en lo que sigue aplicando (carga diferida de la implementacion propia por su punto de entrada, estilos solo con tokens, todo dentro de `@nebula/ui`) y el texto «envuelve su biblioteca externa» queda como no aplicable, registrado en el ADR 0023. Esta interpretacion es una pregunta abierta para el usuario (design.md, pregunta 1).
+La biblioteca del Gantt se decide con una puerta medible (design.md, «Puerta del Gantt»). Si `frappe-gantt` pasa, AC-061.4 se cumple literalmente. Si no pasa, el Gantt es SVG/HTML propio y no hay biblioteca externa que envolver: AC-061.4 se cumple en lo que sigue aplicando (carga diferida de la implementacion propia por su punto de entrada, estilos solo con tokens, todo dentro de `@nebulafrw/ui`) y el texto «envuelve su biblioteca externa» queda como no aplicable, registrado en el ADR 0023. Esta interpretacion es una pregunta abierta para el usuario (design.md, pregunta 1).
 
 ## Criterio de pruebas del hito
 

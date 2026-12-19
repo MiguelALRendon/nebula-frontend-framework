@@ -1,5 +1,5 @@
 ---
-'@nebula/ui': minor
+'@nebulafrw/ui': patch
 ---
 
 Componentes nuevos `NebulaStat`, `NebulaTimeline`, `NebulaStatusPipeline`, `NebulaApprovalTrail`, `NebulaDiffViewer`, `NebulaActivityFeed` y `NebulaCommentThread`, con tipos `StatTrend`, `StatComparison`, `TimelineItem`, `PipelineStage`, `ApprovalEntry`, `DiffField`, `DiffChange`, `FeedEvent`, `ThreadComment`, `ThreadAttachment` y `MentionOption`. Iconos nuevos `reply` y `equal` en el registro.

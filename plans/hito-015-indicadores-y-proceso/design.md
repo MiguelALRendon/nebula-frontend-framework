@@ -34,7 +34,7 @@ Los componentes existentes conservan su nombre actual hasta HITO-019 (renombrado
 
 ## Lineamientos comunes
 
-- Estilos solo con variables CSS de `@nebula/tokens`; `DESIGN.md` es la fuente de verdad visual y no se modifica (CLAUDE.md, Stack).
+- Estilos solo con variables CSS de `@nebulafrw/tokens`; `DESIGN.md` es la fuente de verdad visual y no se modifica (CLAUDE.md, Stack).
 - Objetivo tactil: 24x24 px (US-051, AC-051.2, `requerimientos.md:1212`; AC-051.4 dice que 44 px no se exige, linea 1214; notas.md:6). El ADR 0004 se cita SOLO para el mecanismo `--density`; su minimo de 44 px esta superado; lo reemplaza el ADR 0019 de HITO-001.
 - Cuatro tonos (exito, informacion, advertencia, error): fuente biblia `requerimientos.md:1258` y `notas.md:6`; el ADR 0006 (cinco tonos) esta superado por el ADR 0019.
 - Pruebas de componentes en `packages/ui/tests/<Componente>.test.ts` con happy-dom y `@vue/test-utils`, sin exencion de presentacion/UI, 80 % de cobertura y 60 % de mutacion (decision del usuario, `notas.md:7`).

@@ -15,7 +15,7 @@ import {
   NebulaBarChart,
   NebulaStat,
   notify,
-} from '@nebula/ui'
+} from '@nebulafrw/ui'
 import UserAvatar from '@/components/UserAvatar.vue'
 import UserAvatarStack from '@/components/UserAvatarStack.vue'
 import { projects, tasks, activity, statusMeta, monthlyDelivery, weeklyActivity, me, userById, activityMeta, clientById, type ProjectStatus } from '@/data/mock'

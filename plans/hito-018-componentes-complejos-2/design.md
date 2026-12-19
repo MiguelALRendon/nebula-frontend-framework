@@ -35,7 +35,7 @@ Fuentes: requerimientos.md:1198-1215 (US-051), 1222 (US-052), 1244-1265 (US-053)
 
 ## Lineamientos comunes
 
-- Estilos solo con variables CSS de `@nebula/tokens`; DESIGN.md es la fuente de verdad visual y no se modifica (CLAUDE.md).
+- Estilos solo con variables CSS de `@nebulafrw/tokens`; DESIGN.md es la fuente de verdad visual y no se modifica (CLAUDE.md).
 - Objetivo tactil de 24x24 px CSS: fuente biblia US-051 AC-051.2 (requerimientos.md:1198-1215; AC-051.4 dice que 44 px no se exige) y biblia/notas.md:6. El ADR 0004 se cita solo para el mecanismo `--density`; su cifra de 44 px esta superada y la reemplaza el ADR 0019 de HITO-001.
 - Estados de negocio sobre cuatro tonos (biblia y notas.md; ADR 0006 superado por ADR 0019). Este hito no define estados de negocio propios; si un widget o columna los muestra, usa el catalogo `docs/catalog/catalogo-subestados.md` (HITO-001).
 - Sin comentarios en el codigo (.claude/rules/comentarios.md).

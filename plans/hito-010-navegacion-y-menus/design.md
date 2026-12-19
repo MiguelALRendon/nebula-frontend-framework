@@ -46,7 +46,7 @@ La densidad de la lista del menu (items de GlassMenu) la pagan los existentes en
 
 ## Lineamientos comunes
 
-- Estilos solo con variables CSS de `@nebula/tokens` (sin colores, radios ni sombras quemados); DESIGN.md es la fuente de verdad visual y no se modifica (CLAUDE.md). Movimiento: DESIGN.md:226 (elastico, organico), 8.2 (100-150 ms para transiciones de interfaz) y 8.3 «Cambio de pestaña: transformacion organica/liquida» (DESIGN.md:238). Tokens de movimiento existentes: `--dur`, `--dur-fast`, `--ease-out`, `--ease-spring` (packages/tokens/css/motion.css:14-26).
+- Estilos solo con variables CSS de `@nebulafrw/tokens` (sin colores, radios ni sombras quemados); DESIGN.md es la fuente de verdad visual y no se modifica (CLAUDE.md). Movimiento: DESIGN.md:226 (elastico, organico), 8.2 (100-150 ms para transiciones de interfaz) y 8.3 «Cambio de pestaña: transformacion organica/liquida» (DESIGN.md:238). Tokens de movimiento existentes: `--dur`, `--dur-fast`, `--ease-out`, `--ease-spring` (packages/tokens/css/motion.css:14-26).
 - Con movimiento reducido el indicador liquido y la apertura elastica pasan a cambio inmediato (AC-055.3, req.md:1303).
 - Sin comentarios en el codigo (regla `.claude/rules/comentarios.md`).
 - 24 px tactil: fuente biblia US-051 AC-051.2 (requerimientos.md:1198-1215; AC-051.4 dice que 44 px no se exige) y `biblia/notas.md`. El ADR 0004 se cita SOLO para el mecanismo `--density`; su valor de 44 px esta superado, lo reemplaza el ADR 0019 de HITO-001.

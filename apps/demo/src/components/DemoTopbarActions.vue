@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { NebulaButton, NebulaNotificationCenter, notify, vTooltip, theme, toggleTheme, BP, useMedia } from '@nebula/ui'
+import { NebulaButton, NebulaNotificationCenter, notify, vTooltip, theme, toggleTheme, BP, useMedia } from '@nebulafrw/ui'
 import '@/stores/activityFeed'
 import { newProject } from '@/stores/projectTabs'
 import { ui } from '@/stores/ui'

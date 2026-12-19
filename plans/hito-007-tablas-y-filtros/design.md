@@ -51,7 +51,7 @@ Fuentes: requisitos US-051 (requerimientos.md:1198-1215), US-052 (:1222), US-053
 
 - Objetivo tactil minimo 24×24 px: fuente biblia US-051 AC-051.2 (requerimientos.md:1198-1215; AC-051.4 dice que 44 px no se exige) y `biblia/notas.md`. El ADR 0004 se cita SOLO para el mecanismo `--density`; superado en 44 px, lo reemplaza el ADR 0019 de HITO-001.
 - Cuatro tonos para estados de negocio: fuente biblia (entendimiento.md:97) y `biblia/notas.md`; ADR 0006 superado por ADR 0019. En este hito ningun componente muestra estados propios.
-- Estilos solo con variables CSS de `@nebula/tokens`; DESIGN.md no se modifica (CLAUDE.md); las ambiguedades van a DEMO-NOTES.md.
+- Estilos solo con variables CSS de `@nebulafrw/tokens`; DESIGN.md no se modifica (CLAUDE.md); las ambiguedades van a DEMO-NOTES.md.
 - Sin comentarios en el codigo (`.claude/rules/comentarios.md`).
 - Idioma: ningun texto fijo en los componentes (diccionario inyectable de HITO-002).
 - Gobierno: checklist en `docs/catalog/checklist-validacion-componentes.md`; resultado de cada componente en `docs/catalog/registro-validacion/<componente>.md`.

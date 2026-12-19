@@ -4,7 +4,7 @@
 
 ## Problema
 
-La familia FEAT-004 (requerimientos.md:38-39) tiene nueve componentes de navegacion y estructura de pantalla que hoy no existen en `@nebula/ui`: el desarrollador del generador de interfaces del ERP no puede organizar el contenido de una pantalla en pestañas, ruta, pasos o secciones plegables (US-023), ni ofrecer menus, acciones alternativas y enlaces con el estilo del sistema (US-028), ni dar contexto a una pantalla larga con encabezado e indice lateral (US-029). Sin ellos el generador tendria que inventar cada pieza en cada pantalla, con foco, teclado, idioma y densidad distintos.
+La familia FEAT-004 (requerimientos.md:38-39) tiene nueve componentes de navegacion y estructura de pantalla que hoy no existen en `@nebulafrw/ui`: el desarrollador del generador de interfaces del ERP no puede organizar el contenido de una pantalla en pestañas, ruta, pasos o secciones plegables (US-023), ni ofrecer menus, acciones alternativas y enlaces con el estilo del sistema (US-028), ni dar contexto a una pantalla larga con encabezado e indice lateral (US-029). Sin ellos el generador tendria que inventar cada pieza en cada pantalla, con foco, teclado, idioma y densidad distintos.
 
 ## Comportamiento esperado
 

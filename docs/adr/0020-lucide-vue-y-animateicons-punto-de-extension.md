@@ -8,7 +8,7 @@ deciders: [Gestión de proyecto]
 
 ## Context and Problem Statement
 
-El ADR 0003 fija `lucide-vue-next` como externo de `@nebula/ui` y el ADR 0007 fija Lucide como registro base con AnimateIcons como integración opcional. El registro npm marca `lucide-vue-next` como obsoleto (`npm view lucide-vue-next deprecated`: «Package deprecated. Please use @lucide/vue instead.»). Cambiar la dependencia después de publicar rompería a los consumidores, así que hay que fijarla antes. Los ADR aceptados son inmutables; este registro sustituye solo lo que dicen sobre el nombre del paquete y precisa la integración de AnimateIcons.
+El ADR 0003 fija `lucide-vue-next` como externo de `@nebulafrw/ui` y el ADR 0007 fija Lucide como registro base con AnimateIcons como integración opcional. El registro npm marca `lucide-vue-next` como obsoleto (`npm view lucide-vue-next deprecated`: «Package deprecated. Please use @lucide/vue instead.»). Cambiar la dependencia después de publicar rompería a los consumidores, así que hay que fijarla antes. Los ADR aceptados son inmutables; este registro sustituye solo lo que dicen sobre el nombre del paquete y precisa la integración de AnimateIcons.
 
 ## Considered Options
 
@@ -20,7 +20,7 @@ El ADR 0003 fija `lucide-vue-next` como externo de `@nebula/ui` y el ADR 0007 fi
 
 Elegida: **`@lucide/vue` 1.86.0 (licencia ISC) como registro base, y AnimateIcons solo a través de `registerIcons`, sin integración oficial**, porque `lucide-vue-next` está obsoleto en npm y el ADR 0007 deja pendiente comprobar la licencia y la disponibilidad del recurso de AnimateIcons.
 
-- Sustituye la mención de `lucide-vue-next` del ADR 0003 (externos de `@nebula/ui`) por `@lucide/vue`.
+- Sustituye la mención de `lucide-vue-next` del ADR 0003 (externos de `@nebulafrw/ui`) por `@lucide/vue`.
 - Sustituye en el ADR 0007 el paquete de Lucide por `@lucide/vue`; el resto de ese ADR sigue vigente (trazo 2.5 px, `registerIcons`).
 - `icons`, `registerIcons` e `IconName` conservan nombre y firma. El registro no es reactivo: los iconos propios o animados se registran antes de montar los componentes.
 

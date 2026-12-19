@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NebulaAvatar, NebulaCard } from '@nebula/ui'
-import { NebulaOrgChart, type OrgNode } from '@nebula/ui/org-chart'
-import { NebulaRichTextEditor } from '@nebula/ui/rich-text-editor'
-import { NebulaFlowEditor, type FlowModel } from '@nebula/ui/flow-editor'
-import { NebulaResourceScheduler, type SchedulerEvent, type SchedulerResource, type SchedulerView } from '@nebula/ui/resource-scheduler'
-import { NebulaGanttChart, type GanttDependencyChange, type GanttTask, type GanttTaskChange, type GanttViewMode } from '@nebula/ui/gantt-chart'
+import { NebulaAvatar, NebulaCard } from '@nebulafrw/ui'
+import { NebulaOrgChart, type OrgNode } from '@nebulafrw/ui/org-chart'
+import { NebulaRichTextEditor } from '@nebulafrw/ui/rich-text-editor'
+import { NebulaFlowEditor, type FlowModel } from '@nebulafrw/ui/flow-editor'
+import { NebulaResourceScheduler, type SchedulerEvent, type SchedulerResource, type SchedulerView } from '@nebulafrw/ui/resource-scheduler'
+import { NebulaGanttChart, type GanttDependencyChange, type GanttTask, type GanttTaskChange, type GanttViewMode } from '@nebulafrw/ui/gantt-chart'
 
 const tasks = ref<GanttTask[]>([
   { id: 'analisis', name: 'Análisis de requisitos', start: '2026-11-16', end: '2026-11-20', progress: 100 },

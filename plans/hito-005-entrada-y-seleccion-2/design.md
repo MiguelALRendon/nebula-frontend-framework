@@ -70,7 +70,7 @@ Segunda mitad de FEAT-001. Hoy solo hay NSelect (lista cerrada con `modelValue: 
 
 ## Lineamientos comunes
 
-- Estilos solo con variables CSS de `@nebula/tokens`; DESIGN.md es la fuente de verdad visual y no se modifica (CLAUDE.md). Tonos: cuatro (éxito, información, advertencia, error) por biblia y `biblia/notas.md`; ADR 0006 superado por ADR 0019 (HITO-001).
+- Estilos solo con variables CSS de `@nebulafrw/tokens`; DESIGN.md es la fuente de verdad visual y no se modifica (CLAUDE.md). Tonos: cuatro (éxito, información, advertencia, error) por biblia y `biblia/notas.md`; ADR 0006 superado por ADR 0019 (HITO-001).
 - Objetivo táctil mínimo de 24×24 px CSS: fuente biblia US-051 AC-051.2 (`requerimientos.md:1212`; AC-051.4 en `:1214` dice que 44 px no se exige) y `biblia/notas.md`. ADR 0004 se cita solo para el mecanismo `--density`; su mínimo de 44 px (`docs/adr/0004-modo-de-densidad-compacto.md:24`) está superado en 44 px; lo reemplaza el ADR 0019 de HITO-001.
 - Sin comentarios en el codigo (regla .claude/rules/comentarios.md).
 - Nombres existentes usados con su nombre actual hasta HITO-019 (NIcon, NLoader, NButton).

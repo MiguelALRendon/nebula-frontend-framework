@@ -16,7 +16,7 @@ El catálogo usa Histoire 1.0.0-beta.2; la regresión visual usa capturas de Pla
 ## Añadir una historia
 
 1. Crear `packages/ui/src/components/<Nombre>.story.vue` (gráficas: `src/charts/`) con `<Story id="<nombre en minúsculas>">` y un `<Variant id="<storyId>-<estado>">` por estado: `reposo`, `hover`, `presionado`, `foco`, `deshabilitado`, `cargando`.
-2. Dentro de cada variante, un contenedor con `data-testid="story-root"`. Los estilos de la historia usan solo variables de `@nebula/tokens`.
+2. Dentro de cada variante, un contenedor con `data-testid="story-root"`. Los estilos de la historia usan solo variables de `@nebulafrw/tokens`.
 3. Crear `packages/ui/e2e/<Nombre>.visual.spec.ts` (títulos con `@visual`) que recorra `buildMatrix()` de `./matrix` y llame a `applyCombo`. La prueba `tests/matrix.test.ts` falla si una historia no tiene su spec o este no usa la matriz.
 4. Las historias nunca entran en `dist/` (`tsconfig.build.json` las excluye) ni en cobertura o mutación.
 
@@ -30,7 +30,7 @@ El catálogo usa Histoire 1.0.0-beta.2; la regresión visual usa capturas de Pla
 
 ## Aprobar capturas
 
-- Local: la comparación visual no corre (`ignoreSnapshots` fuera de CI); `npm run test:visual -w @nebula/ui` recorre las variantes sin comparar ni escribir capturas.
+- Local: la comparación visual no corre (`ignoreSnapshots` fuera de CI); `npm run test:visual -w @nebulafrw/ui` recorre las variantes sin comparar ni escribir capturas.
 - Referencias oficiales: el job `update-baseline` de `visual-baseline.yml` corre por `workflow_dispatch` y también en cada `push` a `feature/sistema-diseno-nebula` que toque `packages/ui/src`, `packages/ui/e2e` o `packages/tokens` (GitHub solo permite lanzar `workflow_dispatch` desde la rama por defecto; el `push` es el disparo viable mientras el trabajo vive en la rama de la feature). Instala solo chromium y sube el artefacto; para usarlo: descargar el artefacto `visual-references`, copiarlo a `packages/ui/e2e/__screenshots__/` y commitearlo: ese commit revisado es la aprobación. Nunca se versionan capturas generadas en local ([ADR 0029](../adr/0029-referencias-de-capturas-versionadas-y-comparacion-en-ci.md)).
 - En los `pull_request`, el job `verify` de `visual-baseline.yml` detecta si existen PNG en `packages/ui/e2e/__screenshots__/`: si no existen, omite `test:visual` y emite un aviso `Regresion visual omitida` en el log (accesibilidad y navegadores sí corren). Mientras no se versionen las referencias oficiales la regresión visual no bloquea la PR; en cuanto existen, `test:visual` es obligatorio y una referencia ausente falla.
 - Un cambio visual intencional falla `test:visual` hasta que se regeneran y aprueban las referencias.

@@ -15,7 +15,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). Los criterios están en e
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebula/tokens` | `node scripts/check-vue-styles.mjs --base ec66caa` |
+| CL-01 | cumple | Solo variables de `@nebulafrw/tokens` | `node scripts/check-vue-styles.mjs --base ec66caa` |
 | CL-02 | cumple | filas de `--h-option`, chips y relleno de `--sp-*` | `packages/ui/tests/NebulaObjectPicker.test.ts` y `packages/ui/e2e/NebulaObjectPicker.a11y.spec.ts` |
 | CL-03 | cumple | el botón de quitar mide `--tap` y las filas `--h-option` | `packages/ui/tests/NebulaObjectPicker.test.ts` y `packages/ui/e2e/NebulaObjectPicker.a11y.spec.ts` |
 | CL-04 | cumple | Texto 4.5:1 y anillo de foco del botón de elegir 3:1 en claro y oscuro; el anillo usa `--link-strong` (antes 2.46:1) | `packages/ui/e2e/NebulaObjectPicker.a11y.spec.ts` (sin valor y con valor) |
@@ -29,8 +29,8 @@ Resultado: cumple, no cumple o no aplica (con motivo). Los criterios están en e
 | CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaObjectPicker.visual.spec.ts` (la comparación corre en CI; referencias pendientes de generar) |
 | CL-13 | cumple | Cabe en 360 px sin desbordar y sin errores de consola | `packages/ui/e2e/NebulaExistentes.browsers.spec.ts` |
 | CL-14 | cumple | Vacío, con valor, abierto, error, hover, presionado, foco y deshabilitado (el campo, el botón de elegir y el quitar de cada chip; la ventana no abre) | `NebulaObjectPicker.story.vue`, `packages/ui/tests/NebulaObjectPicker.test.ts` y `packages/ui/e2e/NebulaObjectPicker.a11y.spec.ts` |
-| CL-15 | no cumple | Cobertura de líneas 97.91 %, ramas 100 % y funciones 96.66 %; la mutación se mide solo en CI | `npm run check:changed -w @nebula/ui -- --base ec66caa` |
-| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebula/ui -- NebulaObjectPicker`: JS 35.32 kB, CSS 3.87 kB |
+| CL-15 | no cumple | Cobertura de líneas 97.91 %, ramas 100 % y funciones 96.66 %; la mutación se mide solo en CI | `npm run check:changed -w @nebulafrw/ui -- --base ec66caa` |
+| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebulafrw/ui -- NebulaObjectPicker`: JS 35.32 kB, CSS 3.87 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones: vacio, con-valor, abierto, error, hover, presionado, foco, deshabilitado, deshabilitado-con-valor | `NebulaObjectPicker.story.vue` y `packages/ui/e2e/NebulaObjectPicker.visual.spec.ts` |
 | CL-18 | cumple | Solo props, eventos y slots; prefijo `Nebula` | `packages/ui/src/index.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

@@ -20,7 +20,7 @@ Tolerancia cero. Regla en @.claude/rules/comentarios.md, aplicada de forma deter
 
 - **Lenguaje/runtime:** Node 22 / TypeScript 6
 - **Framework de UI:** Vue 3 (SFC con `<script setup lang="ts">`)
-- **Bundler:** Vite 8 (la librería `@nebula/ui` en modo lib; la demo como app)
+- **Bundler:** Vite 8 (la librería `@nebulafrw/ui` en modo lib; la demo como app)
 - **Gestor de paquetes:** npm workspaces (`packages/tokens`, `packages/ui`, `apps/demo`)
 - **Test runner:** Vitest + Stryker JS (mutación) — pendiente de configurar
-- **Convenciones propias del equipo:** estilos solo con variables CSS de `@nebula/tokens` (sin colores, radios ni sombras quemados); `DESIGN.md` es la fuente de verdad visual
+- **Convenciones propias del equipo:** estilos solo con variables CSS de `@nebulafrw/tokens` (sin colores, radios ni sombras quemados); `DESIGN.md` es la fuente de verdad visual

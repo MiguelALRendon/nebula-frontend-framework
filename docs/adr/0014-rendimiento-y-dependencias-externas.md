@@ -8,17 +8,17 @@ deciders: [Responsable del proyecto]
 
 ## Context and Problem Statement
 
-La v1 incluye piezas que normalmente requieren bibliotecas pesadas (editor de texto enriquecido, Gantt, editor de flujos) y `DESIGN.md` §14 pide proteger el rendimiento. Se decidió además mantener todo dentro de `@nebula/ui`, lo que podría inflar el peso para todos los consumidores.
+La v1 incluye piezas que normalmente requieren bibliotecas pesadas (editor de texto enriquecido, Gantt, editor de flujos) y `DESIGN.md` §14 pide proteger el rendimiento. Se decidió además mantener todo dentro de `@nebulafrw/ui`, lo que podría inflar el peso para todos los consumidores.
 
 ## Considered Options
 
 - Paquetes opcionales separados con carga diferida
-- Todo en `@nebula/ui`, con importación por componente y carga diferida de lo pesado
+- Todo en `@nebulafrw/ui`, con importación por componente y carga diferida de lo pesado
 - Construir todo desde cero
 
 ## Decision Outcome
 
-Elegida: **todo dentro de `@nebula/ui`**, con estas reglas para que el peso no crezca para quien no lo usa:
+Elegida: **todo dentro de `@nebulafrw/ui`**, con estas reglas para que el peso no crezca para quien no lo usa:
 
 1. Importación por componente (árbol de dependencias sacudible) y exportaciones sin efectos secundarios, salvo CSS.
 2. Las bibliotecas pesadas se cargan **de forma diferida** (`import()`) solo al montar el componente que las necesita.

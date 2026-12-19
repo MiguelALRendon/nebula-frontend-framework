@@ -4,54 +4,65 @@ on:
   push:
     branches: [main, develop]
 
+permissions:
+  contents: read
+
 jobs:
   pipeline:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.x'
       - name: Install
         run: npm ci
       - name: Build (type-check)
         run: npm run typecheck
+      - name: Build de la libreria
+        run: npm run build:lib
+      - name: Commits convencionales
+        if: github.event_name == 'pull_request'
+        run: npx commitlint --from origin/${{ github.base_ref }} --to HEAD
+      - name: Changeset presente
+        if: github.event_name == 'pull_request' && github.head_ref != 'changeset-release/main'
+        run: npx changeset status --since=origin/${{ github.base_ref }}
       - name: BDD
         run: npx cucumber-js
       - name: Test
         if: github.event_name != 'pull_request'
-        run: npm test -w @nebula/ui
+        run: npm test -w @nebulafrw/ui
       - name: Estilos en .vue
         if: github.event_name == 'pull_request'
         run: node scripts/check-vue-styles.mjs --base origin/main
       - name: Umbral sobre codigo cambiado (incluye las pruebas)
         if: github.event_name == 'pull_request'
-        run: npm run check:changed -w @nebula/ui -- --base origin/main --mutation
+        run: npm run check:changed -w @nebulafrw/ui -- --base origin/main --mutation
 
   performance:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.x'
       - name: Install
         run: npm ci
       - name: Peso por punto de entrada
-        run: npm run perf -w @nebula/ui
+        run: npm run perf -w @nebulafrw/ui
       - name: Browsers
         run: npx playwright install --with-deps chromium
         working-directory: packages/ui
       - name: Fluidez (un solo worker)
-        run: npm run test:fps -w @nebula/ui -- --workers=1
+        run: npm run test:fps -w @nebulafrw/ui -- --workers=1
 
   interaction:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.x'
       - name: Install
@@ -60,14 +71,14 @@ jobs:
         run: npx playwright install --with-deps chromium
         working-directory: packages/ui
       - name: Interaccion (Tab, capas, arrastre, autoajuste y densidad)
-        run: npm run test:interaction -w @nebula/ui
+        run: npm run test:interaction -w @nebulafrw/ui
 
   cross-browser:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.x'
       - name: Install
@@ -79,14 +90,14 @@ jobs:
         run: npx playwright test --project=firefox --project=webkit --grep-invert "@visual|@fps"
         working-directory: packages/ui
       - name: E2E de la demo en los tres navegadores
-        run: npm run test:e2e -w @nebula/demo -- --project=firefox --project=webkit
+        run: npm run test:e2e -w @nebulafrw/demo -- --project=firefox --project=webkit
 
   mutation:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.x'
       - name: Install

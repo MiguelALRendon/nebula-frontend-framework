@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { NebulaButton, NebulaBadge, NebulaIcon, NebulaSegmented, openMenu, notify } from '@nebula/ui'
+import { NebulaButton, NebulaBadge, NebulaIcon, NebulaSegmented, openMenu, notify } from '@nebulafrw/ui'
 import UserAvatar from '@/components/UserAvatar.vue'
 import { tasks, taskStatusMeta, projectById, type Task } from '@/data/mock'
 import { openProject } from '@/stores/projectTabs'

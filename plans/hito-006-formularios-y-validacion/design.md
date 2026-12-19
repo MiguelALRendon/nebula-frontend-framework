@@ -24,13 +24,13 @@ Seis componentes nuevos, todos `Nebula*` desde el inicio (`packages/ui/src/compo
 | Controles de NebulaForm | Los existentes `NField`, `NSelect`, `NCheckbox`, `NSwitch`, `NDatePicker` | Usar condicionalmente los de HITO-004/005: no sustituyen a todos y dejaria el mapeo sin definir | sin ADR |
 | Momento del saneo | Al salir del campo y al enviar | En cada tecla: el `trim` impediria escribir espacios | sin ADR |
 | Envio | Una sola via: `submit` del `<form>`; Guardar usa `requestSubmit()` | Boton Guardar `type="submit"` que ademas emite `save` (doble envio) | sin ADR |
-| Capa de la barra fija | Token nuevo `--z-form-actions` en `@nebula/tokens` | `z-index` literal; esperar al servicio de capas de HITO-013 | ADR 0026 (HITO-013) lo absorbera |
+| Capa de la barra fija | Token nuevo `--z-form-actions` en `@nebulafrw/tokens` | `z-index` literal; esperar al servicio de capas de HITO-013 | ADR 0026 (HITO-013) lo absorbera |
 | Orden de increments | US-013, US-014, US-012 | Orden numerico: NebulaForm necesita NebulaFormSection/NebulaFormField | biblia US-012 AC-012.1 |
 | Autoguardado | Componente de solo estado: prop `status` y eventos; sin red ni almacenamiento | Que guarde por defecto (viola `entendimiento.md:110`) | n/a |
 
 ## Lineamientos comunes
 
-- Estilos solo con variables CSS de `@nebula/tokens`; sin colores, radios ni sombras quemados (`CLAUDE.md`, Stack). DESIGN.md no se modifica.
+- Estilos solo con variables CSS de `@nebulafrw/tokens`; sin colores, radios ni sombras quemados (`CLAUDE.md`, Stack). DESIGN.md no se modifica.
 - Densidad: atributo `data-density` y tokens derivados (`--h-control`, `--h-control-sm`, `--h-row`, `--sp-*`, `--tap`) de HITO-002; `--density` es solo informativo.
 - Objetivo tactil minimo 24x24 px CSS: biblia US-051 AC-051.2 (`requerimientos.md:1212`; AC-051.4 en `:1214`) y `biblia/notas.md`. La cifra de 44 px del ADR 0004 esta superada (ADR 0019 de HITO-001).
 - Estados de negocio sobre cuatro tonos con icono y texto: AC-053.2/.3 (`requerimientos.md:1258-1259`); ADR 0006 superado por el ADR 0019. Solo aplica a NebulaAutosaveIndicator.

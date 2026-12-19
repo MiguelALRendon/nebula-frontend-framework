@@ -8,9 +8,9 @@ Publicar es una acción externa irreversible: la primera versión requiere aprob
 
 ## Estado verificado del repo (2026-12-02)
 
-- Sin `LICENSE*` en la raíz; sin `.changeset/`; `.github/workflows/` solo contiene `quality-gate.yml` (typecheck y `npm test -w @nebula/ui`).
+- Sin `LICENSE*` en la raíz; sin `.changeset/`; `.github/workflows/` solo contiene `quality-gate.yml` (typecheck y `npm test -w @nebulafrw/ui`).
 - `packages/tokens/package.json` y `packages/ui/package.json`: `version 0.1.0`, sin `license`, `repository`, `publishConfig`; `files` = `["css","README.md"]` y `["dist","README.md"]`; ambos README existen.
-- `packages/ui/package.json`: `peerDependencies["@nebula/tokens"]: "^0.1.0"`; sigue usando `lucide-vue-next` (HITO-002 lo migra a `@lucide/vue`); `sideEffects` incluye `./dist/nebula-ui.js` (TD-25).
+- `packages/ui/package.json`: `peerDependencies["@nebulafrw/tokens"]: "^0.1.0"`; sigue usando `lucide-vue-next` (HITO-002 lo migra a `@lucide/vue`); `sideEffects` incluye `./dist/nebula-ui.js` (TD-25).
 - `apps/demo` es `private` y consume los paquetes con `"*"`; con `NEBULA_DIST=1` consume `dist` (`apps/demo/vite.config.ts:7-8`).
 - El repo no tiene remoto de GitHub (`git remote -v` vacío).
 
@@ -21,15 +21,15 @@ Publicar es una acción externa irreversible: la primera versión requiere aprob
 | Proceso de entrega | Commits convencionales + Changesets + CI que publica tras aprobación | Publicación manual con `npm publish` (descartada en ADR 0015: sin changelog reproducible) | ADR 0015 |
 | Ejecución del hito | El usuario lo hace a mano, paso a paso | Ejecución por agente: la publicación es irreversible y hay bloqueantes externos (cuenta npm, remoto) | notas.md |
 | Versionado en 0.x | La biblia manda: un cambio de nombres/props/eventos/slots/servicios/directivas/tokens se declara `major` aunque el paquete esté en 0.x; solo los valores de tokens van `minor` | ADR 0009 admite incompatibles en `minor` antes de 1.0.0 (docs/adr/0009:25): contradice AC-058.3. Se aplica la biblia (notas.md: la biblia manda). Ver pregunta abierta 1 | ADR 0009 |
-| Dependencias internas | `@nebula/ui` declara `@nebula/tokens` como peer; peer ampliado a `>=0.1.0 <1.0.0` y `onlyUpdatePeerDependentsWhenOutOfRange` para que un `minor` de tokens no vuelva mayor a ui (supuesto — verificar); Changesets `updateInternalDependencies: "patch"`, paquetes versionados de forma independiente (ADR 0015) | `fixed`/`linked` (acopla versiones; contradice ADR 0015 «se versionan de forma independiente») | ADR 0015 |
+| Dependencias internas | `@nebulafrw/ui` declara `@nebulafrw/tokens` como peer; peer ampliado a `>=0.1.0 <1.0.0` y `onlyUpdatePeerDependentsWhenOutOfRange` para que un `minor` de tokens no vuelva mayor a ui (supuesto — verificar); Changesets `updateInternalDependencies: "patch"`, paquetes versionados de forma independiente (ADR 0015) | `fixed`/`linked` (acopla versiones; contradice ADR 0015 «se versionan de forma independiente») | ADR 0015 |
 
 ## Archivos a crear o modificar (lista para el usuario)
 
 1. `LICENSE` (raíz) con copia en `packages/tokens/` y `packages/ui/`: texto MIT.
 2. `packages/tokens/package.json` y `packages/ui/package.json`: `license`, `repository` (url exacta del remoto), `publishConfig.access: "public"`, `homepage`, `keywords`; comprobar `files`.
-3. `packages/tokens/README.md`, `packages/ui/README.md`: instalación (`npm install @nebula/ui @nebula/tokens vue`), importación de CSS y uso mínimo.
+3. `packages/tokens/README.md`, `packages/ui/README.md`: instalación (`npm install @nebulafrw/ui @nebulafrw/tokens vue`), importación de CSS y uso mínimo.
 4. `package.json` (raíz): `@changesets/cli@^2` en devDependencies y scripts `changeset`, `version-packages`, `release`.
-5. `.changeset/config.json` (+ `.changeset/README.md` generado): `access: "public"`, `baseBranch: "main"`, `ignore: ["@nebula/demo"]`.
+5. `.changeset/config.json` (+ `.changeset/README.md` generado): `access: "public"`, `baseBranch: "main"`, `ignore: ["@nebulafrw/demo"]`.
 6. `.github/workflows/release.yml`: jobs `verify` (incluye `test:a11y`), `version` y `publish` (entorno con revisores y comprobación de la firma de lector de pantalla, AC-055.1), `changesets/action@v1` (commit y título `chore: version packages`), autenticación OIDC o token.
 7. `.github/workflows/quality-gate.yml`: añadir verificación de Changeset en pull request (omitida en `changeset-release/main`), commit convencional (`commitlint.config.mjs`), build, BDD y mutación.
 8. Guías (Increment 2): nuevas y existentes en `docs/to-skills/` y `docs/human-explanations/`; rutas en el plan.md. Referencias de capturas y registros de validación según el paso 1.11b.

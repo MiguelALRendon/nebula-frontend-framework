@@ -1,4 +1,4 @@
-import type { MenuItem, IconName } from '@nebula/ui'
+import type { MenuItem, IconName } from '@nebulafrw/ui'
 
 interface StatusLook {
   label: string

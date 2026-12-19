@@ -1,6 +1,6 @@
 ---
-'@nebula/ui': major
-'@nebula/tokens': minor
+'@nebulafrw/ui': patch
+'@nebulafrw/tokens': patch
 ---
 
 `NebulaBadge` pierde el tono `neutral` (el tono por defecto pasa a `info`) y gana la prop `status`. `NebulaProgress` pinta icono y texto en `warning`, `error` y `success`. `NebulaSparkline` pinta `up` y `down` como éxito y error con icono y texto accesible. `notify` admite `substate`. `NebulaDonutChart` admite `color` opcional y las cuatro gráficas antiguas toleran datos vacíos, un punto y valores no finitos. `NebulaSelect` y `NebulaDatePicker` usan las capas, asocian su mensaje con `aria-describedby` y el selector de fecha usa el calendario compartido. Los componentes existentes toman alturas y tamaños de los tokens de densidad y cambian a móvil en 720 px. Se retiran las claves `nebula.datepicker.prevMonth`, `nextMonth` y `weekdays`.

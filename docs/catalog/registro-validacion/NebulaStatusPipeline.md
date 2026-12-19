@@ -15,7 +15,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebula/tokens` | `node scripts/check-vue-styles.mjs --base 194558d` |
+| CL-01 | cumple | Solo variables de `@nebulafrw/tokens` | `node scripts/check-vue-styles.mjs --base 194558d` |
 | CL-02 | cumple | Alturas y espaciados desde `--h-control*`, `--h-row` y `--sp-*` | `packages/ui/e2e/NebulaStatusPipeline.density.spec.ts` |
 | CL-03 | no aplica | No es un objetivo táctil | - |
 | CL-04 | cumple | Texto 4.5:1 e iconos 3:1 en claro y oscuro | `packages/ui/e2e/NebulaStatusPipeline.a11y.spec.ts` |
@@ -29,8 +29,8 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaStatusPipeline.a11y.spec.ts`; la comparación visual corre en CI (referencias pendientes de generar) |
 | CL-13 | cumple | Sin desbordamiento a 320 px, con textos sin espacios | `packages/ui/e2e/NebulaStatusPipeline.a11y.spec.ts` (`narrowSuite`) |
 | CL-14 | no aplica | No es interactivo | - |
-| CL-15 | no cumple | Cobertura 100 % en líneas, ramas, funciones y sentencias; la mutación se mide solo en CI | `npm run check:changed -w @nebula/ui -- --base 194558d` |
-| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebula/ui -- NebulaStatusPipeline`: JS 22.52 kB, CSS 0.91 kB |
+| CL-15 | no cumple | Cobertura 100 % en líneas, ramas, funciones y sentencias; la mutación se mide solo en CI | `npm run check:changed -w @nebulafrw/ui -- --base 194558d` |
+| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebulafrw/ui -- NebulaStatusPipeline`: JS 22.52 kB, CSS 0.91 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `packages/ui/e2e/NebulaStatusPipeline.visual.spec.ts` y `NebulaStatusPipeline.story.vue` |
 | CL-18 | cumple | Solo props, eventos, slots y servicio; prefijo `Nebula` | `packages/ui/src/index.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

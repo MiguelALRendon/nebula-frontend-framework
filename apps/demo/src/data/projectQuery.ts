@@ -1,4 +1,4 @@
-import type { QueryCondition, QueryField, QueryGroup } from '@nebula/ui'
+import type { QueryCondition, QueryField, QueryGroup } from '@nebulafrw/ui'
 import { clients, statusMeta, type Project } from '@/data/mock'
 
 type Value = string | number

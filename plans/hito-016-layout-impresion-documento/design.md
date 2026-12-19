@@ -29,14 +29,14 @@ Siete componentes nuevos en `packages/ui/src/components/`, con prefijo Nebula de
 | Biblioteca del visor | pdfjs-dist 6.5.438 (Apache-2.0, engines node >=22.13.0 || >=24; verificado en https://registry.npmjs.org/pdfjs-dist/6.5.438 el 2026-12-02), carga con `import()` y worker bajo demanda | Visor del navegador por iframe (descartado: no controlable ni accesible por teclado de forma uniforme); renderizado propio de PDF (descartado: costo y riesgo desproporcionados) | ADR 0022 (nuevo) |
 | Impresión | Hoja de estilo `@media print` propia del componente más `window.print()` | Generar un PDF en cliente (descartado: fuera de AC-065.1, que pide llamar a imprimir del navegador) | Ninguno |
 
-## Entradas múltiples de `@nebula/ui` (contrato; lo crea HITO-016, paso 2.1)
+## Entradas múltiples de `@nebulafrw/ui` (contrato; lo crea HITO-016, paso 2.1)
 
 Mecanismo:
 
 - `packages/ui/lib-entries.ts` exporta `libEntries: Record<string, string>` (clave = nombre de salida, valor = fuente relativa a `packages/ui`). Es el único sitio donde se declaran entradas; `vite.config.ts` lo consume y no se vuelve a editar para añadir una.
 - Salida: `dist/<clave>.js`; código compartido en `dist/chunks/[name]-[hash].js` (una sola copia de singletons como el diccionario y la pila de capas); un único `dist/style.css` (`cssCodeSplit: false`); tipos en `dist/entries/<clave>.d.ts` porque `tsconfig.build.json` usa `rootDir: src` (no se edita).
 - La raíz es la clave `nebula-ui` = `src/index.ts` (`exports["."]` y `dist/index.d.ts` sin cambios).
-- `external` se deriva de `dependencies` y `peerDependencies` de `package.json` (paquete y sus subrutas, salvo `.css`): instalar con `npm i -w @nebula/ui` basta.
+- `external` se deriva de `dependencies` y `peerDependencies` de `package.json` (paquete y sus subrutas, salvo `.css`): instalar con `npm i -w @nebulafrw/ui` basta.
 - `sideEffects` incluye `./dist/chunks/*.js`; una entrada nueva no se añade salvo que tenga efectos al importarla.
 
 Pasos para agregar una entrada (HITO-017, 018, 020):
@@ -45,9 +45,9 @@ Pasos para agregar una entrada (HITO-017, 018, 020):
 2. Añadir `'<clave>': 'src/entries/<clave>.ts'` a `libEntries`.
 3. Añadir `exports["./<clave>"] = { "types": "./dist/entries/<clave>.d.ts", "import": "./dist/<clave>.js" }` en `packages/ui/package.json`.
 4. Añadir a `perf-entries.json` `"<Nombre>": "src/entries/<clave>.ts"`; si arrastra una biblioteca pesada, cargarla con `import()` y listarla en `perf-heavy.json`.
-5. `npm run build -w @nebula/ui` y `npm test -w @nebula/ui` (`tests/entries.test.ts` valida 1 a 3 para toda entrada). El script `build:lib` solo existe en la raíz.
+5. `npm run build -w @nebulafrw/ui` y `npm test -w @nebulafrw/ui` (`tests/entries.test.ts` valida 1 a 3 para toda entrada). El script `build:lib` solo existe en la raíz.
 
-Reglas: lo exportado solo por una subruta no se reexporta desde la raíz; si `apps/demo` consume una subruta, se añade su alias antes del alias `@nebula/ui` en `apps/demo/vite.config.ts` y su `paths` en el `tsconfig` de la demo; la librería no importa assets (workers, fuentes) con `?url` ni `new URL(..., import.meta.url)` porque el modo lib los incrusta en base64.
+Reglas: lo exportado solo por una subruta no se reexporta desde la raíz; si `apps/demo` consume una subruta, se añade su alias antes del alias `@nebulafrw/ui` en `apps/demo/vite.config.ts` y su `paths` en el `tsconfig` de la demo; la librería no importa assets (workers, fuentes) con `?url` ni `new URL(..., import.meta.url)` porque el modo lib los incrusta en base64.
 
 ## API propuesta (todo supuesto — verificar)
 
@@ -59,7 +59,7 @@ Reglas: lo exportado solo por una subruta no se reexporta desde la raíz; si `ap
 | NebulaScrollArea | `axis: 'y' \| 'x' \| 'both'`, `maxHeight?`, `label: string` (nombre accesible) | `scroll` | `default` | Sombras superior/inferior visibles solo si hay desbordamiento en esa dirección; `tabindex="0"`, `role="region"` |
 | NebulaKbd | `keys: string[]` o texto en slot, `separator?: string` | — | `default` | Renderiza `<kbd>`; nombres accesibles de teclas desde el diccionario (Ctrl, Mayús, Intro) |
 | NebulaPrintView | `documentTitle?: string`, `showButton: boolean` (def. true) | `before-print`, `after-print` | `default` (contenido a imprimir), `actions` | Slot `actions` con `{ print, printing }` (sin `defineExpose`); botón NButton con icono de impresora (clave nueva `printer`) |
-| NebulaDocumentViewer | `src: string \| ArrayBuffer \| Uint8Array`, `page` (number, def. 1) con `update:page` (sin `defineModel`), `scale?`, `label?` | `load`, `error`, `update:page` | `loading`, `error` | Punto de entrada propio `@nebula/ui/document-viewer`; teclas ←/→/PageUp/PageDown/Home/End |
+| NebulaDocumentViewer | `src: string \| ArrayBuffer \| Uint8Array`, `page` (number, def. 1) con `update:page` (sin `defineModel`), `scale?`, `label?` | `load`, `error`, `update:page` | `loading`, `error` | Punto de entrada propio `@nebulafrw/ui/document-viewer`; teclas ←/→/PageUp/PageDown/Home/End |
 
 La entrada `document-viewer` exporta además `configurePdfViewer({ workerSrc?, load? })` (supuesto — verificar). El consumidor aporta la URL del worker (en Vite: `import url from 'pdfjs-dist/build/pdf.worker.min.mjs?url'`); la librería no lo empaqueta. `load` permite sustituir pdfjs en pruebas.
 
@@ -77,7 +77,7 @@ La entrada `document-viewer` exporta además `configurePdfViewer({ workerSrc?, l
 
 ## Lineamientos comunes
 
-- Estilos solo con variables CSS de `@nebula/tokens`; DESIGN.md es la fuente de verdad visual y no se modifica (CLAUDE.md).
+- Estilos solo con variables CSS de `@nebulafrw/tokens`; DESIGN.md es la fuente de verdad visual y no se modifica (CLAUDE.md).
 - Sin comentarios en el codigo (`.claude/rules/comentarios.md`).
 - Checklist de validación: `docs/catalog/checklist-validacion-componentes.md`; resultado por componente en `docs/catalog/registro-validacion/<componente>.md`.
 
@@ -89,7 +89,7 @@ Todas son supuesto — verificar; el plan avanza con la recomendación.
 2. Impresión: ¿forzar tema claro o respetar el activo? Recomendado: forzar claro mientras dura la impresión.
 3. NebulaDocumentViewer: ¿solo PDF en v1? ¿Basta como alternativa textual el texto de la página en un contenedor solo para lector de pantalla, sin capa seleccionable? Recomendado: solo PDF y sí; un PDF escaneado sin texto queda sin alternativa y se declara en la auditoría.
 4. ¿Sustituir el marcado de teclas de NebulaHotkeysHelp (HITO-013) por NebulaKbd, asignado a HITO-019? Recomendado: sí.
-5. Subruta `@nebula/ui/document-viewer` y worker aportado por el consumidor con `configurePdfViewer`: ¿se acepta? Recomendado: sí (el modo lib de Vite incrustaría el worker).
+5. Subruta `@nebulafrw/ui/document-viewer` y worker aportado por el consumidor con `configurePdfViewer`: ¿se acepta? Recomendado: sí (el modo lib de Vite incrustaría el worker).
 6. Presupuesto del visor (ADR 0014 deja "presupuesto propio" sin valor). Recomendado: entrada estática dentro de 60/10 kB; el chunk diferido de pdfjs y el worker se miden y anotan sin límite, porque previsiblemente superan el tope de 100 kB.
 7. Imprimir desde el menú del navegador, sin `print()`, no aísla el contenido de NebulaPrintView. Recomendado: aceptarlo; AC-065.1 pide que el componente llame a imprimir.
 8. Navegadores mínimos de pdfjs-dist 6.5.438 frente al ADR 0011: si el build estándar no los cumple, ¿usar el build `legacy`? Recomendado: decidirlo en el ADR 0022 con la medición (ensayo 2026-12-04: el build estándar renderiza en Chrome 158 y usa `Map.prototype.getOrInsertComputed` sin polyfill).

@@ -15,7 +15,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebula/tokens` | `node scripts/check-vue-styles.mjs --base HEAD` |
+| CL-01 | cumple | Solo variables de `@nebulafrw/tokens` | `node scripts/check-vue-styles.mjs --base HEAD` |
 | CL-02 | cumple | Alturas desde `--h-control`, `--h-control-sm`, `--h-row` y `--sp-*` | `packages/ui/e2e/NebulaCascader.density.spec.ts` mide ambos modos |
 | CL-03 | cumple | Disparador, nodos y botón «Volver» de al menos 24x24 px | `packages/ui/e2e/NebulaCascader.density.spec.ts` |
 | CL-04 | cumple | Texto 4.5:1, iconos y foco 3:1 medidos; límite del control e indicadores de estado con `--ring-primary` (y `--ring-control` en las etiquetas) contra la superficie exterior: `.cs-field` 4.25 claro / 7.36 oscuro; `.cs-node.is-open, .cs-node.is-selected` 4.40 claro / 6.67 oscuro | `packages/ui/e2e/NebulaCascader.a11y.spec.ts` (axe, contraste y `ringSuite` en claro y oscuro) |
@@ -30,7 +30,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-13 | cumple | Sin desbordamiento horizontal a 360 px; a 390 px el panel ocupa la ventana con un nivel a la vez | `packages/ui/e2e/NebulaCascader.browsers.spec.ts` |
 | CL-14 | cumple | Historias cerrado, hover, presionado, foco, con ruta, abierto en cada nivel, nodo deshabilitado, vacío, error y deshabilitado | `NebulaCascader.story.vue` y `packages/ui/e2e/NebulaCascader.visual.spec.ts` |
 | CL-15 | cumple | Umbrales 80 % y 60 % por archivo | Vitest v8: líneas 100 %, ramas 97.72 %; Stryker: 88.71 % |
-| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebula/ui -- NebulaCascader`: JS 17.73 kB, CSS 1.11 kB |
+| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebulafrw/ui -- NebulaCascader`: JS 17.73 kB, CSS 1.11 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `NebulaCascader.visual.spec.ts` y `NebulaCascader.story.vue` |
 | CL-18 | cumple | Solo props y eventos; prefijo `Nebula` | `packages/ui/src/index.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

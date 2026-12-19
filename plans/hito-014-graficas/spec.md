@@ -4,7 +4,7 @@
 
 ## Problema
 
-El generador de interfaces del ERP necesita presentar series, comparaciones, metas, etapas, variaciones, distribuciones, jerarquias y comparaciones multivariables. Hoy `@nebula/ui` solo tiene cuatro graficas (AreaChart, BarChart, DonutChart y Sparkline en `packages/ui/src/charts/`) y ninguna cubre estos casos. Este hito crea 14 componentes nuevos de la familia FEAT-007, de NebulaLineChart a NebulaChartLegend. Las graficas son totalmente personalizables: aceptan mas de cinco colores y mas puntos, cada uno con su propio color (biblia, `entendimiento.md:111`).
+El generador de interfaces del ERP necesita presentar series, comparaciones, metas, etapas, variaciones, distribuciones, jerarquias y comparaciones multivariables. Hoy `@nebulafrw/ui` solo tiene cuatro graficas (AreaChart, BarChart, DonutChart y Sparkline en `packages/ui/src/charts/`) y ninguna cubre estos casos. Este hito crea 14 componentes nuevos de la familia FEAT-007, de NebulaLineChart a NebulaChartLegend. Las graficas son totalmente personalizables: aceptan mas de cinco colores y mas puntos, cada uno con su propio color (biblia, `entendimiento.md:111`).
 
 ## Dependencias de hitos previos
 

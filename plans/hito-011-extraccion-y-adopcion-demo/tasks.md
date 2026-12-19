@@ -31,7 +31,7 @@
 - [x] 2.12 Matriz de capturas claro/oscuro x comodo/compacto x movimiento reducido en la demo (AC-069.2)
 - [x] 2.13 Accesibilidad de la demo: axe, contraste, teclado y arbol de accesibilidad (AC-069.2)
 - [x] 2.14 Verificacion funcional con Playwright: siete escenarios contra la linea base (AC-069.1, AC-069.2, AC-069.3)
-- [x] 2.15 Typecheck, build:lib y NEBULA_DIST=1 npm run build -w @nebula/demo (AC-069.2)
+- [x] 2.15 Typecheck, build:lib y NEBULA_DIST=1 npm run build -w @nebulafrw/demo (AC-069.2)
 - [x] 2.16 Decision documentada sobre pruebas unitarias de apps/demo (AC-069.3)
 - [x] 2.17 doc-check de docs/ARCHITECTURE.md (AC-069.1)
 - [x] 2.18 Retirar body overflow hidden de base.css (TD-26), despues de 2.7 y antes de 2.12 (AC-069.2)

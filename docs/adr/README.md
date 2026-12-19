@@ -6,7 +6,7 @@ Formato MADR. Los ADR `accepted` son inmutables: un cambio se registra con un AD
 |---|---|---|---|
 | [0001](0001-design-md-fuente-de-verdad.md) | DESIGN.md es la fuente de verdad y cambia solo por ADR | accepted | — |
 | [0002](0002-alcance-del-repositorio.md) | Este repo es solo el sistema de diseño; el generador vive aparte | accepted | — |
-| [0003](0003-monorepo-paquetes-licencia-npm.md) | Monorepo, `@nebula/tokens` y `@nebula/ui`, MIT, npm público | accepted (paquete de Lucide reemplazado por 0020) | — |
+| [0003](0003-monorepo-paquetes-licencia-npm.md) | Monorepo, `@nebula/tokens` y `@nebula/ui`, MIT, npm público | accepted (paquete de Lucide reemplazado por 0020; nombre del scope reemplazado por 0027) | — |
 | [0004](0004-modo-de-densidad-compacto.md) | Modo de densidad compacto | accepted (44 px reemplazado por 0019) | aplicada |
 | [0005](0005-cifras-tabulares.md) | Cifras tabulares y alineadas a la derecha | accepted | aplicada |
 | [0006](0006-estados-de-negocio-sobre-cinco-tonos.md) | Estados de negocio sobre cinco tonos | superseded-by 0019 | aplicada |
@@ -30,6 +30,7 @@ Formato MADR. Los ADR `accepted` son inmutables: un cambio se registra con un AD
 | [0024](0024-tiptap-editor-de-texto-enriquecido.md) | Tiptap para el editor de texto enriquecido | accepted | — |
 | [0025](0025-vue-flow-editor-de-flujos.md) | Vue Flow para el editor de flujos | accepted | — |
 | [0026](0026-servicio-de-capas.md) | Servicio de capas para las superposiciones | accepted | — |
+| [0027](0027-scope-nebulafrw-en-npm.md) | Scope `@nebulafrw` para los paquetes publicados | accepted | — |
 | [0028](0028-contraste-de-los-tratamientos-del-boton.md) | Tokens de contraste de los tratamientos del botón | accepted | aplicada |
 | [0029](0029-referencias-de-capturas-versionadas-y-comparacion-en-ci.md) | Referencias de capturas versionadas y comparación visual solo en CI | accepted | — |
 

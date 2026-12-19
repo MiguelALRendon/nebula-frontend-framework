@@ -4,7 +4,7 @@
 
 ## Problema
 
-La carcasa de la demo (barra lateral, barra superior, pestañas de trabajo y el marco que las une) vive en `apps/demo/src/components/layout/` y en `App.vue`, acoplada a datos de ejemplo y al estado de la demo (`stores/workspace.ts`, `stores/ui.ts`, `stores/filters.ts`, `data/mock.ts`) y con español fijo. El generador de interfaces del ERP necesita esas piezas como componentes de `@nebula/ui` controlados solo por props, slots, eventos y servicios (AC-050.2, requerimientos.md:1192).
+La carcasa de la demo (barra lateral, barra superior, pestañas de trabajo y el marco que las une) vive en `apps/demo/src/components/layout/` y en `App.vue`, acoplada a datos de ejemplo y al estado de la demo (`stores/workspace.ts`, `stores/ui.ts`, `stores/filters.ts`, `data/mock.ts`) y con español fijo. El generador de interfaces del ERP necesita esas piezas como componentes de `@nebulafrw/ui` controlados solo por props, slots, eventos y servicios (AC-050.2, requerimientos.md:1192).
 
 ## Comportamiento esperado
 
@@ -45,7 +45,7 @@ HITO-001, HITO-002, HITO-003 — detener si no están cerrados. Precondiciones c
 - HITO-001 (US-066): existen `docs/catalog/checklist-validacion-componentes.md` y `docs/catalog/catalogo-subestados.md`, y el checklist está aprobado por Gestión de proyecto (AC-066.2). Si no, detener.
 - HITO-002 (US-051, US-052, US-053, US-060, US-070): modo compacto por `data-density` (`--density` es informativo) con `--tap` a 24 px, `useI18n` y diccionarios es/en, clase `.n-num`, iconos Lucide por `@lucide/vue` con `registerIcons`, cargador de `.vue` para cucumber (paso 1.0). HITO-001 paso 1.0 aporta `tsx`.
 - HITO-003 (US-054 a US-057): `packages/ui/vitest.config.ts` usa happy-dom (hoy `environment: 'jsdom'`, vitest.config.ts:9, y happy-dom no está instalado), `@vue/test-utils`, Histoire 1.0.0-beta.2, `@playwright/test`, `@axe-core/playwright`, Stryker apuntando también a `src/components/**`, comando de presupuesto de peso y workflow de CI para capturas.
-- Comprobación al iniciar: `npm test -w @nebula/ui` y `npm run typecheck` en verde y los archivos anteriores existentes.
+- Comprobación al iniciar: `npm test -w @nebulafrw/ui` y `npm run typecheck` en verde y los archivos anteriores existentes.
 
 ## Dependencias internas entre increments
 

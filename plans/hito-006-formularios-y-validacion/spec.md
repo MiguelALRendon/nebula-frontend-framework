@@ -9,7 +9,7 @@ El generador de interfaces del ERP necesita componer formularios completos a par
 ## Dependencias de hitos previos (detener si no estan implementados)
 
 - HITO-001: existen `docs/catalog/checklist-validacion-componentes.md` y `docs/catalog/catalogo-subestados.md`. Su aprobacion humana (AC-066.2, AC-067.2, ADR 0019) puede seguir pendiente: supuesto — verificar (`design.md`, pregunta 8); mientras tanto ningun componente se declara aceptado.
-- HITO-002: diccionario es/en (US-052), densidad cómoda/compacta con minimo tactil de 24 px (US-051), formato regional (US-070), estados (US-053) y registro Lucide (US-060). Comprobable: existen `packages/ui/src/utils/{i18n,region,status}.ts` y `npm test -w @nebula/ui` pasa.
+- HITO-002: diccionario es/en (US-052), densidad cómoda/compacta con minimo tactil de 24 px (US-051), formato regional (US-070), estados (US-053) y registro Lucide (US-060). Comprobable: existen `packages/ui/src/utils/{i18n,region,status}.ts` y `npm test -w @nebulafrw/ui` pasa.
 - HITO-003: happy-dom y `@vue/test-utils`, Histoire, `@playwright/test`, `@axe-core/playwright`, Stryker sobre `src/components/**`, `check:changed` (80/60) y `perf`. Comprobable: `packages/ui/vitest.config.ts` ya no usa `environment: 'jsdom'` (hoy en la linea 9) y existe el script `story:build`.
 - HITO-004 y HITO-005 no son requisito: NebulaForm usa `NField`, `NSelect`, `NCheckbox`, `NSwitch`, `NDatePicker` (exports actuales de `packages/ui/src/index.ts`).
 

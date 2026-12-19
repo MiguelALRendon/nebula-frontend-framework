@@ -19,10 +19,10 @@ deciders: [responsable del proyecto]
 
 Elegida: **Tiptap 3.35.1, exacta y en `dependencies`**.
 
-- Subruta propia `@nebula/ui/rich-text-editor`; la raíz no importa la biblioteca de forma estática.
+- Subruta propia `@nebulafrw/ui/rich-text-editor`; la raíz no importa la biblioteca de forma estática.
 - El `v-model` es HTML saneado (decisión del responsable, 2026-12-18).
 - `@tiptap/starter-kit` incluye `extension-link` y `extension-underline`.
-- Peso medido con `npm run perf -w @nebula/ui -- NebulaRichTextEditor` (2026-12-18): entrada estática de 31.6 kB de JS y 3.35 kB de CSS gzip (dentro de 60 y 10); lo diferido suma 152.6 kB de JS gzip (`@tiptap/vue-3` y `@tiptap/starter-kit` con ProseMirror, en tres fragmentos de 113.64, 33.37 y 5.57 kB), por encima de 100 kB; el exceso se registra con motivo (el editor completo no se parte y la biblioteca no aporta CSS). Sin CSS diferido: los estilos del contenido son reglas propias con tokens.
+- Peso medido con `npm run perf -w @nebulafrw/ui -- NebulaRichTextEditor` (2026-12-18): entrada estática de 31.6 kB de JS y 3.35 kB de CSS gzip (dentro de 60 y 10); lo diferido suma 152.6 kB de JS gzip (`@tiptap/vue-3` y `@tiptap/starter-kit` con ProseMirror, en tres fragmentos de 113.64, 33.37 y 5.57 kB), por encima de 100 kB; el exceso se registra con motivo (el editor completo no se parte y la biblioteca no aporta CSS). Sin CSS diferido: los estilos del contenido son reglas propias con tokens.
 
 ### Consequences
 

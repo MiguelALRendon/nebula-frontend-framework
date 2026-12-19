@@ -16,7 +16,7 @@ import {
   notify,
   type ListItemData,
   type SortItem,
-} from '@nebula/ui'
+} from '@nebulafrw/ui'
 import { accounts, loadAccounts } from '@/data/kit'
 import { clients, users } from '@/data/mock'
 

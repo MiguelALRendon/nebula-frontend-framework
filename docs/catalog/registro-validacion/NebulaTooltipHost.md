@@ -15,7 +15,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). Los criterios están en e
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebula/tokens` | `node scripts/check-vue-styles.mjs --base ec66caa` |
+| CL-01 | cumple | Solo variables de `@nebulafrw/tokens` | `node scripts/check-vue-styles.mjs --base ec66caa` |
 | CL-02 | no aplica | el tooltip tiene `pointer-events: none` y no es un objetivo táctil | `packages/ui/tests/NebulaTooltipHost.test.ts` y `packages/ui/e2e/NebulaTooltipHost.a11y.spec.ts` |
 | CL-03 | no aplica | no recibe el puntero | `packages/ui/tests/NebulaTooltipHost.test.ts` y `packages/ui/e2e/NebulaTooltipHost.a11y.spec.ts` |
 | CL-04 | cumple | Texto 4.5:1 sobre el vidrio en claro y oscuro; axe con el tooltip abierto por foco | `packages/ui/e2e/NebulaTooltipHost.a11y.spec.ts` |
@@ -29,8 +29,8 @@ Resultado: cumple, no cumple o no aplica (con motivo). Los criterios están en e
 | CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaTooltipHost.visual.spec.ts` (la comparación corre en CI; referencias pendientes de generar) |
 | CL-13 | cumple | Cabe en 360 px sin desbordar y sin errores de consola | `packages/ui/e2e/NebulaExistentes.browsers.spec.ts` |
 | CL-14 | no aplica | No es interactivo (`pointer-events: none`); la historia cubre el tooltip visible | `NebulaTooltipHost.story.vue` |
-| CL-15 | no cumple | Cobertura de líneas 100 %, ramas 100 % y funciones 100 %; la mutación se mide solo en CI | `npm run check:changed -w @nebula/ui -- --base ec66caa` |
-| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebula/ui -- NebulaTooltipHost`: JS 1.13 kB, CSS 0.24 kB |
+| CL-15 | no cumple | Cobertura de líneas 100 %, ramas 100 % y funciones 100 %; la mutación se mide solo en CI | `npm run check:changed -w @nebulafrw/ui -- --base ec66caa` |
+| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebulafrw/ui -- NebulaTooltipHost`: JS 1.13 kB, CSS 0.24 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones: visible | `NebulaTooltipHost.story.vue` y `packages/ui/e2e/NebulaTooltipHost.visual.spec.ts` |
 | CL-18 | cumple | Solo props, eventos y slots; prefijo `Nebula` | `packages/ui/src/index.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

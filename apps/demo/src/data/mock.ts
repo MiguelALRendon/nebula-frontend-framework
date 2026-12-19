@@ -1,6 +1,6 @@
 import { TODAY_ISO } from './clock'
 import { reactive } from 'vue'
-import { type IconName } from '@nebula/ui'
+import { type IconName } from '@nebulafrw/ui'
 
 export type Tone = 'success' | 'info' | 'warning' | 'error'
 

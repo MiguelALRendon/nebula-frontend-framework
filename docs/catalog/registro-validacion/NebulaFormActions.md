@@ -15,7 +15,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebula/tokens` | `node scripts/check-vue-styles.mjs` |
+| CL-01 | cumple | Solo variables de `@nebulafrw/tokens` | `node scripts/check-vue-styles.mjs` |
 | CL-02 | cumple | Alto, botones y espaciados desde `--h-row`, `--h-control-sm` y `--sp-*`; compacto mide menos que cómodo | `packages/ui/e2e/NebulaFormActions.density.spec.ts` |
 | CL-03 | cumple | Guardar y Cancelar miden al menos 24×24 px en ambas densidades | `packages/ui/e2e/NebulaFormActions.density.spec.ts` |
 | CL-04 | cumple | Aviso y texto de botones 4.5:1; icono y anillo de foco 3:1, en las 8 combinaciones | `packages/ui/e2e/NebulaFormActions.a11y.spec.ts` |
@@ -29,8 +29,8 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaFormActions.visual.spec.ts` con las 8 combinaciones (la comparación corre en CI; referencias pendientes de generar) y `packages/ui/e2e/NebulaFormActions.a11y.spec.ts` |
 | CL-13 | cumple | Sin desbordamiento a 360 px; la barra pasa los botones a una segunda fila | `packages/ui/e2e/NebulaFormActions.browsers.spec.ts` |
 | CL-14 | cumple | Botones con los estados de `NebulaButton`; la historia cubre limpio, con cambios y guardando (deshabilitado) | `NebulaFormActions.story.vue` |
-| CL-15 | no cumple | Cobertura 100 % de líneas y ramas medida en local; la mutación de 60 % se mide en CI y todavía no se ha ejecutado | `npm run check:changed -w @nebula/ui -- --base HEAD` |
-| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebula/ui -- NebulaFormActions`: JS 16.21 kB, CSS 1.58 kB |
+| CL-15 | no cumple | Cobertura 100 % de líneas y ramas medida en local; la mutación de 60 % se mide en CI y todavía no se ha ejecutado | `npm run check:changed -w @nebulafrw/ui -- --base HEAD` |
+| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebulafrw/ui -- NebulaFormActions`: JS 16.21 kB, CSS 1.58 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `NebulaFormActions.story.vue` y `packages/ui/e2e/NebulaFormActions.visual.spec.ts` |
 | CL-18 | cumple | Solo props, eventos y slots; prefijo `Nebula` | `packages/ui/src/index.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

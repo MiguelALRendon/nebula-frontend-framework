@@ -19,7 +19,7 @@ import {
   NebulaWaterfallChart,
   NebulaSparkline,
   type ChartThreshold,
-} from '@nebula/ui'
+} from '@nebulafrw/ui'
 
 const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun']
 const lines = [

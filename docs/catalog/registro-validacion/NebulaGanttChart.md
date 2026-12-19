@@ -17,7 +17,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebula/tokens`; las reglas de la biblioteca se reescribieron con tokens | `node scripts/check-vue-styles.mjs` |
+| CL-01 | cumple | Solo variables de `@nebulafrw/tokens`; las reglas de la biblioteca se reescribieron con tokens | `node scripts/check-vue-styles.mjs` |
 | CL-02 | cumple | Alto de barra, cabeceras, anchos de columna y relleno salen de `--h-control`, `--h-control-sm`, `--tap` y `--sp-3` y se releen al cambiar `data-density` | `packages/ui/e2e/NebulaGanttChart.density.spec.ts` |
 | CL-03 | cumple | Barras, asas de dependencia, botones de la escala y del panel miden al menos 24×24 px en cómodo y compacto, también en la escala mensual (área de toque ampliada) | `packages/ui/e2e/NebulaGanttChart.density.spec.ts` |
 | CL-04 | cumple | Cabeceras 4.5:1, texto de la barra 4.5:1 sobre el fondo y el avance, contorno de la barra, flecha de dependencia y asa 3:1, en claro y oscuro | `packages/ui/e2e/NebulaGanttChart.a11y.spec.ts` |
@@ -31,8 +31,8 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaGanttChart.a11y.spec.ts`; la comparación visual corre en CI (referencias pendientes de generar) |
 | CL-13 | cumple | Sin desbordamiento a 320 px: el lienzo desplaza dentro de su caja; la escala, el panel y las alternativas sin arrastre funcionan en táctil | `packages/ui/e2e/NebulaGanttChart.browsers.spec.ts` y `apps/demo/e2e/kit.spec.ts` |
 | CL-14 | cumple | Cargando, vacío, error de carga, solo lectura, foco, elegida; el asa de dependencia aparece con hover, foco o selección y tiene alternativa que no depende del hover | `packages/ui/tests/NebulaGanttChart.test.ts` |
-| CL-15 | no cumple | Cobertura 100 % en líneas, 89.85 % en ramas, 100 % en funciones y 99.53 % en sentencias del componente (97 a 100 % en `utils/gantt*.ts`); la mutación se mide solo en CI | `npm run check:changed -w @nebula/ui -- --base 827b56a` |
-| CL-16 | cumple | La entrada estática cumple 60 kB y 10 kB: JS 34.82 kB y CSS 4.12 kB gzip; el fragmento diferido de `frappe-gantt` pesa 14.58 kB (ADR 0023) | `npm run perf -w @nebula/ui -- NebulaGanttChart` |
+| CL-15 | no cumple | Cobertura 100 % en líneas, 89.85 % en ramas, 100 % en funciones y 99.53 % en sentencias del componente (97 a 100 % en `utils/gantt*.ts`); la mutación se mide solo en CI | `npm run check:changed -w @nebulafrw/ui -- --base 827b56a` |
+| CL-16 | cumple | La entrada estática cumple 60 kB y 10 kB: JS 34.82 kB y CSS 4.12 kB gzip; el fragmento diferido de `frappe-gantt` pesa 14.58 kB (ADR 0023) | `npm run perf -w @nebulafrw/ui -- NebulaGanttChart` |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `packages/ui/e2e/NebulaGanttChart.visual.spec.ts` y `NebulaGanttChart.story.vue` |
 | CL-18 | cumple | Solo props y eventos; prefijo `Nebula`; no muta `tasks` | `packages/ui/src/entries/gantt-chart.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

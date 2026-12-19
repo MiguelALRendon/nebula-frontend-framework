@@ -15,7 +15,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebula/tokens` | `node scripts/check-vue-styles.mjs --base HEAD` y grep de C12 sin coincidencias |
+| CL-01 | cumple | Solo variables de `@nebulafrw/tokens` | `node scripts/check-vue-styles.mjs --base HEAD` y grep de C12 sin coincidencias |
 | CL-02 | cumple | Alturas desde `--h-control` y `--sp-*` | `packages/ui/e2e/NebulaRadioGroup.density.spec.ts` mide ambos modos |
 | CL-03 | cumple | Objetivos de al menos 24x24 px (`--tap`) | `packages/ui/e2e/NebulaRadioGroup.density.spec.ts` |
 | CL-04 | cumple | Texto 4.5:1 y punto 3:1 medidos; el contorno del control usa `--ring-control` (3:1 medido en `NebulaRadio`) | `packages/ui/e2e/NebulaRadioGroup.a11y.spec.ts` (axe y contraste medido en claro y oscuro) |
@@ -30,7 +30,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-13 | cumple | Sin desbordamiento horizontal | `packages/ui/e2e/NebulaRadioGroup.browsers.spec.ts` a 360 px |
 | CL-14 | cumple | Hover, presionado y foco con gestos reales; deshabilitado en historia | Historias y `packages/ui/e2e/NebulaRadioGroup.visual.spec.ts` |
 | CL-15 | cumple | Umbrales 80 % y 60 % por archivo | Vitest v8: líneas 100 %, ramas 87.5 %; Stryker: 90.38 % (y choice.ts 99.04 % en su utilidad compartida) |
-| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebula/ui -- NebulaRadioGroup`: JS 1.9 kB, CSS 0.7 kB |
+| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebulafrw/ui -- NebulaRadioGroup`: JS 1.9 kB, CSS 0.7 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `packages/ui/e2e/NebulaRadioGroup.visual.spec.ts` y `NebulaRadioGroup.story.vue` |
 | CL-18 | cumple | Solo props, slots y eventos; prefijo `Nebula` | `packages/ui/src/index.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

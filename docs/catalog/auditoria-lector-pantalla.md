@@ -15,7 +15,7 @@ Pares lector y navegador (supuesto, por confirmar): NVDA con Firefox y VoiceOver
 
 ## Antes de cada versión
 
-1. «El desarrollador» corre `npm run test:a11y -w @nebula/ui` y confirma que está en verde.
+1. «El desarrollador» corre `npm run test:a11y -w @nebulafrw/ui` y confirma que está en verde.
 2. Ejecuta el guion de abajo con cada par disponible.
 3. Firma en `docs/catalog/registro-validacion/<Componente>.md`, con fecha y resultado, la línea `Auditoria WCAG 2.2 AA: pendiente|pasada (fecha)`.
 

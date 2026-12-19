@@ -8,8 +8,8 @@ Nébula es un sistema de diseño para interfaces SaaS empresariales, publicado c
 
 Tres piezas:
 
-- **`@nebula/tokens`** — tokens (color, tipografía, geometría, profundidad, vidrio, movimiento, espaciado), tema claro y oscuro, reglas base, animaciones compartidas y clases de composición. Es CSS puro.
-- **`@nebula/ui`** — componentes Vue, gráficas SVG, servicios (`notify`, `openMenu`, `theme`) y directivas (`v-tooltip`, `v-ctx`). Se construye con Vite en modo librería (ESM; `vue` y `@lucide/vue` externos) y emite CSS y tipos.
+- **`@nebulafrw/tokens`** — tokens (color, tipografía, geometría, profundidad, vidrio, movimiento, espaciado), tema claro y oscuro, reglas base, animaciones compartidas y clases de composición. Es CSS puro.
+- **`@nebulafrw/ui`** — componentes Vue, gráficas SVG, servicios (`notify`, `openMenu`, `theme`) y directivas (`v-tooltip`, `v-ctx`). Se construye con Vite en modo librería (ESM; `vue` y `@lucide/vue` externos) y emite CSS y tipos.
 - **`apps/demo`** — «Nébula», aplicación ficticia que valida el sistema. Se compone con `NebulaAppContainer`, `NebulaSidebar`, `NebulaTopbar`, `NebulaTabStrip`, `NebulaTable`, `NebulaPagination` y `NebulaForm` de la librería, sin copias locales; conserva sus vistas, datos, adaptadores y estado. Consume la librería desde el código fuente o desde el paquete construido (`NEBULA_DIST=1`).
 
 Principios de diseño de la arquitectura:
@@ -39,8 +39,8 @@ Principios de diseño de la arquitectura:
 | Panel lateral, superficie anclada y menú contextual | `packages/ui/src/components/NebulaDrawer.vue` (`useLayer` y `useFocusTrap`), `NebulaPopover.vue` (`useFloating`, `useDismiss` y `useLayer`) y `NebulaContextMenu.vue` (usa `createCtxDirective` sobre el menú inyectado; lo dibuja `NebulaGlassMenu`) |
 | Hoja inferior, vista ampliada y ayuda de atajos | `packages/ui/src/components/NebulaBottomSheet.vue` (arrastre con `useDrag`), `NebulaLightbox.vue` (solo imágenes) y `NebulaHotkeysHelp.vue` (compone `NebulaDialog` y lista `utils/hotkeys.ts`) |
 | Administrador de ventanas y recorrido guiado | `packages/ui/src/components/NebulaWindowManager.vue` (varias ventanas no modales sobre una sola capa, `useDrag` para mover y redimensionar; coexiste con `NebulaFloatingWindow`, que es una sola ventana modal) y `NebulaTour.vue` (recorte sobre el elemento y globo con `NebulaPopover`) |
-| Disposición, impresión y documento | `packages/ui/src/components/NebulaStack.vue`, `NebulaGrid.vue` (el `gap` indexa `--sp-N` con `utils/spacing.ts`), `NebulaDivider.vue`, `NebulaScrollArea.vue`, `NebulaKbd.vue` (nombres de teclas en `utils/kbd.ts` y el diccionario; `NebulaHotkeysHelp` lo reutiliza), `NebulaPrintView.vue` (hoja `@media print` y `window.print()`; fuerza el tema claro) y `NebulaDocumentViewer.vue` con `utils/pdfViewerConfig.ts` (solo en la subruta `@nebula/ui/document-viewer`, ADR 0022) |
-| Entradas de la librería | `packages/ui/lib-entries.ts` (único sitio donde se declaran), `vite.config.ts` (externos derivados de `package.json`), `src/entries/<clave>.ts`, `exports` de `packages/ui/package.json` y `tests/entries.test.ts`. Para añadir una: crear `src/entries/<clave>.ts`, añadirla a `libEntries`, declarar `exports["./<clave>"]` (`types` en `dist/entries/<clave>.d.ts`, `import` en `dist/<clave>.js`) y su `perf-entries.json`; las bibliotecas pesadas se cargan con `import()` y se listan en `perf-heavy.json`. Lo que solo exporta una subruta no se reexporta desde la raíz, y la demo que la use añade su alias antes del de `@nebula/ui` |
+| Disposición, impresión y documento | `packages/ui/src/components/NebulaStack.vue`, `NebulaGrid.vue` (el `gap` indexa `--sp-N` con `utils/spacing.ts`), `NebulaDivider.vue`, `NebulaScrollArea.vue`, `NebulaKbd.vue` (nombres de teclas en `utils/kbd.ts` y el diccionario; `NebulaHotkeysHelp` lo reutiliza), `NebulaPrintView.vue` (hoja `@media print` y `window.print()`; fuerza el tema claro) y `NebulaDocumentViewer.vue` con `utils/pdfViewerConfig.ts` (solo en la subruta `@nebulafrw/ui/document-viewer`, ADR 0022) |
+| Entradas de la librería | `packages/ui/lib-entries.ts` (único sitio donde se declaran), `vite.config.ts` (externos derivados de `package.json`), `src/entries/<clave>.ts`, `exports` de `packages/ui/package.json` y `tests/entries.test.ts`. Para añadir una: crear `src/entries/<clave>.ts`, añadirla a `libEntries`, declarar `exports["./<clave>"]` (`types` en `dist/entries/<clave>.d.ts`, `import` en `dist/<clave>.js`) y su `perf-entries.json`; las bibliotecas pesadas se cargan con `import()` y se listan en `perf-heavy.json`. Lo que solo exporta una subruta no se reexporta desde la raíz, y la demo que la use añade su alias antes del de `@nebulafrw/ui` |
 | Capas, foco y Escape | `packages/ui/src/utils/layers.ts` (`useLayer`, único `keydown` de Escape; ADR 0026), los composables `useFocusTrap`, `useDismiss`, `useFloating` y `useDrag`, `useModalFocus` y `popoverLayer.ts` (ambos sobre `useLayer`) y el registro de atajos `utils/hotkeys.ts` |
 | Indicadores y proceso | `packages/ui/src/components/NebulaStat.vue`, `NebulaTimeline.vue`, `NebulaStatusPipeline.vue`, `NebulaApprovalTrail.vue`, `NebulaDiffViewer.vue`, `NebulaActivityFeed.vue` y `NebulaCommentThread.vue` (solo reciben datos por props y avisan con eventos; la aplicación persiste). Comparten `utils/stamp.ts` y `utils/stateLook.ts`; el hilo usa `utils/mentions.ts` y `components/internal/CommentComposer.vue` y `CommentItem.vue` |
 | Planeación (Gantt, agenda de recursos y organigrama) | `packages/ui/src/components/NebulaGanttChart.vue` (envuelve `frappe-gantt` con `utils/lazy/gantt.ts`; ADR 0023), la lógica pura `utils/ganttModel.ts`, `ganttView.ts`, `ganttDom.ts` y `ganttLink.ts`, y la subruta `src/entries/gantt-chart.ts` declarada en `lib-entries.ts`. `NebulaResourceScheduler.vue` (rejilla `grid`; lógica pura `utils/schedulerModel.ts`) y `NebulaOrgChart.vue` (árbol `tree`; recursión en `components/internal/OrgBranch.vue`, lógica pura `utils/orgModel.ts` y contexto `utils/orgContext.ts`) son HTML y CSS propios, con las subrutas `src/entries/resource-scheduler.ts` y `src/entries/org-chart.ts` |
@@ -53,18 +53,20 @@ Principios de diseño de la arquitectura:
 | Catálogo y regresión visual | `packages/ui/histoire.config.ts`, `histoire.setup.ts`, `src/**/*.story.vue`, `packages/ui/e2e/` y `playwright.config.ts`; guía en [catálogo visual](catalog/catalogo-visual.md) |
 | Cómo se usa la librería en una aplicación | `apps/demo/src/main.ts` y `apps/demo/src/App.vue` |
 | Lo propio de la demo en la carcasa | `apps/demo/src/data/navTree.ts`, `data/topbarSearch.ts`, `components/DemoTopbarActions.vue`, `components/DemoSearchResults.vue` y `stores/workspace.ts` |
+| Guías públicas de la librería | [Primeros pasos](human-explanations/primeros-pasos-con-nebula.md), [usar Nébula en una aplicación](to-skills/use-nebula-in-an-app.md), [armar un componente](to-skills/armar-un-componente.md), [tema, densidad y movimiento](to-skills/customize-theme-and-motion.md), [registrar iconos](to-skills/register-icons.md) y [publicar con Changesets](to-skills/publicar-con-changesets.md) |
+| Publicación y versionado | `.changeset/config.json`, `commitlint.config.mjs`, `.github/workflows/release.yml` y `quality-gate.yml`, metadatos de `packages/*/package.json` y la guía [publicar con Changesets](to-skills/publicar-con-changesets.md) (ADR 0015 y 0027) |
 | Pipeline de calidad | `pipeline.json`, `bossdream.json`, `stryker-config.json`, `cucumber.js` |
 
 ## Flujo de construcción
 
 - `npm run dev` levanta la demo con la librería desde su código fuente.
 - `npm run build:lib` genera `packages/ui/dist` (`nebula-ui.js`, `document-viewer.js`, fragmentos compartidos en `chunks/`, `style.css`, declaraciones `.d.ts`).
-- `NEBULA_DIST=1 npm run build -w @nebula/demo` compila la demo contra el paquete construido para validar el empaquetado.
+- `NEBULA_DIST=1 npm run build -w @nebulafrw/demo` compila la demo contra el paquete construido para validar el empaquetado.
 - `npm run typecheck` ejecuta `vue-tsc` en la librería y en la demo.
-- `npm test -w @nebula/ui` corre Vitest en happy-dom; `test:coverage` añade la cobertura sobre `packages/ui/src`.
-- `npm run story:dev -w @nebula/ui` sirve el catálogo de Histoire en `http://localhost:6006`; `story:build` lo compila.
-- `npm run test:visual -w @nebula/ui` compara capturas de las historias (48 por componente) y `npm run test:browsers -w @nebula/ui` abre cada variante en chromium, firefox y webkit.
-- `npm run check:changed -w @nebula/ui -- --base <ref>` evalúa 80 % de cobertura sobre los archivos cambiados respecto a `<ref>` (por defecto `main`); con `--mutation`, que usa CI, evalúa además 60 % de mutación. En local el e2e corre solo en Chromium; la mutación, Firefox y WebKit van en CI.
+- `npm test -w @nebulafrw/ui` corre Vitest en happy-dom; `test:coverage` añade la cobertura sobre `packages/ui/src`.
+- `npm run story:dev -w @nebulafrw/ui` sirve el catálogo de Histoire en `http://localhost:6006`; `story:build` lo compila.
+- `npm run test:visual -w @nebulafrw/ui` compara capturas de las historias (48 por componente) y `npm run test:browsers -w @nebulafrw/ui` abre cada variante en chromium, firefox y webkit.
+- `npm run check:changed -w @nebulafrw/ui -- --base <ref>` evalúa 80 % de cobertura sobre los archivos cambiados respecto a `<ref>` (por defecto `main`); con `--mutation`, que usa CI, evalúa además 60 % de mutación. En local el e2e corre solo en Chromium; la mutación, Firefox y WebKit van en CI.
 
 ## Decisiones
 
@@ -80,5 +82,5 @@ Gobierno de diseño: [concepto](concepts/gobierno-de-diseno-por-adr.md), [proced
 
 ## Estado y deuda conocida
 
-- Cobertura de pruebas y mutación bajas (línea base en `docs/catalog/baseline-calidad.md`); el umbral de 80 % y 60 % se exige sobre el código nuevo o modificado con `npm run check:changed -w @nebula/ui` (cobertura en local; la mutación, con `--mutation`, en CI); ver ADR 0012.
+- Cobertura de pruebas y mutación bajas (línea base en `docs/catalog/baseline-calidad.md`); el umbral de 80 % y 60 % se exige sobre el código nuevo o modificado con `npm run check:changed -w @nebulafrw/ui` (cobertura en local; la mutación, con `--mutation`, en CI); ver ADR 0012.
 - Sin auditoría formal de accesibilidad; ver ADR 0010.

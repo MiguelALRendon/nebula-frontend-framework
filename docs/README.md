@@ -15,3 +15,14 @@ Otras carpetas:
 - `architecture/` — diagramas C4 (Mermaid).
 
 Las plans ejecutables (`.feature` Gherkin) viven en `plans/`, no aqui.
+
+## Guías para usar y ampliar la librería
+
+Dirigidas a cualquier aplicación que consuma `@nebulafrw/ui` y `@nebulafrw/tokens`:
+
+- [Primeros pasos con Nébula](human-explanations/primeros-pasos-con-nebula.md)
+- [Usar Nébula en una aplicación Vue](to-skills/use-nebula-in-an-app.md)
+- [Armar un componente propio o contribuir uno](to-skills/armar-un-componente.md)
+- [Tema, densidad y movimiento](to-skills/customize-theme-and-motion.md)
+- [Registrar iconos propios](to-skills/register-icons.md)
+- [Publicar con Changesets](to-skills/publicar-con-changesets.md)

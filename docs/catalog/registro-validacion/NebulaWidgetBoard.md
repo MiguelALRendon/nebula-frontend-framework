@@ -17,7 +17,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebula/tokens` | `node scripts/check-vue-styles.mjs --base HEAD` |
+| CL-01 | cumple | Solo variables de `@nebulafrw/tokens` | `node scripts/check-vue-styles.mjs --base HEAD` |
 | CL-02 | cumple | Fila de la rejilla por `--h-row`; botones por `--h-control-sm`; el compacto reduce la fila | `e2e/NebulaWidgetBoard.density.spec.ts` |
 | CL-03 | cumple | Botones, agarre y esquina de al menos 24×24 px | `e2e/NebulaWidgetBoard.density.spec.ts` |
 | CL-04 | cumple | Anillo de foco del widget 3:1 y textos 4.5:1 | `e2e/NebulaWidgetBoard.a11y.spec.ts` |
@@ -31,8 +31,8 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-12 | cumple | Claro y oscuro legibles | `e2e/NebulaWidgetBoard.a11y.spec.ts`; comparación visual en CI (referencias pendientes) |
 | CL-13 | cumple | Sin desbordamiento a 320 px; en móvil una columna | `e2e/NebulaWidgetBoard.browsers.spec.ts` |
 | CL-14 | cumple | Vacío, solapados, fuera de rejilla, ids repetidos, medidas NaN, 300 widgets, límites y cancelar a mitad de arrastre | `tests/NebulaWidgetBoard.test.ts` y `tests/gridLayout.test.ts` |
-| CL-15 | no cumple | Cobertura medida con `check:changed` (todos los archivos sobre 80 %); la mutación se mide solo en CI | `npm run check:changed -w @nebula/ui -- --base HEAD` |
-| CL-16 | cumple | Entrada estática: JS 30.36 kB y CSS 1.92 kB gzip, sin biblioteca externa | `npm run perf -w @nebula/ui -- NebulaWidgetBoard` |
+| CL-15 | no cumple | Cobertura medida con `check:changed` (todos los archivos sobre 80 %); la mutación se mide solo en CI | `npm run check:changed -w @nebulafrw/ui -- --base HEAD` |
+| CL-16 | cumple | Entrada estática: JS 30.36 kB y CSS 1.92 kB gzip, sin biblioteca externa | `npm run perf -w @nebulafrw/ui -- NebulaWidgetBoard` |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `e2e/NebulaWidgetBoard.visual.spec.ts` y `NebulaWidgetBoard.story.vue` |
 | CL-18 | cumple | Solo props, eventos y slots; prefijo `Nebula`; no muta `modelValue`; no registra `keydown` global | `src/entries/nebula-widget-board.ts` |
 | CL-19 | no aplica | No corresponde a este componente | - |

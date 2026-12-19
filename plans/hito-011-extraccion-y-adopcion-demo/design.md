@@ -39,7 +39,7 @@ Estado verificado de `apps/demo/src` (Read/Grep):
 | Decision | Elegida | Descartadas + por que | Fuente |
 |---|---|---|---|
 | Estrategia de sustitucion | Un componente (una vista) a la vez, con `npm run typecheck` verde tras cada paso | Reemplazo masivo (no hay forma de aislar una regresion) | plan anterior; US-069 |
-| Que prueba la adopcion | Gherkin con `fs` + Playwright + build `NEBULA_DIST=1` + pruebas de aislamiento en `packages/ui/tests/` | Crear infraestructura de pruebas para `apps/demo` (fuera de alcance; ver pregunta 1) | `apps/demo/package.json` (solo `typecheck`); `pipeline.json` etapa `unit` = `npm test -w @nebula/ui` |
+| Que prueba la adopcion | Gherkin con `fs` + Playwright + build `NEBULA_DIST=1` + pruebas de aislamiento en `packages/ui/tests/` | Crear infraestructura de pruebas para `apps/demo` (fuera de alcance; ver pregunta 1) | `apps/demo/package.json` (solo `typecheck`); `pipeline.json` etapa `unit` = `npm test -w @nebulafrw/ui` |
 | Solape de la tabla local con NebulaTable | Sustituir: la tabla local se elimina | Coexistir (AC-069.1 pide eliminar la copia) | requerimientos.md:1609 |
 | Solape UserAvatar/UserAvatarStack con NAvatar/NAvatarStack | Coexistir: son adaptadores de datos de la demo | Convertirlos en componente (AC-069.3 lo prohibe) | requerimientos.md:1611 |
 | Nombres N* existentes en la demo | Se conservan hasta HITO-019 | Alias o renombrado aqui (ADR 0021 de HITO-019 lo hace, sin alias) | notas.md (decision del usuario 2026-12-02) |
@@ -68,9 +68,9 @@ US-066 (checklist) y US-067: no aplican a este hito (no hay componente nuevo que
 ## Reglas de gobierno citadas
 
 - 24 px tactil y cuatro tonos: fuente biblia US-051 AC-051.2 (`requerimientos.md:1198-1215`; AC-051.4: 44 px no se exige) y `biblia/notas.md`. ADR 0004 se cita solo para el mecanismo `--density`; superado en 44 px por el ADR 0019 de HITO-001. ADR 0006 superado por ADR 0019. En este hito la demo no define estados nuevos.
-- Estilos solo con variables CSS de `@nebula/tokens` en el CSS que quede en `App.vue`, `ProjectsView.vue` y `ProjectFormView.vue` (CLAUDE.md, Stack); `DESIGN.md` no se modifica.
+- Estilos solo con variables CSS de `@nebulafrw/tokens` en el CSS que quede en `App.vue`, `ProjectsView.vue` y `ProjectFormView.vue` (CLAUDE.md, Stack); `DESIGN.md` no se modifica.
 - Sin comentarios en el codigo (`.claude/rules/comentarios.md`).
-- Pipeline por increment (`pipeline.json`): build = `npm run typecheck`, theme-check, gherkin, unit = `npm test -w @nebula/ui`, bdd = `npx cucumber-js`, mutation = `npx stryker run stryker-config.json`; ademas los contratos de HITO-003: `theme-check-vue`, `npm run check:changed -w @nebula/ui -- --base <base>` y `__sandbox.html`. La etapa e2e esta deshabilitada: la verificacion funcional usa Playwright con escenarios concretos.
+- Pipeline por increment (`pipeline.json`): build = `npm run typecheck`, theme-check, gherkin, unit = `npm test -w @nebulafrw/ui`, bdd = `npx cucumber-js`, mutation = `npx stryker run stryker-config.json`; ademas los contratos de HITO-003: `theme-check-vue`, `npm run check:changed -w @nebulafrw/ui -- --base <base>` y `__sandbox.html`. La etapa e2e esta deshabilitada: la verificacion funcional usa Playwright con escenarios concretos.
 
 ## Prueba simultanea
 

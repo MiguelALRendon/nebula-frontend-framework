@@ -65,14 +65,14 @@ Leyenda: A = aplica, N = no aplica con motivo. «US-051» = densidad comodo/comp
 
 ## Lineamientos comunes
 
-- Estilos solo con variables CSS de `@nebula/tokens`; DESIGN.md es la fuente de verdad visual y no se modifica (CLAUDE.md). Densidad: el mecanismo es `data-density` (HITO-002; `--density` es informativo) y el objetivo tactil es `--tap` (24 px tras HITO-002, AC-051.2); ADR 0004 superado en 44 px por el ADR 0019 de HITO-001.
+- Estilos solo con variables CSS de `@nebulafrw/tokens`; DESIGN.md es la fuente de verdad visual y no se modifica (CLAUDE.md). Densidad: el mecanismo es `data-density` (HITO-002; `--density` es informativo) y el objetivo tactil es `--tap` (24 px tras HITO-002, AC-051.2); ADR 0004 superado en 44 px por el ADR 0019 de HITO-001.
 - Cuatro tonos: fuente biblia (US-053) y `bossdream_projects/sistema-diseno-nebula/biblia/notas.md:6`; el ADR 0006 esta superado por el ADR 0019.
 - Cada componente pasa el checklist `docs/catalog/checklist-validacion-componentes.md`, registrado en `docs/catalog/registro-validacion/<componente>.md`.
 - Sin comentarios en el codigo (`.claude/rules/comentarios.md`).
 
 ## Pipeline por increment (alineado con pipeline.json)
 
-`npm run typecheck` (build), theme-check, gherkin (`tests/features/hito-008-us-0NN.feature`, steps en `tests/steps/hito-008-us-0NN.steps.ts`, `cucumber.js:1`), `npm test -w @nebula/ui` (unit), `npx cucumber-js` (bdd) y `npx stryker run stryker-config.json` (mutation). La etapa e2e esta deshabilitada: aparte se corren `check:changed`, `test:visual`, `test:a11y`, `test:browsers`, specs `density`, `perf` y `scripts/check-vue-styles.mjs --base <commit de 1.0>` (`theme-check` no lee `.vue`); ver plan.md «Convenciones de los pasos».
+`npm run typecheck` (build), theme-check, gherkin (`tests/features/hito-008-us-0NN.feature`, steps en `tests/steps/hito-008-us-0NN.steps.ts`, `cucumber.js:1`), `npm test -w @nebulafrw/ui` (unit), `npx cucumber-js` (bdd) y `npx stryker run stryker-config.json` (mutation). La etapa e2e esta deshabilitada: aparte se corren `check:changed`, `test:visual`, `test:a11y`, `test:browsers`, specs `density`, `perf` y `scripts/check-vue-styles.mjs --base <commit de 1.0>` (`theme-check` no lee `.vue`); ver plan.md «Convenciones de los pasos».
 
 ## Prueba simultanea
 

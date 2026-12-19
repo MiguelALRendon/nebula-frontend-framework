@@ -17,7 +17,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebula/tokens` | `node scripts/check-vue-styles.mjs --base 7a3477b` |
+| CL-01 | cumple | Solo variables de `@nebulafrw/tokens` | `node scripts/check-vue-styles.mjs --base 7a3477b` |
 | CL-02 | cumple | El botón toma `--h-control*` y los espaciados `--sp-*` | `packages/ui/e2e/NebulaPrintView.density.spec.ts` |
 | CL-03 | cumple | El botón mide al menos 24×24 px en cómodo y compacto | `packages/ui/e2e/NebulaPrintView.density.spec.ts` |
 | CL-04 | cumple | Texto 4.5:1 e iconos 3:1 en claro y oscuro | `packages/ui/e2e/NebulaPrintView.a11y.spec.ts` |
@@ -31,8 +31,8 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaPrintView.a11y.spec.ts`; la comparación visual corre en CI (referencias pendientes de generar) |
 | CL-13 | cumple | Sin desbordamiento a 320 px, con textos sin espacios | `packages/ui/e2e/NebulaPrintView.a11y.spec.ts` (`narrowSuite` y `textOverflowSuite`) |
 | CL-14 | cumple | Reposo, hover, presionado, foco y cargando (mientras imprime) por `NebulaButton` | `packages/ui/tests/NebulaPrintView.test.ts` |
-| CL-15 | no cumple | Cobertura 100 % en líneas, ramas, funciones y sentencias; la mutación se mide solo en CI | `npm run check:changed -w @nebula/ui -- --base 7a3477b` |
-| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS: JS 23.37 kB, CSS 1.68 kB | `npm run perf -w @nebula/ui -- NebulaPrintView` |
+| CL-15 | no cumple | Cobertura 100 % en líneas, ramas, funciones y sentencias; la mutación se mide solo en CI | `npm run check:changed -w @nebulafrw/ui -- --base 7a3477b` |
+| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS: JS 23.37 kB, CSS 1.68 kB | `npm run perf -w @nebulafrw/ui -- NebulaPrintView` |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `packages/ui/e2e/NebulaPrintView.visual.spec.ts` y `NebulaPrintView.story.vue` |
 | CL-18 | cumple | Solo props, eventos, slots y servicio; prefijo `Nebula` | `packages/ui/src/index.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

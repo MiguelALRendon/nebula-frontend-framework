@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { fmtClock, fmtPercent, t } from '@/utils/format'
-import { NebulaCard, NebulaSegmented, NebulaSwitch, NebulaSelect, NebulaButton, NebulaBadge, notify, useMedia, theme, density } from '@nebula/ui'
+import { NebulaCard, NebulaSegmented, NebulaSwitch, NebulaSelect, NebulaButton, NebulaBadge, notify, useMedia, theme, density } from '@nebulafrw/ui'
 
 const reduced = useMedia('(prefers-reduced-motion: reduce)')
 const emailOn = ref(true),

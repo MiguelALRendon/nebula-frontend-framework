@@ -6,7 +6,7 @@ Pedido en la respuesta a Q-002: «quiero que me enlistes todos los componentes q
 
 | Grupo | Cantidad | Qué es |
 |---|---|---|
-| **De aquí** (ya existen en `@nebula/ui`) | 26 | 22 componentes y 4 gráficas actuales; se actualizan para cumplir la definición de terminado completa |
+| **De aquí** (ya existen en `@nebulafrw/ui`) | 26 | 22 componentes y 4 gráficas actuales; se actualizan para cumplir la definición de terminado completa |
 | **De allá** (existen solo en la demo) | 10 | Piezas de `apps/demo` que se convierten en componentes de la librería; están ya contadas dentro de los 100 (indicadas abajo) |
 | **Nuevos de la lista aprobada** | 100 | Incluyen las 10 piezas «de allá» (filas 23, 29, 30, 31, 33, 34, 47, 48, 49 y 50) |
 | **Nivel de mayor complejidad** | 10 | Ahora dentro de esta épica; no están entre los 100 |

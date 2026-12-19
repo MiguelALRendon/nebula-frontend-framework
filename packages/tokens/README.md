@@ -1,12 +1,24 @@
-# @nebula/tokens
+# @nebulafrw/tokens
 
 Tokens CSS y estilos base del sistema de diseño Nébula (`DESIGN.md`). Variables CSS como fuente de verdad.
 
-```ts
-import '@nebula/tokens' // fuentes (Sora, Onest, JetBrains Mono) + tokens + base + movimiento + layout
+## Instalación
+
+```bash
+npm install @nebulafrw/tokens
 ```
 
-Importaciones parciales: `@nebula/tokens/tokens.css`, `/base.css`, `/motion.css`, `/layout.css`.
+Licencia MIT. Con `@nebulafrw/ui` se instalan juntos; este paquete también sirve solo, sin Vue.
+
+Guías: [primeros pasos](https://github.com/MiguelALRendon/nebula-frontend-framework/blob/main/docs/human-explanations/primeros-pasos-con-nebula.md) y [tema, densidad y movimiento](https://github.com/MiguelALRendon/nebula-frontend-framework/blob/main/docs/to-skills/customize-theme-and-motion.md).
+
+## Uso
+
+```ts
+import '@nebulafrw/tokens' // fuentes (Sora, Onest, JetBrains Mono) + tokens + base + movimiento + layout
+```
+
+Importaciones parciales: `@nebulafrw/tokens/tokens.css`, `/base.css`, `/motion.css`, `/layout.css`.
 
 ## Qué define
 - **Color:** jade derivado de un único `--hue`; secundario más oscuro derivado; semánticos (éxito, info, aviso, error); claro y oscuro (`[data-theme]`).

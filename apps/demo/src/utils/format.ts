@@ -1,4 +1,4 @@
-import { formatDate, formatMoney, formatNumber, useI18n, useRegion } from '@nebula/ui'
+import { formatDate, formatMoney, formatNumber, useI18n, useRegion } from '@nebulafrw/ui'
 import { NOW, TODAY_ISO } from '@/data/clock'
 
 const D = (iso: string) => new Date(iso.length === 10 ? iso + 'T12:00:00' : iso)

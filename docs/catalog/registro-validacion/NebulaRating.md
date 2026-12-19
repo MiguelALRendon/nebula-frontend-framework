@@ -15,7 +15,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebula/tokens` | `node scripts/check-vue-styles.mjs --base HEAD` |
+| CL-01 | cumple | Solo variables de `@nebulafrw/tokens` | `node scripts/check-vue-styles.mjs --base HEAD` |
 | CL-02 | cumple | Alturas desde `--h-control`, `--h-control-sm`, `--h-row` y `--sp-*` | `packages/ui/e2e/NebulaRating.density.spec.ts` mide ambos modos |
 | CL-03 | cumple | Estrellas, pasos de nivel y botón limpiar de al menos 24x24 px | `packages/ui/e2e/NebulaRating.density.spec.ts` |
 | CL-04 | cumple | Texto 4.5:1, iconos y foco 3:1 medidos; las estrellas llenas se distinguen por relleno además del color (icono 3:1 medido llenas y vacías); contorno contra la superficie exterior: `.rt-clear` 4.25 claro / 7.36 oscuro; `.rt-bar` 4.25 claro / 7.36 oscuro | `packages/ui/e2e/NebulaRating.a11y.spec.ts` (axe, contraste y `ringSuite`) |
@@ -30,7 +30,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-13 | cumple | Sin desbordamiento a 360 px | `packages/ui/e2e/NebulaRating.browsers.spec.ts` |
 | CL-14 | cumple | Cero, hover, presionado, foco, parcial, máximo, niveles, solo lectura y deshabilitado | `NebulaRating.story.vue` y `NebulaRating.visual.spec.ts` |
 | CL-15 | cumple | Umbrales 80 % y 60 % por archivo | Vitest v8: 100 % líneas, 98.33 % ramas; Stryker: 96.49 % |
-| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebula/ui -- NebulaRating`: JS 15.71 kB, CSS 1.1 kB |
+| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebulafrw/ui -- NebulaRating`: JS 15.71 kB, CSS 1.1 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `NebulaRating.visual.spec.ts` y `NebulaRating.story.vue` |
 | CL-18 | cumple | Solo props y eventos; prefijo `Nebula` | `packages/ui/src/index.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

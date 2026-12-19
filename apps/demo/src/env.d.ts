@@ -4,5 +4,5 @@ declare module '*.vue' {
   const component: DefineComponent<object, object, unknown>
   export default component
 }
-declare module '@nebula/tokens'
-declare module '@nebula/ui/style.css'
+declare module '@nebulafrw/tokens'
+declare module '@nebulafrw/ui/style.css'

@@ -1,4 +1,4 @@
-import { pushNotification } from '@nebula/ui'
+import { pushNotification } from '@nebulafrw/ui'
 import { activity, activityMeta, userById } from '@/data/mock'
 
 const UNREAD = new Set(['a1', 'a2'])

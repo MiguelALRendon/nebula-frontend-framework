@@ -7,14 +7,20 @@
     "apps/*"
   ],
   "scripts": {
-    "dev": "npm run dev -w @nebula/demo",
-    "build:lib": "npm run build -w @nebula/ui",
-    "build": "npm run build:lib && npm run build -w @nebula/demo",
-    "typecheck": "npm run typecheck -w @nebula/ui && npm run typecheck -w @nebula/demo",
+    "dev": "npm run dev -w @nebulafrw/demo",
+    "build:lib": "npm run build -w @nebulafrw/ui",
+    "build": "npm run build:lib && npm run build -w @nebulafrw/demo",
+    "typecheck": "npm run typecheck -w @nebulafrw/ui && npm run typecheck -w @nebulafrw/demo",
     "format": "prettier --write packages apps scripts tests",
-    "mutation:changed": "node scripts/mutation-changed.mjs"
+    "mutation:changed": "node scripts/mutation-changed.mjs",
+    "changeset": "changeset",
+    "version-packages": "changeset version && npm install --package-lock-only",
+    "release": "npm run build:lib && changeset publish"
   },
   "devDependencies": {
+    "@changesets/cli": "^2.31.1",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@cucumber/cucumber": "^13.3.0",
     "@happy-dom/global-registrator": "^21.0.4",
     "@stryker-mutator/api": "^10.1.1",

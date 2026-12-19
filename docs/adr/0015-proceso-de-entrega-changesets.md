@@ -29,7 +29,7 @@ Elegida: **commits convencionales, Changesets y publicación desde CI tras aprob
 
 - Positiva: versionado y changelog automáticos y auditables.
 - Negativa: añade herramientas y un flujo de revisión para un equipo pequeño.
-- Neutral: los paquetes `@nebula/tokens` y `@nebula/ui` se versionan de forma independiente.
+- Neutral: los paquetes `@nebulafrw/tokens` y `@nebulafrw/ui` se versionan de forma independiente.
 
 ## More Information
 

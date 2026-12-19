@@ -1,5 +1,5 @@
 ---
-'@nebula/ui': minor
+'@nebulafrw/ui': patch
 ---
 
 Componentes `NebulaAlert`, `NebulaBanner`, `NebulaResult`, `NebulaStatusDot`, `NebulaCounterBadge`, `NebulaTag`, `NebulaChip`, `NebulaSkeletonGroup`, `NebulaProgressRing` y `NebulaNotificationCenter`, y servicios `confirm()` y `prompt()` con sus anfitriones `NebulaConfirm` y `NebulaPrompt`, montados por `NebulaProvider`.

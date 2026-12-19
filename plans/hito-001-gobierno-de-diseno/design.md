@@ -46,7 +46,7 @@ Todos se enlazan desde `docs/ARCHITECTURE.md` (sección «Decisiones», línea 4
 
 ## Lineamientos
 
-- Estilos: este hito no escribe CSS. Todo hito posterior usa solo variables de `@nebula/tokens` (CLAUDE.md, Stack).
+- Estilos: este hito no escribe CSS. Todo hito posterior usa solo variables de `@nebulafrw/tokens` (CLAUDE.md, Stack).
 - Sin comentarios en codigo (`.claude/rules/comentarios.md`): aplica a los steps de Gherkin.
 - La enmienda a DESIGN.md solo ocurre con ADR aprobado (AC-059.2); esto queda fuera del cierre del hito.
 

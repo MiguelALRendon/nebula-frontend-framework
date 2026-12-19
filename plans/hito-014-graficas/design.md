@@ -25,7 +25,7 @@ Catorce componentes nuevos, todos con prefijo Nebula desde el inicio y en `packa
 | Utilidades compartidas | `chartScale.ts` (escalas con guardas), `chartPalette.ts` (color por serie y por punto), `chartTypes.ts` (tipos) | Duplicar calculos en cada componente (descartado: TD-16 documenta la falta de guardas con arreglos vacios y division entre cero en las graficas actuales) | — |
 | Tooltip | Elemento propio dentro del contenedor de la grafica, posicionado con el cursor o el foco | Reusar `v-tooltip`/TooltipHost (descartado: siguen puntero y no un punto de datos enfocado por teclado); HITO-013 integra el servicio de capas, este hito no usa z-index global | — |
 | Leyenda y series ocultas | NebulaChartLegend es un componente aparte con `v-model`; las graficas de series (Line, StackedBar, Combo, Radar) aceptan `hiddenIds` | Que cada grafica traiga su propia leyenda (descartado: US-042 pide una leyenda reutilizable) | — |
-| Colores | Cada serie y cada punto acepta `color` (cualquier valor CSS que el consumidor provea); sin color se cicla una lista de referencias a variables de `@nebula/tokens` ya existentes | Crear tokens `--chart-1..n` (descartado por defecto: la biblia dice que la libreria no anade colores, `entendimiento.md:97`; ver pregunta 2) | — |
+| Colores | Cada serie y cada punto acepta `color` (cualquier valor CSS que el consumidor provea); sin color se cicla una lista de referencias a variables de `@nebulafrw/tokens` ya existentes | Crear tokens `--chart-1..n` (descartado por defecto: la biblia dice que la libreria no anade colores, `entendimiento.md:97`; ver pregunta 2) | — |
 
 ## Estructura de archivos
 
@@ -102,7 +102,7 @@ Columnas: US-051 densidad y 24 px (AC-051.1, 051.2; `requerimientos.md:1198-1215
 
 ## Lineamientos comunes
 
-- Estilos solo con variables CSS de `@nebula/tokens` (CLAUDE.md, Stack); DESIGN.md es la fuente de verdad visual y no se modifica. Los colores que el consumidor pasa por prop llegan como valor de `style`/atributo en tiempo de ejecucion; no son valores quemados en el SFC.
+- Estilos solo con variables CSS de `@nebulafrw/tokens` (CLAUDE.md, Stack); DESIGN.md es la fuente de verdad visual y no se modifica. Los colores que el consumidor pasa por prop llegan como valor de `style`/atributo en tiempo de ejecucion; no son valores quemados en el SFC.
 - Sin comentarios en el codigo (`.claude/rules/comentarios.md`).
 - Animaciones respetan `prefers-reduced-motion` (AC-055.3; `packages/tokens/css/tokens.css:237`).
 - Pruebas: happy-dom no calcula layout; las mediciones de 24 px y de contraste se hacen en Playwright sobre Histoire, no en Vitest.

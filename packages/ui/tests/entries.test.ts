@@ -29,11 +29,12 @@ describe('entradas de la librería', () => {
     expect(libEntries['nebula-ui']).toBe('src/index.ts')
     expect(manifest.exports['.']).toEqual({ types: './dist/index.d.ts', import: './dist/nebula-ui.js' })
     expect(manifest.exports['./style.css']).toBe('./dist/style.css')
+    expect(manifest.exports['./package.json']).toBe('./package.json')
   })
 
   it('toda subruta de exports tiene su entrada en lib-entries', () => {
     const declared = Object.keys(manifest.exports)
-      .filter((key) => key !== '.' && !key.endsWith('.css'))
+      .filter((key) => key !== '.' && key !== './package.json' && !key.endsWith('.css'))
       .map((key) => key.slice(2))
     expect(declared.sort()).toEqual(subpaths.map(([name]) => name).sort())
   })

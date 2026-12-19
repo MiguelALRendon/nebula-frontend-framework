@@ -10,10 +10,10 @@ Este repositorio **no** contiene el framework generador de interfaces por metada
 
 Paquetes publicados en npm público bajo licencia **MIT**:
 
-- `@nebula/tokens`: tokens CSS y estilos base (claro y oscuro).
-- `@nebula/ui`: componentes, gráficas, servicios y directivas.
+- `@nebulafrw/tokens`: tokens CSS y estilos base (claro y oscuro).
+- `@nebulafrw/ui`: componentes, gráficas, servicios y directivas.
 
-*Acción pendiente del responsable:* comprobar y reservar el scope `@nebula` en npm; si estuviera ocupado, elegir otro nombre mediante un ADR antes de la primera publicación.
+El scope es `@nebulafrw` (organización de npm `nebulafrw`; ADR 0027). *Acciones pendientes del responsable:* hacer la primera publicación manual con `npm login` y 2FA y, después, configurar el publicador de confianza (OIDC) de cada paquete; los pasos exactos están en `docs/to-skills/publicar-con-changesets.md`.
 
 ## Core Tenets
 
@@ -48,7 +48,7 @@ Estas decisiones se formalizaron en ADR y ya están enmendadas en `DESIGN.md` (2
 - Los textos internos de la librería salen de un diccionario **inyectable**; español por defecto, con inglés incluido. El framework generador aporta los textos de su dominio.
 
 **Dependencias**
-- Se permiten bibliotecas externas cuando aportan valor real (editor enriquecido, Gantt, editor de flujos), siempre envueltas y vestidas con los tokens para no importar una identidad visual ajena. Todo vive dentro de `@nebula/ui` y las piezas pesadas se cargan de forma diferida. Esta política exige que el presupuesto de rendimiento se mida por punto de entrada (ver más abajo).
+- Se permiten bibliotecas externas cuando aportan valor real (editor enriquecido, Gantt, editor de flujos), siempre envueltas y vestidas con los tokens para no importar una identidad visual ajena. Todo vive dentro de `@nebulafrw/ui` y las piezas pesadas se cargan de forma diferida. Esta política exige que el presupuesto de rendimiento se mida por punto de entrada (ver más abajo).
 
 **API pública y versionado**
 - Son API pública sujeta a versionado semántico: props, eventos y slots de componentes; servicios (`notify`, `openMenu`, `theme`…); directivas; y los **nombres** de los tokens CSS. Cambiarlos es un cambio mayor (*major*). Los **valores** de los tokens (colores, sombras) pueden ajustarse en un cambio menor (*minor*).

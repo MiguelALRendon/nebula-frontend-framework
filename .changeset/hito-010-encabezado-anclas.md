@@ -1,5 +1,5 @@
 ---
-'@nebula/ui': minor
+'@nebulafrw/ui': patch
 ---
 
 Componentes `NebulaPageHeader` y `NebulaAnchorNav`.

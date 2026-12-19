@@ -15,7 +15,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). Los criterios están en e
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebula/tokens` | `node scripts/check-vue-styles.mjs --base ec66caa` |
+| CL-01 | cumple | Solo variables de `@nebulafrw/tokens` | `node scripts/check-vue-styles.mjs --base ec66caa` |
 | CL-02 | no aplica | el tamaño es la prop `size` (20 por defecto) y no depende de la densidad | `packages/ui/tests/NebulaIcon.test.ts` y `packages/ui/e2e/NebulaIcon.a11y.spec.ts` |
 | CL-03 | no aplica | no es un objetivo táctil; el control que lo contiene aporta los 24 px | `packages/ui/tests/NebulaIcon.test.ts` y `packages/ui/e2e/NebulaIcon.a11y.spec.ts` |
 | CL-04 | cumple | Los glifos miden 3:1 como iconos en claro y oscuro | `packages/ui/e2e/NebulaIcon.a11y.spec.ts` |
@@ -29,8 +29,8 @@ Resultado: cumple, no cumple o no aplica (con motivo). Los criterios están en e
 | CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaIcon.visual.spec.ts` (la comparación corre en CI; referencias pendientes de generar) |
 | CL-13 | cumple | Cabe en 360 px sin desbordar y sin errores de consola | `packages/ui/e2e/NebulaExistentes.browsers.spec.ts` |
 | CL-14 | no aplica | No es interactivo; las historias cubren reposo, relleno y tamaños | `NebulaIcon.story.vue` |
-| CL-15 | no cumple | Cobertura de líneas 100 %, ramas 100 % y funciones 100 %; la mutación se mide solo en CI | `npm run check:changed -w @nebula/ui -- --base ec66caa` |
-| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebula/ui -- NebulaIcon`: JS 11.88 kB, CSS 0.16 kB |
+| CL-15 | no cumple | Cobertura de líneas 100 %, ramas 100 % y funciones 100 %; la mutación se mide solo en CI | `npm run check:changed -w @nebulafrw/ui -- --base ec66caa` |
+| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebulafrw/ui -- NebulaIcon`: JS 11.88 kB, CSS 0.16 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones: reposo, relleno, tamanos | `NebulaIcon.story.vue` y `packages/ui/e2e/NebulaIcon.visual.spec.ts` |
 | CL-18 | cumple | Solo props, eventos y slots; prefijo `Nebula` | `packages/ui/src/index.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

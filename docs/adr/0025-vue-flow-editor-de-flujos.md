@@ -19,9 +19,9 @@ deciders: [responsable del proyecto]
 
 Elegida: **`@vue-flow/core` 1.48.2, exacta y en `dependencies`**.
 
-- Subruta propia `@nebula/ui/flow-editor`; la raíz no importa la biblioteca de forma estática.
+- Subruta propia `@nebulafrw/ui/flow-editor`; la raíz no importa la biblioteca de forma estática.
 - `v-model` de `{ nodes, edges }`; teclado para mover nodos y conectar (decisión del responsable, 2026-12-18).
-- Peso medido con `npm run perf -w @nebula/ui -- NebulaFlowEditor` (2026-12-18): entrada estática de 30.98 kB de JS y 2.59 kB de CSS gzip (dentro de 60 y 10); lo diferido es un fragmento de 56.59 kB de JS gzip, dentro del tope de 100 kB, y 0 kB de CSS: no se importa la hoja de la biblioteca (tiene colores literales que `theme-check` prohíbe) y sus reglas estructurales se reescriben con tokens en el componente.
+- Peso medido con `npm run perf -w @nebulafrw/ui -- NebulaFlowEditor` (2026-12-18): entrada estática de 30.98 kB de JS y 2.59 kB de CSS gzip (dentro de 60 y 10); lo diferido es un fragmento de 56.59 kB de JS gzip, dentro del tope de 100 kB, y 0 kB de CSS: no se importa la hoja de la biblioteca (tiene colores literales que `theme-check` prohíbe) y sus reglas estructurales se reescriben con tokens en el componente.
 - Teclado: se desactiva el de Vue Flow (`disable-keyboard-a11y` y teclas en `null`) y el componente maneja flechas, Supr, Enter y `C` en el contenedor, sobre los nodos que la biblioteca ya vuelve enfocables; las aristas dejan de ser enfocables y llevan nombre traducido. No hizo falta bifurcar la biblioteca.
 
 ### Consequences

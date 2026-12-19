@@ -85,7 +85,7 @@ Cada fila "aplica" tiene un paso propio en plan.md (densidad, textos, cifras don
 
 ## Lineamientos comunes
 
-- Estilos solo con variables CSS de `@nebula/tokens`; `DESIGN.md` es la fuente de verdad visual y no se modifica (CLAUDE.md). Los `z-index` salen del servicio de capas o de la escala de tokens (supuesto — verificar nombres; plan 1.2). Textos con `useI18n()`, densidad con `data-density` y `--tap`, cifras con `.n-num`; `useRegion` no aplica.
+- Estilos solo con variables CSS de `@nebulafrw/tokens`; `DESIGN.md` es la fuente de verdad visual y no se modifica (CLAUDE.md). Los `z-index` salen del servicio de capas o de la escala de tokens (supuesto — verificar nombres; plan 1.2). Textos con `useI18n()`, densidad con `data-density` y `--tap`, cifras con `.n-num`; `useRegion` no aplica.
 - Los componentes nuevos se llaman Nebula* y viven en `packages/ui/src/components/Nebula<Nombre>.vue`. Hasta HITO-019 los existentes se usan con su nombre actual (NModal, GlassMenu, ToastHost, TooltipHost, NSelect, FloatingBar, NIcon). Los exports se agregan con grep del nombre real en `packages/ui/src/index.ts`, sin rangos de linea.
 - Estados de negocio sobre cuatro tonos: no aplica a este hito (no hay estados de negocio).
 - Sin comentarios en el codigo (regla `.claude/rules/comentarios.md`).

@@ -15,7 +15,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebula/tokens` | `node scripts/check-vue-styles.mjs --base HEAD` |
+| CL-01 | cumple | Solo variables de `@nebulafrw/tokens` | `node scripts/check-vue-styles.mjs --base HEAD` |
 | CL-02 | cumple | Alturas desde `--h-control`, `--h-control-sm`, `--h-row` y `--sp-*` | `packages/ui/e2e/NebulaTagInput.density.spec.ts` mide ambos modos |
 | CL-03 | cumple | Campo y botones «quitar» de al menos 24x24 px | `packages/ui/e2e/NebulaTagInput.density.spec.ts` |
 | CL-04 | cumple | Texto 4.5:1, iconos y foco 3:1 medidos; límite del control e indicadores de estado con `--ring-primary` (y `--ring-control` en las etiquetas) contra la superficie exterior: `.tg-field` 4.25 claro / 7.36 oscuro; `.tag-chip` 4.25 claro / 10.37 oscuro | `packages/ui/e2e/NebulaTagInput.a11y.spec.ts` (axe, contraste y `ringSuite` en claro y oscuro) |
@@ -30,7 +30,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-13 | cumple | Sin desbordamiento horizontal a 360 px | `packages/ui/e2e/NebulaTagInput.browsers.spec.ts` |
 | CL-14 | cumple | Historias vacío, hover, presionado, foco, con etiquetas, máximo, error y deshabilitado | `NebulaTagInput.story.vue` y `packages/ui/e2e/NebulaTagInput.visual.spec.ts` |
 | CL-15 | cumple | Umbrales 80 % y 60 % por archivo | Vitest v8: líneas 100 %, ramas 98.55 %; Stryker: 92.26 % |
-| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebula/ui -- NebulaTagInput`: JS 16.19 kB, CSS 1.15 kB |
+| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebulafrw/ui -- NebulaTagInput`: JS 16.19 kB, CSS 1.15 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `NebulaTagInput.visual.spec.ts` y `NebulaTagInput.story.vue` |
 | CL-18 | cumple | Solo props y eventos; prefijo `Nebula` | `packages/ui/src/index.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

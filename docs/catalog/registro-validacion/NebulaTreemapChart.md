@@ -15,7 +15,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebula/tokens`; los colores de serie llegan por `style` desde la paleta o el consumidor | `node scripts/check-vue-styles.mjs --base HEAD` |
+| CL-01 | cumple | Solo variables de `@nebulafrw/tokens`; los colores de serie llegan por `style` desde la paleta o el consumidor | `node scripts/check-vue-styles.mjs --base HEAD` |
 | CL-02 | cumple | Márgenes y filas desde `--sp-*`, `--h-row` y `--tap`; la geometría SVG usa un `viewBox` fijo con ancho mínimo | `packages/ui/e2e/NebulaTreemapChart.browsers.spec.ts` |
 | CL-03 | cumple | Hojas de la historia `jerarquia` de al menos 24×24 px CSS; los rectángulos diminutos conservan su proporción y se eligen desde la tabla de datos oculta (decisión del responsable) | `packages/ui/e2e/NebulaTreemapChart.density.spec.ts` |
 | CL-04 | cumple | Marcas 3:1 con la paleta por defecto; las etiquetas llevan un halo del color de la tarjeta (el contraste del texto SVG no lo mide axe) | `packages/ui/e2e/NebulaTreemapChart.a11y.spec.ts` |
@@ -29,8 +29,8 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaTreemapChart.a11y.spec.ts`; la comparación visual corre en CI (referencias pendientes de generar) |
 | CL-13 | cumple | Sin desbordamiento a 320 px, con textos sin espacios y desplazamiento interno cuando el `viewBox` es más ancho | `packages/ui/e2e/NebulaTreemapChart.browsers.spec.ts` |
 | CL-14 | cumple | Ninguna operación depende solo de hover: el teclado y la tabla ofrecen lo mismo | `packages/ui/e2e/NebulaTreemapChart.a11y.spec.ts` |
-| CL-15 | no cumple | Cobertura al menos 88 % de ramas y 100 % de líneas; la mutación se mide solo en CI | `npm run check:changed -w @nebula/ui -- --base d563326` |
-| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebula/ui -- NebulaTreemapChart`: JS 24.9 kB, CSS 2.12 kB |
+| CL-15 | no cumple | Cobertura al menos 88 % de ramas y 100 % de líneas; la mutación se mide solo en CI | `npm run check:changed -w @nebulafrw/ui -- --base d563326` |
+| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebulafrw/ui -- NebulaTreemapChart`: JS 24.9 kB, CSS 2.12 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `packages/ui/e2e/NebulaTreemapChart.visual.spec.ts` y `NebulaTreemapChart.story.vue` |
 | CL-18 | cumple | Solo props, eventos y slots; prefijo `Nebula` | `packages/ui/src/index.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

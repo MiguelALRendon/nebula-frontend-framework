@@ -15,7 +15,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebula/tokens` | `node scripts/check-vue-styles.mjs --base f1d33db` |
+| CL-01 | cumple | Solo variables de `@nebulafrw/tokens` | `node scripts/check-vue-styles.mjs --base f1d33db` |
 | CL-02 | cumple | Sin medidas propias; los elementos son de `NebulaGlassMenu` | `e2e/NebulaContextMenu.density.spec.ts` |
 | CL-03 | cumple | Elementos del menú de al menos 24x24 px | `e2e/NebulaContextMenu.density.spec.ts` |
 | CL-04 | cumple | Texto 4.5:1, iconos y foco 3:1 en claro y oscuro | `e2e/NebulaContextMenu.a11y.spec.ts` |
@@ -29,8 +29,8 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-12 | cumple | Claro y oscuro; la comparación de capturas corre en CI con referencias pendientes de generar | `e2e/NebulaContextMenu.visual.spec.ts` |
 | CL-13 | cumple | El menú cabe a 320 px | `e2e/NebulaContextMenu.browsers.spec.ts` |
 | CL-14 | cumple | Reposo, foco y deshabilitado (deja el menú nativo) | `NebulaContextMenu.story.vue` |
-| CL-15 | no cumple | Cobertura sobre 80 %; la mutación se mide solo en CI | `npm run check:changed -w @nebula/ui -- --base f1d33db` |
-| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebula/ui -- NebulaContextMenu`: JS 1.4 kB, CSS 0 kB |
+| CL-15 | no cumple | Cobertura sobre 80 %; la mutación se mide solo en CI | `npm run check:changed -w @nebulafrw/ui -- --base f1d33db` |
+| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebulafrw/ui -- NebulaContextMenu`: JS 1.4 kB, CSS 0 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `NebulaContextMenu.story.vue` |
 | CL-18 | cumple | Solo props, eventos y slots; prefijo `Nebula` | `packages/ui/src/index.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

@@ -31,7 +31,7 @@ Este hito no entrega componentes; la tabla cubre el piloto `NButton` y fija el c
 
 ## Lineamientos
 
-- Estilos solo con variables de `@nebula/tokens`; las historias de Histoire no definen colores propios (solo los tokens). Aplica unicamente a los archivos de UI (historia, piloto); no a scripts ni config.
+- Estilos solo con variables de `@nebulafrw/tokens`; las historias de Histoire no definen colores propios (solo los tokens). Aplica unicamente a los archivos de UI (historia, piloto); no a scripts ni config.
 - Sin comentarios en el codigo (regla `.claude/rules/comentarios.md`).
 - Tactil 24 px: fuente biblia US-051 AC-051.2 (requerimientos.md:1212; AC-051.4 en :1214 dice que 44 px no se exige) y biblia/notas.md; el ADR 0004 solo para el mecanismo `--density`: «superado en 44 px; lo reemplaza el ADR 0019 de HITO-001».
 - Las rutas de gobierno son `docs/catalog/checklist-validacion-componentes.md` y `docs/catalog/catalogo-subestados.md`; el resultado de validar el piloto se registra en `docs/catalog/registro-validacion/NButton.md`.
@@ -40,7 +40,7 @@ Este hito no entrega componentes; la tabla cubre el piloto `NButton` y fija el c
 
 - Estilos en `.vue`: `scripts/check-vue-styles.mjs --base <ref>` (`--base` por defecto `HEAD`; al cerrar un hito ya commiteado por partes, pasar el commit de cierre anterior) y etapa `theme-check-vue` de `pipeline.json` (paso 1.13); los demas planes pueden usarla en lugar de un grep propio.
 
-Fuente unica para los hitos 004-020. Todos los comandos se corren desde la raiz con `-w @nebula/ui`.
+Fuente unica para los hitos 004-020. Todos los comandos se corren desde la raiz con `-w @nebulafrw/ui`.
 
 Rutas:
 

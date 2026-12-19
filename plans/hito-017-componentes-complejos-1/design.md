@@ -9,7 +9,7 @@ Cinco componentes nuevos, todos con nombre `Nebula*` desde el inicio (archivo `p
 ## Riesgos y supuestos
 
 - Tres componentes con biblioteca pesada: peso por punto de entrada (AC-057.1 a 057.4; ADR 0014 punto 4) y carga diferida con `import()` (ADR 0014 punto 2).
-- Las entradas multiples publicadas de `@nebula/ui` las crea HITO-016 (contrato en su design.md, «Entradas múltiples»). Este hito solo agrega las suyas (pasos 1.4 y 2.4): `src/entries/<clave>.ts`, mapa `packages/ui/lib-entries.ts`, `exports` con tipos en `dist/entries/`; no edita `vite.config.ts` ni `external`. Si el mecanismo no existe, el hito se detiene. La raiz sigue exportando los cinco componentes: el aislamiento se prueba con `perf` y con la ausencia de import estatico en `dist/`, no con la ausencia del texto del `import()` diferido. El contrato no externaliza ids `.css` y usa `cssCodeSplit: false`: el CSS de frappe-gantt y Vue Flow queda incluido en el unico `dist/style.css` y solo el JS de la biblioteca es diferido (supuesto — verificar; recomendacion: aceptarlo, anotar los kB añadidos a `style.css` en los ADR 0023 y 0025).
+- Las entradas multiples publicadas de `@nebulafrw/ui` las crea HITO-016 (contrato en su design.md, «Entradas múltiples»). Este hito solo agrega las suyas (pasos 1.4 y 2.4): `src/entries/<clave>.ts`, mapa `packages/ui/lib-entries.ts`, `exports` con tipos en `dist/entries/`; no edita `vite.config.ts` ni `external`. Si el mecanismo no existe, el hito se detiene. La raiz sigue exportando los cinco componentes: el aislamiento se prueba con `perf` y con la ausencia de import estatico en `dist/`, no con la ausencia del texto del `import()` diferido. El contrato no externaliza ids `.css` y usa `cssCodeSplit: false`: el CSS de frappe-gantt y Vue Flow queda incluido en el unico `dist/style.css` y solo el JS de la biblioteca es diferido (supuesto — verificar; recomendacion: aceptarlo, anotar los kB añadidos a `style.css` en los ADR 0023 y 0025).
 - WCAG 2.2, criterio 2.5.7: todo arrastre (barras del Gantt, nodos y conexiones del flujo) tiene alternativa de un solo puntero con botones; el teclado solo no basta.
 - Capas (HITO-013): sin popover propio, sin `z-index` literal ni escuchas globales de teclado; Escape usa `preventDefault()` solo cuando cancela algo.
 - Las versiones `frappe-gantt` 1.2.2, `@tiptap/vue-3` 3.35.1 (con `@tiptap/starter-kit` 3.35.1 y `@tiptap/pm` 3.35.1) y `@vue-flow/core` 1.48.2 existen en npm con licencia MIT (consultado con `npm view`, 2026-12-02). `@tiptap/starter-kit` 3.35.1 incluye `extension-link` y `extension-underline` entre sus dependencias.
@@ -23,7 +23,7 @@ Las tres bibliotecas instalan, construyen en modo lib con `import()` diferido (C
 
 | Decision | Elegida | Descartadas + por que | ADR |
 |---|---|---|---|
-| Bibliotecas de terceros | Una decision por biblioteca bajo ADR 0014 (punto «Una biblioteca nueva requiere un ADR corto con alternativa, peso y licencia»), declarada en `dependencies` de `packages/ui`, externalizada en la build lib y cargada con `import()` dentro del componente | Todas en el bundle principal (descartado: rompe el presupuesto, ADR 0014 punto 2); paquetes opcionales separados (descartado por ADR 0014: «todo dentro de @nebula/ui», entendimiento.md:108) | ADR 0014 |
+| Bibliotecas de terceros | Una decision por biblioteca bajo ADR 0014 (punto «Una biblioteca nueva requiere un ADR corto con alternativa, peso y licencia»), declarada en `dependencies` de `packages/ui`, externalizada en la build lib y cargada con `import()` dentro del componente | Todas en el bundle principal (descartado: rompe el presupuesto, ADR 0014 punto 2); paquetes opcionales separados (descartado por ADR 0014: «todo dentro de @nebulafrw/ui», entendimiento.md:108) | ADR 0014 |
 | Gantt | `frappe-gantt` 1.2.2 (MIT) solo si pasa la puerta medible G1-G5; si no, implementacion propia | Gantt comercial (descartado: licencia) | 0023 (redactar `docs/adr/0023-biblioteca-del-gantt.md`, status proposed) |
 | Editor de texto enriquecido | Tiptap: `@tiptap/vue-3` + `@tiptap/starter-kit` + `@tiptap/pm`, 3.35.1 (MIT) | Editor propio sobre contenteditable (descartado: costo y riesgo de accesibilidad) | 0024 (`docs/adr/0024-tiptap-editor-de-texto-enriquecido.md`) |
 | Editor de flujos | `@vue-flow/core` 1.48.2 (MIT) | Editor propio (descartado: costo desproporcionado) | 0025 (`docs/adr/0025-vue-flow-editor-de-flujos.md`) |
@@ -39,7 +39,7 @@ Las tres bibliotecas instalan, construyen en modo lib con `import()` diferido (C
 | G1 | Sin violaciones de accesibilidad en la pagina de prueba, en claro y oscuro | `@axe-core/playwright` con tags `wcag2a`, `wcag2aa`, `wcag22aa`: 0 violaciones serias o criticas | AC-055.2/055.3, ADR 0010 |
 | G2 | Teclado completo alcanzable envolviendo la biblioteca sin bifurcarla | El envoltorio puede dar a cada barra `tabindex`, `role` y nombre accesible y mover fechas con flechas sin tocar el codigo de la biblioteca: prueba Playwright de Tab y flecha derecha que cambia `start` en un dia | AC-055.3 |
 | G3 | Peso | Chunk diferido (`frappe-gantt` + CSS) <= 100 kB JS y <= 15 kB CSS gzip medido sobre el build del spike (referencia: tope de AC-057.3; supuesto — verificar) | AC-057.2/057.3 |
-| G4 | Se viste solo con tokens | Todo el CSS de la biblioteca queda sobreescrito por variables de `@nebula/tokens`; `getComputedStyle` de barra, rejilla y texto coincide con los tokens en claro y oscuro | AC-061.4, CLAUDE.md (Stack) |
+| G4 | Se viste solo con tokens | Todo el CSS de la biblioteca queda sobreescrito por variables de `@nebulafrw/tokens`; `getComputedStyle` de barra, rejilla y texto coincide con los tokens en claro y oscuro | AC-061.4, CLAUDE.md (Stack) |
 | G5 | Capacidad | Soporta dependencias entre tareas y arrastre de barras (opciones `dependencies` y `on_date_change` en https://github.com/frappe/gantt; supuesto — verificar leyendo la version 1.2.2 instalada) | AC-061.1 |
 
 ## Requisitos comunes por componente (US-051 a US-057, US-060, US-070)
@@ -56,7 +56,7 @@ Cada columna «aplica» tiene un paso propio en el plan (1.10 a 1.19, 2.9 a 2.15
 
 ## Lineamientos comunes
 
-- Estilos solo con variables CSS de `@nebula/tokens`; DESIGN.md es la fuente de verdad visual y no se modifica (CLAUDE.md). El paso de theme-check lo comprueba.
+- Estilos solo con variables CSS de `@nebulafrw/tokens`; DESIGN.md es la fuente de verdad visual y no se modifica (CLAUDE.md). El paso de theme-check lo comprueba.
 - Cada componente pasa el checklist US-066 (`docs/catalog/checklist-validacion-componentes.md`, HITO-001) y deja su registro en `docs/catalog/registro-validacion/<componente>.md`.
 - Sin comentarios en el codigo (regla `.claude/rules/comentarios.md`).
 - Cadenas visibles y nombres accesibles salen del diccionario `nebula.<componente>.<clave>` (es y en), nunca literales.
@@ -74,7 +74,7 @@ Directiva del usuario (prueba de multitesting simultaneo): en el QA Increment, t
 
 ## Preguntas abiertas para el usuario
 
-1. AC-061.4 si el Gantt cae a la rama B (sin biblioteca externa): ¿se acepta que «envuelve su biblioteca externa» quede como no aplicable y se exija solo carga diferida de la implementacion propia por su entrada, estilos con tokens y todo dentro de `@nebula/ui`? (spec.md, interpretacion)
+1. AC-061.4 si el Gantt cae a la rama B (sin biblioteca externa): ¿se acepta que «envuelve su biblioteca externa» quede como no aplicable y se exija solo carga diferida de la implementacion propia por su entrada, estilos con tokens y todo dentro de `@nebulafrw/ui`? (spec.md, interpretacion)
 2. ¿Son aceptables los criterios G1-G5 de la puerta del Gantt (incluido el tope de 100 kB JS / 15 kB CSS gzip para el chunk diferido) y 1 dia de spike como plazo?
 3. Formas de datos supuestas: `tasks[]` `{ id, name, start, end, progress?, dependencies? }` con fechas ISO `YYYY-MM-DD`; `resources[]` `{ id, name }` y `events[]` `{ id, resourceId, start, end, title }` con fecha-hora ISO; `nodes[]` `{ id, parentId, name, title?, hue? }` (el organigrama muestra iniciales: `NAvatar` no admite imagen; recomendacion: aceptarlo y dejar las fotos al slot `node`). ¿Se confirman? (supuesto — verificar)
 4. Gantt: ¿basta con mostrar dependencias y mover/redimensionar barras (con teclado por flechas, ±1 dia), o tambien se deben poder crear y borrar dependencias?

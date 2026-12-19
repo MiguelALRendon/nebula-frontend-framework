@@ -1,6 +1,6 @@
 ---
-'@nebula/ui': minor
-'@nebula/tokens': minor
+'@nebulafrw/ui': patch
+'@nebulafrw/tokens': patch
 ---
 
 Componentes nuevos `NebulaDrawer`, `NebulaPopover`, `NebulaContextMenu`, `NebulaBottomSheet`, `NebulaLightbox` (tipo `LightboxImage`), `NebulaHotkeysHelp`, `NebulaWindowManager` (tipo `WindowSpec`) y `NebulaTour` (tipo `TourStep`).

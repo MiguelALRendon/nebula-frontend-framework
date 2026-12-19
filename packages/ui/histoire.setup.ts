@@ -1,4 +1,4 @@
-import '@nebula/tokens/index.css'
+import '@nebulafrw/tokens/index.css'
 
 const root = document.documentElement
 root.dataset.theme ??= 'light'

@@ -18,7 +18,7 @@ import {
   type MenuItem,
   type StepItem,
   type ShellTab,
-} from '@nebula/ui'
+} from '@nebulafrw/ui'
 
 const trail = [
   { id: 'start', label: 'Inicio', href: '#inicio' },

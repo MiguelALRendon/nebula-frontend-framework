@@ -45,7 +45,7 @@ Estado real del paquete (verificado con grep/Read):
 
 ## Lineamientos comunes
 
-- Estilos solo con variables CSS de `@nebula/tokens` (`tokens.css:97-108` para tonos, `--fs-*` en `tokens.css:26-32`, `--r-*` en `:37-41`); DESIGN.md es la fuente de verdad visual y no se modifica (CLAUDE.md).
+- Estilos solo con variables CSS de `@nebulafrw/tokens` (`tokens.css:97-108` para tonos, `--fs-*` en `tokens.css:26-32`, `--r-*` en `:37-41`); DESIGN.md es la fuente de verdad visual y no se modifica (CLAUDE.md).
 - Objetivo tactil minimo de 24 px: fuente biblia US-051 AC-051.2 y AC-051.4 (`requerimientos.md:1198-1215`, los 44 px no se exigen) y `biblia/notas.md` (decision del usuario 2026-12-02). El ADR 0004 se cita solo para el mecanismo `--density`; su fijacion de 44 px (lineas 24 y 36) esta superada por el ADR 0019 de HITO-001. Cuatro tonos: biblia y `notas.md`; ADR 0006 superado por el ADR 0019.
 - Pasos de gobierno: la regla de aceptacion es `docs/catalog/checklist-validacion-componentes.md` y el catalogo `docs/catalog/catalogo-subestados.md` (HITO-001). Supuesto — verificar: HITO-001 cerrado y checklist aprobado (AC-066.2); si no, detener. El resultado de cada validacion se registra en `docs/catalog/registro-validacion/<componente>.md`.
 - Sin comentarios en el codigo (regla `.claude/rules/comentarios.md`, hook `comment-check`).

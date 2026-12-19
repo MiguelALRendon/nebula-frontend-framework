@@ -1,4 +1,4 @@
-import type { NavGroup, NavItem } from '@nebula/ui'
+import type { NavGroup, NavItem } from '@nebulafrw/ui'
 
 export interface DemoNavItem extends NavItem {
   view?: string

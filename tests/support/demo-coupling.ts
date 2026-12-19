@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-const FORBIDDEN = ["from '@/", 'apps/demo', '@nebula/demo', 'data/mock', 'stores/workspace']
+const FORBIDDEN = ["from '@/", 'apps/demo', '@nebulafrw/demo', 'data/mock', 'stores/workspace']
 
 export const coupled = (code: string): string[] => FORBIDDEN.filter((mark) => code.includes(mark))
 

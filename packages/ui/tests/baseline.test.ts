@@ -105,7 +105,7 @@ describe('renderBaseline', () => {
         '',
         '# Linea base de calidad de los componentes',
         '',
-        'Generada por `npm run baseline -w @nebula/ui` el 2026-12-05. Umbral exigido al cierre de la epica: 80 % de cobertura y 60 % de mutacion (AC-056.3).',
+        'Generada por `npm run baseline -w @nebulafrw/ui` el 2026-12-05. Umbral exigido al cierre de la epica: 80 % de cobertura y 60 % de mutacion (AC-056.3).',
         '',
         '| Componente | Archivo | lines | branches | functions | statements | Mutacion | Auditoria WCAG 2.2 AA |',
         '|---|---|---|---|---|---|---|---|',

@@ -12,7 +12,7 @@ import {
   openMenu,
   notify,
   vTooltip,
-} from '@nebula/ui'
+} from '@nebulafrw/ui'
 import UserAvatar from '@/components/UserAvatar.vue'
 import { projectById, statusMeta, clientById, userById, tasks, taskStatusMeta, activity, activityMeta } from '@/data/mock'
 import { editProject, newProject } from '@/stores/projectTabs'

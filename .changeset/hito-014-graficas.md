@@ -1,5 +1,5 @@
 ---
-'@nebula/ui': minor
+'@nebulafrw/ui': patch
 ---
 
 Gráficas nuevas `NebulaLineChart`, `NebulaStackedBarChart`, `NebulaHorizontalBarChart`, `NebulaComboChart`, `NebulaGaugeChart`, `NebulaFunnelChart`, `NebulaWaterfallChart`, `NebulaBulletChart`, `NebulaHeatmapChart`, `NebulaTreemapChart`, `NebulaRadarChart`, `NebulaScatterChart`, `NebulaCalendarHeatmap` y `NebulaChartLegend`, con tipos `ChartNode`, `ChartPoint`, `ChartDay`, `ChartLegendItem`, `ChartCellSelection`, `RadarSelection`, `ChartSeries`, `ChartItem`, `ChartStep`, `ChartThreshold`, `ChartSelection`, `ChartTooltipItem`, `ChartAxis`, `StackMode` y `StepKind`, y las utilidades `seriesColor` y `rampColor`.

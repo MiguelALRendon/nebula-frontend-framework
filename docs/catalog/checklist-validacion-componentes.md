@@ -4,7 +4,7 @@ estado: aprobado
 
 ## Alcance
 
-Se aplica a todo componente de `@nebula/ui`, nuevo, actualizado o existente (US-066). Deriva de `DESIGN.md` y de los requisitos comunes de la biblia del proyecto. El resultado de cada validación se registra con la [plantilla](registro-validacion/_plantilla.md).
+Se aplica a todo componente de `@nebulafrw/ui`, nuevo, actualizado o existente (US-066). Deriva de `DESIGN.md` y de los requisitos comunes de la biblia del proyecto. El resultado de cada validación se registra con la [plantilla](registro-validacion/_plantilla.md).
 
 ## Criterios
 
@@ -12,7 +12,7 @@ Las rutas `requerimientos.md`, `entendimiento.md` y `notas.md` son las de `bossd
 
 | ID | Criterio | Métrica verificable | Fuente | Cómo se comprueba |
 |---|---|---|---|---|
-| CL-01 | Estilos solo con variables de `@nebula/tokens` | 0 colores, radios y sombras literales | `DESIGN.md:468` (§15.3); `CLAUDE.md` (Stack) | `theme-check` del pipeline |
+| CL-01 | Estilos solo con variables de `@nebulafrw/tokens` | 0 colores, radios y sombras literales | `DESIGN.md:468` (§15.3); `CLAUDE.md` (Stack) | `theme-check` del pipeline |
 | CL-02 | Densidad cómoda por defecto y compacta con `--density` | Alturas, espaciados y filas se reducen en compacto | AC-051.1, `requerimientos.md:1211`; mecanismo de ADR 0004, superado en 44 px por ADR 0019 | Capturas en ambas densidades |
 | CL-03 | Objetivo táctil suficiente | Al menos 24×24 px CSS salvo la excepción por espaciado de WCAG 2.5.8; los 44 px no son requisito | AC-051.2 y AC-051.4, `requerimientos.md:1212,1214` | Medición del área interactiva |
 | CL-04 | Contraste | Texto al menos 4.5:1; controles e iconos al menos 3:1 | AC-055.2, `requerimientos.md:1302` | Auditoría automática de accesibilidad |

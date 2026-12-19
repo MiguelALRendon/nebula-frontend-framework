@@ -35,7 +35,7 @@ import {
   NebulaDateRangePicker,
   NebulaMonthPicker,
   type NebulaDateRange,
-} from '@nebula/ui'
+} from '@nebulafrw/ui'
 import { TODAY_ISO } from '@/data/clock'
 import { ws } from '@/stores/workspace'
 

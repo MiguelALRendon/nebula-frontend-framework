@@ -56,7 +56,7 @@ Las cuatro piezas nacen de código de la demo. El riesgo conocido (entendimiento
 
 ## Lineamientos comunes
 
-- Estilos solo con variables CSS de `@nebula/tokens`; DESIGN.md no se modifica (CLAUDE.md). Los valores de `AppSidebar.vue:76-94` ya usan tokens (`--card`, `--sp-*`, `--r-card`); el `44px` de `.search` (:83,87) se reemplaza por `--h-control` (cambia con `data-density`) con objetivo mínimo `var(--tap)`, por AC-051.2 (requerimientos.md:1212; AC-051.4 :1214 dice que 44 px no se exige). El ADR 0004 se cita solo por el mecanismo de densidad: superado en 44 px, lo reemplaza el ADR 0019 de HITO-001.
+- Estilos solo con variables CSS de `@nebulafrw/tokens`; DESIGN.md no se modifica (CLAUDE.md). Los valores de `AppSidebar.vue:76-94` ya usan tokens (`--card`, `--sp-*`, `--r-card`); el `44px` de `.search` (:83,87) se reemplaza por `--h-control` (cambia con `data-density`) con objetivo mínimo `var(--tap)`, por AC-051.2 (requerimientos.md:1212; AC-051.4 :1214 dice que 44 px no se exige). El ADR 0004 se cita solo por el mecanismo de densidad: superado en 44 px, lo reemplaza el ADR 0019 de HITO-001.
 - `theme-check` no lee `.vue`: la verificación es la etapa `theme-check-vue` (`node scripts/check-vue-styles.mjs --base HEAD`) y el grep de px de K5 (plan.md). Los anchos de la demo (288, 88, 48, 340 px, líneas de 1 y 2 px) pasan a tokens `--shell-*` en `packages/tokens/css` (o a `calc()` sobre tokens existentes).
 - Cuatro tonos: no aplica a este hito (la carcasa no maneja estados de negocio).
 - Sin comentarios en el código (`.claude/rules/comentarios.md`).

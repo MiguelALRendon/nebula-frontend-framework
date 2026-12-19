@@ -1,6 +1,6 @@
 ---
 id: ref-ui-services
-title: Servicios, directivas y utilidades de @nebula/ui
+title: Servicios, directivas y utilidades de @nebulafrw/ui
 type: reference
 status: current
 source: code
