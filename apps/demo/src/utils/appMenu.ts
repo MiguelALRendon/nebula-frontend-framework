@@ -45,7 +45,7 @@ export function openUserMenu(e: MouseEvent): void {
       {
         label: 'Atajos de teclado',
         icon: 'keyboard',
-        action: () => notify('info', 'Atajos', 'Ctrl + K enfoca la búsqueda. Clic derecho en una fila abre sus acciones.'),
+        action: () => notify('info', 'Atajos', 'Ctrl + K abre la paleta de comandos. Clic derecho en una fila abre sus acciones.'),
       },
       { divider: true },
       {

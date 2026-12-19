@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import {
   BP,
   initials,
@@ -11,7 +11,10 @@ import {
   NebulaSidebar,
   NebulaTopbar,
   NebulaTabStrip,
+  NebulaCommandPalette,
   type DensityMode,
+  type CommandAction,
+  type CommandChoice,
   type NavItem,
   type NebulaLocale,
   type ShellTab,
@@ -22,6 +25,7 @@ import UserAvatar from '@/components/UserAvatar.vue'
 import { me } from '@/data/mock'
 import { nav, type DemoNavItem } from '@/data/navTree'
 import { projectFilter } from '@/stores/filters'
+import { newProject } from '@/stores/projectTabs'
 import { ws, activate, activeTab, openView, type Tab } from '@/stores/workspace'
 import { ui } from '@/stores/ui'
 import { installAppContextMenu, openUserMenu } from '@/utils/appMenu'
@@ -55,10 +59,19 @@ function setTabs(tabs: ShellTab[]) {
 
 function keys(e: KeyboardEvent) {
   const tag = (e.target as HTMLElement).tagName
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-    e.preventDefault()
-    document.getElementById('topsearch')?.focus()
-  } else if (e.key.toLowerCase() === 't' && !e.ctrlKey && !e.metaKey && !['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) toggleTheme()
+  if (e.key.toLowerCase() === 't' && !e.ctrlKey && !e.metaKey && !['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) toggleTheme()
+}
+const focusSearch = () => document.getElementById('topsearch')?.focus()
+const paletteActions: CommandAction[] = [
+  { id: 'search', label: 'Buscar proyectos y clientes', icon: 'search', run: focusSearch },
+  { id: 'theme', label: 'Cambiar de tema', icon: 'moon', run: toggleTheme },
+  { id: 'new-project', label: 'Nuevo proyecto', icon: 'plus', run: newProject },
+]
+async function onPaletteSelect(choice: CommandChoice) {
+  if (choice.kind !== 'module') return
+  navigate(choice.item)
+  await nextTick()
+  document.querySelector<HTMLElement>('.views .pane:not([inert])')?.focus()
 }
 watch(
   () => localeParam ?? 'es',
@@ -103,13 +116,7 @@ onBeforeUnmount(() => {
         </NebulaSidebar>
       </template>
       <template #topbar>
-        <NebulaTopbar
-          v-model:search="query"
-          :title="activeTab.title"
-          search-id="topsearch"
-          search-placeholder="Buscar proyectos y clientes…"
-          :shortcut-hint="narrow ? undefined : 'Ctrl K'"
-        >
+        <NebulaTopbar v-model:search="query" :title="activeTab.title" search-id="topsearch" search-placeholder="Buscar proyectos y clientes…">
           <template #search-results="results"><DemoSearchResults :query="results.query" @pick="query = ''" /></template>
           <template #actions><DemoTopbarActions /></template>
           <template #user>
@@ -122,12 +129,13 @@ onBeforeUnmount(() => {
       <template #tabs><NebulaTabStrip /></template>
       <div class="views">
         <Transition v-for="t in ws.tabs" :key="t.id" name="view">
-          <section v-show="ws.active === t.id" class="pane" :aria-label="t.title" :inert="ws.active !== t.id">
+          <section v-show="ws.active === t.id" class="pane" tabindex="-1" :aria-label="t.title" :inert="ws.active !== t.id">
             <component :is="views[t.view]" :mode="t.view" v-bind="t.params ?? {}" :tab-id="t.id" />
           </section>
         </Transition>
       </div>
     </NebulaAppContainer>
+    <NebulaCommandPalette v-model:open="ui.palette" :modules="nav" :actions="paletteActions" @select="onPaletteSelect" />
   </NebulaProvider>
 </template>
 
@@ -135,6 +143,9 @@ onBeforeUnmount(() => {
 .views {
   position: relative;
   height: 100%;
+}
+.pane:focus-visible {
+  outline: none;
 }
 .pane {
   position: absolute;

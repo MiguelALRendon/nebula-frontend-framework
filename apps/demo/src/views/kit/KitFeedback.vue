@@ -80,7 +80,7 @@ const photos: LightboxImage[] = [
   { src: picture('<circle cx="60" cy="40" r="30"/>'), alt: 'Sello circular del pedido', caption: 'Sello de recepción' },
   { src: picture('<rect x="30" y="10" width="60" height="60" rx="12"/>'), alt: 'Caja del pedido', caption: 'Empaque' },
 ]
-const shortcuts = [registerHotkey({ keys: 'Ctrl+K', label: 'Enfocar la búsqueda' }), registerHotkey({ keys: 'T', label: 'Cambiar de tema' })]
+const shortcuts = [registerHotkey({ keys: 'T', label: 'Cambiar de tema' })]
 onBeforeUnmount(() => shortcuts.forEach((unregister) => unregister()))
 
 const panes = ref<WindowSpec[]>([])

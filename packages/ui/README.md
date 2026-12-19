@@ -163,6 +163,25 @@ configurePdfViewer({ workerSrc })
 <NebulaFlowEditor v-model="flow" label="Flujo de aprobación" />
 ```
 
+## Tablas de gran volumen
+
+`NebulaVirtualTable` muestra miles de filas con una ventana virtualizada (a lo sumo `height / alto de fila + 2 * overscan` filas en el DOM), `NebulaPivotTable` resume los datos por filas y columnas con suma, conteo, promedio, mínimo o máximo y totales, y `NebulaEditableLineGrid` captura renglones (por ejemplo, de una factura) con validación por celda, subtotal calculado y total. `NebulaEditableLineGrid` admite `maxRows` (500 por defecto) como tope defensivo y emite `error('too-many-rows')` al superarlo. Cada una tiene su subruta (`@nebula/ui/nebula-virtual-table`, `@nebula/ui/nebula-pivot-table` y `@nebula/ui/nebula-editable-line-grid`) además de la raíz.
+
+```vue
+<NebulaVirtualTable :columns="columns" :rows="movements" row-key="id" aria-label="Movimientos" />
+<NebulaPivotTable :rows="sales" :row-fields="['sector']" :col-fields="['month']" value-field="amount" aggregate="avg" />
+<NebulaEditableLineGrid v-model="lines" row-key="id" :columns="lineColumns" :new-row="newLine" />
+```
+
+## Tablero de widgets y paleta de comandos
+
+`NebulaWidgetBoard` es un panel de widgets en una rejilla de 12 columnas que solo se reorganiza en un modo de edición explícito (arrastre con ajuste a rejilla, teclado, botones de un solo puntero, guardar o cancelar). `NebulaCommandPalette` abre con `Ctrl+K` (o `Cmd+K`) y busca únicamente módulos y acciones, nunca registros. Cada una tiene su subruta (`@nebula/ui/nebula-widget-board` y `@nebula/ui/nebula-command-palette`) además de la raíz. `NebulaEditableLineGrid` expone además `v-model:valid` para saber si hay celdas inválidas.
+
+```vue
+<NebulaWidgetBoard v-model="widgets" v-model:editing="editing" @commit="save"><template #widget-sales>...</template></NebulaWidgetBoard>
+<NebulaCommandPalette v-model:open="open" :modules="nav" :actions="actions" @select="onSelect" />
+```
+
 Al añadir una entrada a la librería se declara en `packages/ui/lib-entries.ts`, se crea `src/entries/<clave>.ts` y se añade `exports["./<clave>"]` al `package.json`; `tests/entries.test.ts` valida las tres cosas.
 
 ## Limitaciones conocidas

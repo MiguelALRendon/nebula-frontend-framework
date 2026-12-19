@@ -474,7 +474,7 @@ tfoot td {
   transition: background var(--dur);
 }
 .row:hover {
-  background: color-mix(in srgb, var(--primary-tint) 45%, transparent);
+  background: var(--row-hover);
 }
 .row.selected {
   background: var(--primary-tint);

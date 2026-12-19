@@ -39,6 +39,26 @@
       "types": "./dist/entries/flow-editor.d.ts",
       "import": "./dist/flow-editor.js"
     },
+    "./nebula-virtual-table": {
+      "types": "./dist/entries/nebula-virtual-table.d.ts",
+      "import": "./dist/nebula-virtual-table.js"
+    },
+    "./nebula-pivot-table": {
+      "types": "./dist/entries/nebula-pivot-table.d.ts",
+      "import": "./dist/nebula-pivot-table.js"
+    },
+    "./nebula-editable-line-grid": {
+      "types": "./dist/entries/nebula-editable-line-grid.d.ts",
+      "import": "./dist/nebula-editable-line-grid.js"
+    },
+    "./nebula-widget-board": {
+      "types": "./dist/entries/nebula-widget-board.d.ts",
+      "import": "./dist/nebula-widget-board.js"
+    },
+    "./nebula-command-palette": {
+      "types": "./dist/entries/nebula-command-palette.d.ts",
+      "import": "./dist/nebula-command-palette.js"
+    },
     "./style.css": "./dist/style.css"
   },
   "sideEffects": [

@@ -6,4 +6,9 @@ export const libEntries: Record<string, string> = {
   'org-chart': 'src/entries/org-chart.ts',
   'rich-text-editor': 'src/entries/rich-text-editor.ts',
   'flow-editor': 'src/entries/flow-editor.ts',
+  'nebula-virtual-table': 'src/entries/nebula-virtual-table.ts',
+  'nebula-pivot-table': 'src/entries/nebula-pivot-table.ts',
+  'nebula-editable-line-grid': 'src/entries/nebula-editable-line-grid.ts',
+  'nebula-widget-board': 'src/entries/nebula-widget-board.ts',
+  'nebula-command-palette': 'src/entries/nebula-command-palette.ts',
 }

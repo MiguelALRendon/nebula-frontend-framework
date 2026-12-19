@@ -69,6 +69,7 @@
   --stroke-base: 1.5px;
   --stroke-strong: 2px;
   --node-w: 224px;
+  --table-col-min: 128px;
   --avatar-size: 34px;
   --gantt-header-gap: 10px;
   --window-min-w: 360px;
@@ -157,6 +158,7 @@
   --primary-hi: var(--p-300);
   --primary-lo: var(--p-500);
   --primary-tint: hsl(var(--hue) 45% 88% / 0.75);
+  --row-hover: color-mix(in srgb, var(--primary-tint) 45%, transparent);
   --focus: var(--s-600);
 
   --success-bg: hsl(var(--success-h) 45% 92%);
@@ -236,6 +238,7 @@
   --primary-hi: var(--p-300);
   --primary-lo: var(--p-500);
   --primary-tint: hsl(var(--hue) 40% 40% / 0.28);
+  --row-hover: color-mix(in srgb, var(--primary-tint) 45%, transparent);
   --focus: var(--p-300);
 
   --success-bg: hsl(var(--success-h) 40% 20% / 0.7);

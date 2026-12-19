@@ -72,7 +72,8 @@ ol {
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
-.sr-only {
+.sr-only,
+.sr-only-label .n-field-label {
   position: absolute;
   width: 1px;
   height: 1px;

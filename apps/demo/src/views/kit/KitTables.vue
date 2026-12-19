@@ -4,7 +4,11 @@ import {
   NBadge,
   NButton,
   NCard,
+  NSelect,
   NebulaTable,
+  NebulaVirtualTable,
+  NebulaPivotTable,
+  NebulaEditableLineGrid,
   NebulaPagination,
   NebulaTableToolbar,
   NebulaColumnChooser,
@@ -17,6 +21,9 @@ import {
   type ColumnChoice,
   type DensityMode,
   type FilterChip,
+  type LineColumn,
+  type LineRow,
+  type PivotAggregate,
   type QueryField,
   type QueryGroup,
   type TableColumn,
@@ -87,6 +94,9 @@ function bulk(id: string) {
 function openRow(row: Record<string, unknown>) {
   notify('info', 'Abrir cliente', String(row.name))
 }
+function openMovement(row: Record<string, unknown>) {
+  notify('info', 'Abrir movimiento', String(row.concept))
+}
 function resetColumns() {
   choices.value = allColumns.map(({ key, label }) => ({ key, label, visible: true, locked: key === 'name' }))
 }
@@ -102,6 +112,62 @@ const fields: QueryField[] = [
   },
   { key: 'since', label: 'Alta', type: 'date' },
 ]
+const MOVEMENTS = 10_000
+const people = ['Atlas', 'Boreal', 'Cénit', 'Delta', 'Eco', 'Faro']
+const movements: Record<string, unknown>[] = Array.from({ length: MOVEMENTS }, (_, index) => ({
+  id: index + 1,
+  client: people[index % people.length],
+  concept: `Movimiento ${index + 1}`,
+  amount: ((index * 37) % 9000) / 3 - (index % 11 === 0 ? 800 : 0),
+}))
+const movementColumns: TableColumn[] = [
+  { key: 'id', label: 'Folio', sortable: true, numeric: true },
+  { key: 'client', label: 'Cliente', sortable: true },
+  { key: 'concept', label: 'Concepto' },
+  { key: 'amount', label: 'Importe', sortable: true, numeric: true, format: (value) => (typeof value === 'number' ? formatMoney(value) : '') },
+]
+const movementSort = ref<TableSort | null>(null)
+
+const quarters = ['T1', 'T2', 'T3', 'T4']
+const sectors = [...new Set(clients.map((client) => client.sector))]
+const sales = Array.from({ length: 64 }, (_, index) => ({
+  sector: sectors[index % sectors.length],
+  quarter: quarters[index % quarters.length],
+  year: 2025 + (index % 2),
+  amount: ((index * 53) % 900) + 100,
+}))
+const aggregate = ref<PivotAggregate>('sum')
+const aggregateOptions = [
+  { value: 'sum', label: 'Suma' },
+  { value: 'count', label: 'Conteo' },
+  { value: 'avg', label: 'Promedio' },
+  { value: 'min', label: 'Mínimo' },
+  { value: 'max', label: 'Máximo' },
+]
+
+const lineColumns: LineColumn[] = [
+  { key: 'concept', label: 'Concepto', required: true },
+  {
+    key: 'unit',
+    label: 'Unidad',
+    type: 'select',
+    required: true,
+    options: [
+      { value: 'pz', label: 'Pieza' },
+      { value: 'h', label: 'Hora' },
+    ],
+  },
+  { key: 'qty', label: 'Cantidad', type: 'number', required: true, total: true },
+  { key: 'price', label: 'Precio', type: 'number', required: true, format: 'money' },
+  { key: 'subtotal', label: 'Subtotal', compute: (row) => (Number(row.qty) || 0) * (Number(row.price) || 0), total: true, format: 'money' },
+]
+const lines = ref<LineRow[]>([
+  { id: 1, concept: 'Licencia anual', unit: 'pz', qty: 3, price: 1800 },
+  { id: 2, concept: 'Implantación', unit: 'h', qty: 24, price: 650 },
+])
+let lineId = 2
+const newLine = (): LineRow => ({ id: ++lineId, concept: '', unit: 'pz', qty: 1, price: 0 })
+
 const query = ref<QueryGroup>({ id: 'root', combinator: 'and', children: [{ id: 'first', field: 'name', operator: 'contains', value: 'a' }] })
 </script>
 
@@ -147,6 +213,39 @@ const query = ref<QueryGroup>({ id: 'root', combinator: 'and', children: [{ id: 
           >
         </NebulaTable>
         <NebulaPagination v-model:page="page" v-model:page-size="pageSize" :total="found.length" :page-size-options="[5, 10]" jump />
+      </div>
+    </NCard>
+    <NCard title="Tabla virtualizada">
+      <div class="span-all">
+        <NebulaVirtualTable
+          v-model:sort="movementSort"
+          ariaLabel="Movimientos de ejemplo"
+          row-key="id"
+          :columns="movementColumns"
+          :rows="movements"
+          :height="320"
+          @row-click="openMovement"
+        />
+      </div>
+    </NCard>
+    <NCard title="Tabla dinámica">
+      <div class="span-all stack">
+        <NSelect v-model="aggregate" label="Operación" :options="aggregateOptions" />
+        <NebulaPivotTable
+          :rows="sales"
+          :row-fields="['sector']"
+          :col-fields="['year', 'quarter']"
+          value-field="amount"
+          :aggregate="aggregate"
+          value-format="money"
+          :field-labels="{ sector: 'Sector' }"
+          ariaLabel="Ventas por sector, año y trimestre"
+        />
+      </div>
+    </NCard>
+    <NCard title="Rejilla de renglones">
+      <div class="span-all">
+        <NebulaEditableLineGrid v-model="lines" row-key="id" :columns="lineColumns" :new-row="newLine" ariaLabel="Renglones de la cotización" />
       </div>
     </NCard>
     <NCard title="Constructor de consultas">

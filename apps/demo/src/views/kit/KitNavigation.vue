@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { ui } from '@/stores/ui'
 import {
   NButton,
   NCard,
@@ -65,6 +66,12 @@ function next() {
 
 <template>
   <div class="kit-family">
+    <NCard title="Paleta de comandos">
+      <div class="span-all inline">
+        <NButton icon="zap" @click="ui.palette = true">Abrir la paleta</NButton>
+        <span class="palette-note">También con Ctrl K. Busca módulos y acciones, nunca registros.</span>
+      </div>
+    </NCard>
     <NCard title="Cabecera de página">
       <div class="span-all">
         <NebulaPageHeader title="Implantación Aurora" :status="{ id: 'en-proceso' }" :breadcrumb="trail">

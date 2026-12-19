@@ -140,6 +140,11 @@ export { default as NebulaResourceScheduler } from './components/NebulaResourceS
 export { default as NebulaOrgChart } from './components/NebulaOrgChart.vue'
 export { default as NebulaRichTextEditor } from './components/NebulaRichTextEditor.vue'
 export { default as NebulaFlowEditor } from './components/NebulaFlowEditor.vue'
+export { default as NebulaVirtualTable } from './components/NebulaVirtualTable.vue'
+export { default as NebulaPivotTable } from './components/NebulaPivotTable.vue'
+export { default as NebulaEditableLineGrid } from './components/NebulaEditableLineGrid.vue'
+export { default as NebulaWidgetBoard } from './components/NebulaWidgetBoard.vue'
+export { default as NebulaCommandPalette } from './components/NebulaCommandPalette.vue'
 export { seriesColor, rampColor, CHART_COLORS } from './utils/chartPalette'
 export type {
   ChartAxis,
@@ -253,3 +258,8 @@ export type { SchedulerErrorReason, SchedulerEvent, SchedulerResource, Scheduler
 export type { OrgErrorReason, OrgNode } from './utils/orgModel'
 export type { RichTextErrorReason, RichTextTool } from './utils/richTextTypes'
 export type { FlowEdge, FlowErrorReason, FlowModel, FlowNode } from './utils/flowTypes'
+export type { PivotErrorReason } from './components/NebulaPivotTable.vue'
+export type { PivotAggregate } from './utils/pivot'
+export type { LineColumn, LineColumnType, LineOption, LineRow } from './utils/lineGrid'
+export type { BoardWidget } from './utils/gridLayout'
+export type { CommandAction, CommandChoice } from './utils/commandSearch'

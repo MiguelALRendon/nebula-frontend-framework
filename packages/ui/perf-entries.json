@@ -110,5 +110,10 @@
   "NebulaResourceScheduler": "src/entries/resource-scheduler.ts",
   "NebulaOrgChart": "src/entries/org-chart.ts",
   "NebulaRichTextEditor": "src/entries/rich-text-editor.ts",
-  "NebulaFlowEditor": "src/entries/flow-editor.ts"
+  "NebulaFlowEditor": "src/entries/flow-editor.ts",
+  "NebulaVirtualTable": "src/entries/nebula-virtual-table.ts",
+  "NebulaPivotTable": "src/entries/nebula-pivot-table.ts",
+  "NebulaEditableLineGrid": "src/entries/nebula-editable-line-grid.ts",
+  "NebulaWidgetBoard": "src/entries/nebula-widget-board.ts",
+  "NebulaCommandPalette": "src/entries/nebula-command-palette.ts"
 }

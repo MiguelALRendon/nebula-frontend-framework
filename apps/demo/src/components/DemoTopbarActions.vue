@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { NButton, NebulaNotificationCenter, notify, vTooltip, theme, toggleTheme, BP, useMedia } from '@nebula/ui'
 import '@/stores/activityFeed'
 import { newProject } from '@/stores/projectTabs'
+import { ui } from '@/stores/ui'
 import { activeTab } from '@/stores/workspace'
 
 const mobile = useMedia(BP.mobile)
@@ -22,6 +23,7 @@ const action = computed(() => {
 <template>
   <NButton v-if="action && !mobile" icon="plus" @click="action.fn">{{ action.label }}</NButton>
   <NButton v-else-if="action" icon="plus" :label="action.label" @click="action.fn" />
+  <NButton icon="zap" variant="bordered" label="Abrir la paleta de comandos" v-tooltip="'Paleta de comandos (Ctrl K)'" @click="ui.palette = true" />
   <NButton
     :icon="theme.mode === 'dark' ? 'sun' : 'moon'"
     variant="bordered"

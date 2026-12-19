@@ -129,7 +129,7 @@ Then('hay un renglón por cada componente exportado', function (this: BaselineWo
   assert.ok(this.exported && this.exported.length > 0, 'no hay componentes exportados')
   const exported = this.exported.map((component) => component.name).sort()
   const rows = this.rows ?? []
-  const internal = rows.filter((row) => row[1].startsWith('`packages/ui/src/components/internal/'))
+  const internal = rows.filter((row) => /^`packages\/ui\/src\/(components\/internal|utils)\//.test(row[1]))
   assert.deepEqual(
     rows
       .filter((row) => !internal.includes(row))

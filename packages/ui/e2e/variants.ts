@@ -135,6 +135,11 @@ export const VARIANTS = {
   NebulaOrgChart: ['vacio', 'tres-niveles', 'colapsado', 'varias-raices', 'ingles', 'extremo', 'muchas'],
   NebulaRichTextEditor: ['vacio', 'con-contenido', 'deshabilitado', 'cargando', 'error', 'error-enlace', 'ingles', 'extremo'],
   NebulaFlowEditor: ['vacio', 'con-nodos', 'solo-lectura', 'cargando', 'error', 'ingles', 'extremo', 'muchas'],
+  NebulaVirtualTable: ['vacio', 'diez-mil', 'ordenada', 'ingles', 'extremo', 'muchas'],
+  NebulaPivotTable: ['vacio', 'suma', 'promedio', 'varias-columnas', 'ingles', 'extremo'],
+  NebulaEditableLineGrid: ['vacio', 'con-datos', 'errores', 'ingles', 'extremo', 'muchas'],
+  NebulaWidgetBoard: ['vacio', 'lectura', 'edicion', 'solapados', 'ingles', 'extremo'],
+  NebulaCommandPalette: ['cerrada', 'abierta', 'sin-resultados', 'ingles', 'extremo', 'muchas'],
   NebulaGanttChart: ['cargando', 'vacio', 'con-datos', 'dia', 'mes', 'solo-lectura', 'error', 'ingles', 'extremo', 'muchas'],
   NebulaCommentThread: [
     'sin-comentarios',

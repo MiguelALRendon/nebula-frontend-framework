@@ -10,7 +10,9 @@ import {
   NebulaStat,
   NebulaStatusPipeline,
   NebulaTimeline,
+  NebulaWidgetBoard,
   type ApprovalEntry,
+  type BoardWidget,
   type DiffField,
   type FeedEvent,
   type MentionOption,
@@ -20,6 +22,19 @@ import {
   type UploadFile,
 } from '@nebula/ui'
 
+const board = ref<BoardWidget[]>([
+  { id: 'ventas', title: 'Ventas', x: 0, y: 0, w: 4, h: 2 },
+  { id: 'entregas', title: 'Entregas', x: 4, y: 0, w: 4, h: 2 },
+  { id: 'clientes', title: 'Clientes', x: 8, y: 0, w: 4, h: 2 },
+  { id: 'pendientes', title: 'Pendientes', x: 0, y: 2, w: 12, h: 2 },
+])
+const boardEditing = ref(false)
+const boardTexts: Record<string, string> = {
+  ventas: '$1,234,567 este mes',
+  entregas: '91 % a tiempo',
+  clientes: '482 activos',
+  pendientes: '36 pedidos por revisar y 4 por autorizar',
+}
 const sales = [12, 18, 15, 22, 30, 28]
 const events: TimelineItem[] = [
   { id: 1, type: 'create', title: 'Pedido creado', at: '2026-11-18T09:15:00', icon: 'plus' },
@@ -102,6 +117,15 @@ function detach(id: string): void {
       </NebulaStat>
       <NebulaStat label="Entregas a tiempo" :value="91" unit="%" trend="down" tone="warning" :comparison="{ value: 93, label: 'Octubre' }" />
       <NebulaStat label="Clientes" :value="482" trend="flat" />
+    </NCard>
+    <NCard title="Tablero de widgets">
+      <div class="span-all">
+        <NebulaWidgetBoard v-model="board" v-model:editing="boardEditing" aria-label="Panel de control de ejemplo">
+          <template v-for="widget in board" #[`widget-${widget.id}`] :key="widget.id">
+            <p class="board-sample">{{ boardTexts[widget.id] }}</p>
+          </template>
+        </NebulaWidgetBoard>
+      </div>
     </NCard>
     <NCard title="Línea de tiempo y etapas" :columns="2">
       <NebulaTimeline :items="events" />

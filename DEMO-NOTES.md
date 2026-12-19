@@ -13,7 +13,7 @@ npm run dev          # http://localhost:5173
 npm run build        # librería + demo
 ```
 
-Atajos: `Ctrl K` enfoca la búsqueda, `T` cambia de tema, clic derecho en una fila abre sus acciones.
+Atajos: `Ctrl K` abre la paleta de comandos, `T` cambia de tema, clic derecho en una fila abre sus acciones.
 
 ## Estructura (monorepo)
 
@@ -422,3 +422,16 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 - `NebulaOrgChart`: el grupo `role="group"` es hijo de su `role="treeitem"` (estructura ARIA de árbol anidado); el nombre del elemento sale de su contenido y, por estar anidado, incluye el de sus descendientes, como en el patrón de árbol de la guía de prácticas ARIA. El anillo de foco se pinta sobre la tarjeta.
 - `NebulaResourceScheduler`: «hoy» se actualiza a medianoche y al volver a ser visible la página (`utils/useToday.ts`).
 - Tokens nuevos de trazo, nodo, avatar y holgura del Gantt documentados en `docs/catalog/design-tokens.md`; `startOfWeek`, `weekdayOffset`, `inRange`, `MIN_ISO` y `DAYS_PER_WEEK` viven en `utils/date/iso.ts`.
+
+## Decisiones de HITO-018 (responsable, 2026-12-18)
+
+- Aprobadas todas las «Preguntas abiertas» del diseño con su recomendación.
+- `NebulaVirtualTable`: umbral de 10 000 filas a 60 fps y a lo sumo (altura / altura de fila + 2 * overscan) filas de datos en el DOM; altura de fila fija por densidad (`--h-row`), con prop `rowHeight` opcional; en móvil se desplaza de lado, sin tarjetas; sin selección, totales ni filas expandibles; marcado propio (`role="grid"`) sin componer `NebulaTable`.
+- `NebulaPivotTable`: suma, conteo, promedio, mínimo y máximo con totales por fila, por columna y general; los ejes se cambian por props (sin arrastrar campos); varios `colFields` se aplanan en una cabecera («2026 / Enero»), sin cabeceras agrupadas, sin expandir ni ordenar.
+- `NebulaEditableLineGrid`: columnas de texto, número o selección; obligatorio y número mayor o igual a 0 como validaciones; columnas calculadas con `compute(row)`; total como suma de las columnas con `total`; agregar y quitar renglones (la aplicación aporta `newRow()`); teclado en dos modos, navegación y edición (patrón grid de APG).
+- Subrutas públicas por componente además de la raíz (contrato de HITO-016: `lib-entries.ts` y `src/entries`); capturas de referencia pendientes de CI.
+- `NebulaWidgetBoard`: 12 columnas, el widget desplazado baja al chocar, en móvil una columna por orden `y`, `x` y en edición solo subir y bajar; modo de edición explícito con copia que restaura al cancelar (ADR 0017, DESIGN.md §9.5).
+- `NebulaCommandPalette`: `Ctrl+K` o `Cmd+K` registrado en el registro de atajos, vidrio flotante, solo módulos y acciones (ADR 0018), `modules` igual que la barra lateral con ítems navegables y no deshabilitados.
+- Interpretación conservadora: la paleta compone `NebulaSearchInput`, así que Escape limpia el texto y, con el campo vacío, cierra; lista como máximo `maxResults` (50) opciones y avisa cuando hay más; `select` entrega `{ kind, item | action }`.
+- Interpretación conservadora: el tablero ordena el DOM por el arreglo del modelo (el apilado móvil usa `order` de CSS) para no perder el foco al mover; `y` se acota a 48 filas y `h` a 24.
+- La demo monta la paleta en `App.vue` y es la dueña de `Ctrl+K`: se retira el `Ctrl+K` que enfocaba la búsqueda, que pasa a ser la acción «Buscar proyectos y clientes» de la paleta; el buscador de la barra superior se conserva sin la pista `Ctrl K`, y la barra suma un botón para abrir la paleta (también en móvil).
