@@ -1,4 +1,4 @@
-import { isFiniteNumber, MIN_POSITIVE, warnChart } from './chartScale'
+import { isFiniteNumber, MIN_POSITIVE, warnOnce } from './chartScale'
 import type { ChartNode } from './chartTypes'
 
 export interface TreemapRect {
@@ -58,7 +58,7 @@ function place(nodes: ChartNode[], box: { x: number; y: number; width: number; h
       out.push({ node: entry.node, depth, ...rect })
       const inner = { x: rect.x + pad, y: rect.y + pad, width: rect.width - 2 * pad, height: rect.height - 2 * pad }
       if (!Array.isArray(entry.node.children) || entry.node.children.length === 0) continue
-      if (depth + 1 >= MAX_TREEMAP_DEPTH) warnChart(`la jerarquía del treemap supera ${MAX_TREEMAP_DEPTH} niveles y se recorta`)
+      if (depth + 1 >= MAX_TREEMAP_DEPTH) warnOnce(`la jerarquía del treemap supera ${MAX_TREEMAP_DEPTH} niveles y se recorta`)
       else place(entry.node.children, inner, depth + 1, pad, out)
     }
     if (wide) {

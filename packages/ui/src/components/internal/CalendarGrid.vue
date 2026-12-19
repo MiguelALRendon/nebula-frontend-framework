@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue'
-import NButton from '../NButton.vue'
-import { addDays, parseIso, toIso, weekdayOffset } from '../../utils/date/iso'
+import NebulaButton from '../NebulaButton.vue'
+import { addDays, DAYS_PER_WEEK, parseIso, toIso, weekdayOffset } from '../../utils/date/iso'
 import { addMonths, monthCells } from '../../utils/date/month'
 import { isDisabled, orderRange } from '../../utils/date/range'
 import { useI18n } from '../../utils/i18n'
@@ -33,16 +33,16 @@ const weekStart = computed(() => useRegion(props.region).firstDayOfWeek)
 const monthLabel = computed(() => formatDate(new Date(props.view.year, props.view.month, 1, 12), { month: 'long', year: 'numeric' }, regional.value))
 const dayName = (iso: string): string => formatDate(iso, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }, regional.value)
 const weekdays = computed(() =>
-  Array.from({ length: 7 }, (_, index) => formatDate(addDays('2023-01-01', weekStart.value + index), { weekday: 'narrow' }, regional.value)),
+  Array.from({ length: DAYS_PER_WEEK }, (_, index) => formatDate(addDays('2023-01-01', weekStart.value + index), { weekday: 'narrow' }, regional.value)),
 )
 const weeks = computed(() => {
   const cells = monthCells(props.view.year, props.view.month, weekStart.value)
-  return Array.from({ length: cells.length / 7 }, (_, index) => cells.slice(index * 7, index * 7 + 7))
+  return Array.from({ length: cells.length / DAYS_PER_WEEK }, (_, index) => cells.slice(index * DAYS_PER_WEEK, (index + 1) * DAYS_PER_WEEK))
 })
 const bounds = computed(() => (props.rangeStart ? orderRange(props.rangeStart, props.rangeEnd ?? props.preview ?? props.rangeStart) : null))
 
 const isEdge = (iso: string): boolean => iso === props.selected || (bounds.value !== null && (iso === bounds.value.start || iso === bounds.value.end))
-const inRange = (iso: string): boolean => bounds.value !== null && iso > bounds.value.start && iso < bounds.value.end
+const isStrictlyBetween = (iso: string): boolean => bounds.value !== null && iso > bounds.value.start && iso < bounds.value.end
 
 function shift(delta: number): void {
   emit('update:view', addMonths(props.view.year, props.view.month, delta))
@@ -71,8 +71,8 @@ function onKeydown(event: KeyboardEvent): void {
   const moves: Record<string, () => void> = {
     ArrowLeft: () => goTo(addDays(props.focusDay, -1)),
     ArrowRight: () => goTo(addDays(props.focusDay, 1)),
-    ArrowUp: () => goTo(addDays(props.focusDay, -7)),
-    ArrowDown: () => goTo(addDays(props.focusDay, 7)),
+    ArrowUp: () => goTo(addDays(props.focusDay, -DAYS_PER_WEEK)),
+    ArrowDown: () => goTo(addDays(props.focusDay, DAYS_PER_WEEK)),
     Home: () => goTo(addDays(props.focusDay, -offset)),
     End: () => goTo(addDays(props.focusDay, 6 - offset)),
     PageUp: () => goTo(monthShifted(date, -1)),
@@ -97,9 +97,9 @@ defineExpose({ focus: () => focusCell(props.focusDay) })
 <template>
   <div ref="root" class="cg">
     <header class="cg-head">
-      <NButton icon="left" variant="bordered" size="sm" :label="i18n.t('nebula.calendar.prevMonth')" @click="shift(-1)" />
+      <NebulaButton icon="left" variant="bordered" size="sm" :label="i18n.t('nebula.calendar.prevMonth')" @click="shift(-1)" />
       <b class="cg-month" aria-live="polite">{{ monthLabel }}</b>
-      <NButton icon="right" variant="bordered" size="sm" :label="i18n.t('nebula.calendar.nextMonth')" @click="shift(1)" />
+      <NebulaButton icon="right" variant="bordered" size="sm" :label="i18n.t('nebula.calendar.nextMonth')" @click="shift(1)" />
     </header>
     <div class="cg-grid" role="grid" :aria-label="monthLabel" @keydown="onKeydown">
       <div class="cg-row" role="row">
@@ -113,9 +113,9 @@ defineExpose({ focus: () => focusCell(props.focusDay) })
             type="button"
             role="gridcell"
             class="cg-day"
-            :class="{ 'is-edge': isEdge(cell), 'is-in': inRange(cell), 'is-today': cell === today, 'is-off': isDisabled(cell, min, max) }"
+            :class="{ 'is-edge': isEdge(cell), 'is-in': isStrictlyBetween(cell), 'is-today': cell === today, 'is-off': isDisabled(cell, min, max) }"
             :data-iso="cell"
-            :aria-selected="isEdge(cell) || inRange(cell)"
+            :aria-selected="isEdge(cell) || isStrictlyBetween(cell)"
             :aria-disabled="isDisabled(cell, min, max) || undefined"
             :aria-current="cell === today ? 'date' : undefined"
             :aria-label="dayName(cell)"
@@ -168,7 +168,7 @@ defineExpose({ focus: () => focusCell(props.focusDay) })
 }
 .cg-day {
   width: 100%;
-  max-width: var(--h-control);
+  max-width: var(--day-size);
   min-width: var(--tap);
   min-height: var(--tap);
   aspect-ratio: 1;

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from '../../utils/i18n'
 import type { ResolvedThreshold } from '../../utils/chartThresholds'
-import NIcon from '../NIcon.vue'
+import NebulaIcon from '../NebulaIcon.vue'
 
 const ICON_SIZE = 14
 
@@ -12,7 +12,7 @@ const i18n = useI18n()
 <template>
   <ul class="levels" :class="{ centered: props.centered }" aria-hidden="true">
     <li v-for="item in props.items" :key="`${item.label}:${item.upTo}`" class="level" :class="{ on: item === props.active }">
-      <NIcon v-if="item.icon" :name="item.icon" :size="ICON_SIZE" :style="{ color: item.color }" />
+      <NebulaIcon v-if="item.icon" :name="item.icon" :size="ICON_SIZE" :style="{ color: item.color }" />
       <i v-else class="swatch" :style="{ background: item.color }" />
       <span>{{ item.label }}</span>
       <small v-if="item.statusKey" class="status">{{ i18n.t(item.statusKey) }}</small>

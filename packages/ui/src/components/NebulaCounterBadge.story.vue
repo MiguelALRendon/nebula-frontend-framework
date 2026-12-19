@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import NebulaCounterBadge from './NebulaCounterBadge.vue'
 import NebulaProvider from './NebulaProvider.vue'
 
@@ -18,7 +18,7 @@ const estados = [
       <div data-testid="story-root" class="story-root">
         <NebulaProvider :ambient="false" :locale="estado.locale" />
         <NebulaCounterBadge :value="estado.value">
-          <NButton icon="bell" variant="bordered" :label="estado.locale === 'en' ? 'Inbox' : 'Bandeja'" />
+          <NebulaButton icon="bell" variant="bordered" :label="estado.locale === 'en' ? 'Inbox' : 'Bandeja'" />
         </NebulaCounterBadge>
       </div>
     </Variant>

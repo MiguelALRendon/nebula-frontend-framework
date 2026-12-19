@@ -1,5 +1,6 @@
 import { nextTick, onBeforeUnmount, ref, type Ref } from 'vue'
 import { useLayer } from './layers'
+import { clamp } from './number'
 
 export interface Placement {
   x: number
@@ -29,11 +30,12 @@ export interface LayerOptions {
 const GAP = 8
 const MAX_WIDTH = 332
 const MIN_LIST_HEIGHT = 68
+export const MAX_LIST_HEIGHT = 280
 const TIGHT_LIST_HEIGHT = 60
 export const POINT_MARGIN = 12
 export const ANCHOR_GAP = 4
 
-const clampX = (left: number, width: number, viewport: Viewport): number => Math.max(GAP, Math.min(left, viewport.width - width - GAP))
+const clampX = (left: number, width: number, viewport: Viewport): number => clamp(left, GAP, viewport.width - width - GAP)
 
 export function placeBeside(anchor: AnchorBox, popHeight: number, viewport: Viewport, preferredWidth = MAX_WIDTH, alignRight = false): Placement {
   const width = Math.min(preferredWidth, viewport.width - 2 * GAP)
@@ -49,7 +51,7 @@ export function placeBeside(anchor: AnchorBox, popHeight: number, viewport: View
   const height = Math.min(popHeight, maxHeight)
   const y = flip ? anchor.top - gap - height : anchor.bottom + gap
   const left = alignRight ? (anchor.right ?? anchor.left) - width : anchor.left
-  return { x: clampX(left, width, viewport), y: Math.max(gap, Math.min(y, viewport.height - gap - height)), width, maxHeight, flip, tight }
+  return { x: clampX(left, width, viewport), y: clamp(y, gap, viewport.height - gap - height), width, maxHeight, flip, tight }
 }
 
 function clearOfAnchor(below: number, anchorTop: number, height: number, viewportHeight: number): { y: number; maxHeight: number } {
@@ -66,10 +68,10 @@ export function placeAtPoint(
   viewport: Viewport,
   alignRight = false,
 ): { x: number; y: number; maxHeight?: number } {
-  const x = Math.max(POINT_MARGIN, Math.min(alignRight ? point.x - size.width : point.x, viewport.width - size.width - POINT_MARGIN))
+  const x = clamp(alignRight ? point.x - size.width : point.x, POINT_MARGIN, viewport.width - size.width - POINT_MARGIN)
   if (point.anchorTop !== undefined) return { x, ...clearOfAnchor(point.y, point.anchorTop, size.height, viewport.height) }
   const overflows = point.y + size.height > viewport.height - POINT_MARGIN
-  const y = overflows ? Math.max(POINT_MARGIN, Math.min(point.y - size.height, viewport.height - size.height - POINT_MARGIN)) : point.y
+  const y = overflows ? clamp(point.y - size.height, POINT_MARGIN, viewport.height - size.height - POINT_MARGIN) : point.y
   return { x, y }
 }
 

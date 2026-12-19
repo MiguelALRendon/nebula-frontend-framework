@@ -39,4 +39,4 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-22 | cumple | Interactivos con relieve o hundidos; contenedores planos | Revisión de estilos |
 | CL-23 | no aplica | Sin superficie flotante | - |
 | CL-24 | no aplica | Sin fechas, importes ni números con formato regional | - |
-| CL-25 | cumple | `star` y `close` del registro vía `NIcon` | `packages/ui/tests/NebulaRating.test.ts` |
+| CL-25 | cumple | `star` y `close` del registro vía `NebulaIcon` | `packages/ui/tests/NebulaRating.test.ts` |

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { NCard, NButton, NBadge, NebulaDialog, NIcon, NField, notify, initials } from '@nebula/ui'
+import { NebulaCard, NebulaButton, NebulaBadge, NebulaDialog, NebulaIcon, NebulaField, notify, initials } from '@nebula/ui'
 import { clients, projects, statusMeta, type Client } from '@/data/mock'
 import { openProject, newProject } from '@/stores/projectTabs'
-import { fmtMoney } from '@/utils/format'
+import { fmtCount, fmtMoney, t } from '@/utils/format'
 
 const q = ref('')
 const open = ref(false)
@@ -24,11 +24,12 @@ const openFromDialog = (id: string) => {
   <div class="page">
     <div class="page-head enter"
       ><div
-        ><h2>Clientes</h2><p>{{ clients.length }} cuentas · {{ fmtMoney(clients.reduce((a, c) => a + c.mrr, 0)) }} de ingreso recurrente mensual</p></div
-      ><div class="tools"><NField v-model="q" icon="search" type="search" placeholder="Buscar cliente…" /></div
+        ><h2>Clientes</h2
+        ><p>{{ t('demo.clients.summary', { count: fmtCount(clients.length), amount: fmtMoney(clients.reduce((a, c) => a + c.mrr, 0)) }) }}</p></div
+      ><div class="tools"><NebulaField v-model="q" icon="search" type="search" placeholder="Buscar cliente…" /></div
     ></div>
     <div class="cards">
-      <NCard
+      <NebulaCard
         v-for="(c, i) in shown"
         :key="c.id"
         class="enter"
@@ -62,8 +63,8 @@ const openFromDialog = (id: string) => {
             ></div
           >
           <div class="inline"
-            ><NButton size="sm" icon="eye" @click="show(c)">Ver cuenta</NButton
-            ><NButton
+            ><NebulaButton size="sm" icon="eye" @click="show(c)">Ver cuenta</NebulaButton
+            ><NebulaButton
               size="sm"
               variant="bordered"
               icon="mail"
@@ -71,9 +72,9 @@ const openFromDialog = (id: string) => {
               @click="notify('info', 'Mensaje', `Se abriría un correo para ${c.contact}.`)"
           /></div>
         </div>
-      </NCard>
+      </NebulaCard>
     </div>
-    <div v-if="!shown.length" class="empty-state"><NIcon name="search" :size="34" /><b>Sin clientes que coincidan</b></div>
+    <div v-if="!shown.length" class="empty-state"><NebulaIcon name="search" :size="34" /><b>Sin clientes que coincidan</b></div>
 
     <NebulaDialog v-model="open" :title="cur.name">
       <div class="stack">
@@ -93,11 +94,11 @@ const openFromDialog = (id: string) => {
           ><div class="grow"
             ><b>{{ p.name }}</b
             ><br /><small class="mono faint">{{ p.id }}</small></div
-          ><NBadge :tone="statusMeta[p.status].tone" :icon="statusMeta[p.status].icon" size="sm">{{ statusMeta[p.status].label }}</NBadge></button
+          ><NebulaBadge :tone="statusMeta[p.status].tone" :icon="statusMeta[p.status].icon" size="sm">{{ statusMeta[p.status].label }}</NebulaBadge></button
         >
         <p v-if="!cp.length" class="muted">Esta cuenta aún no tiene proyectos activos.</p>
       </div>
-      <template #footer><NButton variant="bordered" @click="open = false">Cerrar</NButton></template>
+      <template #footer><NebulaButton variant="bordered" @click="open = false">Cerrar</NebulaButton></template>
     </NebulaDialog>
   </div>
 </template>
@@ -109,21 +110,17 @@ const openFromDialog = (id: string) => {
   gap: var(--sp-6);
 }
 .logo {
-  width: 52px;
-  height: 52px;
+  width: var(--h-control-lg);
+  height: var(--h-control-lg);
   border-radius: var(--r-md);
   display: grid;
   place-items: center;
   font-family: var(--font-display);
   font-weight: var(--fw-bold);
-  background: linear-gradient(145deg, hsl(var(--h) 55% 84%), hsl(var(--h) 45% 72%));
-  color: hsl(var(--h) 55% 17%);
+  background: linear-gradient(145deg, hsl(var(--h) var(--avatar-from)), hsl(var(--h) var(--avatar-to)));
+  color: hsl(var(--h) var(--avatar-ink));
   box-shadow: var(--elev-1);
   flex: none;
-}
-[data-theme='dark'] .logo {
-  background: linear-gradient(145deg, hsl(var(--h) 45% 42%), hsl(var(--h) 45% 30%));
-  color: hsl(var(--h) 60% 94%);
 }
 h3 {
   font-size: var(--fs-lg);

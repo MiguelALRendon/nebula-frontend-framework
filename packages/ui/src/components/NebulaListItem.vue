@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import NIcon from './NIcon.vue'
+import NebulaIcon from './NebulaIcon.vue'
 
 const props = withDefaults(
   defineProps<{
@@ -38,7 +38,7 @@ const numeric = computed(() => props.metaNumeric ?? typeof props.meta === 'numbe
       <slot name="status" />
     </div>
     <span v-if="meta !== undefined" class="li-meta" :class="{ 'n-num': numeric }">{{ meta }}</span>
-    <NIcon v-if="selected" class="li-check" name="check" :size="18" />
+    <NebulaIcon v-if="selected" class="li-check" name="check" :size="18" />
     <div v-if="$slots.actions" class="li-actions slot-buttons">
       <slot name="actions" />
     </div>

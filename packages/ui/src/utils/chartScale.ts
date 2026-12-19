@@ -17,7 +17,7 @@ const TICK_PRECISION = 10
 
 const warned = new Set<string>()
 
-export function warnChart(message: string): void {
+export function warnOnce(message: string): void {
   if (warned.has(message)) return
   warned.add(message)
   console.warn(`[nebula] ${message}`)
@@ -28,7 +28,7 @@ export const resetChartWarnings = (): void => warned.clear()
 export function isFiniteNumber(value: unknown): value is number {
   if (typeof value !== 'number' || !Number.isFinite(value)) return false
   if (Math.abs(value) <= MAX_MAGNITUDE) return true
-  warnChart(`un valor de la gráfica supera ±${MAX_MAGNITUDE} y se ignora`)
+  warnOnce(`un valor de la gráfica supera ±${MAX_MAGNITUDE} y se ignora`)
   return false
 }
 

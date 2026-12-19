@@ -28,7 +28,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-11 | no aplica | Sin estados de negocio | - |
 | CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaCheckboxGroup.visual.spec.ts` con las 8 combinaciones |
 | CL-13 | cumple | Sin desbordamiento horizontal | `packages/ui/e2e/NebulaCheckboxGroup.browsers.spec.ts` a 360 px |
-| CL-14 | cumple | Reposo, parcial, completo, opción deshabilitada y deshabilitado; hover y presionado son los de `NCheckbox` | Historias y `packages/ui/e2e/NebulaCheckboxGroup.visual.spec.ts` |
+| CL-14 | cumple | Reposo, parcial, completo, opción deshabilitada y deshabilitado; hover y presionado son los de `NebulaCheckbox` | Historias y `packages/ui/e2e/NebulaCheckboxGroup.visual.spec.ts` |
 | CL-15 | cumple | Umbrales 80 % y 60 % por archivo | Vitest v8: líneas 100 %, ramas 100 %; Stryker: 100.00 % (y choice.ts 99.04 % en su utilidad compartida) |
 | CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebula/ui -- NebulaCheckboxGroup`: JS 13.36 kB, CSS 0.71 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `packages/ui/e2e/NebulaCheckboxGroup.visual.spec.ts` y `NebulaCheckboxGroup.story.vue` |
@@ -39,4 +39,4 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-22 | cumple | Neumorfismo solo en interactivos; contenedores planos | Revisión de estilos |
 | CL-23 | no aplica | No es una superficie flotante | - |
 | CL-24 | no aplica | Sin diferencia por país | - |
-| CL-25 | cumple | `check` y `minus` vía `NCheckbox`; funciona sin AnimateIcons | `packages/ui/tests/NebulaCheckboxGroup.test.ts` (con y sin registro ampliado) |
+| CL-25 | cumple | `check` y `minus` vía `NebulaCheckbox`; funciona sin AnimateIcons | `packages/ui/tests/NebulaCheckboxGroup.test.ts` (con y sin registro ampliado) |

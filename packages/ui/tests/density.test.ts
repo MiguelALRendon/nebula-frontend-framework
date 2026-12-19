@@ -3,7 +3,7 @@ import { createApp, nextTick } from 'vue'
 import { readdirSync, readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { demandsOf44, MIN_TARGET, MODES, parseBlocks, px, REDUCED_TOKENS, targetViolations, tokensFor } from './support/density-css'
+import { COMPONENT_TOKENS, demandsOf44, MIN_TARGET, MODES, parseBlocks, px, REDUCED_TOKENS, targetViolations, tokensFor } from './support/density-css'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const tokensDir = resolve(here, '../../tokens/css')
@@ -60,7 +60,21 @@ describe('tokens de densidad', () => {
     const blocks = parseBlocks(tokensCss).filter((block) => block.selectors.includes("[data-density='compact']"))
     expect(blocks).toHaveLength(1)
     expect(blocks[0].selectors).toEqual(["[data-density='compact']"])
-    expect(blocks[0].declarations.map(([name]) => name)).toEqual(['--density', ...REDUCED_TOKENS])
+    const declared = blocks[0].declarations.map(([name]) => name)
+    expect(declared.slice().sort()).toEqual(['--density', '--pad-window', ...REDUCED_TOKENS, ...COMPONENT_TOKENS].sort())
+  })
+
+  it.each(COMPONENT_TOKENS)('compacto no agranda %s respecto de cómodo', (token) => {
+    expect(px(tokensFor(tokensCss, 'compact'), token)).toBeLessThan(px(tokensFor(tokensCss, 'comfortable'), token))
+  })
+
+  it.each(['--h-option', '--h-seg', '--sw-w', '--sw-h', '--check-size', '--day-size'])('compacto mantiene %s en al menos 24 px', (token) => {
+    expect(px(tokensFor(tokensCss, 'compact'), token)).toBeGreaterThanOrEqual(MIN_TARGET)
+  })
+
+  it('el relleno de las ventanas sigue la densidad', () => {
+    expect(tokensFor(tokensCss, 'comfortable').get('--pad-window')).toBe('var(--sp-7)')
+    expect(tokensFor(tokensCss, 'compact').get('--pad-window')).toBe('var(--sp-6)')
   })
 
   it.each(REDUCED_TOKENS)('compacto reduce %s respecto de cómodo', (token) => {

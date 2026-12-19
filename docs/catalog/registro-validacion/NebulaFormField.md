@@ -39,4 +39,4 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-22 | cumple | Contenedor plano, sin relieve | Revisión visual y de estilos |
 | CL-23 | no aplica | Sin superficie flotante | - |
 | CL-24 | no aplica | No formatea valores | - |
-| CL-25 | cumple | `warning` del registro vía `NIcon`, sin `registerIcons` | `packages/ui/tests/NebulaFormField.test.ts` |
+| CL-25 | cumple | `warning` del registro vía `NebulaIcon`, sin `registerIcons` | `packages/ui/tests/NebulaFormField.test.ts` |

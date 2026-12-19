@@ -28,7 +28,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-11 | no aplica | Sin estados de negocio | - |
 | CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaNotificationCenter.a11y.spec.ts`; la comparación visual corre en CI (referencias pendientes de generar) |
 | CL-13 | cumple | Sin desbordamiento a 320 px, con textos sin espacios | `packages/ui/e2e/NebulaNotificationCenter.a11y.spec.ts` (`@browsers`) |
-| CL-14 | cumple | Filas con hover, presionado y foco; botones de `NButton`; sin deshabilitado ni carga | `NebulaNotificationCenter.vue` |
+| CL-14 | cumple | Filas con hover, presionado y foco; botones de `NebulaButton`; sin deshabilitado ni carga | `NebulaNotificationCenter.vue` |
 | CL-15 | no cumple | Cobertura al menos 94 %; la mutación se mide solo en CI | `npm run check:changed -w @nebula/ui -- --base 49cb2f5` |
 | CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebula/ui -- NebulaNotificationCenter`: JS 23.2 kB, CSS 2.15 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `packages/ui/e2e/NebulaNotificationCenter.visual.spec.ts` y `NebulaNotificationCenter.story.vue` |

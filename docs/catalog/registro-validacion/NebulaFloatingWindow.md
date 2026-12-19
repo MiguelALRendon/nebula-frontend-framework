@@ -39,4 +39,10 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-22 | cumple | Botones con relieve; la superficie es de vidrio | Revisión de estilos |
 | CL-23 | cumple | Superficie flotante de vidrio con sombra de modal | Revisión de estilos |
 | CL-24 | no aplica | Sin fechas, importes ni números con formato regional | - |
-| CL-25 | cumple | `close` del registro vía `NButton` | `packages/ui/tests/overlays.test.ts` |
+| CL-25 | cumple | `close` del registro vía `NebulaButton` | `packages/ui/tests/overlays.test.ts` |
+
+## Densidad (HITO-019, incremento 2)
+
+| Criterio | Resultado | Motivo | Evidencia |
+|---|---|---|---|
+| CL-02 | cumple | mismo marco que NebulaDialog (`WindowFrame`); móvil en 720 px | `packages/ui/tests/NebulaFloatingWindow.test.ts` |

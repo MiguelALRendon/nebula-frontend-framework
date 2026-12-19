@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import NebulaAlert from './NebulaAlert.vue'
 import NebulaProvider from './NebulaProvider.vue'
 
@@ -23,7 +23,7 @@ const evento = ref('')
         <NebulaAlert :tone="estado.tone" :title="estado.title" dismissible @dismiss="evento = 'dismiss'">
           {{ estado.text }}
           <template #action>
-            <NButton size="sm" variant="bordered" @click="evento = 'action'">{{ estado.locale === 'en' ? 'Retry' : 'Reintentar' }}</NButton>
+            <NebulaButton size="sm" variant="bordered" @click="evento = 'action'">{{ estado.locale === 'en' ? 'Retry' : 'Reintentar' }}</NebulaButton>
           </template>
         </NebulaAlert>
         <output data-testid="evento">{{ evento }}</output>

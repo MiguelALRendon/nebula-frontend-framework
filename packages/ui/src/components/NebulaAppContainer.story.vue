@@ -2,7 +2,7 @@
 import { reactive, ref } from 'vue'
 import NebulaProvider from './NebulaProvider.vue'
 import NebulaAppContainer from './NebulaAppContainer.vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import type { NavGroup, NavItem } from '../utils/shell/nav'
 import type { ShellTab } from '../utils/shell/tabs'
 
@@ -53,7 +53,7 @@ const events = ref('')
         >
           <template #default="{ active: current }">
             <p class="story-title">Módulo activo: {{ current }}</p>
-            <NButton variant="bordered" size="sm" @click="events = 'modulo'">Acción del módulo</NButton>
+            <NebulaButton variant="bordered" size="sm" @click="events = 'modulo'">Acción del módulo</NebulaButton>
             <output data-testid="events">{{ events }}</output>
           </template>
         </NebulaAppContainer>

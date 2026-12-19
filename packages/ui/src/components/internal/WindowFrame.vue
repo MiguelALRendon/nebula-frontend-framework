@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import { useI18n } from '../../utils/i18n'
 import { lastPointer, trackPointer } from '../../utils/pointer'
 import { useModalFocus } from '../../utils/useModalFocus'
-import NButton from '../NButton.vue'
+import NebulaButton from '../NebulaButton.vue'
 import NebulaDropdown from '../NebulaDropdown.vue'
 import { windowMenuItems, type WindowExtent, type WindowPlace } from '../../utils/windowMenu'
 
@@ -69,7 +69,7 @@ const { zIndex, onScrimClick } = useModalFocus(() => props.modelValue, dlg, clos
           <div class="dh" :class="{ grab: floating }" @pointerdown="emit('grab', $event)">
             <h3>{{ title }}</h3>
             <NebulaDropdown v-if="floating" class="dh-menu" icon="more" align="right" :items="menuItems()" :title="i18n.t('nebula.window.menu', { title })" />
-            <NButton icon="close" variant="bordered" size="sm" :label="i18n.t('nebula.window.close')" @click="close" />
+            <NebulaButton icon="close" variant="bordered" size="sm" :label="i18n.t('nebula.window.close')" @click="close" />
           </div>
           <div class="db"><slot /></div>
           <div v-if="$slots.footer" class="df slot-buttons"><slot name="footer" /></div>
@@ -97,7 +97,7 @@ const { zIndex, onScrimClick } = useModalFocus(() => props.modelValue, dlg, clos
   pointer-events: auto;
   outline: 0;
   max-width: 100%;
-  max-height: calc(100vh - 32px);
+  max-height: calc(100vh - var(--sp-7));
   overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
@@ -118,7 +118,7 @@ const { zIndex, onScrimClick } = useModalFocus(() => props.modelValue, dlg, clos
   resize: both;
   overflow: hidden;
   min-width: min(var(--window-min-w), 100%);
-  min-height: min(var(--window-min-h), calc(100vh - 32px));
+  min-height: min(var(--window-min-h), calc(100vh - var(--sp-7)));
   max-width: min(96vw, 100%);
 }
 .dh {
@@ -126,7 +126,7 @@ const { zIndex, onScrimClick } = useModalFocus(() => props.modelValue, dlg, clos
   align-items: center;
   justify-content: space-between;
   gap: var(--sp-3);
-  padding: var(--sp-5) var(--sp-5) var(--sp-3) var(--sp-7);
+  padding: var(--sp-5) var(--sp-5) var(--sp-3) var(--pad-window);
 }
 .dh.grab {
   cursor: grab;
@@ -143,7 +143,7 @@ const { zIndex, onScrimClick } = useModalFocus(() => props.modelValue, dlg, clos
   font-size: var(--fs-xl);
 }
 .db {
-  padding: var(--sp-2) var(--sp-7) var(--sp-6);
+  padding: var(--sp-2) var(--pad-window) var(--sp-6);
   overflow: auto;
   flex: 1;
 }
@@ -151,10 +151,10 @@ const { zIndex, onScrimClick } = useModalFocus(() => props.modelValue, dlg, clos
   display: flex;
   justify-content: flex-end;
   gap: var(--sp-3);
-  padding: var(--sp-4) var(--sp-7) var(--sp-6);
+  padding: var(--sp-4) var(--pad-window) var(--sp-6);
   flex-wrap: wrap;
 }
-@media (max-width: 640px) {
+@media (max-width: 720px) {
   .dlg {
     width: 100%;
   }

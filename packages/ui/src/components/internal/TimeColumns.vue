@@ -4,6 +4,7 @@ import { isTimeDisabled, minuteOptions } from '../../utils/date/time'
 import { pad2 } from '../../utils/date/iso'
 import { useI18n } from '../../utils/i18n'
 import { formatDate, getHourCycle } from '../../utils/region'
+import { clamp } from '../../utils/number'
 
 const props = withDefaults(
   defineProps<{
@@ -46,7 +47,7 @@ function focusOption(list: 'hour' | 'minute', value: number): void {
 function nearest(values: number[], value: number | null, direction: 1 | -1): number {
   const index = value === null ? -1 : values.indexOf(value)
   if (index < 0) return direction === 1 ? values[0] : values[values.length - 1]
-  return values[Math.max(0, Math.min(values.length - 1, index + direction))]
+  return values[clamp(index + direction, 0, values.length - 1)]
 }
 
 function onKeydown(event: KeyboardEvent, list: 'hour' | 'minute'): void {

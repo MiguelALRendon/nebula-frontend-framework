@@ -1,15 +1,15 @@
 <script setup lang="ts">
-import { fmtPercent } from '@/utils/format'
+import { currencyCode, fmtCompact, fmtCount, fmtPercent, fmtSignedPercent, fmtWhen, t } from '@/utils/format'
 import { computed, reactive } from 'vue'
-import { NCard, NButton, NBadge, NIcon, AreaChart, DonutChart, BarChart, notify, type IconName } from '@nebula/ui'
+import { NebulaCard, NebulaButton, NebulaBadge, NebulaIcon, NebulaAreaChart, NebulaDonutChart, NebulaBarChart, notify, type IconName } from '@nebula/ui'
 import { monthlyRevenue, monthlyDelivery, clients, teams, projects, weeklyActivity } from '@/data/mock'
 
 const props = defineProps<{ mode?: string }>()
 const reports: { id: string; name: string; desc: string; icon: IconName; when: string }[] = [
-  { id: 'r1', name: 'Ingresos mensuales', desc: 'Ingreso recurrente por cliente y variación mensual.', icon: 'wallet', when: 'Hoy, 07:30' },
-  { id: 'r2', name: 'Cumplimiento de entregas', desc: 'Entregas planeadas contra realizadas por equipo.', icon: 'target', when: 'Ayer, 18:00' },
-  { id: 'r3', name: 'Carga por equipo', desc: 'Horas comprometidas frente a capacidad semanal.', icon: 'teams', when: '18 nov, 09:12' },
-  { id: 'r4', name: 'Proyectos en riesgo', desc: 'Detalle de bloqueos, causas y responsables.', icon: 'warning', when: '17 nov, 16:45' },
+  { id: 'r1', name: 'Ingresos mensuales', desc: 'Ingreso recurrente por cliente y variación mensual.', icon: 'wallet', when: '2026-11-20T07:30:00' },
+  { id: 'r2', name: 'Cumplimiento de entregas', desc: 'Entregas planeadas contra realizadas por equipo.', icon: 'target', when: '2026-11-19T18:00:00' },
+  { id: 'r3', name: 'Carga por equipo', desc: 'Horas comprometidas frente a capacidad semanal.', icon: 'teams', when: '2026-11-18T09:12:00' },
+  { id: 'r4', name: 'Proyectos en riesgo', desc: 'Detalle de bloqueos, causas y responsables.', icon: 'warning', when: '2026-11-17T16:45:00' },
 ]
 const gen = reactive<Record<string, boolean>>({})
 function run(r: (typeof reports)[number]) {
@@ -40,34 +40,44 @@ const isReports = computed(() => props.mode === 'reports')
     >
 
     <div v-if="isReports" class="grid">
-      <NCard v-for="(r, i) in reports" :key="r.id" class="s6 enter" :style="{ '--i': i }">
+      <NebulaCard v-for="(r, i) in reports" :key="r.id" class="s6 enter" :style="{ '--i': i }">
         <div class="span-all inline rep"
-          ><span class="ri"><NIcon :name="r.icon" :size="22" filled /></span
+          ><span class="ri"><NebulaIcon :name="r.icon" :size="22" filled /></span
           ><div class="grow"
             ><h3>{{ r.name }}</h3
             ><p class="muted">{{ r.desc }}</p
-            ><small class="faint">Último: {{ r.when }}</small></div
-          ><NButton icon="download" :loading="gen[r.id]" @click="run(r)">{{ gen[r.id] ? 'Generando' : 'Generar' }}</NButton></div
+            ><small class="faint">Último: {{ fmtWhen(r.when) }}</small></div
+          ><NebulaButton icon="download" :loading="gen[r.id]" @click="run(r)">{{ gen[r.id] ? 'Generando' : 'Generar' }}</NebulaButton></div
         >
-      </NCard>
+      </NebulaCard>
     </div>
 
     <div v-else class="grid">
-      <NCard class="s8 enter" title="Ingreso recurrente (miles MXN)" style="--i: 1"
-        ><template #head><NBadge tone="success" size="sm">+35 % en 6 meses</NBadge></template
-        ><div class="span-all"><AreaChart :labels="monthlyDelivery.labels" :series="[{ name: 'MRR', data: monthlyRevenue }]" unit="k" /></div
-      ></NCard>
-      <NCard class="s4 enter" title="Ingreso por sector" style="--i: 2"
-        ><div class="span-all"><DonutChart :items="sectors" center="247k" sub="MXN / mes" :size="150" /></div
-      ></NCard>
-      <NCard class="s6 enter" title="Carga por equipo" style="--i: 3"
-        ><div class="span-all"><BarChart :labels="teams.map((t) => t.name.split(' ')[0])" :a="teams.map((t) => t.load)" a-name="Carga" :height="200" /></div
-      ></NCard>
-      <NCard class="s6 enter" title="Creadas vs. hechas · semana" style="--i: 4"
+      <NebulaCard class="s8 enter" :title="`Ingreso recurrente (miles ${currencyCode()})`" style="--i: 1"
+        ><template #head
+          ><NebulaBadge tone="success" size="sm">{{ t('demo.stat.inMonths', { value: fmtSignedPercent(35), n: fmtCount(6) }) }}</NebulaBadge></template
         ><div class="span-all"
-          ><BarChart :labels="weeklyActivity.labels" :a="weeklyActivity.created" :b="weeklyActivity.done" a-name="Creadas" b-name="Hechas" :height="200" /></div
-      ></NCard>
-      <NCard class="s12 enter" title="Resumen" :columns="3" style="--i: 5">
+          ><NebulaAreaChart :labels="monthlyDelivery.labels" :series="[{ name: 'MRR', data: monthlyRevenue }]" :unit="t('demo.stat.thousand')" /></div
+      ></NebulaCard>
+      <NebulaCard class="s4 enter" title="Ingreso por sector" style="--i: 2"
+        ><div class="span-all"
+          ><NebulaDonutChart :items="sectors" :center="fmtCompact(247000)" :sub="t('demo.stat.perMonth', { currency: currencyCode() })" :size="150" /></div
+      ></NebulaCard>
+      <NebulaCard class="s6 enter" title="Carga por equipo" style="--i: 3"
+        ><div class="span-all"
+          ><NebulaBarChart :labels="teams.map((t) => t.name.split(' ')[0])" :a="teams.map((t) => t.load)" a-name="Carga" :height="200" /></div
+      ></NebulaCard>
+      <NebulaCard class="s6 enter" title="Creadas vs. hechas · semana" style="--i: 4"
+        ><div class="span-all"
+          ><NebulaBarChart
+            :labels="weeklyActivity.labels"
+            :a="weeklyActivity.created"
+            :b="weeklyActivity.done"
+            a-name="Creadas"
+            b-name="Hechas"
+            :height="200" /></div
+      ></NebulaCard>
+      <NebulaCard class="s12 enter" title="Resumen" :columns="3" style="--i: 5">
         <div class="kv"
           ><span class="k">Presupuesto total</span><span class="num">{{ (projects.reduce((a, p) => a + p.budget, 0) / 1e6).toFixed(1) }} M</span></div
         >
@@ -78,7 +88,7 @@ const isReports = computed(() => props.mode === 'reports')
           ><span class="k">Proyectos en riesgo o bloqueados</span
           ><span class="num">{{ projects.filter((p) => p.status === 'riesgo' || p.status === 'bloqueado').length }}</span></div
         >
-      </NCard>
+      </NebulaCard>
     </div>
   </div>
 </template>

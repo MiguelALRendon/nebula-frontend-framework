@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NCard, NSegmented, NSwitch, NSelect, NButton, NBadge, notify, useMedia, theme, density } from '@nebula/ui'
+import { fmtClock, fmtPercent, t } from '@/utils/format'
+import { NebulaCard, NebulaSegmented, NebulaSwitch, NebulaSelect, NebulaButton, NebulaBadge, notify, useMedia, theme, density } from '@nebula/ui'
 
 const reduced = useMedia('(prefers-reduced-motion: reduce)')
 const emailOn = ref(true),
@@ -25,11 +26,11 @@ const hues = [
     >
     <div class="grid">
       <div class="s7 stack">
-        <NCard title="Apariencia" class="enter" style="--i: 1">
+        <NebulaCard title="Apariencia" class="enter" style="--i: 1">
           <div class="span-all stack lg">
             <div class="row"
               ><div><b>Tema</b><p class="muted">Claro neumórfico o grafito con luces de aurora.</p></div
-              ><NSegmented
+              ><NebulaSegmented
                 v-model="theme.mode"
                 label="Tema"
                 :options="[
@@ -55,7 +56,7 @@ const hues = [
             >
             <div class="row"
               ><div><b>Densidad</b><p class="muted">Compacta reduce alturas de control, espaciados y filas de tabla.</p></div
-              ><NSegmented
+              ><NebulaSegmented
                 v-model="density.mode"
                 label="Densidad"
                 :options="[
@@ -70,7 +71,7 @@ const hues = [
                   >«Sistema» respeta tu preferencia del sistema operativo{{ reduced ? ' (ahora pide reducirlo)' : '' }}. Reducido elimina rebotes, aurora y
                   morfología.</p
                 ></div
-              ><NSegmented
+              ><NebulaSegmented
                 v-model="theme.motion"
                 label="Movimiento"
                 :options="[
@@ -80,16 +81,16 @@ const hues = [
                 ]"
             /></div>
           </div>
-        </NCard>
-        <NCard title="Región" :columns="2" class="enter" style="--i: 2"
-          ><NSelect
+        </NebulaCard>
+        <NebulaCard title="Región" :columns="2" class="enter" style="--i: 2"
+          ><NebulaSelect
             v-model="lang"
             label="Idioma"
             icon="lang"
             :options="[
               { value: 'es', label: 'Español (México)' },
               { value: 'en', label: 'English (US)', hint: 'No disponible en la demo' },
-            ]" /><NSelect
+            ]" /><NebulaSelect
             v-model="tz"
             label="Zona horaria"
             icon="globe"
@@ -98,42 +99,51 @@ const hues = [
               { value: 'bog', label: 'Bogotá (GMT−5)' },
               { value: 'mad', label: 'Madrid (GMT+1)' },
             ]"
-        /></NCard>
+        /></NebulaCard>
       </div>
       <div class="s5 stack">
-        <NCard title="Avisos" class="enter" style="--i: 2">
+        <NebulaCard title="Avisos" class="enter" style="--i: 2">
           <div class="span-all stack lg">
             <label class="row"
               ><span><b>Correo</b><small class="muted">Resumen de cambios importantes.</small></span
-              ><NSwitch v-model="emailOn" label="Avisos por correo"
+              ><NebulaSwitch v-model="emailOn" label="Avisos por correo"
             /></label>
             <label class="row"
               ><span><b>Notificaciones push</b><small class="muted">En este navegador.</small></span
-              ><NSwitch v-model="pushOn" label="Notificaciones push"
+              ><NebulaSwitch v-model="pushOn" label="Notificaciones push"
             /></label>
             <label class="row"
-              ><span><b>Resumen semanal</b><small class="muted">Los lunes a las 8:00.</small></span
-              ><NSwitch v-model="digest" label="Resumen semanal"
+              ><span
+                ><b>Resumen semanal</b><small class="muted">{{ t('demo.prefs.digestTime', { time: fmtClock(8) }) }}</small></span
+              ><NebulaSwitch v-model="digest" label="Resumen semanal"
             /></label>
           </div>
-        </NCard>
-        <NCard title="Probar notificaciones" class="enter" style="--i: 3">
+        </NebulaCard>
+        <NebulaCard title="Probar notificaciones" class="enter" style="--i: 3">
           <div class="span-all inline"
-            ><NButton size="sm" icon="success" @click="notify('success', 'Cambios guardados', 'Tus preferencias están al día.')">Éxito</NButton
-            ><NButton size="sm" variant="bordered" icon="info" @click="notify('info', 'Nueva versión disponible', 'Recarga cuando termines tu tarea actual.')"
-              >Info</NButton
-            ><NButton size="sm" variant="bordered" icon="warning" @click="notify('warning', 'Cuota casi llena', 'Usaste el 92 % del almacenamiento.')"
-              >Aviso</NButton
-            ><NButton
+            ><NebulaButton size="sm" icon="success" @click="notify('success', 'Cambios guardados', 'Tus preferencias están al día.')">Éxito</NebulaButton
+            ><NebulaButton
+              size="sm"
+              variant="bordered"
+              icon="info"
+              @click="notify('info', 'Nueva versión disponible', 'Recarga cuando termines tu tarea actual.')"
+              >Info</NebulaButton
+            ><NebulaButton
+              size="sm"
+              variant="bordered"
+              icon="warning"
+              @click="notify('warning', t('demo.prefs.quotaTitle'), t('demo.prefs.quotaText', { percent: fmtPercent(92) }))"
+              >Aviso</NebulaButton
+            ><NebulaButton
               size="sm"
               variant="bordered"
               icon="error"
               danger
               @click="notify('error', 'No se pudo sincronizar', 'Revisa tu conexión e inténtalo de nuevo.')"
-              >Error</NButton
+              >Error</NebulaButton
             ></div
           >
-        </NCard>
+        </NebulaCard>
       </div>
     </div>
   </div>
@@ -168,8 +178,8 @@ small {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 12px 14px;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
   border-radius: var(--r-md);
   background: var(--surface);
   box-shadow: var(--elev-2);
@@ -197,13 +207,13 @@ small {
   display: flex;
 }
 .pair i {
-  width: 26px;
-  height: 26px;
+  width: var(--check-size);
+  height: var(--check-size);
   border-radius: 50%;
-  background: hsl(var(--sh) 40% 65%);
+  background: hsl(var(--sh) var(--avatar-from));
 }
 .pair i + i {
-  margin-left: -8px;
-  background: hsl(var(--sh) 42% 36%);
+  margin-left: calc(var(--sp-2) * -1);
+  background: hsl(var(--sh) var(--avatar-to));
 }
 </style>

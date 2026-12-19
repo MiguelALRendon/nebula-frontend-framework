@@ -9,8 +9,8 @@ export interface SortItem {
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, useId, useModel, watch } from 'vue'
 import ExpandedView from './internal/ExpandedView.vue'
-import NButton from './NButton.vue'
-import NIcon from './NIcon.vue'
+import NebulaButton from './NebulaButton.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import NebulaEmptyState from './NebulaEmptyState.vue'
 import NebulaListItem from './NebulaListItem.vue'
 import { useI18n } from '../utils/i18n'
@@ -227,11 +227,11 @@ onBeforeUnmount(() => observer?.disconnect())
                 @blur="onHandleBlur"
                 @pointerdown="grab($event, key)"
               >
-                <NIcon name="grip" :size="16" />
+                <NebulaIcon name="grip" :size="16" />
               </button>
             </template>
             <template #actions>
-              <NButton
+              <NebulaButton
                 class="up"
                 variant="bordered"
                 size="sm"
@@ -241,7 +241,7 @@ onBeforeUnmount(() => observer?.disconnect())
                 :aria-disabled="index === 0 ? 'true' : undefined"
                 @click="step(index, -1)"
               />
-              <NButton
+              <NebulaButton
                 class="down"
                 variant="bordered"
                 size="sm"
@@ -256,9 +256,9 @@ onBeforeUnmount(() => observer?.disconnect())
         </li>
       </ul>
     </div>
-    <NButton v-if="overflows && size" class="expand" variant="bordered" size="sm" aria-haspopup="dialog" @click="view = size">{{
+    <NebulaButton v-if="overflows && size" class="expand" variant="bordered" size="sm" aria-haspopup="dialog" @click="view = size">{{
       i18n.t('nebula.sortablelist.expand')
-    }}</NButton>
+    }}</NebulaButton>
     <p :id="helpId" class="sr-only">{{ i18n.t('nebula.sortablelist.help') }}</p>
     <p class="announcement" aria-live="assertive">{{ announcement }}</p>
     <ExpandedView :open="view !== null" :size="view ?? 'popup'" :title="label" @close="close">

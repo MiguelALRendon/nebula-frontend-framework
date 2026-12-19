@@ -3,7 +3,7 @@ import { h, nextTick } from 'vue'
 import { enableAutoUnmount, mount } from '@vue/test-utils'
 import NebulaProvider from '../src/components/NebulaProvider.vue'
 import { density, initDensity } from '../src/stores/density'
-import NDatePicker from '../src/components/NDatePicker.vue'
+import NebulaDatePicker from '../src/components/NebulaDatePicker.vue'
 import { createI18n, setLocale, useI18n } from '../src/utils/i18n'
 import { registerRegion, regionState, setRegion } from '../src/utils/region'
 import { provideI18n } from './support/echo-i18n'
@@ -127,7 +127,7 @@ describe('NebulaProvider y densidad', () => {
 describe('NebulaProvider e idioma', () => {
   const locale = () => useI18n().locale
   const withPicker = (props: Record<string, unknown> = {}, provide: Record<symbol, unknown> = {}) =>
-    mount(NebulaProvider, { props, slots: { default: () => h(NDatePicker, { today: '2026-03-15' }) }, global: { stubs: { teleport: true }, provide } })
+    mount(NebulaProvider, { props, slots: { default: () => h(NebulaDatePicker, { today: '2026-03-15' }) }, global: { stubs: { teleport: true }, provide } })
 
   beforeEach(() => {
     setLocale('es')
@@ -201,7 +201,7 @@ describe('NebulaProvider y región', () => {
   const withPicker = (props: Record<string, unknown> = {}) =>
     mount(NebulaProvider, {
       props,
-      slots: { default: () => h(NDatePicker, { today: '2026-03-15', modelValue: '2026-03-15' }) },
+      slots: { default: () => h(NebulaDatePicker, { today: '2026-03-15', modelValue: '2026-03-15' }) },
       global: { stubs: { teleport: true } },
     })
   type Wrapper = ReturnType<typeof withPicker>
@@ -289,5 +289,17 @@ describe('NebulaProvider y región', () => {
     const wrapper = withPicker()
     await wrapper.setProps({ region: 'us' })
     expect([regionState.active, useI18n().locale, wrapper.find('.val').text()]).toEqual(['us', 'en', 'March 15, 2026'])
+  })
+})
+
+describe('NebulaProvider y la densidad', () => {
+  it('expone el modo de densidad al documento y a los hijos', async () => {
+    const w = mount(NebulaProvider, { props: { ambient: false, density: 'compact' }, slots: { default: () => h('span', 'hijo') } })
+    await nextTick()
+    expect(document.documentElement.dataset.density).toBe('compact')
+    expect(w.text()).toContain('hijo')
+    await w.setProps({ density: 'comfortable' })
+    await nextTick()
+    expect(document.documentElement.dataset.density).toBe('comfortable')
   })
 })

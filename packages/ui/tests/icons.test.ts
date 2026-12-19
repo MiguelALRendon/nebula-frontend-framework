@@ -14,14 +14,14 @@ const glyphs = lucide as unknown as Record<string, Component>
 const inherited = ['__proto__', 'toString', 'constructor', 'valueOf', 'hasOwnProperty', 'isPrototypeOf', '__defineGetter__']
 
 let registry: Registry
-let NIcon: typeof import('../src/components/NIcon.vue').default
+let NebulaIcon: typeof import('../src/components/NebulaIcon.vue').default
 
 enableAutoUnmount(afterEach)
 
 beforeEach(async () => {
   vi.resetModules()
   registry = await import('../src/icons')
-  NIcon = (await import('../src/components/NIcon.vue')).default
+  NebulaIcon = (await import('../src/components/NebulaIcon.vue')).default
 })
 
 afterEach(() => {
@@ -34,10 +34,10 @@ const probe = (name: string) =>
     props: { size: Number, strokeWidth: Number },
     setup: (props) => () => h('i', { 'data-probe': name, 'data-size': props.size, 'data-stroke': props.strokeWidth }),
   })
-const draw = (name: string, props: Record<string, unknown> = {}) => mount(NIcon, { props: { name, ...props } })
+const draw = (name: string, props: Record<string, unknown> = {}) => mount(NebulaIcon, { props: { name, ...props } })
 const probeOf = (name: string) => draw(name).find('[data-probe]')
 
-describe('NIcon con nombres que no están registrados', () => {
+describe('NebulaIcon con nombres que no están registrados', () => {
   it.each(['no-existe', '', 'Home', 'HOME', ' home', 'home ', 'House', 'circle-x', ...inherited])('%j no lanza, avisa una sola vez y no pinta nada', (name) => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     const error = vi.spyOn(console, 'error')
@@ -95,7 +95,7 @@ describe('registro de fábrica, sin AnimateIcons', () => {
     expect(registry.icons[name]).toBe(glyphs[glyph])
   })
 
-  it.each(BUILT_IN_ICONS)('NIcon pinta %s con el dibujo de %s, 20 px y trazo 2.5', (name, glyph) => {
+  it.each(BUILT_IN_ICONS)('NebulaIcon pinta %s con el dibujo de %s, 20 px y trazo 2.5', (name, glyph) => {
     const reference = mount(glyphs[glyph]).element
     const painted = draw(name).element
     expect(painted.nodeName.toLowerCase()).toBe('svg')
@@ -105,7 +105,7 @@ describe('registro de fábrica, sin AnimateIcons', () => {
     expect(['width', 'height', 'stroke-width', 'aria-hidden'].map((key) => painted.getAttribute(key))).toEqual(['20', '20', '2.5', 'true'])
   })
 
-  it('NIcon aplica el tamaño, el trazo y el relleno pedidos', () => {
+  it('NebulaIcon aplica el tamaño, el trazo y el relleno pedidos', () => {
     const painted = draw('home', { size: 32, stroke: 1, filled: true }).element
     expect(['width', 'height', 'stroke-width'].map((key) => painted.getAttribute(key))).toEqual(['32', '32', '1'])
     expect(painted.classList.contains('is-filled')).toBe(true)
@@ -165,7 +165,7 @@ describe('registerIcons', () => {
   it.each([
     [undefined, undefined, '20', '2.5'],
     [32, 1, '32', '1'],
-  ])('un icono animado registrado recibe size %s y stroke %s de NIcon', (size, stroke, expectedSize, expectedStroke) => {
+  ])('un icono animado registrado recibe size %s y stroke %s de NebulaIcon', (size, stroke, expectedSize, expectedStroke) => {
     registry.registerIcons({ 'erp-animado': probe('Animado') })
     const painted = draw('erp-animado', { size, stroke }).find('[data-probe]')
     expect([painted.attributes('data-size'), painted.attributes('data-stroke')]).toEqual([expectedSize, expectedStroke])
@@ -213,7 +213,7 @@ describe('registerIcons solo acepta componentes', () => {
 })
 
 describe('registro reactivo', () => {
-  it('un NIcon ya montado pinta el icono que se registra después', async () => {
+  it('un NebulaIcon ya montado pinta el icono que se registra después', async () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {})
     const wrapper = draw('tardio')
     expect(wrapper.find('[data-probe]').exists()).toBe(false)

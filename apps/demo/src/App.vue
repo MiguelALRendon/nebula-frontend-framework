@@ -5,7 +5,7 @@ import {
   initials,
   useMedia,
   toggleTheme,
-  NLoader,
+  NebulaLoader,
   NebulaProvider,
   NebulaAppContainer,
   NebulaSidebar,
@@ -109,7 +109,7 @@ onBeforeUnmount(() => {
         <NebulaSidebar>
           <template #brand="{ collapsed }">
             <a class="brand" href="#" aria-label="Nébula" @click.prevent="openView('home')">
-              <NLoader :size="38" mode="hover" />
+              <NebulaLoader :size="38" mode="hover" />
               <span v-if="!collapsed" class="name">Nébula</span>
             </a>
           </template>
@@ -152,7 +152,7 @@ onBeforeUnmount(() => {
   inset: 0;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 6px var(--sp-2) 120px;
+  padding: var(--sp-2) var(--sp-2) calc(var(--sp-9) * 2);
   margin: 0 calc(var(--sp-2) * -1);
 }
 .brand {

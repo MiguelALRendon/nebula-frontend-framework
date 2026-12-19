@@ -39,4 +39,4 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-22 | cumple | Formulario y resumen planos; el relieve es de los controles | Revisión visual y de estilos |
 | CL-23 | no aplica | No añade superficies flotantes propias; usa las de sus controles y la barra de acciones | - |
 | CL-24 | cumple | Fechas y números de solo lectura en MX, US y CA | `packages/ui/tests/NebulaForm.test.ts` |
-| CL-25 | cumple | `warning` del registro vía `NIcon` en el resumen y los errores, sin `registerIcons` | `packages/ui/tests/NebulaForm.test.ts` |
+| CL-25 | cumple | `warning` del registro vía `NebulaIcon` en el resumen y los errores, sin `registerIcons` | `packages/ui/tests/NebulaForm.test.ts` |

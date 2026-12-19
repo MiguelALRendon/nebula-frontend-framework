@@ -4,7 +4,7 @@ import { defineComponent, h, nextTick, ref } from 'vue'
 import NebulaConfirm from '../src/components/NebulaConfirm.vue'
 import NebulaDialog from '../src/components/NebulaDialog.vue'
 import NebulaPrompt from '../src/components/NebulaPrompt.vue'
-import GlassMenu from '../src/components/GlassMenu.vue'
+import NebulaGlassMenu from '../src/components/NebulaGlassMenu.vue'
 import { menu, openMenu } from '../src/stores/menu'
 import { confirm, prompt, resetDialogs } from '../src/stores/dialogs'
 import { setLocale } from '../src/utils/i18n'
@@ -182,7 +182,7 @@ describe('NebulaConfirm', () => {
 
 describe('NebulaConfirm con un menú encima', () => {
   it('Escape cierra solo el menú y el segundo resuelve la confirmación cancelada', async () => {
-    mountHosts(GlassMenu, NebulaConfirm)
+    mountHosts(NebulaGlassMenu, NebulaConfirm)
     const answer = confirm({ title: 'Encima' })
     await settle()
     openMenu([{ label: 'Uno' }], 10, 10)

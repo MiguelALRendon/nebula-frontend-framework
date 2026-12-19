@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { NebulaTableToolbar, NSegmented, registerRegion } from '../src'
+import { NebulaTableToolbar, NebulaSegmented, registerRegion } from '../src'
 import { setLocale } from '../src/utils/i18n'
 
 registerRegion({ id: 'test-de-toolbar', locale: 'de-DE', currency: 'EUR', firstDayOfWeek: 1 })
@@ -117,8 +117,8 @@ describe('NebulaTableToolbar: region y variante', () => {
     expect(toolbar({ selectedCount: 12345, region: 'test-de-toolbar' }).find('.count').text()).toBe('12.345 seleccionados')
   })
 
-  it('usa la variante con contorno de NSegmented', () => {
-    const segmented = toolbar().findComponent(NSegmented)
+  it('usa la variante con contorno de NebulaSegmented', () => {
+    const segmented = toolbar().findComponent(NebulaSegmented)
     expect(segmented.props('variant')).toBe('bordered')
     expect(segmented.classes()).toContain('bordered')
   })

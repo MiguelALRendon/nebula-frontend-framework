@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import NebulaEmptyState from './NebulaEmptyState.vue'
 import NebulaProvider from './NebulaProvider.vue'
 
@@ -17,7 +17,7 @@ const estados = [
         <NebulaProvider :ambient="false" />
         <NebulaEmptyState :variant="estado.variant" :description="estado.description">
           <template #action>
-            <NButton size="sm">{{ estado.action }}</NButton>
+            <NebulaButton size="sm">{{ estado.action }}</NebulaButton>
           </template>
         </NebulaEmptyState>
       </div>

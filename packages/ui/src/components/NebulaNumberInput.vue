@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useId } from 'vue'
 import FieldShell from './internal/FieldShell.vue'
-import NIcon from './NIcon.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import { useI18n } from '../utils/i18n'
 import { useNumericEditor } from '../utils/useNumericField'
 
@@ -59,7 +59,7 @@ const onWheel = (event: WheelEvent): void => editor.onWheel(event, document.acti
       :disabled="!editable || editor.atMin.value"
       @click="editor.stepBy(-1)"
     >
-      <NIcon name="minus" :size="18" />
+      <NebulaIcon name="minus" :size="18" />
     </button>
     <input
       :id="inputId"
@@ -88,7 +88,7 @@ const onWheel = (event: WheelEvent): void => editor.onWheel(event, document.acti
       :disabled="!editable || editor.atMax.value"
       @click="editor.stepBy(1)"
     >
-      <NIcon name="plus" :size="18" />
+      <NebulaIcon name="plus" :size="18" />
     </button>
   </FieldShell>
 </template>

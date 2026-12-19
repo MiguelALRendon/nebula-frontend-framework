@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import NebulaProvider from './NebulaProvider.vue'
 import NebulaTour, { type TourStep } from './NebulaTour.vue'
 
@@ -33,7 +33,7 @@ function abrir(id: string): void {
     <Variant v-for="estado in estados" :id="`nebulatour-${estado.id}`" :key="estado.id" :title="estado.id">
       <div data-testid="story-root" class="story-root">
         <NebulaProvider :ambient="false" />
-        <NButton @click="abrir(estado.id)">Abrir</NButton>
+        <NebulaButton @click="abrir(estado.id)">Abrir</NebulaButton>
         <div :id="`${estado.id}-alta`" class="zona" :class="{ grande: estado.id === 'grande' }">Alta de pedidos</div>
         <div :id="`${estado.id}-filtros`" class="zona">Filtros</div>
         <div :id="`${estado.id}-resumen`" class="zona">Resumen</div>

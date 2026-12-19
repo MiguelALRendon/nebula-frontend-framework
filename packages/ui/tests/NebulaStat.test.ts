@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { enableAutoUnmount, mount } from '@vue/test-utils'
 import NebulaStat from '../src/components/NebulaStat.vue'
-import Sparkline from '../src/charts/Sparkline.vue'
-import NIcon from '../src/components/NIcon.vue'
+import NebulaSparkline from '../src/charts/NebulaSparkline.vue'
+import NebulaIcon from '../src/components/NebulaIcon.vue'
 import { NebulaStat as Exported } from '../src/index'
 import { createI18n, NEBULA_I18N, setLocale } from '../src/utils/i18n'
 import { registerRegion, setRegion } from '../src/utils/region'
@@ -59,7 +59,7 @@ describe('NebulaStat', () => {
     ]) {
       const view = stat({ trend })
       expect(view.find('.trend').text()).toBe(text)
-      expect(view.find('.trend').findComponent(NIcon).props('name')).toBe(icon)
+      expect(view.find('.trend').findComponent(NebulaIcon).props('name')).toBe(icon)
     }
   })
 
@@ -77,18 +77,18 @@ describe('NebulaStat', () => {
   it('el sparkline solo aparece con dos o más puntos finitos', () => {
     expect(
       stat({ series: [3] })
-        .findComponent(Sparkline)
+        .findComponent(NebulaSparkline)
         .exists(),
     ).toBe(false)
-    expect(stat({ series: [] }).findComponent(Sparkline).exists()).toBe(false)
+    expect(stat({ series: [] }).findComponent(NebulaSparkline).exists()).toBe(false)
     expect(
       stat({ series: [1, Number.NaN] })
-        .findComponent(Sparkline)
+        .findComponent(NebulaSparkline)
         .exists(),
     ).toBe(false)
-    expect(stat({ series: 'abc' }).findComponent(Sparkline).exists()).toBe(false)
+    expect(stat({ series: 'abc' }).findComponent(NebulaSparkline).exists()).toBe(false)
     const view = stat({ series: [1, Number.NaN, 2, 3] })
-    expect(view.findComponent(Sparkline).props('data')).toEqual([1, 2, 3])
+    expect(view.findComponent(NebulaSparkline).props('data')).toEqual([1, 2, 3])
     expect(view.find('.sp').attributes('aria-hidden')).toBe('true')
   })
 

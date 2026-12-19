@@ -3,11 +3,11 @@ import { watchEffect } from 'vue'
 import { applyDensity, density, type DensityMode } from '../stores/density'
 import { setLocale, type NebulaLocale } from '../utils/i18n'
 import { setRegion } from '../utils/region'
-import GlassMenu from './GlassMenu.vue'
+import NebulaGlassMenu from './NebulaGlassMenu.vue'
 import NebulaConfirm from './NebulaConfirm.vue'
 import NebulaPrompt from './NebulaPrompt.vue'
-import ToastHost from './ToastHost.vue'
-import TooltipHost from './TooltipHost.vue'
+import NebulaToastHost from './NebulaToastHost.vue'
+import NebulaTooltipHost from './NebulaTooltipHost.vue'
 
 const props = withDefaults(defineProps<{ ambient?: boolean; density?: DensityMode; locale?: NebulaLocale; region?: string }>(), { ambient: true })
 
@@ -37,5 +37,5 @@ watchEffect(() => {
     </defs>
   </svg>
   <slot />
-  <GlassMenu /><ToastHost /><NebulaConfirm /><NebulaPrompt /><TooltipHost />
+  <NebulaGlassMenu /><NebulaToastHost /><NebulaConfirm /><NebulaPrompt /><NebulaTooltipHost />
 </template>

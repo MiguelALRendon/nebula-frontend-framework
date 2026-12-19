@@ -25,7 +25,8 @@ async function probe(locator: Locator, kind: ContrastKind): Promise<Probe> {
         const [r, g, b, a] = context.getImageData(0, 0, 1, 1).data
         return `rgba(${r}, ${g}, ${b}, ${a / 255})`
       }
-      const rect = element.getBoundingClientRect()
+      const box = element.getBoundingClientRect()
+      const rect = { x: box.x + window.scrollX, y: box.y + window.scrollY, width: box.width, height: box.height }
       const foreground = normalize(args.kind === 'foco' ? style.outlineColor : style.color)
       if (args.kind !== 'foco') {
         const edge = element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement ? args.fieldCorner : 0
@@ -65,9 +66,12 @@ async function unfreeze(page: Page): Promise<void> {
   }, FREEZE_ID)
 }
 
-async function backgroundColors(page: Page, png: Buffer, band: Probe['band']): Promise<Rgb[]> {
-  const colors = await page.evaluate(
-    async ({ data, area }) => {
+type Ring = { pad: number; radius: number; offset: number; width: number }
+type SampleJob = { kind: 'band'; area: Probe['band'] } | { kind: 'ring'; ring: Ring }
+
+async function samplePixels(page: Page, png: Buffer, job: SampleJob): Promise<Rgb[]> {
+  const packed = await page.evaluate(
+    async ({ data, job: work }) => {
       const image = new Image()
       image.src = `data:image/png;base64,${data}`
       await image.decode()
@@ -76,6 +80,21 @@ async function backgroundColors(page: Page, png: Buffer, band: Probe['band']): P
       canvas.height = image.height
       const context = canvas.getContext('2d', { willReadFrequently: true })!
       context.drawImage(image, 0, 0)
+      const pack = (r: number, g: number, b: number) => (r << 16) | (g << 8) | b
+      if (work.kind === 'ring') {
+        const { pad, radius, offset, width } = work.ring
+        const colors: number[] = []
+        for (let degrees = 0; degrees < 360; degrees += 1) {
+          for (let depth = offset + 0.5; depth <= offset + width - 0.5; depth += 0.5) {
+            const x = Math.floor(pad + radius + (radius + depth) * Math.cos((degrees * Math.PI) / 180))
+            const y = Math.floor(pad + radius + (radius + depth) * Math.sin((degrees * Math.PI) / 180))
+            const [r, g, b] = context.getImageData(x, y, 1, 1).data
+            colors.push(pack(r, g, b))
+          }
+        }
+        return colors
+      }
+      const area = work.area
       const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data
       const seen = new Set<number>()
       for (let y = 0; y < canvas.height; y += 1) {
@@ -85,14 +104,14 @@ async function backgroundColors(page: Page, png: Buffer, band: Probe['band']): P
             if (!outer) continue
           }
           const index = (y * canvas.width + x) * 4
-          seen.add((pixels[index] << 16) | (pixels[index + 1] << 8) | pixels[index + 2])
+          seen.add(pack(pixels[index], pixels[index + 1], pixels[index + 2]))
         }
       }
       return [...seen]
     },
-    { data: png.toString('base64'), area: band },
+    { data: png.toString('base64'), job },
   )
-  return colors.map((value) => [(value >> 16) & 255, (value >> 8) & 255, value & 255] as const)
+  return packed.map((value) => [(value >> 16) & 255, (value >> 8) & 255, value & 255] as const)
 }
 
 export async function measureContrast(page: Page, locator: Locator, kind: ContrastKind): Promise<number> {
@@ -102,37 +121,11 @@ export async function measureContrast(page: Page, locator: Locator, kind: Contra
   if (!foreground) throw new Error(`Color no medible: ${measured.foreground}`)
   await freeze(page)
   try {
-    const png = await page.screenshot({ clip: measured.clip, scale: 'css' })
-    return worstContrast(foreground, await backgroundColors(page, png, measured.band))
+    const png = await page.screenshot({ clip: measured.clip, scale: 'css', fullPage: true })
+    return worstContrast(foreground, await samplePixels(page, png, { kind: 'band', area: measured.band }))
   } finally {
     await unfreeze(page)
   }
-}
-
-async function pathColors(page: Page, png: Buffer, ring: { pad: number; radius: number; offset: number; width: number }): Promise<Rgb[]> {
-  return page.evaluate(
-    async ({ data, pad, radius, offset, width }) => {
-      const image = new Image()
-      image.src = `data:image/png;base64,${data}`
-      await image.decode()
-      const canvas = document.createElement('canvas')
-      canvas.width = image.width
-      canvas.height = image.height
-      const context = canvas.getContext('2d', { willReadFrequently: true })!
-      context.drawImage(image, 0, 0)
-      const colors: [number, number, number][] = []
-      for (let degrees = 0; degrees < 360; degrees += 1) {
-        for (let depth = offset + 0.5; depth <= offset + width - 0.5; depth += 0.5) {
-          const x = Math.floor(pad + radius + (radius + depth) * Math.cos((degrees * Math.PI) / 180))
-          const y = Math.floor(pad + radius + (radius + depth) * Math.sin((degrees * Math.PI) / 180))
-          const [r, g, b] = context.getImageData(x, y, 1, 1).data
-          colors.push([r, g, b])
-        }
-      }
-      return colors
-    },
-    { data: png.toString('base64'), ...ring },
-  )
 }
 
 export async function measureCircleRing(page: Page, locator: Locator): Promise<number> {
@@ -149,7 +142,10 @@ export async function measureCircleRing(page: Page, locator: Locator): Promise<n
   try {
     const clip = { x: ring.x - pad, y: ring.y - pad, width: ring.size + pad * 2, height: ring.size + pad * 2 }
     const png = await page.screenshot({ clip, scale: 'css' })
-    return worstContrast(foreground, await pathColors(page, png, { pad, radius: ring.size / 2, offset: ring.offset, width: ring.width }))
+    return worstContrast(
+      foreground,
+      await samplePixels(page, png, { kind: 'ring', ring: { pad, radius: ring.size / 2, offset: ring.offset, width: ring.width } }),
+    )
   } finally {
     await unfreeze(page)
   }

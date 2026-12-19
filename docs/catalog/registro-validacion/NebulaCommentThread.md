@@ -28,7 +28,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-11 | no aplica | No muestra estados de negocio | - |
 | CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaCommentThread.a11y.spec.ts`; la comparación visual corre en CI (referencias pendientes de generar) |
 | CL-13 | cumple | Sin desbordamiento a 320 px, con textos sin espacios | `packages/ui/e2e/NebulaCommentThread.a11y.spec.ts` (`narrowSuite`) |
-| CL-14 | cumple | Los botones y el cargador reutilizan los estados de `NButton` y `NebulaFileUpload`; nada depende de hover | `packages/ui/e2e/NebulaCommentThread.a11y.spec.ts` |
+| CL-14 | cumple | Los botones y el cargador reutilizan los estados de `NebulaButton` y `NebulaFileUpload`; nada depende de hover | `packages/ui/e2e/NebulaCommentThread.a11y.spec.ts` |
 | CL-15 | no cumple | Cobertura 97.89 % en líneas, 97.14 % en ramas, 95.65 % en funciones y 98.24 % en sentencias; la mutación se mide solo en CI | `npm run check:changed -w @nebula/ui -- --base 194558d` |
 | CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebula/ui -- NebulaCommentThread`: JS 31.73 kB, CSS 4 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `packages/ui/e2e/NebulaCommentThread.visual.spec.ts` y `NebulaCommentThread.story.vue` |

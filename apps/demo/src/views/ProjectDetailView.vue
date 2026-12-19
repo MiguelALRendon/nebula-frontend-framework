@@ -1,12 +1,24 @@
 <script setup lang="ts">
-import { toastTone } from '@/utils/tones'
 import { computed, ref, useTemplateRef } from 'vue'
-import { NButton, NBadge, NCard, NField, NCheckbox, NSegmented, NIcon, NProgress, openMenu, notify, vTooltip } from '@nebula/ui'
+import {
+  NebulaButton,
+  NebulaBadge,
+  NebulaCard,
+  NebulaField,
+  NebulaCheckbox,
+  NebulaSegmented,
+  NebulaIcon,
+  NebulaProgress,
+  openMenu,
+  notify,
+  vTooltip,
+} from '@nebula/ui'
 import UserAvatar from '@/components/UserAvatar.vue'
-import { projectById, statusMeta, clientById, userById, tasks, taskStatusMeta, activity, activityMeta, type ProjectStatus } from '@/data/mock'
+import { projectById, statusMeta, clientById, userById, tasks, taskStatusMeta, activity, activityMeta } from '@/data/mock'
 import { editProject, newProject } from '@/stores/projectTabs'
 import { closeTab } from '@/stores/workspace'
-import { fmtDate, fmtMoney, daysUntil, relative, fmtPercent } from '@/utils/format'
+import { statusMenuItems } from '@/utils/statusMenu'
+import { fmtCount, fmtDate, fmtMoney, daysUntil, relative, fmtPercent, t } from '@/utils/format'
 
 const props = defineProps<{ id: string; tabId?: string }>()
 const p = computed(() => projectById(props.id))
@@ -41,15 +53,14 @@ const statusButton = useTemplateRef('statusButton')
 function statusMenu() {
   const r = (statusButton.value!.$el as HTMLElement).getBoundingClientRect()
   openMenu(
-    (Object.keys(statusMeta) as ProjectStatus[]).map((s) => ({
-      label: statusMeta[s].label,
-      icon: statusMeta[s].icon,
-      checked: p.value!.status === s,
-      action: () => {
+    statusMenuItems({
+      meta: statusMeta,
+      isChecked: (s) => p.value!.status === s,
+      pick: (s) => {
         p.value!.status = s
-        notify(toastTone(statusMeta[s].tone), 'Estado actualizado', `Ahora «${statusMeta[s].label}».`)
+        notify(statusMeta[s].tone, 'Estado actualizado', `Ahora «${statusMeta[s].label}».`)
       },
-    })),
+    }),
     r.left,
     r.bottom + 8,
     { anchorTop: r.top, title: 'Cambiar estado' },
@@ -98,24 +109,24 @@ function moreMenu(e: MouseEvent) {
       <div>
         <div class="inline"
           ><span class="mono faint">{{ p.id }}</span
-          ><NBadge :tone="statusMeta[p.status].tone" :icon="statusMeta[p.status].icon">{{ statusMeta[p.status].label }}</NBadge
-          ><NBadge v-if="p.priority === 'Alta'" tone="error" icon="flag" size="sm">Prioridad alta</NBadge></div
+          ><NebulaBadge :tone="statusMeta[p.status].tone" :icon="statusMeta[p.status].icon">{{ statusMeta[p.status].label }}</NebulaBadge
+          ><NebulaBadge v-if="p.priority === 'Alta'" tone="error" icon="flag" size="sm">Prioridad alta</NebulaBadge></div
         >
-        <h2 style="margin-top: 8px">{{ p.name }}</h2>
+        <h2 style="margin-top: var(--sp-2)">{{ p.name }}</h2>
         <p>{{ clientById(p.client).name }} · {{ clientById(p.client).city }}</p>
       </div>
       <div class="tools">
-        <NButton ref="statusButton" variant="bordered" icon="updown" @click="statusMenu">Estado</NButton>
-        <NButton icon="edit" @click="editProject(p.id)">Editar</NButton>
-        <NButton variant="bordered" icon="more" label="Más acciones" @click="moreMenu" />
+        <NebulaButton ref="statusButton" variant="bordered" icon="updown" @click="statusMenu">Estado</NebulaButton>
+        <NebulaButton icon="edit" @click="editProject(p.id)">Editar</NebulaButton>
+        <NebulaButton variant="bordered" icon="more" label="Más acciones" @click="moreMenu" />
       </div>
     </div>
 
     <div class="grid">
       <div class="s8 stack">
-        <NCard title="Información general" :columns="cols" class="enter" style="--i: 1">
+        <NebulaCard title="Información general" :columns="cols" class="enter" style="--i: 1">
           <template #head
-            ><NSegmented
+            ><NebulaSegmented
               v-model="cols"
               label="Columnas del contenedor"
               :options="[
@@ -127,7 +138,7 @@ function moreMenu(e: MouseEvent) {
           <div class="kv"
             ><span class="k">Estado</span
             ><span class="v"
-              ><NBadge :tone="statusMeta[p.status].tone" :icon="statusMeta[p.status].icon">{{ statusMeta[p.status].label }}</NBadge></span
+              ><NebulaBadge :tone="statusMeta[p.status].tone" :icon="statusMeta[p.status].icon">{{ statusMeta[p.status].label }}</NebulaBadge></span
             ></div
           >
           <div class="kv"
@@ -145,7 +156,8 @@ function moreMenu(e: MouseEvent) {
           <div class="kv"
             ><span class="k">Fecha límite</span
             ><span class="v"
-              >{{ fmtDate(p.due) }} <small class="faint">· {{ daysUntil(p.due) > 0 ? `en ${daysUntil(p.due)} días` : 'vencido' }}</small></span
+              >{{ fmtDate(p.due) }}
+              <small class="faint">· {{ daysUntil(p.due) > 0 ? t('demo.due.in', { n: fmtCount(daysUntil(p.due)) }) : t('demo.due.overdue') }}</small></span
             ></div
           >
           <div class="kv"
@@ -157,15 +169,15 @@ function moreMenu(e: MouseEvent) {
           <div class="kv"
             ><span class="k">Tareas</span><span class="v">{{ p.tasks }} en total</span></div
           >
-        </NCard>
+        </NebulaCard>
 
-        <NCard variant="simple" class="enter" style="--i: 2">
+        <NebulaCard variant="simple" class="enter" style="--i: 2">
           <div class="stack"
             ><h3>Descripción</h3><p class="desc">{{ p.description }}</p></div
           >
-        </NCard>
+        </NebulaCard>
 
-        <NCard title="Tareas relacionadas" class="enter" style="--i: 3">
+        <NebulaCard title="Tareas relacionadas" class="enter" style="--i: 3">
           <template #head
             ><span class="faint small">{{ done }} de {{ rel.length }} hechas</span></template
           >
@@ -190,31 +202,33 @@ function moreMenu(e: MouseEvent) {
                 })
               "
             >
-              <NCheckbox :model-value="t.status === 'hecha'" :label="`Marcar ${t.title}`" @update:model-value="t.status = $event ? 'hecha' : 'curso'" />
+              <NebulaCheckbox :model-value="t.status === 'hecha'" :label="`Marcar ${t.title}`" @update:model-value="t.status = $event ? 'hecha' : 'curso'" />
               <div class="grow"
                 ><div class="ellipsis tt">{{ t.title }}</div
                 ><small class="mono faint">{{ t.id }} · vence {{ fmtDate(t.due) }}</small></div
               >
               <UserAvatar :id="t.assignee" :size="28" />
-              <NBadge :tone="taskStatusMeta[t.status].tone" :icon="taskStatusMeta[t.status].icon" size="sm">{{ taskStatusMeta[t.status].label }}</NBadge>
+              <NebulaBadge :tone="taskStatusMeta[t.status].tone" :icon="taskStatusMeta[t.status].icon" size="sm">{{
+                taskStatusMeta[t.status].label
+              }}</NebulaBadge>
             </div>
             <div v-if="!rel.length" class="empty-state"
-              ><NIcon name="tasks" :size="30" /><b>Aún no hay tareas</b><span>Agrega la primera para empezar a medir el avance.</span></div
+              ><NebulaIcon name="tasks" :size="30" /><b>Aún no hay tareas</b><span>Agrega la primera para empezar a medir el avance.</span></div
             >
           </div>
           <form class="span-all add" @submit.prevent="addTask"
-            ><NField v-model="newTask" placeholder="Nueva tarea para este proyecto…" icon="plus" /><NButton
+            ><NebulaField v-model="newTask" placeholder="Nueva tarea para este proyecto…" icon="plus" /><NebulaButton
               type="submit"
               icon="plus"
               :disabled="!newTask.trim()"
-              >Agregar</NButton
+              >Agregar</NebulaButton
             ></form
           >
-        </NCard>
+        </NebulaCard>
       </div>
 
       <div class="s4 stack">
-        <NCard title="Progreso" class="enter" style="--i: 2">
+        <NebulaCard title="Progreso" class="enter" style="--i: 2">
           <div class="span-all ring">
             <svg viewBox="0 0 120 120" width="150" role="img" :aria-label="`Progreso ${p.progress} %`">
               <circle cx="60" cy="60" :r="R" class="trk" />
@@ -222,16 +236,16 @@ function moreMenu(e: MouseEvent) {
               <text x="60" y="64" text-anchor="middle" class="big">{{ fmtPercent(p.progress) }}</text>
               <text x="60" y="80" text-anchor="middle" class="sub">completado</text>
             </svg>
-            <NProgress :value="p.progress" thick :tone="p.status === 'riesgo' ? 'warning' : p.status === 'bloqueado' ? 'error' : 'primary'" />
+            <NebulaProgress :value="p.progress" thick :tone="p.status === 'riesgo' ? 'warning' : p.status === 'bloqueado' ? 'error' : 'primary'" />
           </div>
-        </NCard>
-        <NCard title="Equipo asociado" class="enter" style="--i: 3">
+        </NebulaCard>
+        <NebulaCard title="Equipo asociado" class="enter" style="--i: 3">
           <div class="span-all stack"
             ><div v-for="o in p.owners" :key="o" class="inline"
               ><UserAvatar :id="o" :size="40" /><div class="grow"
                 ><b>{{ userById(o).name }}</b
                 ><br /><small class="faint">{{ userById(o).role }}</small></div
-              ><NButton
+              ><NebulaButton
                 size="sm"
                 variant="bordered"
                 icon="mail"
@@ -239,11 +253,11 @@ function moreMenu(e: MouseEvent) {
                 v-tooltip="'Escribir'"
                 @click="notify('info', 'Mensaje', `Se abriría un mensaje para ${userById(o).name}.`)" /></div
           ></div>
-        </NCard>
-        <NCard title="Actividad" class="enter" style="--i: 4">
+        </NebulaCard>
+        <NebulaCard title="Actividad" class="enter" style="--i: 4">
           <ol class="span-all tl">
             <li v-for="a in feed" :key="a.id"
-              ><span class="dot" :class="activityMeta[a.type].tone"><NIcon :name="activityMeta[a.type].icon" :size="13" /></span
+              ><span class="dot" :class="activityMeta[a.type].tone"><NebulaIcon :name="activityMeta[a.type].icon" :size="13" /></span
               ><div
                 ><p
                   ><b>{{ userById(a.user).name.split(' ')[0] }}</b> {{ a.text }}</p
@@ -251,12 +265,13 @@ function moreMenu(e: MouseEvent) {
               ></li
             >
           </ol>
-        </NCard>
+        </NebulaCard>
       </div>
     </div>
   </div>
   <div v-else class="empty-state"
-    ><NIcon name="folder" :size="40" /><b>Este proyecto ya no existe</b><NButton variant="bordered" @click="closeTab(tabId!)">Cerrar pestaña</NButton></div
+    ><NebulaIcon name="folder" :size="40" /><b>Este proyecto ya no existe</b
+    ><NebulaButton variant="bordered" @click="closeTab(tabId!)">Cerrar pestaña</NebulaButton></div
   >
 </template>
 
@@ -304,7 +319,7 @@ function moreMenu(e: MouseEvent) {
   stroke-linecap: round;
   transform: rotate(-90deg);
   transform-origin: 60px 60px;
-  animation: ring 1.2s var(--ease-out) both;
+  animation: ring var(--dur-draw) var(--ease-out) both;
 }
 @keyframes ring {
   from {
@@ -313,12 +328,12 @@ function moreMenu(e: MouseEvent) {
 }
 .big {
   font-family: var(--font-display);
-  font-size: 25px;
+  font-size: var(--fs-xl);
   font-weight: var(--fw-bold);
   fill: var(--text);
 }
 .sub {
-  font-size: 9px;
+  font-size: var(--fs-2xs);
   fill: var(--text-3);
 }
 .ring :deep(.prog) {
@@ -332,7 +347,7 @@ function moreMenu(e: MouseEvent) {
 }
 .tl li {
   display: flex;
-  gap: 12px;
+  gap: var(--sp-3);
   position: relative;
 }
 .tl li:not(:last-child)::before {

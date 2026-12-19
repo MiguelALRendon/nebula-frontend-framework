@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, inject, nextTick, ref, useId, watch } from 'vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import NebulaTabItem from './NebulaTabItem.vue'
-import NIcon from './NIcon.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import { NEBULA_MENU, menuStore, type MenuItem } from '../stores/menu'
 import { useI18n } from '../utils/i18n'
 import { useShell } from '../utils/shell/context'
@@ -243,7 +243,7 @@ function wheel(event: WheelEvent): void {
 
 <template>
   <div ref="root" class="n-tabs">
-    <NButton
+    <NebulaButton
       class="tabs-nav"
       icon="left"
       variant="bordered"
@@ -277,7 +277,7 @@ function wheel(event: WheelEvent): void {
               @click="toggle(pod.root.id)"
             >
               <span v-if="pod.hidden" class="group-count">{{ pod.count }}</span>
-              <NIcon v-else name="left" :size="15" :stroke="3" />
+              <NebulaIcon v-else name="left" :size="15" :stroke="3" />
             </button>
             <NebulaTabItem
               v-for="child in pod.shown"
@@ -298,7 +298,7 @@ function wheel(event: WheelEvent): void {
     <template v-for="pod in pods" :key="pod.root.id">
       <span v-if="pod.describedBy" :id="pod.describedBy" class="sr-only">{{ detailsText(pod.count, pod.hidden) }}</span>
     </template>
-    <NButton
+    <NebulaButton
       class="tabs-nav"
       icon="right"
       variant="bordered"
@@ -307,7 +307,7 @@ function wheel(event: WheelEvent): void {
       :disabled="position >= visible.length - 1"
       @click="step(1)"
     />
-    <NButton
+    <NebulaButton
       v-tooltip="i18n.t('nebula.tabstrip.allHint')"
       class="tabs-all"
       icon="updown"

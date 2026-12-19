@@ -2,7 +2,7 @@ import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { h } from 'vue'
 import NebulaBreadcrumb from '../src/components/NebulaBreadcrumb.vue'
-import GlassMenu from '../src/components/GlassMenu.vue'
+import NebulaGlassMenu from '../src/components/NebulaGlassMenu.vue'
 import { NebulaBreadcrumb as exported } from '../src/index'
 import { closeMenu, menu } from '../src/stores/menu'
 import { setLocale } from '../src/utils/i18n'
@@ -106,7 +106,7 @@ describe('NebulaBreadcrumb', () => {
   it('en móvil colapsa al primero, el botón y el último y abre los intermedios', async () => {
     viewport(600)
     const navigate = vi.fn()
-    const provider = mount({ render: () => h(GlassMenu) }, { attachTo: document.body })
+    const provider = mount({ render: () => h(NebulaGlassMenu) }, { attachTo: document.body })
     views.push(provider)
     const view = render({ current: 'Pedido', navigate })
     expect(nodes(view)).toEqual(['Inicio', 'Mostrar ruta completa', 'Pedido'])

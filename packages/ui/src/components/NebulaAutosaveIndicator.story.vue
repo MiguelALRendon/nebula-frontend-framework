@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import NebulaAutosaveIndicator, { type AutosaveStatus } from './NebulaAutosaveIndicator.vue'
 
 const estados: AutosaveStatus[] = ['idle', 'saving', 'saved', 'error']
@@ -25,7 +25,7 @@ const reintenta = (): void => {
     <Variant id="nebulaautosaveindicator-interactivo" title="interactivo">
       <div data-testid="story-root" class="story-root">
         <div class="controls">
-          <NButton v-for="accion in acciones" :key="accion" size="sm" variant="bordered" @click="actual = accion">{{ accion }}</NButton>
+          <NebulaButton v-for="accion in acciones" :key="accion" size="sm" variant="bordered" @click="actual = accion">{{ accion }}</NebulaButton>
         </div>
         <NebulaAutosaveIndicator :status="actual" :saved-at="guardado" @retry="reintenta" />
         <ul data-testid="event-log" class="event-log">

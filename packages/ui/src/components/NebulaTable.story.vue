@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import NebulaTable from './NebulaTable.vue'
 import { formatNumber } from '../utils/region'
 import type { TableColumn } from '../utils/table'
@@ -62,7 +62,7 @@ function choose(id: string, ids: (string | number)[]) {
           @row-click="note('row-click', $event.id)"
         >
           <template v-if="estado.actions" #row-actions="{ row }">
-            <NButton variant="bordered" size="sm" icon="edit" :label="`Editar ${row.folio}`" @click="note('edit', row.id)" />
+            <NebulaButton variant="bordered" size="sm" icon="edit" :label="`Editar ${row.folio}`" @click="note('edit', row.id)" />
           </template>
           <template #expanded="{ row }">Entrega programada para {{ row.cliente }}</template>
         </NebulaTable>

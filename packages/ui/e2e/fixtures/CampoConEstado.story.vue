@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import NField from '../../src/components/NField.vue'
+import NebulaField from '../../src/components/NebulaField.vue'
 </script>
 
 <template>
   <Story id="campoconestado" title="CampoConEstado">
     <Variant id="campoconestado-todos" title="todos">
       <div data-testid="story-root" class="story-root">
-        <NField model-value="Valor" label="Exito" success="Correcto" />
-        <NField model-value="Valor" label="Error" error="Revisa el valor" />
-        <NField model-value="Valor" label="Notas" type="textarea" error="Revisa el valor" />
+        <NebulaField model-value="Valor" label="Exito" success="Correcto" />
+        <NebulaField model-value="Valor" label="Error" error="Revisa el valor" />
+        <NebulaField model-value="Valor" label="Notas" type="textarea" error="Revisa el valor" />
       </div>
     </Variant>
   </Story>

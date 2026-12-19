@@ -5,7 +5,7 @@ type: to-skill
 status: current
 source: code
 last_verified: 2026-11-28
-symbols: [registerIcons, icons, NIcon]
+symbols: [registerIcons, icons, NebulaIcon]
 related: [ref-ui-services, adr-0007]
 ---
 
@@ -19,9 +19,9 @@ registerIcons({ 'mi-icono': MiIcono })
 ```
 
 ```vue
-<NIcon name="mi-icono" :size="20" />
+<NebulaIcon name="mi-icono" :size="20" />
 ```
 
-- `NIcon` acepta cualquier nombre registrado; los nombres base están tipados por `IconName`.
+- `NebulaIcon` acepta cualquier nombre registrado; los nombres base están tipados por `IconName`.
 - Cada icono debe aceptar `size`, `strokeWidth` y `class` como los de Lucide. El trazo de referencia del sistema es 2.5 px (ADR 0007).
 - Esta es la vía para integrar AnimateIcons de forma opcional.

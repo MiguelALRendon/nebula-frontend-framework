@@ -15,7 +15,7 @@ const VARIANTS: Record<ResultVariant, { tone: NebulaTone; icon: IconName; code?:
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import NIcon from './NIcon.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import { useI18n } from '../utils/i18n'
 import { toneClass } from '../utils/tones'
 
@@ -27,7 +27,7 @@ const look = computed(() => VARIANTS[key.value])
 
 <template>
   <section class="result" :class="toneClass(look.tone)">
-    <span class="badge"><NIcon :name="look.icon" class="ic" /></span>
+    <span class="badge"><NebulaIcon :name="look.icon" class="ic" /></span>
     <p v-if="look.code" class="code n-num">{{ look.code }}</p>
     <h2 class="title">{{ title ?? i18n.t(`nebula.result.${key}.title`) }}</h2>
     <p class="description">{{ description ?? i18n.t(`nebula.result.${key}.description`) }}</p>

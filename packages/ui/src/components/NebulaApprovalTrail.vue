@@ -15,7 +15,7 @@ export interface ApprovalEntry {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import NAvatar from './NAvatar.vue'
+import NebulaAvatar from './NebulaAvatar.vue'
 import NebulaTag from './NebulaTag.vue'
 import { useI18n } from '../utils/i18n'
 import { stamp } from '../utils/stamp'
@@ -41,7 +41,7 @@ const views = computed(() =>
 <template>
   <ol v-if="views.length" class="trail" :aria-label="i18n.t('nebula.trail.label')">
     <li v-for="view in views" :key="view.index" class="entry">
-      <NAvatar v-if="view.approver" :name="view.approver" :size="36" />
+      <NebulaAvatar v-if="view.approver" :name="view.approver" :size="36" />
       <div class="body">
         <span class="who">
           <span class="sr-only">{{ i18n.t('nebula.trail.approver') }}: </span>

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import NButton from './NButton.vue'
-import NSegmented from './NSegmented.vue'
-import NSelect from './NSelect.vue'
-import NSkeleton from './NSkeleton.vue'
+import NebulaButton from './NebulaButton.vue'
+import NebulaSegmented from './NebulaSegmented.vue'
+import NebulaSelect from './NebulaSelect.vue'
+import NebulaSkeleton from './NebulaSkeleton.vue'
 import NebulaAlert from './NebulaAlert.vue'
 import { useI18n } from '../utils/i18n'
 import { toIso } from '../utils/date/iso'
@@ -354,12 +354,12 @@ onBeforeUnmount(() => {
 <template>
   <section class="gantt" :data-state="status" role="region" :aria-label="heading">
     <div class="toolbar">
-      <NSegmented :model-value="mode" :options="viewOptions" :label="i18n.t('nebula.ganttchart.view')" @update:model-value="setMode" />
+      <NebulaSegmented :model-value="mode" :options="viewOptions" :label="i18n.t('nebula.ganttchart.view')" @update:model-value="setMode" />
     </div>
     <div v-if="status === 'loading'" class="state" role="status" :aria-label="i18n.t('nebula.ganttchart.loading')">
-      <NSkeleton h="2rem" />
-      <NSkeleton h="2rem" />
-      <NSkeleton h="2rem" />
+      <NebulaSkeleton h="2rem" />
+      <NebulaSkeleton h="2rem" />
+      <NebulaSkeleton h="2rem" />
     </div>
     <NebulaAlert v-else-if="status === 'error'" tone="error">{{ i18n.t('nebula.ganttchart.loadError') }}</NebulaAlert>
     <p v-else-if="items.length === 0" class="empty" role="status">{{ i18n.t('nebula.ganttchart.empty') }}</p>
@@ -370,20 +370,20 @@ onBeforeUnmount(() => {
         <span>{{ dateText(current.start) }} – {{ dateText(current.end) }} · {{ percentText(current.progress) }}</span>
       </p>
       <div class="actions">
-        <NButton
+        <NebulaButton
           v-for="action in ACTIONS"
           :key="action.id"
           size="sm"
           variant="bordered"
           :icon="action.icon"
           @click="propose(current, action.start, action.end)"
-          >{{ i18n.t(`nebula.ganttchart.${action.id}`) }}</NButton
+          >{{ i18n.t(`nebula.ganttchart.${action.id}`) }}</NebulaButton
         >
       </div>
       <ul v-if="dependencies.length > 0" class="deps" :aria-label="i18n.t('nebula.ganttchart.dependencies')">
         <li v-for="dependency in dependencies" :key="dependency.id">
           <span class="dep-name">{{ dependency.name || dependency.id }}</span>
-          <NButton
+          <NebulaButton
             size="sm"
             variant="bordered"
             icon="minus"
@@ -395,8 +395,8 @@ onBeforeUnmount(() => {
       <p v-else class="muted">{{ i18n.t('nebula.ganttchart.noDependencies') }}</p>
       <p v-if="candidates.length === 0" class="muted">{{ i18n.t('nebula.ganttchart.noCandidates') }}</p>
       <div v-else class="add">
-        <NSelect v-model="pending" :options="candidates" :label="i18n.t('nebula.ganttchart.dependencyPicker')" />
-        <NButton size="sm" icon="plus" :disabled="!pending" @click="addPending">{{ i18n.t('nebula.ganttchart.addDependency') }}</NButton>
+        <NebulaSelect v-model="pending" :options="candidates" :label="i18n.t('nebula.ganttchart.dependencyPicker')" />
+        <NebulaButton size="sm" icon="plus" :disabled="!pending" @click="addPending">{{ i18n.t('nebula.ganttchart.addDependency') }}</NebulaButton>
       </div>
     </div>
     <div class="sr-only" aria-live="polite">{{ announcement }}</div>
@@ -539,7 +539,7 @@ onBeforeUnmount(() => {
 }
 .board :deep(.tick.thick) {
   stroke: var(--text-3);
-  stroke-opacity: 0.3;
+  stroke-opacity: var(--op-faint);
   stroke-width: var(--stroke-fine);
 }
 .board :deep(.arrow) {

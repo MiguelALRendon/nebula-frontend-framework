@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { enableAutoUnmount, mount } from '@vue/test-utils'
 import NebulaTimeline from '../src/components/NebulaTimeline.vue'
 import NebulaTag from '../src/components/NebulaTag.vue'
-import NIcon from '../src/components/NIcon.vue'
+import NebulaIcon from '../src/components/NebulaIcon.vue'
 import { NebulaTimeline as Exported } from '../src/index'
 import { setLocale } from '../src/utils/i18n'
 import { registerRegion, setRegion } from '../src/utils/region'
@@ -38,7 +38,7 @@ describe('NebulaTimeline', () => {
     const view = timeline()
     const nodes = view.findAll('li')
     expect(nodes.map((node) => node.attributes('data-type'))).toEqual(['create', 'comment', 'close'])
-    expect(nodes.map((node) => node.findComponent(NIcon).props('name'))).toEqual(['plus', 'comment', 'check'])
+    expect(nodes.map((node) => node.findComponent(NebulaIcon).props('name'))).toEqual(['plus', 'comment', 'check'])
     expect(nodes.map((node) => node.find('.title').text())).toEqual(['Creado', 'Comentario', 'Cerrado'])
     expect(view.find('ol').attributes('aria-label')).toBe('Línea de tiempo')
   })
@@ -52,7 +52,7 @@ describe('NebulaTimeline', () => {
       ],
     })
     expect(view.findAll('.dot')).toHaveLength(3)
-    expect(view.findAll('li').every((node) => !node.findComponent(NIcon).exists())).toBe(true)
+    expect(view.findAll('li').every((node) => !node.findComponent(NebulaIcon).exists())).toBe(true)
   })
 
   it('sin descripción no queda hueco', () => {

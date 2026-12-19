@@ -16,7 +16,7 @@ export interface TimelineItem {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import NIcon from './NIcon.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import NebulaTag from './NebulaTag.vue'
 import { icons } from '../icons'
 import { useI18n } from '../utils/i18n'
@@ -46,7 +46,7 @@ const views = computed(() =>
   <ol v-if="views.length" class="timeline" :aria-label="i18n.t('nebula.timeline.label')">
     <li v-for="view in views" :key="view.index" class="node" :data-type="view.item.type">
       <span class="marker" :class="[view.tone, { neutral: !view.tone }]" aria-hidden="true">
-        <NIcon v-if="view.icon" :name="view.icon" class="marker-ic" />
+        <NebulaIcon v-if="view.icon" :name="view.icon" class="marker-ic" />
         <span v-else class="dot" />
       </span>
       <div class="body">

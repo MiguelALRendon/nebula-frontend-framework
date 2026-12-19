@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import NebulaFloatingWindow from './NebulaFloatingWindow.vue'
 
 const estados = [
@@ -15,12 +15,12 @@ const abiertos = reactive<Record<string, boolean>>(Object.fromEntries(estados.ma
   <Story id="nebulafloatingwindow" title="NebulaFloatingWindow">
     <Variant v-for="estado in estados" :id="`nebulafloatingwindow-${estado.id}`" :key="estado.id" :title="estado.id">
       <div data-testid="story-root" class="story-root">
-        <NButton @click="abiertos[estado.id] = true">Abrir</NButton>
+        <NebulaButton @click="abiertos[estado.id] = true">Abrir</NebulaButton>
         <NebulaFloatingWindow v-model="abiertos[estado.id]" title="Selector de registros">
           <p>Contenido de ejemplo con texto suficiente para medir su contraste.</p>
           <template v-if="estado.pie" #footer>
-            <NButton variant="bordered" @click="abiertos[estado.id] = false">Cancelar</NButton>
-            <NButton @click="abiertos[estado.id] = false">Aceptar</NButton>
+            <NebulaButton variant="bordered" @click="abiertos[estado.id] = false">Cancelar</NebulaButton>
+            <NebulaButton @click="abiertos[estado.id] = false">Aceptar</NebulaButton>
           </template>
         </NebulaFloatingWindow>
       </div>

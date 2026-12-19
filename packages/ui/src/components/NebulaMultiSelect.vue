@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useId, watch } from 'vue'
 import FieldShell from './internal/FieldShell.vue'
-import NIcon from './NIcon.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import TagChip from './internal/TagChip.vue'
 import { useI18n } from '../utils/i18n'
 import { usePopoverLayer } from '../utils/popoverLayer'
@@ -183,7 +183,7 @@ function onChipKeydown(event: KeyboardEvent, value: string): void {
       @input="onInput"
       @keydown="onKeydown"
     />
-    <NIcon name="down" :size="18" class="ms-chev" />
+    <NebulaIcon name="down" :size="18" class="ms-chev" />
     <template #after>
       <span class="sr-only ms-live" aria-live="polite" aria-atomic="true">{{ announcement }}</span>
       <Teleport to="body">
@@ -215,7 +215,7 @@ function onChipKeydown(event: KeyboardEvent, value: string): void {
               @click="toggle(index)"
             >
               <span class="n-option-text ms-text">{{ option.label }}</span>
-              <NIcon v-if="chosen(option.value)" name="check" :size="16" />
+              <NebulaIcon v-if="chosen(option.value)" name="check" :size="16" />
             </li>
           </ul>
           <p v-if="visible.length === 0" class="n-listbox-status ms-status" role="status">{{ i18n.t('nebula.multiSelect.empty') }}</p>

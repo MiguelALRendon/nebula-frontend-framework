@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { enableAutoUnmount, flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import NebulaGanttChart from '../src/components/NebulaGanttChart.vue'
-import NSelect from '../src/components/NSelect.vue'
-import NSegmented from '../src/components/NSegmented.vue'
+import NebulaSelect from '../src/components/NebulaSelect.vue'
+import NebulaSegmented from '../src/components/NebulaSegmented.vue'
 import * as lazy from '../src/utils/lazy/gantt'
 import { setLocale } from '../src/utils/i18n'
 import { setRegion } from '../src/utils/region'
@@ -197,22 +197,22 @@ describe('datos y biblioteca', () => {
 
   it('el selector de escala emite update:viewMode', async () => {
     const view = await show()
-    await view.getComponent(NSegmented).vm.$emit('update:modelValue', 'day')
+    await view.getComponent(NebulaSegmented).vm.$emit('update:modelValue', 'day')
     expect(last(view, 'update:viewMode')).toEqual(['day'])
-    await view.getComponent(NSegmented).vm.$emit('update:modelValue', 'day')
+    await view.getComponent(NebulaSegmented).vm.$emit('update:modelValue', 'day')
     expect(view.emitted('update:viewMode')).toHaveLength(1)
   })
 
   it('sin v-model la escala cambia con estado local y el padre posterior manda', async () => {
     const view = await show()
-    await view.getComponent(NSegmented).vm.$emit('update:modelValue', 'day')
+    await view.getComponent(NebulaSegmented).vm.$emit('update:modelValue', 'day')
     expect(engine().calls).toContain('mode:Day')
-    expect(view.getComponent(NSegmented).props('modelValue')).toBe('day')
-    await view.getComponent(NSegmented).vm.$emit('update:modelValue', 'week')
+    expect(view.getComponent(NebulaSegmented).props('modelValue')).toBe('day')
+    await view.getComponent(NebulaSegmented).vm.$emit('update:modelValue', 'week')
     expect(engine().calls).toContain('mode:Week')
     expect(view.emitted('update:viewMode')).toHaveLength(2)
     await view.setProps({ viewMode: 'month' })
-    expect(view.getComponent(NSegmented).props('modelValue')).toBe('month')
+    expect(view.getComponent(NebulaSegmented).props('modelValue')).toBe('month')
   })
 
   it('reconfigura al cambiar solo lectura, región, idioma y densidad', async () => {
@@ -514,7 +514,7 @@ describe('alternativa sin arrastre', () => {
   it('la lista de candidatos excluye lo que cerraría un ciclo', async () => {
     const view = await show()
     await select(view, 0)
-    expect(view.getComponent(NSelect).props('options')).toEqual([{ value: 'c', label: 'Pruebas' }])
+    expect(view.getComponent(NebulaSelect).props('options')).toEqual([{ value: 'c', label: 'Pruebas' }])
   })
 
   it('sin candidatas explica por que no hay selector', async () => {
@@ -529,7 +529,7 @@ describe('alternativa sin arrastre', () => {
     await select(view, 2)
     const add = view.get('.add > button')
     expect(add.attributes('disabled')).toBeDefined()
-    await view.getComponent(NSelect).vm.$emit('update:modelValue', 'a')
+    await view.getComponent(NebulaSelect).vm.$emit('update:modelValue', 'a')
     await add.trigger('click')
     expect(last(view, 'dependency-add')).toEqual([{ id: 'c', dependsOn: 'a' }])
     expect(live(view)).toBe('Pruebas ahora depende de Análisis')
@@ -546,7 +546,7 @@ describe('alternativa sin arrastre', () => {
   it('una dependencia que cerraría un ciclo se rechaza con error', async () => {
     const view = await show()
     await select(view, 0)
-    await view.getComponent(NSelect).vm.$emit('update:modelValue', 'b')
+    await view.getComponent(NebulaSelect).vm.$emit('update:modelValue', 'b')
     await view.get('.add > button').trigger('click')
     expect(view.emitted('dependency-add')).toBeUndefined()
     expect(last(view, 'error')).toEqual(['dependency-cycle'])

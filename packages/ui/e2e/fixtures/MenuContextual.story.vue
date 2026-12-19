@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import GlassMenu from '../../src/components/GlassMenu.vue'
+import NebulaGlassMenu from '../../src/components/NebulaGlassMenu.vue'
 import { openMenu } from '../../src/stores/menu'
 
 const elegido = ref('')
@@ -24,7 +24,7 @@ function abrir(event: MouseEvent): void {
       <div data-testid="story-root" class="story-root">
         <button type="button" @click="abrir">Abrir menú</button>
         <p data-testid="event-log">{{ elegido }}</p>
-        <GlassMenu />
+        <NebulaGlassMenu />
       </div>
     </Variant>
   </Story>

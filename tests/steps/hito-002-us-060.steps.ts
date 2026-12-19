@@ -3,7 +3,7 @@ import { After, Before, Then, When } from '@cucumber/cucumber'
 import * as lucide from '@lucide/vue'
 import { mount, type VueWrapper } from '@vue/test-utils'
 import { defineComponent, h, type Component } from 'vue'
-import NIcon from '../../packages/ui/src/components/NIcon.vue'
+import NebulaIcon from '../../packages/ui/src/components/NebulaIcon.vue'
 import { icons, registerIcons } from '../../packages/ui/src/icons'
 import { BUILT_IN_ICONS } from '../../packages/ui/tests/support/icon-registry'
 
@@ -25,7 +25,7 @@ const probe = (name: string) =>
   })
 
 function draw(world: IconWorld, name: string) {
-  const wrapper = mount(NIcon, { props: { name } })
+  const wrapper = mount(NebulaIcon, { props: { name } })
   world.wrappers.push(wrapper)
   return wrapper
 }

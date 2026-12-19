@@ -15,7 +15,7 @@ ringSuite(ID, [
       { selector: '.fu-zone', count: 1 },
       { selector: '.fu-choose', count: 1 },
       { selector: '.fu-action', count: 7 },
-      { selector: '.fu-bar', count: 1 },
+      { selector: '.fu-bar .prog', count: 1 },
     ],
   },
   { variant: 'sin-arrastre', targets: [{ selector: '.fu-choose', count: 1 }] },

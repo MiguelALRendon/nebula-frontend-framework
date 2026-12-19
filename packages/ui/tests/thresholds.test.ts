@@ -14,7 +14,7 @@ import {
 } from '../src/utils/quality/thresholds'
 
 const ROOT = '/repo'
-const FILE = 'packages/ui/src/components/NButton.vue'
+const FILE = 'packages/ui/src/components/NebulaButton.vue'
 
 const entry = (overrides: Record<string, unknown> = {}) =>
   Object.fromEntries(COVERAGE_METRICS.map((metric) => [metric, { pct: metric in overrides ? overrides[metric] : 100 }]))
@@ -27,11 +27,11 @@ const reportOf = (files: Record<string, Record<string, number>>): MutationReport
 
 describe('isTrackedSource', () => {
   it.each([
-    ['una historia', 'packages/ui/src/components/NButton.story.vue'],
+    ['una historia', 'packages/ui/src/components/NebulaButton.story.vue'],
     ['una declaracion de tipos', 'packages/ui/src/env.d.ts'],
     ['el punto de entrada', 'packages/ui/src/index.ts'],
     ['una entrada de subruta', 'packages/ui/src/entries/document-viewer.ts'],
-    ['una prueba', 'packages/ui/tests/NButton.test.ts'],
+    ['una prueba', 'packages/ui/tests/NebulaButton.test.ts'],
     ['un archivo de otro paquete', 'packages/tokens/src/index.ts'],
     ['una hoja de estilos de la libreria', 'packages/ui/src/style.css'],
     ['un prefijo parecido', 'packages/ui/srcx/a.ts'],
@@ -42,9 +42,9 @@ describe('isTrackedSource', () => {
 
   it.each([
     'packages/ui/src/utils/index.ts',
-    'packages/ui/src/charts/BarChart.vue',
+    'packages/ui/src/charts/NebulaBarChart.vue',
     './packages/ui/src/stores/theme.ts',
-    'packages\\ui\\src\\components\\NButton.vue',
+    'packages\\ui\\src\\components\\NebulaButton.vue',
   ])('incluye %s', (path) => {
     expect(isTrackedSource(path)).toBe(true)
   })

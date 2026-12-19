@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, useId } from 'vue'
 import { useI18n } from '../../utils/i18n'
-import NButton from '../NButton.vue'
+import NebulaButton from '../NebulaButton.vue'
 
 export interface ChartTableRow {
   head: string
@@ -20,9 +20,9 @@ const open = ref(false)
 
 <template>
   <div class="data">
-    <NButton v-if="props.toggle" variant="bordered" size="sm" :aria-expanded="open" :aria-controls="`${uid}-table`" @click="open = !open">
+    <NebulaButton v-if="props.toggle" variant="bordered" size="sm" :aria-expanded="open" :aria-controls="`${uid}-table`" @click="open = !open">
       {{ open ? i18n.t('nebula.chart.hideData') : i18n.t('nebula.chart.showData') }}
-    </NButton>
+    </NebulaButton>
     <div :id="`${uid}-table`" :class="open ? 'data-view' : 'sr-only'">
       <table class="chart-table">
         <caption>
@@ -97,7 +97,7 @@ const open = ref(false)
   cursor: pointer;
 }
 .pick:focus-visible {
-  outline: 2.5px solid var(--focus);
+  outline: var(--focus-w) solid var(--focus);
   outline-offset: 0;
 }
 </style>

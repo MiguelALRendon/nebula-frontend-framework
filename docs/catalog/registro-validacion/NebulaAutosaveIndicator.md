@@ -28,7 +28,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-11 | cumple | `guardando` (información), `guardado` (éxito) y `fallido` (error) con `resolveStatus` | `packages/ui/tests/NebulaAutosaveIndicator.test.ts` |
 | CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaAutosaveIndicator.visual.spec.ts` con las 8 combinaciones (la comparación corre en CI; referencias pendientes de generar) y `packages/ui/e2e/NebulaAutosaveIndicator.a11y.spec.ts` |
 | CL-13 | cumple | Sin desbordamiento a 360 px | `packages/ui/e2e/NebulaAutosaveIndicator.browsers.spec.ts` |
-| CL-14 | cumple | «Reintentar» con los estados de `NButton`; la historia cubre idle, saving, saved y error | `NebulaAutosaveIndicator.story.vue` |
+| CL-14 | cumple | «Reintentar» con los estados de `NebulaButton`; la historia cubre idle, saving, saved y error | `NebulaAutosaveIndicator.story.vue` |
 | CL-15 | no cumple | Cobertura 100 % de líneas y ramas medida en local; la mutación de 60 % se mide en CI y todavía no se ha ejecutado | `npm run check:changed -w @nebula/ui -- --base HEAD` |
 | CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebula/ui -- NebulaAutosaveIndicator`: JS 17.45 kB, CSS 1.55 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `NebulaAutosaveIndicator.story.vue` y `packages/ui/e2e/NebulaAutosaveIndicator.visual.spec.ts` |
@@ -39,4 +39,4 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-22 | cumple | Indicador plano; solo «Reintentar» lleva relieve | Revisión visual y de estilos |
 | CL-23 | no aplica | Sin superficie flotante | - |
 | CL-24 | cumple | La hora sigue la región activa (mx, us, ca) | `packages/ui/tests/NebulaAutosaveIndicator.test.ts` |
-| CL-25 | cumple | Iconos del catálogo de sub-estados vía `NIcon`, con y sin `registerIcons` | `packages/ui/tests/NebulaAutosaveIndicator.test.ts` |
+| CL-25 | cumple | Iconos del catálogo de sub-estados vía `NebulaIcon`, con y sin `registerIcons` | `packages/ui/tests/NebulaAutosaveIndicator.test.ts` |

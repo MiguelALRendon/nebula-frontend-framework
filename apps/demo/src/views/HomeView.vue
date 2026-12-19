@@ -2,14 +2,27 @@
 import { progressTone } from '@/utils/tones'
 import { isoDaysFromToday } from '@/data/clock'
 import { computed, onMounted, ref } from 'vue'
-import { NCard, NButton, NBadge, NProgress, NSkeleton, NLoader, NIcon, AreaChart, DonutChart, BarChart, NebulaStat, notify } from '@nebula/ui'
+import {
+  NebulaCard,
+  NebulaButton,
+  NebulaBadge,
+  NebulaProgress,
+  NebulaSkeleton,
+  NebulaLoader,
+  NebulaIcon,
+  NebulaAreaChart,
+  NebulaDonutChart,
+  NebulaBarChart,
+  NebulaStat,
+  notify,
+} from '@nebula/ui'
 import UserAvatar from '@/components/UserAvatar.vue'
 import UserAvatarStack from '@/components/UserAvatarStack.vue'
 import { projects, tasks, activity, statusMeta, monthlyDelivery, weeklyActivity, me, userById, activityMeta, clientById, type ProjectStatus } from '@/data/mock'
 import { openProject, editProject } from '@/stores/projectTabs'
 import { openView } from '@/stores/workspace'
 import { projectFilter } from '@/stores/filters'
-import { relative, fmtShort, fmtMoney, fmtPercent } from '@/utils/format'
+import { relative, fmtShort, fmtMoney, fmtPercent, fmtSignedPercent, fmtCount, fmtSigned, monthName, richParts, t } from '@/utils/format'
 
 const loading = ref(true)
 const refreshing = ref(false)
@@ -25,7 +38,13 @@ function refresh() {
 }
 
 const hour = new Date().getHours()
-const greeting = hour < 12 ? 'Buenos días' : hour < 19 ? 'Buenas tardes' : 'Buenas noches'
+const greeting = computed(() => t(hour < 12 ? 'demo.home.morning' : hour < 19 ? 'demo.home.afternoon' : 'demo.home.evening'))
+const summary = computed(() =>
+  richParts('demo.home.summary', {
+    tasks: t('demo.home.tasks', { n: fmtCount(dueToday) }),
+    projects: t('demo.home.projects', { n: fmtCount(risk.value) }),
+  }),
+)
 const active = computed(() => projects.filter((p) => p.status !== 'completado').length)
 const risk = computed(() => projects.filter((p) => p.status === 'riesgo' || p.status === 'bloqueado').length)
 const dueToday = tasks.filter((t) => t.status !== 'hecha' && t.due <= isoDaysFromToday(4)).length
@@ -69,71 +88,84 @@ function goFilter(s: string) {
       <div>
         <h2>{{ greeting }}, {{ me.name.split(' ')[0] }}</h2>
         <p
-          >Tienes <b>{{ dueToday }} tareas</b> que vencen esta semana y <b>{{ risk }} proyectos</b> que necesitan atención.</p
+          ><template v-for="(part, i) in summary" :key="i"
+            ><b v-if="part.bold">{{ part.text }}</b
+            ><template v-else>{{ part.text }}</template></template
+          ></p
         >
       </div>
       <div class="tools">
-        <NButton variant="bordered" icon="refresh" :loading="refreshing" @click="refresh">Actualizar</NButton>
-        <NButton icon="projects" @click="openView('projects')">Ver proyectos</NButton>
+        <NebulaButton variant="bordered" icon="refresh" :loading="refreshing" @click="refresh">Actualizar</NebulaButton>
+        <NebulaButton icon="projects" @click="openView('projects')">Ver proyectos</NebulaButton>
       </div>
     </div>
 
     <Transition name="fade" mode="out-in">
       <div v-if="loading" key="sk" class="grid skel" aria-busy="true" aria-label="Cargando panel">
-        <NCard v-for="n in 4" :key="n" class="s3"
-          ><div class="stack"><NSkeleton w="40%" h="12px" /><NSkeleton w="60%" h="34px" /><NSkeleton w="80%" h="12px" /></div
-        ></NCard>
-        <NCard class="s8"
-          ><div class="loadbox"><NLoader :size="64" /><span class="muted">Preparando tus indicadores…</span></div></NCard
+        <NebulaCard v-for="n in 4" :key="n" class="s3"
+          ><div class="stack"><NebulaSkeleton w="40%" h="var(--sp-3)" /><NebulaSkeleton w="60%" h="34px" /><NebulaSkeleton w="80%" h="var(--sp-3)" /></div
+        ></NebulaCard>
+        <NebulaCard class="s8"
+          ><div class="loadbox"><NebulaLoader :size="64" /><span class="muted">Preparando tus indicadores…</span></div></NebulaCard
         >
-        <NCard class="s4"
-          ><div class="stack"><NSkeleton h="150px" r="32px" /><NSkeleton w="70%" /></div
-        ></NCard>
+        <NebulaCard class="s4"
+          ><div class="stack"><NebulaSkeleton h="150px" r="32px" /><NebulaSkeleton w="70%" /></div
+        ></NebulaCard>
       </div>
 
       <div v-else key="ct" class="grid">
-        <NCard class="s3 enter" style="--i: 0" v-ctx="cardMenu('Indicador')"
+        <NebulaCard class="s3 enter" style="--i: 0" v-ctx="cardMenu('Indicador')"
           ><NebulaStat label="Proyectos activos" :value="active">
-            <template #icon><NIcon name="projects" :size="20" filled /></template>
-            <template #footer><NBadge tone="success" size="sm">+3 este mes</NBadge></template>
-          </NebulaStat></NCard
+            <template #icon><NebulaIcon name="projects" :size="20" filled /></template>
+            <template #footer
+              ><NebulaBadge tone="success" size="sm">{{ t('demo.stat.thisMonth', { value: fmtSigned(3) }) }}</NebulaBadge></template
+            >
+          </NebulaStat></NebulaCard
         >
-        <NCard class="s3 enter" style="--i: 1" v-ctx="cardMenu('Indicador')"
+        <NebulaCard class="s3 enter" style="--i: 1" v-ctx="cardMenu('Indicador')"
           ><NebulaStat label="Tareas hechas · semana" :value="weeklyActivity.done.reduce((a, b) => a + b)" :series="weeklyActivity.done">
-            <template #icon><NIcon name="tasks" :size="20" filled /></template>
-            <template #footer><NBadge tone="success" size="sm">+12 %</NBadge></template>
-          </NebulaStat></NCard
+            <template #icon><NebulaIcon name="tasks" :size="20" filled /></template>
+            <template #footer
+              ><NebulaBadge tone="success" size="sm">{{ fmtSignedPercent(12) }}</NebulaBadge></template
+            >
+          </NebulaStat></NebulaCard
         >
-        <NCard class="s3 enter" style="--i: 2" v-ctx="cardMenu('Indicador')"
+        <NebulaCard class="s3 enter" style="--i: 2" v-ctx="cardMenu('Indicador')"
           ><NebulaStat label="Ingreso recurrente" :value="fmtMoney(mrr)">
-            <template #icon><NIcon name="wallet" :size="20" filled /></template>
-            <template #footer><NProgress class="meter" :value="82" label="Avance de la meta mensual" /><small>82 % de la meta</small></template>
-          </NebulaStat></NCard
+            <template #icon><NebulaIcon name="wallet" :size="20" filled /></template>
+            <template #footer
+              ><NebulaProgress class="meter" :value="82" label="Avance de la meta mensual" /><small>{{ fmtPercent(82) }} de la meta</small></template
+            >
+          </NebulaStat></NebulaCard
         >
-        <NCard class="s3 enter" style="--i: 3" v-ctx="cardMenu('Indicador')"
-          ><NebulaStat label="Entregas a tiempo" value="91 %">
-            <template #icon><NIcon name="target" :size="20" filled /></template>
-            <template #footer><NBadge tone="warning" size="sm">−2 pts vs. octubre</NBadge></template>
-          </NebulaStat></NCard
+        <NebulaCard class="s3 enter" style="--i: 3" v-ctx="cardMenu('Indicador')"
+          ><NebulaStat label="Entregas a tiempo" :value="fmtPercent(91)">
+            <template #icon><NebulaIcon name="target" :size="20" filled /></template>
+            <template #footer
+              ><NebulaBadge tone="warning" size="sm">{{ t('demo.stat.pointsVs', { value: fmtSigned(-2), month: monthName(10) }) }}</NebulaBadge></template
+            >
+          </NebulaStat></NebulaCard
         >
 
-        <NCard class="s8 enter" style="--i: 4" title="Entregas planeadas vs. realizadas" v-ctx="cardMenu('Entregas planeadas vs. realizadas')">
-          <template #head><NBadge tone="info" size="sm">Últimos 6 meses</NBadge></template>
+        <NebulaCard class="s8 enter" style="--i: 4" title="Entregas planeadas vs. realizadas" v-ctx="cardMenu('Entregas planeadas vs. realizadas')">
+          <template #head
+            ><NebulaBadge tone="info" size="sm">{{ t('demo.stat.lastMonths', { n: fmtCount(6) }) }}</NebulaBadge></template
+          >
           <div class="span-all"
-            ><AreaChart
+            ><NebulaAreaChart
               :labels="monthlyDelivery.labels"
               :series="[
                 { name: 'Planeadas', data: monthlyDelivery.planned },
                 { name: 'Entregadas', data: monthlyDelivery.delivered },
               ]"
           /></div>
-        </NCard>
-        <NCard class="s4 enter" style="--i: 5" title="Distribución de tareas" v-ctx="cardMenu('Distribución de tareas')">
-          <div class="span-all"><DonutChart :items="taskDist" :center="String(tasks.length)" sub="tareas" :size="150" /></div>
-        </NCard>
+        </NebulaCard>
+        <NebulaCard class="s4 enter" style="--i: 5" title="Distribución de tareas" v-ctx="cardMenu('Distribución de tareas')">
+          <div class="span-all"><NebulaDonutChart :items="taskDist" :center="String(tasks.length)" sub="tareas" :size="150" /></div>
+        </NebulaCard>
 
-        <NCard class="s7 enter" style="--i: 6" title="Proyectos próximos a vencer" v-ctx="cardMenu('Proyectos próximos a vencer')">
-          <template #head><NButton size="sm" variant="bordered" icon="right" @click="openView('projects')">Todos</NButton></template>
+        <NebulaCard class="s7 enter" style="--i: 6" title="Proyectos próximos a vencer" v-ctx="cardMenu('Proyectos próximos a vencer')">
+          <template #head><NebulaButton size="sm" variant="bordered" icon="right" @click="openView('projects')">Todos</NebulaButton></template>
           <div class="span-all">
             <button v-for="p in recent" :key="p.id" class="list-row" v-ctx="() => projMenu(p.id)" @click="openProject(p.id)">
               <div class="grow"
@@ -143,34 +175,34 @@ function goFilter(s: string) {
               >
               <UserAvatarStack :ids="p.owners" :max="2" :size="28" />
               <div class="pg"
-                ><NProgress :value="p.progress" :tone="p.status === 'riesgo' ? 'warning' : p.status === 'bloqueado' ? 'error' : 'primary'" /><small
+                ><NebulaProgress :value="p.progress" :tone="p.status === 'riesgo' ? 'warning' : p.status === 'bloqueado' ? 'error' : 'primary'" /><small
                   class="mono"
                   >{{ fmtPercent(p.progress) }}</small
                 ></div
               >
             </button>
           </div>
-        </NCard>
-        <NCard class="s5 enter" style="--i: 7" title="Estado de proyectos" v-ctx="cardMenu('Estado de proyectos')">
+        </NebulaCard>
+        <NebulaCard class="s5 enter" style="--i: 7" title="Estado de proyectos" v-ctx="cardMenu('Estado de proyectos')">
           <div class="span-all stack">
             <button v-for="c in counts" :key="c.s" class="list-row st" @click="goFilter(c.s === 'planificacion' ? '' : c.s)">
-              <NBadge :tone="statusMeta[c.s].tone" :icon="statusMeta[c.s].icon">{{ statusMeta[c.s].label }}</NBadge>
-              <div class="grow"><NProgress :value="(c.n / projects.length) * 100" :tone="progressTone(statusMeta[c.s].tone)" /></div>
+              <NebulaBadge :tone="statusMeta[c.s].tone" :icon="statusMeta[c.s].icon">{{ statusMeta[c.s].label }}</NebulaBadge>
+              <div class="grow"><NebulaProgress :value="(c.n / projects.length) * 100" :tone="progressTone(statusMeta[c.s].tone)" /></div>
               <b class="mono">{{ c.n }}</b>
             </button>
           </div>
-        </NCard>
+        </NebulaCard>
 
-        <NCard class="s5 enter" style="--i: 8" title="Actividad semanal" v-ctx="cardMenu('Actividad semanal')">
+        <NebulaCard class="s5 enter" style="--i: 8" title="Actividad semanal" v-ctx="cardMenu('Actividad semanal')">
           <div class="span-all"
-            ><BarChart :labels="weeklyActivity.labels" :a="weeklyActivity.created" :b="weeklyActivity.done" a-name="Creadas" b-name="Hechas"
+            ><NebulaBarChart :labels="weeklyActivity.labels" :a="weeklyActivity.created" :b="weeklyActivity.done" a-name="Creadas" b-name="Hechas"
           /></div>
           <div class="span-all inline lg"
             ><span><i class="d a" />Creadas</span><span><i class="d b" />Hechas</span></div
           >
-        </NCard>
-        <NCard class="s7 enter" style="--i: 9" title="Actividad reciente" v-ctx="cardMenu('Actividad reciente')">
-          <template #head><NButton size="sm" variant="bordered" icon="right" @click="openView('activity')">Ver todo</NButton></template>
+        </NebulaCard>
+        <NebulaCard class="s7 enter" style="--i: 9" title="Actividad reciente" v-ctx="cardMenu('Actividad reciente')">
+          <template #head><NebulaButton size="sm" variant="bordered" icon="right" @click="openView('activity')">Ver todo</NebulaButton></template>
           <div class="span-all">
             <div
               v-for="a in activity.slice(0, 5)"
@@ -192,10 +224,10 @@ function goFilter(s: string) {
                   ><b>{{ userById(a.user).name.split(' ')[0] }}</b> {{ a.text }} <b>{{ a.target }}</b></p
                 ><small class="faint">{{ relative(a.date) }}</small></div
               >
-              <NBadge :tone="activityMeta[a.type].tone" :icon="activityMeta[a.type].icon" size="sm">{{ activityMeta[a.type].label }}</NBadge>
+              <NebulaBadge :tone="activityMeta[a.type].tone" :icon="activityMeta[a.type].icon" size="sm">{{ activityMeta[a.type].label }}</NebulaBadge>
             </div>
           </div>
-        </NCard>
+        </NebulaCard>
       </div>
     </Transition>
   </div>
@@ -214,7 +246,7 @@ small {
   width: 110px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--sp-1);
   align-items: flex-end;
 }
 .pg :deep(.prog) {
@@ -239,7 +271,7 @@ small {
 }
 .lg span {
   display: flex;
-  gap: 6px;
+  gap: var(--sp-2);
   align-items: center;
 }
 .d {

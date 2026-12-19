@@ -19,12 +19,12 @@ Todos se exportan desde `packages/ui/src/index.ts`.
 
 ## Notificaciones
 
-- `notify(tone, title, text?, ttl = 5200, { history? })`: `tone` ∈ `success` | `info` | `warning` | `error`. Máximo 4 simultáneas (se descarta la más antigua). Todo aviso entra además al historial del centro de notificaciones; `history: false` lo excluye.
+- `notify(tone, title, text?, ttl = 5200, { history?, substate? })`: `tone` ∈ `success` | `info` | `warning` | `error`. Máximo 4 simultáneas (se descarta la más antigua). Todo aviso entra además al historial del centro de notificaciones; `history: false` lo excluye. Con `substate` (id del catálogo de sub-estados) el aviso toma tono, icono y texto del sub-estado y muestra su nombre sobre el título.
 - `pushNotification(tone, title, text?, { createdAt?, read? })` agrega al historial sin mostrar toast ni anunciarlo al lector de pantalla. `markRead(id)`, `markAllRead()`, `removeNotification(id)`, `unreadCount()` y `notifications` (estado reactivo, la más reciente primero) completan el servicio. El historial vive en memoria, guarda hasta 100 avisos y lo pinta `NebulaNotificationCenter`.
 - `createNotificationsStore()` crea un historial propio; se inyecta con `NEBULA_NOTIFICATIONS`, y `createToastsStore(historial)` escribe en él.
 - `dismiss(id)`, `toasts` (estado reactivo).
 - `createToastsStore()`, `createMenuStore()` y `createTooltipStore()` crean instancias propias; se inyectan con `NEBULA_TOASTS`, `NEBULA_MENU` y `NEBULA_TOOLTIP`. `createCtxDirective(openMenu)` enlaza `v-ctx` a un menú propio y `createThemeStore(raíz)` aísla el tema en un elemento; su `stopTheme()` detiene la sincronización y el guardado iniciados por `initTheme`.
-- `initials(nombre)`: hasta dos iniciales en mayúsculas; es la que usa `NAvatar`.
+- `initials(nombre)`: hasta dos iniciales en mayúsculas; es la que usa `NebulaAvatar`.
 
 ## Diálogos
 
@@ -77,9 +77,6 @@ Las claves siguen la forma `nebula.<componente>.<texto>`.
 |---|---|---|
 | `nebula.datepicker.placeholder` | Elegir fecha | Pick a date |
 | `nebula.datepicker.calendar` | Calendario, {month} | Calendar, {month} |
-| `nebula.datepicker.prevMonth` | Mes anterior | Previous month |
-| `nebula.datepicker.nextMonth` | Mes siguiente | Next month |
-| `nebula.datepicker.weekdays` | D,L,M,X,J,V,S | Su,Mo,Tu,We,Th,Fr,Sa |
 | `nebula.datepicker.today` | Hoy | Today |
 | `nebula.datepicker.clear` | Borrar | Clear |
 | `nebula.objectpicker.none` | Sin selección | No selection |
@@ -92,8 +89,6 @@ Las claves siguen la forma `nebula.<componente>.<texto>`.
 | `nebula.objectpicker.selectedMany` | {count} seleccionados · arrastra la cabecera para mover o la esquina para redimensionar | {count} selected · drag the header to move or the corner to resize |
 | `nebula.objectpicker.apply` | Aplicar selección | Apply selection |
 | `nebula.common.cancel` | Cancelar | Cancel |
-
-`nebula.datepicker.weekdays` es una lista separada por comas cuyo primer elemento es el domingo.
 
 ## Estados
 
@@ -127,7 +122,7 @@ En las máscaras `#` es un dígito y `A` una letra. La librería expone las más
 - `getNumberSeparators(id?)`: `{ decimal, group }` de la región.
 - `contexto` es `{ region?, lang? }`; `lang` es por defecto el idioma global. Un componente con instancia de textos propia pasa su `locale` en `lang`.
 - Etiqueta `Intl` de `formatDate`: sin partes textuales (`month` `long`, `short` o `narrow`, `weekday`, `dateStyle` `long`, `full` o `medium`) se usa el `locale` de la región. Con ellas se usa ese `locale` si su idioma coincide con `lang`, y `<lang>-<país de la región>` si no.
-- `NebulaProvider` acepta la prop `region`; al estar presente fija la región activa y sigue sus cambios. `NDatePicker` acepta `region`, que prevalece sobre la activa y define también el primer día de la semana.
+- `NebulaProvider` acepta la prop `region`; al estar presente fija la región activa y sigue sus cambios. `NebulaDatePicker` acepta `region`, que prevalece sobre la activa y define también el primer día de la semana.
 - Si `formatDate` muestra horas (`hour` o `timeStyle`) y no se pasa `hourCycle` ni `hour12`, aplica el ciclo horario de la región.
 - Tipos: `RegionalFormat`, `FormatContext`.
 
@@ -150,12 +145,12 @@ La aplicación declara sus regiones en un arreglo JSON de `RegionalFormat` y lo 
 
 ## Directivas
 
-- `v-tooltip="'texto'"`: tooltip de vidrio al pasar el cursor o enfocar con teclado.
+- `v-tooltip="'texto'"`: tooltip de vidrio al pasar el cursor o enfocar con teclado; Escape lo descarta sin mover el foco (WCAG 1.4.13).
 - `v-ctx="() => ({ title, items })"` (o directamente un arreglo de `MenuItem`): abre el menú con clic derecho. Si no hay opciones no abre nada y el clic derecho sigue hacia el elemento exterior. El elemento más interno con opciones gana y los campos de texto conservan su menú nativo.
 
 ## Iconos
 
-- `icons`: registro (basado en Lucide). `registerIcons({ nombre: Componente })` lo amplía; `NIcon` acepta cualquier nombre registrado y avisa en consola de los que no lo están. Un nombre propio se tipa ampliando la interfaz `NebulaIconRegistry`. `IconName` tipa los nombres base.
+- `icons`: registro (basado en Lucide). `registerIcons({ nombre: Componente })` lo amplía; `NebulaIcon` acepta cualquier nombre registrado y avisa en consola de los que no lo están. Un nombre propio se tipa ampliando la interfaz `NebulaIconRegistry`. `IconName` tipa los nombres base.
 
 ## Utilidades
 

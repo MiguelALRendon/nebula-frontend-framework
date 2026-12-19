@@ -14,12 +14,12 @@ export interface NebulaFormProps {
 
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, useTemplateRef, watch } from 'vue'
-import NCheckbox from './NCheckbox.vue'
-import NDatePicker from './NDatePicker.vue'
-import NField from './NField.vue'
-import NIcon from './NIcon.vue'
-import NSelect from './NSelect.vue'
-import NSwitch from './NSwitch.vue'
+import NebulaCheckbox from './NebulaCheckbox.vue'
+import NebulaDatePicker from './NebulaDatePicker.vue'
+import NebulaField from './NebulaField.vue'
+import NebulaIcon from './NebulaIcon.vue'
+import NebulaSelect from './NebulaSelect.vue'
+import NebulaSwitch from './NebulaSwitch.vue'
 import NebulaFormActions from './NebulaFormActions.vue'
 import NebulaFormField from './NebulaFormField.vue'
 import NebulaFormSection from './NebulaFormSection.vue'
@@ -181,7 +181,7 @@ defineExpose({ markPristine })
   <form ref="form" class="n-form" :aria-label="label" novalidate @submit.prevent="submit">
     <div v-if="attempted && errorList.length && !readonly" class="nf-summary" role="alert">
       <p class="nf-summary-title"
-        ><NIcon name="warning" :size="16" /><span>{{ summaryTitle }}</span></p
+        ><NebulaIcon name="warning" :size="16" /><span>{{ summaryTitle }}</span></p
       >
       <ul class="nf-summary-list">
         <li v-for="error in errorList" :key="error.name">
@@ -208,7 +208,7 @@ defineExpose({ markPristine })
           :required="isRequired(field)"
           :error="errorText(field.name)"
         >
-          <NSelect
+          <NebulaSelect
             v-if="field.control === 'select'"
             :id="id"
             :described-by="describedBy"
@@ -217,7 +217,7 @@ defineExpose({ markPristine })
             :model-value="textOf(field.name)"
             @update:model-value="setValue(field, $event)"
           />
-          <NDatePicker
+          <NebulaDatePicker
             v-else-if="field.control === 'date'"
             :id="id"
             :described-by="describedBy"
@@ -226,7 +226,7 @@ defineExpose({ markPristine })
             @update:model-value="setValue(field, $event)"
             @blur="leave(field)"
           />
-          <NCheckbox
+          <NebulaCheckbox
             v-else-if="field.control === 'checkbox'"
             :id="id"
             :label="field.label"
@@ -236,7 +236,7 @@ defineExpose({ markPristine })
             :model-value="isChecked(field.name)"
             @update:model-value="setValue(field, $event)"
           />
-          <NSwitch
+          <NebulaSwitch
             v-else-if="field.control === 'switch'"
             :id="id"
             :label="field.label"
@@ -246,7 +246,7 @@ defineExpose({ markPristine })
             :model-value="isChecked(field.name)"
             @update:model-value="setValue(field, $event)"
           />
-          <NField
+          <NebulaField
             v-else
             :id="id"
             :class="{ 'nf-number': field.control === 'number' }"

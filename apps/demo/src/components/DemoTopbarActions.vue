@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { NButton, NebulaNotificationCenter, notify, vTooltip, theme, toggleTheme, BP, useMedia } from '@nebula/ui'
+import { NebulaButton, NebulaNotificationCenter, notify, vTooltip, theme, toggleTheme, BP, useMedia } from '@nebula/ui'
 import '@/stores/activityFeed'
 import { newProject } from '@/stores/projectTabs'
 import { ui } from '@/stores/ui'
@@ -21,10 +21,10 @@ const action = computed(() => {
 </script>
 
 <template>
-  <NButton v-if="action && !mobile" icon="plus" @click="action.fn">{{ action.label }}</NButton>
-  <NButton v-else-if="action" icon="plus" :label="action.label" @click="action.fn" />
-  <NButton icon="zap" variant="bordered" label="Abrir la paleta de comandos" v-tooltip="'Paleta de comandos (Ctrl K)'" @click="ui.palette = true" />
-  <NButton
+  <NebulaButton v-if="action && !mobile" icon="plus" @click="action.fn">{{ action.label }}</NebulaButton>
+  <NebulaButton v-else-if="action" icon="plus" :label="action.label" @click="action.fn" />
+  <NebulaButton icon="zap" variant="bordered" label="Abrir la paleta de comandos" v-tooltip="'Paleta de comandos (Ctrl K)'" @click="ui.palette = true" />
+  <NebulaButton
     :icon="theme.mode === 'dark' ? 'sun' : 'moon'"
     variant="bordered"
     :label="theme.mode === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'"

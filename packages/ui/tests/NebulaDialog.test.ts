@@ -5,6 +5,7 @@ import NebulaFloatingWindow from '../src/components/NebulaFloatingWindow.vue'
 import { closeMenu, menu } from '../src/stores/menu'
 import { resetLayers } from '../src/utils/layers'
 import { dialogLevel, escape, levelOf, node } from './support/layers'
+import { declaredIn, mediaWidths, sfcStyle } from './support/sfc-style'
 
 enableAutoUnmount(afterEach)
 afterEach(() => {
@@ -86,5 +87,20 @@ describe('NebulaFloatingWindow: menú de la cabecera', () => {
     await flushPromises()
     expect(document.body.querySelectorAll('[role="dialog"] header')).toHaveLength(0)
     expect(document.body.querySelectorAll('.dh')).toHaveLength(2)
+  })
+})
+
+describe('NebulaDialog y NebulaFloatingWindow densidad y punto móvil', () => {
+  const FILE = 'components/internal/WindowFrame.vue'
+
+  it('cambia a móvil en 720 px', () => {
+    expect(mediaWidths(FILE)).toEqual(['max-width: 720px'])
+  })
+
+  it('el relleno de cabecera, cuerpo y pie sale del token de densidad de ventana', () => {
+    expect(declaredIn(FILE, '.dh', 'padding')).toBe('var(--sp-5) var(--sp-5) var(--sp-3) var(--pad-window)')
+    expect(declaredIn(FILE, '.db', 'padding')).toBe('var(--sp-2) var(--pad-window) var(--sp-6)')
+    expect(declaredIn(FILE, '.df', 'padding')).toBe('var(--sp-4) var(--pad-window) var(--sp-6)')
+    expect(sfcStyle(FILE)).not.toMatch(/\b(padding|gap|margin)[^;]*\b(10|16|32)px/)
   })
 })

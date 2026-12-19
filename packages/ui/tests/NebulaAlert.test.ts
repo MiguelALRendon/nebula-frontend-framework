@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { enableAutoUnmount, mount } from '@vue/test-utils'
 import NebulaAlert from '../src/components/NebulaAlert.vue'
-import NIcon from '../src/components/NIcon.vue'
+import NebulaIcon from '../src/components/NebulaIcon.vue'
 import { setLocale } from '../src/utils/i18n'
 
 enableAutoUnmount(afterEach)
@@ -10,7 +10,7 @@ afterEach(() => setLocale('es'))
 describe('NebulaAlert', () => {
   it('sin texto ni slots muestra solo el icono informativo', () => {
     const wrapper = mount(NebulaAlert)
-    expect(wrapper.findComponent(NIcon).props('name')).toBe('info')
+    expect(wrapper.findComponent(NebulaIcon).props('name')).toBe('info')
     expect([wrapper.find('.title').exists(), wrapper.find('.text').exists(), wrapper.find('.action').exists(), wrapper.find('button').exists()]).toEqual([
       false,
       false,
@@ -29,7 +29,7 @@ describe('NebulaAlert', () => {
     const wrapper = mount(NebulaAlert, { props: { tone: tone as never } })
     expect(wrapper.classes()).toContain(`t-${resolved}`)
     expect(wrapper.attributes('role')).toBe(role)
-    expect(wrapper.findComponent(NIcon).props('name')).toBe(resolved)
+    expect(wrapper.findComponent(NebulaIcon).props('name')).toBe(resolved)
   })
 
   it('muestra título, texto y acción', () => {

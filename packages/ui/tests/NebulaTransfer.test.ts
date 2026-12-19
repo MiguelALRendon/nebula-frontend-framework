@@ -1,7 +1,7 @@
 import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { h } from 'vue'
-import { NebulaDialog, NebulaTransfer, NIcon } from '../src'
+import { NebulaDialog, NebulaTransfer, NebulaIcon } from '../src'
 import type { TransferItem } from '../src'
 import { setLocale } from '../src/utils/i18n'
 import { fakeSurfaces, restoreSurfaces } from './support-surfaces'
@@ -276,7 +276,7 @@ describe('NebulaTransfer', () => {
       'Move selected item up',
       'Move selected item down',
     ])
-    expect(wrapper.findAll('button.btn').every((item) => item.findComponent(NIcon).exists())).toBe(true)
+    expect(wrapper.findAll('button.btn').every((item) => item.findComponent(NebulaIcon).exists())).toBe(true)
     await press(wrapper, 'move-all-right')
     expect(live(wrapper)).toBe('4 items moved to Assigned')
   })

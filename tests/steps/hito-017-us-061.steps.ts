@@ -7,7 +7,7 @@ import NebulaGanttChart from '../../packages/ui/src/components/NebulaGanttChart.
 import * as orgEntry from '../../packages/ui/src/entries/org-chart'
 import NebulaOrgChart from '../../packages/ui/src/components/NebulaOrgChart.vue'
 import NebulaResourceScheduler from '../../packages/ui/src/components/NebulaResourceScheduler.vue'
-import NSelect from '../../packages/ui/src/components/NSelect.vue'
+import NebulaSelect from '../../packages/ui/src/components/NebulaSelect.vue'
 import { setLocale } from '../../packages/ui/src/utils/i18n'
 import { ganttLoader } from '../../packages/ui/src/utils/lazy/gantt'
 import { setRegion } from '../../packages/ui/src/utils/region'
@@ -140,7 +140,7 @@ When('se quita su dependencia con el botón de quitar', async function (this: Ga
 
 When('se elige la tercera tarea y se agrega la dependencia de la primera con el panel', async function (this: GanttWorld) {
   await bar(this, 2).trigger('keydown', { key: 'Enter' })
-  this.view.getComponent(NSelect).vm.$emit('update:modelValue', 'a')
+  this.view.getComponent(NebulaSelect).vm.$emit('update:modelValue', 'a')
   await flushPromises()
   await this.view.get('.add > button').trigger('click')
 })

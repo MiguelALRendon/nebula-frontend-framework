@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, watch } from 'vue'
 import FieldShell from './internal/FieldShell.vue'
-import NIcon from './NIcon.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import { useI18n } from '../utils/i18n'
 import { usePopoverLayer } from '../utils/popoverLayer'
 import { BP, useMedia } from '../utils/useMedia'
@@ -204,7 +204,7 @@ const expanded = (level: number, node: CascaderNode): boolean => trail.value[lev
       <span :id="`${id}-value`" class="cs-value" :class="{ 'is-empty': !shownRoute }">{{
         shownRoute || placeholder || i18n.t('nebula.cascader.placeholder')
       }}</span>
-      <NIcon name="down" :size="18" class="cs-chev" />
+      <NebulaIcon name="down" :size="18" class="cs-chev" />
     </button>
     <template #after>
       <Teleport to="body">
@@ -232,11 +232,11 @@ const expanded = (level: number, node: CascaderNode): boolean => trail.value[lev
         >
           <div v-if="mobile" class="cs-head">
             <button v-if="columns.length > 1" class="cs-back" type="button" @click="back">
-              <NIcon name="left" :size="18" />
+              <NebulaIcon name="left" :size="18" />
               <span>{{ i18n.t('nebula.cascader.back') }}</span>
             </button>
             <button class="cs-close" type="button" @click="layer.hide()">
-              <NIcon name="close" :size="18" />
+              <NebulaIcon name="close" :size="18" />
               <span>{{ i18n.t('nebula.cascader.close') }}</span>
             </button>
           </div>
@@ -265,8 +265,8 @@ const expanded = (level: number, node: CascaderNode): boolean => trail.value[lev
                 @click="enter(firstShown + offset, index)"
               >
                 <span class="n-option-text cs-text">{{ node.label }}</span>
-                <NIcon v-if="hasChildren(node)" name="right" :size="16" />
-                <NIcon v-else-if="selected(firstShown + offset, node)" name="check" :size="16" />
+                <NebulaIcon v-if="hasChildren(node)" name="right" :size="16" />
+                <NebulaIcon v-else-if="selected(firstShown + offset, node)" name="check" :size="16" />
               </li>
             </ul>
           </div>

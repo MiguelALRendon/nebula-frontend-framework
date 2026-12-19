@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { DOMWrapper, mount, type VueWrapper } from '@vue/test-utils'
-import NIcon from '../src/components/NIcon.vue'
+import NebulaIcon from '../src/components/NebulaIcon.vue'
 import NebulaMonthPicker from '../src/components/NebulaMonthPicker.vue'
 import { createI18n } from '../src/utils/i18n'
 import { echoI18n, provideI18n } from './support/echo-i18n'
@@ -259,7 +259,7 @@ describe('NebulaMonthPicker formato regional, textos y estructura', () => {
     expect(button.attributes('role')).toBe('combobox')
     expect(button.attributes('aria-haspopup')).toBe('dialog')
     expect(button.attributes('aria-expanded')).toBe('false')
-    expect(w.findComponent(NIcon).props('name')).toBe('date')
+    expect(w.findComponent(NebulaIcon).props('name')).toBe('date')
     expect(button.attributes('aria-labelledby')).toContain(w.find('.mp-label').attributes('id'))
     await open(w)
     expect(button.attributes('aria-expanded')).toBe('true')

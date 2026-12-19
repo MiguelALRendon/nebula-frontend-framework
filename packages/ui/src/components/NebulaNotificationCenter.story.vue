@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import NebulaNotificationCenter from './NebulaNotificationCenter.vue'
 import NebulaProvider from './NebulaProvider.vue'
 import { markRead, notifications, pushNotification, resetNotifications, type NebulaNotification } from '../stores/notifications'
@@ -39,7 +39,7 @@ const estados = [
       <div data-testid="story-root" class="story-root">
         <NebulaProvider :ambient="false" :locale="estado.locale" />
         <NebulaNotificationCenter :items="estado.items as NebulaNotification[] | undefined" />
-        <NButton v-if="estado.id === 'bandeja'" class="send" size="sm" variant="bordered" @click="fail">Enviar aviso</NButton>
+        <NebulaButton v-if="estado.id === 'bandeja'" class="send" size="sm" variant="bordered" @click="fail">Enviar aviso</NebulaButton>
       </div>
     </Variant>
   </Story>

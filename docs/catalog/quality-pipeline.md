@@ -27,7 +27,7 @@ Definido en `pipeline.json` y ejecutado por `.claude/bossdream-hooks/pipeline.ps
 | `e2e` | desactivada | `npx playwright test` sin filtro; no se usa. Las pruebas de navegador corren con los scripts `test:visual`, `test:a11y` y `test:browsers` (workflow `visual-baseline.yml`; firefox y webkit en el job `cross-browser` de `quality-gate.yml`); ver [catálogo visual](catalogo-visual.md) |
 | `perf` | activa | `npm run perf -w @nebula/ui`: peso gzip por punto de entrada contra `perf-budget.json` |
 | `interaction` (fuera de `pipeline.json`) | CI | `npm run test:interaction -w @nebula/ui`: chromium con `@tabout`, `@layer`, `@drag`, `@autosize` y `@density` (Tab que cierra las superficies, capas, arrastre de deslizadores, autoajuste y objetivos táctiles); job `interaction` de `quality-gate.yml` |
-| `fps` | CI | `npm run test:fps -w @nebula/ui -- --workers=1`: fluidez de `NButton` en chromium (job `performance` de `quality-gate.yml`) |
+| `fps` | CI | `npm run test:fps -w @nebula/ui -- --workers=1`: fluidez de `NebulaButton` en chromium (job `performance` de `quality-gate.yml`) |
 | `check:changed` (fuera de `pipeline.json`) | local: cobertura; CI en `pull_request`: cobertura y mutación | umbral 80 % de cobertura sobre los archivos cambiados y, con `--mutation`, 60 % de mutación; bloquea el `pull_request`; en CI lo corre el job `pipeline` de `quality-gate.yml` con `--mutation` (~11 min) |
 | `arch` | activa | `npx depcruise packages/ui/src packages/tokens` con `.dependency-cruiser.cjs`: la librería no importa de `apps` ni de sus pruebas, sin ciclos ni imports sin resolver |
 | `integration`, `docdrift` | desactivadas | sin configurar |
@@ -56,7 +56,7 @@ Definido en `pipeline.json` y ejecutado por `.claude/bossdream-hooks/pipeline.ps
 
 ## Auditoría de accesibilidad
 
-- `npm run test:a11y -w @nebula/ui` (chromium, `@a11y`): axe (`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`) sobre cada historia en las 8 combinaciones de la matriz; cualquier violación falla.
+- `npm run test:a11y -w @nebula/ui` (chromium, `@a11y`): axe (`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`) sobre cada historia en las 8 combinaciones de la matriz; cualquier violación falla. Además, `keyboardSuites.ts` aporta las comprobaciones de teclado (cambio de estado con Espacio o Enter, apertura con Enter o flecha y cierre con Escape con retorno del foco), de movimiento reducido (sin transiciones) y de axe sobre las superficies teletransportadas (menú, avisos, tooltip y barra flotante). `NebulaExistentes.browsers.spec.ts` recorre las variantes de los 23 componentes existentes sin spec de navegador propio (sin errores de consola y a 360 px sin desbordar).
 - Contraste (axe no tiene regla de contraste no textual): `measureContrast` compara el color computado con el peor píxel del fondo. Texto >= 4,5:1; icono y anillo de foco >= 3:1; los estados deshabilitados están exentos (WCAG 1.4.3). La razón se calcula en `packages/ui/src/utils/quality/contrast.ts`.
 - Además se comprueba foco visible con Tab, Enter y Espacio, `aria-label` en solo-icono y `transition-duration` <= 0,01 ms con movimiento reducido.
 - Las fixtures de `packages/ui/e2e/fixtures/` solo entran al catálogo con `NEBULA_STORY_FIXTURES=1` (lo fija `playwright.config.ts`) y son controles negativos: una sin etiqueta (`button-name`), una con texto atenuado y una con transparencia excesiva sobre blur.
@@ -68,7 +68,7 @@ Definido en `pipeline.json` y ejecutado por `.claude/bossdream-hooks/pipeline.ps
 - `packages/ui/perf-budget.json`: `base` (60 kB JS, 10 kB CSS), `cap` (tope de 100 kB JS, 15 kB CSS) y `entries.<Nombre>` con `js`, `css` y `reason`. Una entrada ausente usa la base. Códigos de salida: 0 cumple; 1 el peso supera el límite o un límite mayor que la base no trae `reason`; 2 el peso o el límite superan el tope.
 - `packages/ui/perf-heavy.json` lista las bibliotecas pesadas (`pdfjs-dist`, `@tiptap/`, `@vue-flow/`, `frappe-gantt`): si algún módulo de los chunks iniciales viene de `node_modules/<patrón>/` la medición falla (código 1); cargadas con `import()` pasan. Opciones para pruebas: `--heavy <subcadena>` (repetible), `--entries <archivo>` y `--budget <archivo>`.
 - Regla: toda biblioteca nueva que supere el límite de una entrada o entre en la lista de pesadas exige un ADR; ampliar un límite pide `reason` en `perf-budget.json` y nunca pasa del tope.
-- `npm run test:fps -w @nebula/ui` (chromium, `@fps`, un solo worker): cuenta `requestAnimationFrame` durante 2 s alternando hover, presionado y `data-theme` sobre `nbutton-reposo`; falla bajo 55 fps (referencia 60). Se corre solo y en serie porque la CPU compartida falsea la medida; los scripts `test:visual`, `test:a11y` y `test:browsers` no lo incluyen. Corre en el job `performance` de `quality-gate.yml` y como etapa `fps` (tier ci) de `pipeline.json`.
+- `npm run test:fps -w @nebula/ui` (chromium, `@fps`, un solo worker): cuenta `requestAnimationFrame` durante 2 s alternando hover, presionado y `data-theme` sobre `nebulabutton-reposo`; falla bajo 55 fps (referencia 60). Se corre solo y en serie porque la CPU compartida falsea la medida; los scripts `test:visual`, `test:a11y` y `test:browsers` no lo incluyen. Corre en el job `performance` de `quality-gate.yml` y como etapa `fps` (tier ci) de `pipeline.json`.
 
 ## Comandos útiles
 
@@ -82,5 +82,5 @@ Definido en `pipeline.json` y ejecutado por `.claude/bossdream-hooks/pipeline.ps
 - `npm run story:dev -w @nebula/ui`: catálogo de Histoire en desarrollo.
 - `npm run test:visual -w @nebula/ui` y `npm run test:browsers -w @nebula/ui`: regresión visual y matriz de navegadores.
 - `npm run test:a11y -w @nebula/ui`: auditoría de accesibilidad (`playwright test --project=chromium --grep @a11y`); ver [política de legibilidad](politica-legibilidad.md) y [auditoría con lector de pantalla](auditoria-lector-pantalla.md).
-- `npm run perf -w @nebula/ui -- NButton` y `npm run test:fps -w @nebula/ui`: peso por punto de entrada y fluidez.
+- `npm run perf -w @nebula/ui -- NebulaButton` y `npm run test:fps -w @nebula/ui`: peso por punto de entrada y fluidez.
 - `plan-lock`: exige plan aprobado para editar `packages/**` y `apps/**`.

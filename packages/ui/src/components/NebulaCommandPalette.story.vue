@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import NebulaCommandPalette from './NebulaCommandPalette.vue'
 import NebulaProvider from './NebulaProvider.vue'
 import type { CommandAction } from '../utils/commandSearch'
@@ -56,7 +56,7 @@ const opened = reactive<Record<string, boolean>>(Object.fromEntries(cases.map((i
     <Variant v-for="item in cases" :id="`nebulacommandpalette-${item.id}`" :key="item.id" :title="item.id">
       <div data-testid="story-root" class="story-root">
         <NebulaProvider :ambient="false" :locale="'locale' in item ? item.locale : 'es'" />
-        <NButton @click="opened[item.id] = true">Abrir</NButton>
+        <NebulaButton @click="opened[item.id] = true">Abrir</NebulaButton>
         <NebulaCommandPalette v-model:open="opened[item.id]" :modules="item.modules" :actions="item.actions" :hotkey="item.hotkey" />
       </div>
     </Variant>

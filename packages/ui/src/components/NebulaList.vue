@@ -12,13 +12,14 @@ export interface ListItemData {
 
 <script setup lang="ts">
 import { computed, ref, useModel, useSlots } from 'vue'
-import NBadge from './NBadge.vue'
-import NSkeleton from './NSkeleton.vue'
+import NebulaBadge from './NebulaBadge.vue'
+import NebulaSkeleton from './NebulaSkeleton.vue'
 import NebulaListItem from './NebulaListItem.vue'
 import EmptyText from './internal/EmptyText.vue'
 import type { IconName } from '../icons'
 import { useI18n } from '../utils/i18n'
 import { hasStatus, resolveStatus } from '../utils/status'
+import { clamp } from '../utils/number'
 
 const SKELETON_ROWS = 3
 
@@ -76,7 +77,7 @@ defineExpose({ rows: rowElements, focus: focusTabStop })
 
 function focusAt(index: number) {
   const options = root.value!.querySelectorAll<HTMLElement>('[role="option"]')
-  options[Math.max(0, Math.min(index, options.length - 1))]?.focus()
+  options[clamp(index, 0, options.length - 1)]?.focus()
 }
 
 const KEYS: Record<string, (index: number) => void> = {
@@ -101,8 +102,8 @@ function onKeydown(event: KeyboardEvent, index: number) {
     <div v-if="loading" class="list-loading" role="status" aria-busy="true">
       <span class="sr-only">{{ i18n.t('nebula.list.loading') }}</span>
       <div v-for="row in SKELETON_ROWS" :key="row" class="list-skeleton">
-        <NSkeleton w="60%" />
-        <NSkeleton w="35%" h="10px" />
+        <NebulaSkeleton w="60%" />
+        <NebulaSkeleton w="35%" h="10px" />
       </div>
     </div>
     <EmptyText v-else-if="!items.length" class="list-empty">{{ i18n.t('nebula.list.empty') }}</EmptyText>
@@ -134,7 +135,7 @@ function onKeydown(event: KeyboardEvent, index: number) {
             <slot name="avatar" :item="item" />
           </template>
           <template v-if="status" #status>
-            <NBadge :tone="status.tone" :icon="status.icon as IconName" size="sm">{{ i18n.t(status.labelKey) }}</NBadge>
+            <NebulaBadge :tone="status.tone" :icon="status.icon as IconName" size="sm">{{ i18n.t(status.labelKey) }}</NebulaBadge>
           </template>
           <template v-if="slots.actions && !listbox" #actions>
             <slot name="actions" :item="item" />

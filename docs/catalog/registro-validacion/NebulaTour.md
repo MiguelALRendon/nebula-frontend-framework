@@ -28,7 +28,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-11 | no aplica | Sin estados de negocio | - |
 | CL-12 | cumple | Claro y oscuro; la comparación de capturas corre en CI con referencias pendientes de generar | `e2e/NebulaTour.visual.spec.ts` |
 | CL-13 | cumple | Globo dentro de 320 px sin desbordar | `e2e/NebulaTour.browsers.spec.ts` |
-| CL-14 | cumple | Anterior deshabilitado en el primer paso; botones con los estados de `NButton` | `NebulaTour.story.vue` |
+| CL-14 | cumple | Anterior deshabilitado en el primer paso; botones con los estados de `NebulaButton` | `NebulaTour.story.vue` |
 | CL-15 | no cumple | Cobertura sobre 80 %; la mutación se mide solo en CI | `npm run check:changed -w @nebula/ui -- --base f1d33db` |
 | CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebula/ui -- NebulaTour`: None |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `NebulaTour.story.vue` |

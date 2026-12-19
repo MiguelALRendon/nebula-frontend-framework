@@ -353,7 +353,7 @@ describe('NebulaTable en escritorio', () => {
 })
 
 describe('NebulaTable en móvil', () => {
-  const sorter = (wrapper: ReturnType<typeof table>) => wrapper.findComponent({ name: 'NSelect' })
+  const sorter = (wrapper: ReturnType<typeof table>) => wrapper.findComponent({ name: 'NebulaSelect' })
 
   it('consulta el punto de corte de 720 px y con escritorio pinta tabla', () => {
     const query = screen(false)

@@ -11,7 +11,7 @@ export interface NebulaFormFieldProps {
 <script setup lang="ts">
 import { computed, useId } from 'vue'
 import FieldShell from './internal/FieldShell.vue'
-import NIcon from './NIcon.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import { useI18n } from '../utils/i18n'
 
 const props = defineProps<NebulaFormFieldProps>()
@@ -38,7 +38,7 @@ const describedBy = computed(() => [props.hint && hintId.value, props.error && e
     <template #footer>
       <p v-if="hint" :id="hintId" class="n-field-note ff-hint">{{ hint }}</p>
       <p v-if="error" :id="errorId" class="n-field-note is-error ff-error" role="alert"
-        ><NIcon name="warning" :size="16" /><span>{{ error }}</span></p
+        ><NebulaIcon name="warning" :size="16" /><span>{{ error }}</span></p
       >
     </template>
   </FieldShell>

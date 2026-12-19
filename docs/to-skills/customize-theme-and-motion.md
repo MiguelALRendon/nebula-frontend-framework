@@ -21,4 +21,4 @@ theme.motion = 'reduce' // 'system' | 'full' | 'reduce'
 
 - Los cambios se aplican de inmediato a `<html>` (`data-theme`, `data-motion`, `--hue`) y se guardan en `localStorage` con la `storageKey` indicada en `initTheme` o en el plugin.
 - Para fijar valores iniciales: `app.use(NebulaUI, { theme: { mode: 'dark', hue: 188, motion: 'system' } })`. Una preferencia ya guardada tiene prioridad.
-- Para enlazar controles, `theme.mode`, `theme.hue` y `theme.motion` son reactivos y sirven con `v-model` (por ejemplo en un `NSegmented`).
+- Para enlazar controles, `theme.mode`, `theme.hue` y `theme.motion` son reactivos y sirven con `v-model` (por ejemplo en un `NebulaSegmented`).

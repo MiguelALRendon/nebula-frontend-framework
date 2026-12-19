@@ -2,7 +2,7 @@ import { TODAY_ISO } from './clock'
 import { reactive } from 'vue'
 import { type IconName } from '@nebula/ui'
 
-export type Tone = 'success' | 'info' | 'warning' | 'error' | 'neutral'
+export type Tone = 'success' | 'info' | 'warning' | 'error'
 
 export interface User {
   id: string
@@ -166,7 +166,7 @@ export const statusMeta: Record<ProjectStatus, { label: string; tone: Tone; icon
   completado: { label: 'Completado', tone: 'success', icon: 'success' },
   riesgo: { label: 'En riesgo', tone: 'warning', icon: 'warning' },
   bloqueado: { label: 'Bloqueado', tone: 'error', icon: 'error' },
-  planificacion: { label: 'Planificación', tone: 'neutral', icon: 'clock' },
+  planificacion: { label: 'Planificación', tone: 'info', icon: 'clock' },
 }
 
 const P = (
@@ -576,7 +576,7 @@ const tasksSeed: Task[] = [
 ]
 export const tasks = reactive(tasksSeed) as Task[]
 export const taskStatusMeta = {
-  pendiente: { label: 'Pendiente', tone: 'neutral' as Tone, icon: 'clock' as IconName },
+  pendiente: { label: 'Pendiente', tone: 'info' as Tone, icon: 'clock' as IconName },
   curso: { label: 'En curso', tone: 'info' as Tone, icon: 'refresh' as IconName },
   revision: { label: 'En revisión', tone: 'warning' as Tone, icon: 'eye' as IconName },
   hecha: { label: 'Hecha', tone: 'success' as Tone, icon: 'success' as IconName },
@@ -682,10 +682,10 @@ export const activity: ActivityItem[] = [
 
 export const activityMeta: Record<ActivityItem['type'], { label: string; icon: IconName; tone: Tone }> = {
   estado: { label: 'Cambio de estado', icon: 'refresh', tone: 'info' },
-  comentario: { label: 'Comentario', icon: 'comment', tone: 'neutral' },
+  comentario: { label: 'Comentario', icon: 'comment', tone: 'info' },
   creado: { label: 'Registro creado', icon: 'addcircle', tone: 'success' },
   actualizado: { label: 'Actualización', icon: 'edit', tone: 'warning' },
-  archivo: { label: 'Archivo', icon: 'clip', tone: 'neutral' },
+  archivo: { label: 'Archivo', icon: 'clip', tone: 'info' },
   asignacion: { label: 'Asignación', icon: 'userplus', tone: 'info' },
 }
 

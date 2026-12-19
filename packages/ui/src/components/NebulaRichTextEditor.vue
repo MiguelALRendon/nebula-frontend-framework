@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import NButton from './NButton.vue'
-import NField from './NField.vue'
-import NSkeleton from './NSkeleton.vue'
+import NebulaButton from './NebulaButton.vue'
+import NebulaField from './NebulaField.vue'
+import NebulaSkeleton from './NebulaSkeleton.vue'
 import NebulaAlert from './NebulaAlert.vue'
 import { useI18n } from '../utils/i18n'
 import { richTextLoader } from '../utils/lazy/richText'
@@ -224,7 +224,7 @@ onBeforeUnmount(() => {
       :aria-label="i18n.t('nebula.richtexteditor.toolbar')"
       @keydown="onToolbarKeydown"
     >
-      <NButton
+      <NebulaButton
         v-for="state in states"
         :key="state.id"
         class="tool"
@@ -241,16 +241,18 @@ onBeforeUnmount(() => {
       />
     </div>
     <div v-if="linkOpen" ref="linkRow" class="link-row" role="group" :aria-label="i18n.t('nebula.richtexteditor.linkGroup')" @keydown="onLinkKeydown">
-      <NField v-model="linkUrl" class="link-field" :label="i18n.t('nebula.richtexteditor.linkUrl')" :error="linkError || undefined" />
+      <NebulaField v-model="linkUrl" class="link-field" :label="i18n.t('nebula.richtexteditor.linkUrl')" :error="linkError || undefined" />
       <div class="link-actions">
-        <NButton size="sm" icon="check" @click="applyLink">{{ i18n.t('nebula.richtexteditor.linkApply') }}</NButton>
-        <NButton v-if="linkActive" size="sm" variant="bordered" icon="trash" @click="removeLink">{{ i18n.t('nebula.richtexteditor.linkRemove') }}</NButton>
-        <NButton size="sm" variant="bordered" icon="close" @click="closeLink">{{ i18n.t('nebula.richtexteditor.linkCancel') }}</NButton>
+        <NebulaButton size="sm" icon="check" @click="applyLink">{{ i18n.t('nebula.richtexteditor.linkApply') }}</NebulaButton>
+        <NebulaButton v-if="linkActive" size="sm" variant="bordered" icon="trash" @click="removeLink">{{
+          i18n.t('nebula.richtexteditor.linkRemove')
+        }}</NebulaButton>
+        <NebulaButton size="sm" variant="bordered" icon="close" @click="closeLink">{{ i18n.t('nebula.richtexteditor.linkCancel') }}</NebulaButton>
       </div>
     </div>
     <div v-if="status === 'loading'" class="state" role="status" :aria-label="i18n.t('nebula.richtexteditor.loading')">
-      <NSkeleton h="1.5rem" />
-      <NSkeleton h="1.5rem" w="70%" />
+      <NebulaSkeleton h="1.5rem" />
+      <NebulaSkeleton h="1.5rem" w="70%" />
     </div>
     <NebulaAlert v-else-if="status === 'error'" tone="error">{{ i18n.t('nebula.richtexteditor.loadError') }}</NebulaAlert>
     <div v-show="status === 'ready'" class="surface">

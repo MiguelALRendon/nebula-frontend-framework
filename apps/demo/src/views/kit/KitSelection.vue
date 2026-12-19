@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, reactive, ref } from 'vue'
 import {
-  NCard,
+  NebulaCard,
   NebulaCombobox,
   NebulaMultiSelect,
   NebulaTagInput,
@@ -82,7 +82,7 @@ function verified(code: string) {
 
 <template>
   <div class="kit-family">
-    <NCard title="Selectores" :columns="2">
+    <NebulaCard title="Selectores" :columns="2">
       <NebulaCombobox
         v-model="value.client"
         label="Cliente"
@@ -96,15 +96,15 @@ function verified(code: string) {
       <NebulaMultiSelect v-model="value.people" label="Responsables" :options="peopleOptions" searchable :max="3" hint="Hasta tres personas." />
       <NebulaTagInput v-model="value.tags" label="Etiquetas" :max="6" hint="Confirma con Enter o coma." />
       <NebulaCascader v-model="value.place" label="Ubicación" :options="places" />
-    </NCard>
-    <NCard title="Valoración y verificación" :columns="2">
+    </NebulaCard>
+    <NebulaCard title="Valoración y verificación" :columns="2">
       <div class="stack">
         <NebulaRating v-model="value.stars" label="Satisfacción" clearable />
         <NebulaRating v-model="value.level" label="Prioridad" mode="levels" :max="3" :level-labels="['Baja', 'Media', 'Alta']" />
       </div>
       <NebulaOtpInput v-model="value.code" label="Código de verificación" @complete="verified" />
-    </NCard>
-    <NCard title="Carga de archivos">
+    </NebulaCard>
+    <NebulaCard title="Carga de archivos">
       <div class="span-all">
         <NebulaFileUpload
           label="Adjuntos"
@@ -122,7 +122,7 @@ function verified(code: string) {
           @reject="rejected"
         />
       </div>
-    </NCard>
+    </NebulaCard>
   </div>
 </template>
 

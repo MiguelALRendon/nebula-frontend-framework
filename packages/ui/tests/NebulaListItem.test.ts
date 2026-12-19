@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
-import { NebulaListItem, NIcon } from '../src'
+import { NebulaListItem, NebulaIcon } from '../src'
 
 describe('NebulaListItem', () => {
   it('sin ser clicable no pinta controles propios ni emite', async () => {
@@ -9,7 +9,7 @@ describe('NebulaListItem', () => {
     await wrapper.find('.li-main').trigger('click')
     expect(wrapper.emitted('click')).toBeUndefined()
     expect(wrapper.find('.li-subtitle, .li-meta, .li-avatar, .li-actions, .li-status').exists()).toBe(false)
-    expect(wrapper.findComponent(NIcon).exists()).toBe(false)
+    expect(wrapper.findComponent(NebulaIcon).exists()).toBe(false)
   })
 
   it('deshabilitado y clicable no emite', async () => {
@@ -34,7 +34,7 @@ describe('NebulaListItem', () => {
   it('marca la seleccion con un icono del registro', () => {
     const wrapper = mount(NebulaListItem, { props: { title: 'Pedido', selected: true } })
     expect(wrapper.classes()).toContain('selected')
-    expect(wrapper.findComponent(NIcon).props('name')).toBe('check')
+    expect(wrapper.findComponent(NebulaIcon).props('name')).toBe('check')
   })
 
   it('pinta todas las regiones y la accion va fuera del boton del titulo', async () => {

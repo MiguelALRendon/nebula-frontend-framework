@@ -9,7 +9,7 @@ export interface StepItem {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import NIcon from './NIcon.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import type { IconName } from '../icons'
 import { useI18n } from '../utils/i18n'
 import { resolveStatus } from '../utils/status'
@@ -44,7 +44,7 @@ const views = computed(() =>
       :aria-current="view.index === props.current ? 'step' : undefined"
     >
       <span class="st-marker" aria-hidden="true">
-        <NIcon v-if="view.icon" :name="view.icon" :size="18" />
+        <NebulaIcon v-if="view.icon" :name="view.icon" :size="18" />
         <span v-else class="n-num">{{ view.index + 1 }}</span>
       </span>
       <span class="st-text">

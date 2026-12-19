@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
-import NButton from './NButton.vue'
-import NSkeleton from './NSkeleton.vue'
+import NebulaButton from './NebulaButton.vue'
+import NebulaSkeleton from './NebulaSkeleton.vue'
 import NebulaAlert from './NebulaAlert.vue'
 import { useI18n } from '../utils/i18n'
 import { flowLoader } from '../utils/lazy/flow'
@@ -226,15 +226,15 @@ onBeforeUnmount(() => {
 <template>
   <section class="flow" :data-state="status" role="region" :aria-label="heading">
     <div class="toolbar" role="group" :aria-label="i18n.t('nebula.floweditor.controls')">
-      <NButton v-if="!readonly" size="sm" icon="plus" :disabled="status !== 'ready'" @click="add">{{ i18n.t('nebula.floweditor.addNode') }}</NButton>
-      <NButton size="sm" variant="bordered" icon="zoom-in" :label="i18n.t('nebula.floweditor.zoomIn')" :disabled="status !== 'ready'" @click="zoomIn" />
-      <NButton size="sm" variant="bordered" icon="zoom-out" :label="i18n.t('nebula.floweditor.zoomOut')" :disabled="status !== 'ready'" @click="zoomOut" />
-      <NButton size="sm" variant="bordered" icon="maximize" :label="i18n.t('nebula.floweditor.fit')" :disabled="status !== 'ready'" @click="fit" />
+      <NebulaButton v-if="!readonly" size="sm" icon="plus" :disabled="status !== 'ready'" @click="add">{{ i18n.t('nebula.floweditor.addNode') }}</NebulaButton>
+      <NebulaButton size="sm" variant="bordered" icon="zoom-in" :label="i18n.t('nebula.floweditor.zoomIn')" :disabled="status !== 'ready'" @click="zoomIn" />
+      <NebulaButton size="sm" variant="bordered" icon="zoom-out" :label="i18n.t('nebula.floweditor.zoomOut')" :disabled="status !== 'ready'" @click="zoomOut" />
+      <NebulaButton size="sm" variant="bordered" icon="maximize" :label="i18n.t('nebula.floweditor.fit')" :disabled="status !== 'ready'" @click="fit" />
     </div>
     <div v-if="status === 'loading'" class="state" role="status" :aria-label="i18n.t('nebula.floweditor.loading')">
-      <NSkeleton h="2rem" />
-      <NSkeleton h="2rem" />
-      <NSkeleton h="2rem" />
+      <NebulaSkeleton h="2rem" />
+      <NebulaSkeleton h="2rem" />
+      <NebulaSkeleton h="2rem" />
     </div>
     <NebulaAlert v-else-if="status === 'error'" tone="error">{{ i18n.t('nebula.floweditor.loadError') }}</NebulaAlert>
     <p v-else-if="model.nodes.length === 0" class="empty" role="status">{{ i18n.t('nebula.floweditor.empty') }}</p>
@@ -277,25 +277,25 @@ onBeforeUnmount(() => {
         <span>{{ current.position.x }}, {{ current.position.y }}</span>
       </p>
       <div class="actions">
-        <NButton
+        <NebulaButton
           v-for="move in PANEL_MOVES"
           :key="move.id"
           size="sm"
           variant="bordered"
           :icon="move.icon"
           @click="shift(current, MOVES[move.key][0] * STEP, MOVES[move.key][1] * STEP)"
-          >{{ i18n.t(`nebula.floweditor.${move.id}`) }}</NButton
+          >{{ i18n.t(`nebula.floweditor.${move.id}`) }}</NebulaButton
         >
-        <NButton size="sm" variant="bordered" icon="link" :aria-pressed="linkFrom === current.id" @click="toggleLink(current.id)">{{
+        <NebulaButton size="sm" variant="bordered" icon="link" :aria-pressed="linkFrom === current.id" @click="toggleLink(current.id)">{{
           i18n.t(linkFrom === current.id ? 'nebula.floweditor.cancelConnect' : 'nebula.floweditor.connect')
-        }}</NButton>
-        <NButton size="sm" variant="bordered" icon="trash" danger @click="remove(current.id)">{{ i18n.t('nebula.floweditor.deleteNode') }}</NButton>
+        }}</NebulaButton>
+        <NebulaButton size="sm" variant="bordered" icon="trash" danger @click="remove(current.id)">{{ i18n.t('nebula.floweditor.deleteNode') }}</NebulaButton>
       </div>
       <p v-if="linkFrom === current.id" class="muted" role="status">{{ i18n.t('nebula.floweditor.connecting', { label: current.label || current.id }) }}</p>
       <ul v-if="connectionsOf.length > 0" class="deps" :aria-label="i18n.t('nebula.floweditor.connections')">
         <li v-for="edge in connectionsOf" :key="edge.id">
           <span class="dep-name">{{ i18n.t('nebula.floweditor.connection', { source: nameOf(edge.source), target: nameOf(edge.target) }) }}</span>
-          <NButton
+          <NebulaButton
             size="sm"
             variant="bordered"
             icon="minus"

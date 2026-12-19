@@ -33,19 +33,19 @@ Característica: Catálogo visual y regresión de capturas
 
   @error @cubre:AC-054.3
   Escenario: Una historia sin spec visual falla la regla de la matriz
-    Dado la historia "packages/ui/src/components/NCard.story.vue" sin spec visual
+    Dado la historia "packages/ui/src/components/NebulaCard.story.vue" sin spec visual
     Cuando se revisa la regla de la matriz
-    Entonces la regla señala "e2e/NCard.visual.spec.ts"
+    Entonces la regla señala "e2e/NebulaCard.visual.spec.ts"
 
   @error @cubre:AC-054.3
   Escenario: Un spec visual que no usa la matriz falla la regla
-    Dado la historia "packages/ui/src/components/NCard.story.vue" con un spec que no usa la matriz
+    Dado la historia "packages/ui/src/components/NebulaCard.story.vue" con un spec que no usa la matriz
     Cuando se revisa la regla de la matriz
-    Entonces la regla señala "e2e/NCard.visual.spec.ts"
+    Entonces la regla señala "e2e/NebulaCard.visual.spec.ts"
 
   @happy @cubre:AC-054.1
   Escenario: La historia del piloto tiene seis estados y su spec los captura en claro y oscuro
-    Dado la historia real "packages/ui/src/components/NButton.story.vue"
+    Dado la historia real "packages/ui/src/components/NebulaButton.story.vue"
     Cuando se revisa la regla de la matriz
     Entonces la regla no señala nada
     Y la historia declara los estados "reposo, hover, presionado, foco, deshabilitado, cargando"

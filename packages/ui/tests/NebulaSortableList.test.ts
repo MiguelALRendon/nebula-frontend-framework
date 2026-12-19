@@ -1,7 +1,7 @@
 import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { h } from 'vue'
-import { NebulaDialog, NebulaEmptyState, NebulaSortableList, NIcon } from '../src'
+import { NebulaDialog, NebulaEmptyState, NebulaSortableList, NebulaIcon } from '../src'
 import type { SortItem } from '../src'
 import { setLocale } from '../src/utils/i18n'
 import { fakeSurfaces, resizeTo, restoreSurfaces } from './support-surfaces'
@@ -270,7 +270,7 @@ describe('NebulaSortableList', () => {
     expect(row('1').querySelector('.down')!.getAttribute('aria-label')).toBe('Move down: Uno')
     const help = document.getElementById(handle('1').getAttribute('aria-describedby')!)!
     expect(help.textContent).toContain('Space picks up')
-    expect(wrapper.findAllComponents(NIcon)).toHaveLength(9)
+    expect(wrapper.findAllComponents(NebulaIcon)).toHaveLength(9)
     await move('1', 'down')
     expect(announced()).toBe('Item moved to position 2 of 3')
   })

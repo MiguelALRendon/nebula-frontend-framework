@@ -5,7 +5,7 @@ type: concept
 status: current
 source: both
 last_verified: 2026-11-28
-symbols: [--elev-2, --inset, --card-shadow, .glass, NButton, NField, NCard]
+symbols: [--elev-2, --inset, --card-shadow, .glass, NebulaButton, NebulaField, NebulaCard]
 related: [ref-design-tokens, adr-0001, adr-0016]
 ---
 
@@ -15,8 +15,8 @@ related: [ref-design-tokens, adr-0001, adr-0016]
 
 ## Una regla organiza todo: la forma comunica interactividad
 
-- Lo que se puede pulsar o editar es **neumórfico**: elevado en reposo (`--elev-1`, `--elev-2`), más elevado al pasar el cursor (`--elev-2-hover`) y **hundido** al pulsar o al conservar contenido (`--inset`, `--inset-deep`). Lo implementan `NButton`, `NField`, `NSelect`, `NSwitch`, `NCheckbox` y `NSegmented`.
-- Lo que solo contiene información es **plano**: `NCard` usa `--card-shadow`, una sombra combinada que lo delimita sin borde.
+- Lo que se puede pulsar o editar es **neumórfico**: elevado en reposo (`--elev-1`, `--elev-2`), más elevado al pasar el cursor (`--elev-2-hover`) y **hundido** al pulsar o al conservar contenido (`--inset`, `--inset-deep`). Lo implementan `NebulaButton`, `NebulaField`, `NebulaSelect`, `NebulaSwitch`, `NebulaCheckbox` y `NebulaSegmented`.
+- Lo que solo contiene información es **plano**: `NebulaCard` usa `--card-shadow`, una sombra combinada que lo delimita sin borde.
 - Lo que flota usa **vidrio** (`.glass`): menús, tooltips, notificaciones, selectores y modales. El vidrio no lleva relieve neumórfico.
 
 ## Por qué el fondo y las superficies coinciden

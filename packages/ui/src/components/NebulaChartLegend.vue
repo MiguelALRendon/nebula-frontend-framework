@@ -4,7 +4,7 @@ import { useI18n } from '../utils/i18n'
 import { seriesColor } from '../utils/chartPalette'
 import type { ChartLegendItem } from '../utils/chartTypes'
 import { useRovingMarks } from '../utils/useRovingMarks'
-import NIcon from './NIcon.vue'
+import NebulaIcon from './NebulaIcon.vue'
 
 const ICON_SIZE = 16
 
@@ -61,7 +61,7 @@ function toggle(id: string): void {
       <slot name="item" :item="row.item" :active="row.on">
         <i class="swatch" :style="{ background: row.color }" />
         <span class="text">{{ row.item.label }}</span>
-        <NIcon v-if="!row.on" class="eye" name="eye" :size="ICON_SIZE" />
+        <NebulaIcon v-if="!row.on" class="eye" name="eye" :size="ICON_SIZE" />
       </slot>
     </button>
   </div>
@@ -99,7 +99,7 @@ function toggle(id: string): void {
   background: var(--card-sunken);
 }
 .legend-item:focus-visible {
-  outline: 2.5px solid var(--focus);
+  outline: var(--focus-w) solid var(--focus);
   outline-offset: 0;
 }
 .swatch {

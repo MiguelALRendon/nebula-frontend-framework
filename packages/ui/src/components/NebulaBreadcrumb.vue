@@ -6,8 +6,8 @@ export type BreadcrumbItem = ShellCrumb
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import NButton from './NButton.vue'
-import NIcon from './NIcon.vue'
+import NebulaButton from './NebulaButton.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import { useI18n } from '../utils/i18n'
 import { isPlainClick } from '../utils/pointer'
 import { isWebHref } from '../utils/url'
@@ -71,7 +71,7 @@ function hiddenItems() {
     <ol>
       <li v-for="entry in shown" :key="entry.index">
         <template v-if="entry.index < 0">
-          <NButton
+          <NebulaButton
             class="bc-more"
             icon="more"
             variant="bordered"
@@ -92,7 +92,7 @@ function hiddenItems() {
           {{ entry.item.label }}
         </a>
         <span v-else class="bc-text">{{ entry.item.label }}</span>
-        <NIcon v-if="entry.index < 0 || entry.item" name="right" :size="12" :stroke="3" />
+        <NebulaIcon v-if="entry.index < 0 || entry.item" name="right" :size="12" :stroke="3" />
       </li>
     </ol>
   </nav>

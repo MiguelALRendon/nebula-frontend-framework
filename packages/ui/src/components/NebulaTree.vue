@@ -10,12 +10,13 @@ export interface TreeNode {
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, shallowReactive, useModel, watch } from 'vue'
-import NIcon from './NIcon.vue'
-import NLoader from './NLoader.vue'
+import NebulaIcon from './NebulaIcon.vue'
+import NebulaLoader from './NebulaLoader.vue'
 import EmptyText from './internal/EmptyText.vue'
 import { useI18n } from '../utils/i18n'
 import { useDuplicateWarning } from '../utils/list'
 import { useChildCache } from '../utils/useChildCache'
+import { clamp } from '../utils/number'
 
 interface Row {
   node: TreeNode
@@ -156,7 +157,7 @@ watch(
 onBeforeUnmount(() => (generation.value += 1))
 
 const rowElements = () => [...root.value!.querySelectorAll<HTMLElement>('[role="treeitem"]')]
-const focusAt = (index: number) => rowElements()[Math.max(0, Math.min(index, rows.value.length - 1))]?.focus()
+const focusAt = (index: number) => rowElements()[clamp(index, 0, rows.value.length - 1)]?.focus()
 const focusId = (id: string | null | undefined) =>
   rowElements()
     .find((element) => element.dataset.id === id)
@@ -222,16 +223,16 @@ function onKeydown(event: KeyboardEvent) {
         @focus="focused = row.node.id"
       >
         <span v-if="row.expandable" class="tree-toggle" :class="{ open: row.open }" aria-hidden="true" @click.stop="toggle(row)">
-          <NIcon name="right" :size="16" />
+          <NebulaIcon name="right" :size="16" />
         </span>
         <span v-else class="tree-toggle leaf" aria-hidden="true" />
-        <NIcon class="tree-kind" :name="row.expandable ? 'folder' : 'file'" :size="18" />
+        <NebulaIcon class="tree-kind" :name="row.expandable ? 'folder' : 'file'" :size="18" />
         <span class="tree-content">
           <slot name="node" :node="row.node" :level="row.level" :expanded="row.open" :selected="selection === row.node.id">{{ row.node.label }}</slot>
         </span>
-        <NLoader v-if="pending.has(row.node.id)" :size="20" :label="i18n.t('nebula.tree.loading')" />
+        <NebulaLoader v-if="pending.has(row.node.id)" :size="20" :label="i18n.t('nebula.tree.loading')" />
         <span v-if="failed.has(row.node.id)" class="tree-error">
-          <NIcon name="error" :size="16" />
+          <NebulaIcon name="error" :size="16" />
           {{ i18n.t('nebula.tree.loadError') }}
         </span>
       </li>

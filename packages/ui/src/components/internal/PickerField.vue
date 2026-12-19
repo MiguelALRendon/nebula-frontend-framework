@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useId } from 'vue'
 import FieldShell from './FieldShell.vue'
-import NIcon from '../NIcon.vue'
+import NebulaIcon from '../NebulaIcon.vue'
 import type { IconName } from '../../icons/index'
 import { usePopoverLayer } from '../../utils/popoverLayer'
 
@@ -90,7 +90,7 @@ defineExpose({ open: layer.open, show, hide: layer.hide, toggle, pop, button })
       @click="toggle"
       @keydown.down.prevent="emit('request')"
     >
-      <NIcon v-if="icon" :name="icon" :size="18" class="n-picker-lead" :class="`${prefix}-lead`" />
+      <NebulaIcon v-if="icon" :name="icon" :size="18" class="n-picker-lead" :class="`${prefix}-lead`" />
       <span :id="`${uid}-value`" class="n-picker-value n-num" :class="[`${prefix}-value`, { 'is-empty': !value }]">{{ value || placeholder }}</span>
     </button>
     <template #after>

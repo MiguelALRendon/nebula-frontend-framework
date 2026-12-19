@@ -143,7 +143,7 @@ describe('NebulaForm: valores y saneo', () => {
     const wrapper = render({ schema: form([text('inicio', { control: 'date', required: true })]), modelValue: {} })
     await control(wrapper, 'INICIO').trigger('click')
     await flushPromises()
-    await wrapper.findAll('[role=gridcell]')[0].trigger('click')
+    await wrapper.findAll('.cg-day')[0].trigger('click')
     await flushPromises()
     expect(errorOf(wrapper, 'INICIO').exists()).toBe(false)
     expect((last(wrapper, 'update:modelValue') as Record<string, string>).inicio).toMatch(/^\d{4}-\d{2}-01$/)

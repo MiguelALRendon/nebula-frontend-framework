@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import NButton from '../../src/components/NButton.vue'
+import NebulaButton from '../../src/components/NebulaButton.vue'
 </script>
 
 <template>
   <Story id="fixture-sin-etiqueta" title="Fixture sin etiqueta">
     <Variant id="fixture-sin-etiqueta-reposo" title="solo icono sin etiqueta">
       <div data-testid="story-root" class="story-root">
-        <NButton icon="plus" />
+        <NebulaButton icon="plus" />
       </div>
     </Variant>
   </Story>

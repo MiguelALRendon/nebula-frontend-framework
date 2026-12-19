@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { Given, Then, When } from '@cucumber/cucumber'
 import { mount, type VueWrapper } from '@vue/test-utils'
-import NButton from '../../packages/ui/src/components/NButton.vue'
+import NebulaButton from '../../packages/ui/src/components/NebulaButton.vue'
 import { meetsContrast, type ContrastKind } from '../../packages/ui/src/utils/quality/contrast'
 import { wcagStatus } from '../../packages/ui/src/utils/quality/baseline'
 import { buildMatrix } from '../../packages/ui/src/utils/quality/matrix'
@@ -41,13 +41,13 @@ Then('el contraste se acepta', function (this: A11yWorld) {
 })
 
 Given('un botón {string} solo-icono sin etiqueta', function (this: A11yWorld, name: string) {
-  assert.equal(name, 'NButton')
-  this.button = mount(NButton, { props: { icon: 'plus' } })
+  assert.equal(name, 'NebulaButton')
+  this.button = mount(NebulaButton, { props: { icon: 'plus' } })
 })
 
 Given('un botón {string} solo-icono con la etiqueta {string}', function (this: A11yWorld, name: string, label: string) {
-  assert.equal(name, 'NButton')
-  this.button = mount(NButton, { props: { icon: 'plus', label } })
+  assert.equal(name, 'NebulaButton')
+  this.button = mount(NebulaButton, { props: { icon: 'plus', label } })
 })
 
 Then('el botón no tiene nombre accesible', function (this: A11yWorld) {
@@ -66,7 +66,7 @@ Then('el botón tiene el nombre accesible {string}', function (this: A11yWorld, 
 
 Then('la fixture {string} usa un botón solo-icono sin etiqueta', function (fixture: string) {
   const source = read(fixture)
-  assert.match(source, /<NButton\s+icon="[a-z-]+"\s*\/>/)
+  assert.match(source, /<NebulaButton\s+icon="[a-z-]+"\s*\/>/)
   assert.doesNotMatch(source, /label=/)
 })
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
-import NButton from './NButton.vue'
-import NSegmented from './NSegmented.vue'
+import NebulaButton from './NebulaButton.vue'
+import NebulaSegmented from './NebulaSegmented.vue'
 import { useI18n } from '../utils/i18n'
 import { addDays, parseIso, startOfWeek } from '../utils/date/iso'
 import { formatDate, useRegion } from '../utils/region'
@@ -173,12 +173,12 @@ watch(
   <section class="scheduler" role="region" :aria-label="heading">
     <div class="toolbar">
       <div class="nav">
-        <NButton size="sm" variant="bordered" icon="left" :label="i18n.t('nebula.resourcescheduler.prev')" @click="shift(-1)" />
-        <NButton size="sm" variant="bordered" icon="calendar" @click="setDate(today)">{{ i18n.t('nebula.resourcescheduler.today') }}</NButton>
-        <NButton size="sm" variant="bordered" icon="right" :label="i18n.t('nebula.resourcescheduler.next')" @click="shift(1)" />
+        <NebulaButton size="sm" variant="bordered" icon="left" :label="i18n.t('nebula.resourcescheduler.prev')" @click="shift(-1)" />
+        <NebulaButton size="sm" variant="bordered" icon="calendar" @click="setDate(today)">{{ i18n.t('nebula.resourcescheduler.today') }}</NebulaButton>
+        <NebulaButton size="sm" variant="bordered" icon="right" :label="i18n.t('nebula.resourcescheduler.next')" @click="shift(1)" />
       </div>
       <p class="period n-num" aria-live="polite">{{ periodText }}</p>
-      <NSegmented :model-value="view" :options="viewOptions" :label="i18n.t('nebula.resourcescheduler.view')" @update:model-value="setView" />
+      <NebulaSegmented :model-value="view" :options="viewOptions" :label="i18n.t('nebula.resourcescheduler.view')" @update:model-value="setView" />
     </div>
     <p v-if="model.rows.length === 0" class="empty" role="status">{{ i18n.t('nebula.resourcescheduler.empty') }}</p>
     <div v-else class="scroll">

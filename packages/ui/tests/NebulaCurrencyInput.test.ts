@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { mount, type VueWrapper } from '@vue/test-utils'
-import NIcon from '../src/components/NIcon.vue'
+import NebulaIcon from '../src/components/NebulaIcon.vue'
 import NebulaCurrencyInput from '../src/components/NebulaCurrencyInput.vue'
 import { createI18n } from '../src/utils/i18n'
 import { registerRegion } from '../src/utils/region'
@@ -103,7 +103,7 @@ describe('NebulaCurrencyInput adversarial', () => {
   it('un error recibido por propiedad se muestra con icono', () => {
     const w = currency({ error: 'Importe no autorizado' })
     expect(w.find('[role=alert]').text()).toBe('Importe no autorizado')
-    expect(w.find('[role=alert]').findComponent(NIcon).props('name')).toBe('error')
+    expect(w.find('[role=alert]').findComponent(NebulaIcon).props('name')).toBe('error')
     expect(field(w).attributes('aria-describedby')).toBe(w.find('[role=alert]').attributes('id'))
   })
 

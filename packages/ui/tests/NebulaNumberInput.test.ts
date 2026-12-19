@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { mount, type VueWrapper } from '@vue/test-utils'
-import NIcon from '../src/components/NIcon.vue'
+import NebulaIcon from '../src/components/NebulaIcon.vue'
 import NebulaNumberInput from '../src/components/NebulaNumberInput.vue'
 import { icons, registerIcons } from '../src/icons'
 import { createI18n } from '../src/utils/i18n'
@@ -55,7 +55,7 @@ describe('NebulaNumberInput texto inválido', () => {
     const w = numberInput({ modelValue: 5 })
     await type(w, 'abc')
     const alert = w.find('[role=alert]')
-    expect(alert.findComponent(NIcon).props('name')).toBe('error')
+    expect(alert.findComponent(NebulaIcon).props('name')).toBe('error')
     expect(field(w).attributes('aria-describedby')).toBe(alert.attributes('id'))
     expect(alert.attributes('id')).toMatch(/\S/)
   })
@@ -294,7 +294,7 @@ describe('NebulaNumberInput estructura, textos e iconos', () => {
 
   it('los botones circulares usan los iconos plus y minus con etiqueta accesible', () => {
     const w = numberInput()
-    expect(buttons(w).map((button) => button.findComponent(NIcon).props('name'))).toEqual(['minus', 'plus'])
+    expect(buttons(w).map((button) => button.findComponent(NebulaIcon).props('name'))).toEqual(['minus', 'plus'])
     expect(buttons(w).map((button) => button.attributes('aria-label'))).toEqual(['Disminuir', 'Aumentar'])
   })
 

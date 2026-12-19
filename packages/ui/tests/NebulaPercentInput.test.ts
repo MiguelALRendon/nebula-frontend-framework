@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { mount, type VueWrapper } from '@vue/test-utils'
-import NIcon from '../src/components/NIcon.vue'
+import NebulaIcon from '../src/components/NebulaIcon.vue'
 import NebulaPercentInput from '../src/components/NebulaPercentInput.vue'
 import { createI18n } from '../src/utils/i18n'
 import { registerRegion } from '../src/utils/region'
@@ -106,7 +106,7 @@ describe('NebulaPercentInput adversarial', () => {
   it('un error por propiedad se muestra con icono y se asocia al campo junto con el sufijo', () => {
     const w = percent({ error: 'Descuento no permitido' })
     expect(w.find('[role=alert]').text()).toBe('Descuento no permitido')
-    expect(w.find('[role=alert]').findComponent(NIcon).props('name')).toBe('error')
+    expect(w.find('[role=alert]').findComponent(NebulaIcon).props('name')).toBe('error')
     const ids = field(w).attributes('aria-describedby')!.split(' ')
     expect(ids).toContain(w.find('[role=alert]').attributes('id'))
     expect(ids).toContain(w.find('.pi-suffix').attributes('id'))

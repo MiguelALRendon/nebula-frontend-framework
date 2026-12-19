@@ -93,7 +93,7 @@ describe('buildMatrix', () => {
 
 describe('specPathFor', () => {
   it('deriva el spec visual del nombre de la historia', () => {
-    expect(specPathFor('src/components/NButton.story.vue')).toBe('e2e/NButton.visual.spec.ts')
+    expect(specPathFor('src/components/NebulaButton.story.vue')).toBe('e2e/NebulaButton.visual.spec.ts')
   })
 
   it('acepta separadores de Windows y rutas de graficas', () => {
@@ -101,7 +101,7 @@ describe('specPathFor', () => {
   })
 
   it('acepta un nombre de archivo sin carpeta', () => {
-    expect(specPathFor('NCard.story.vue')).toBe('e2e/NCard.visual.spec.ts')
+    expect(specPathFor('NebulaCard.story.vue')).toBe('e2e/NebulaCard.visual.spec.ts')
   })
 
   it('acepta rutas mezclando separadores', () => {
@@ -119,31 +119,31 @@ describe('specPathFor', () => {
 
 describe('missingMatrixSpecs', () => {
   it('senala una historia sin spec visual', () => {
-    expect(missingMatrixSpecs(['e2e/NCard.visual.spec.ts'], new Map())).toEqual(['e2e/NCard.visual.spec.ts'])
+    expect(missingMatrixSpecs(['e2e/NebulaCard.visual.spec.ts'], new Map())).toEqual(['e2e/NebulaCard.visual.spec.ts'])
   })
 
   it('senala un spec existente que no usa buildMatrix', () => {
-    const specs = new Map([['e2e/NCard.visual.spec.ts', "test('x', () => {})"]])
-    expect(missingMatrixSpecs(['e2e/NCard.visual.spec.ts'], specs)).toEqual(['e2e/NCard.visual.spec.ts'])
+    const specs = new Map([['e2e/NebulaCard.visual.spec.ts', "test('x', () => {})"]])
+    expect(missingMatrixSpecs(['e2e/NebulaCard.visual.spec.ts'], specs)).toEqual(['e2e/NebulaCard.visual.spec.ts'])
   })
 
   it('senala un spec que importa buildMatrix pero nunca lo invoca', () => {
-    const specs = new Map([['e2e/NCard.visual.spec.ts', "import { buildMatrix } from './matrix'"]])
-    expect(missingMatrixSpecs(['e2e/NCard.visual.spec.ts'], specs)).toEqual(['e2e/NCard.visual.spec.ts'])
+    const specs = new Map([['e2e/NebulaCard.visual.spec.ts', "import { buildMatrix } from './matrix'"]])
+    expect(missingMatrixSpecs(['e2e/NebulaCard.visual.spec.ts'], specs)).toEqual(['e2e/NebulaCard.visual.spec.ts'])
   })
 
   it('senala un spec que invoca buildMatrix sin importarlo de la matriz comun', () => {
-    const specs = new Map([['e2e/NCard.visual.spec.ts', 'const combos = buildMatrix()']])
-    expect(missingMatrixSpecs(['e2e/NCard.visual.spec.ts'], specs)).toEqual(['e2e/NCard.visual.spec.ts'])
+    const specs = new Map([['e2e/NebulaCard.visual.spec.ts', 'const combos = buildMatrix()']])
+    expect(missingMatrixSpecs(['e2e/NebulaCard.visual.spec.ts'], specs)).toEqual(['e2e/NebulaCard.visual.spec.ts'])
   })
 
   it('senala un spec vacio', () => {
-    expect(missingMatrixSpecs(['e2e/NCard.visual.spec.ts'], new Map([['e2e/NCard.visual.spec.ts', '']]))).toEqual(['e2e/NCard.visual.spec.ts'])
+    expect(missingMatrixSpecs(['e2e/NebulaCard.visual.spec.ts'], new Map([['e2e/NebulaCard.visual.spec.ts', '']]))).toEqual(['e2e/NebulaCard.visual.spec.ts'])
   })
 
   it('devuelve solo las historias incumplidas entre varias', () => {
-    const specs = new Map([['e2e/NButton.visual.spec.ts', GOOD_SPEC]])
-    expect(missingMatrixSpecs(['e2e/NButton.visual.spec.ts', 'e2e/NCard.visual.spec.ts'], specs)).toEqual(['e2e/NCard.visual.spec.ts'])
+    const specs = new Map([['e2e/NebulaButton.visual.spec.ts', GOOD_SPEC]])
+    expect(missingMatrixSpecs(['e2e/NebulaButton.visual.spec.ts', 'e2e/NebulaCard.visual.spec.ts'], specs)).toEqual(['e2e/NebulaCard.visual.spec.ts'])
   })
 
   it('no senala nada sin historias', () => {
@@ -151,22 +151,22 @@ describe('missingMatrixSpecs', () => {
   })
 
   it('senala un spec que invoca otra funcion cuyo nombre empieza igual', () => {
-    const specs = new Map([['e2e/NCard.visual.spec.ts', "import { buildMatrix } from './matrix'\nbuildMatrixLegacy()"]])
-    expect(missingMatrixSpecs(['e2e/NCard.visual.spec.ts'], specs)).toEqual(['e2e/NCard.visual.spec.ts'])
+    const specs = new Map([['e2e/NebulaCard.visual.spec.ts', "import { buildMatrix } from './matrix'\nbuildMatrixLegacy()"]])
+    expect(missingMatrixSpecs(['e2e/NebulaCard.visual.spec.ts'], specs)).toEqual(['e2e/NebulaCard.visual.spec.ts'])
   })
 
   it('acepta importaciones sin espacio tras from y con espacios antes del parentesis', () => {
-    const specs = new Map([['e2e/NCard.visual.spec.ts', "import { buildMatrix } from'./matrix'\nbuildMatrix ()"]])
-    expect(missingMatrixSpecs(['e2e/NCard.visual.spec.ts'], specs)).toEqual([])
+    const specs = new Map([['e2e/NebulaCard.visual.spec.ts', "import { buildMatrix } from'./matrix'\nbuildMatrix ()"]])
+    expect(missingMatrixSpecs(['e2e/NebulaCard.visual.spec.ts'], specs)).toEqual([])
   })
 
   it('acepta importaciones con varios espacios tras from', () => {
-    const specs = new Map([['e2e/NCard.visual.spec.ts', "import { buildMatrix } from   './matrix'\nbuildMatrix()"]])
-    expect(missingMatrixSpecs(['e2e/NCard.visual.spec.ts'], specs)).toEqual([])
+    const specs = new Map([['e2e/NebulaCard.visual.spec.ts', "import { buildMatrix } from   './matrix'\nbuildMatrix()"]])
+    expect(missingMatrixSpecs(['e2e/NebulaCard.visual.spec.ts'], specs)).toEqual([])
   })
 
   it('acepta un spec que importa e invoca buildMatrix', () => {
-    expect(missingMatrixSpecs(['e2e/NButton.visual.spec.ts'], new Map([['e2e/NButton.visual.spec.ts', GOOD_SPEC]]))).toEqual([])
+    expect(missingMatrixSpecs(['e2e/NebulaButton.visual.spec.ts'], new Map([['e2e/NebulaButton.visual.spec.ts', GOOD_SPEC]]))).toEqual([])
   })
 })
 
@@ -176,7 +176,7 @@ describe('regla AC-054.3 sobre el repositorio', () => {
     .filter((path) => path.endsWith('.story.vue'))
 
   it('encuentra la historia del piloto', () => {
-    expect(stories).toContain('components/NButton.story.vue')
+    expect(stories).toContain('components/NebulaButton.story.vue')
   })
 
   it('cada historia tiene su spec visual y este usa buildMatrix', () => {

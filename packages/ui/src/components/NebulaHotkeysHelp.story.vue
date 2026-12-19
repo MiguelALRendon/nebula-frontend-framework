@@ -7,7 +7,7 @@ registerHotkey({ keys: 'Shift+Alt+N', label: 'Crear un pedido', scope: 'Pedidos'
 
 <script setup lang="ts">
 import { reactive } from 'vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import NebulaHotkeysHelp from './NebulaHotkeysHelp.vue'
 import NebulaProvider from './NebulaProvider.vue'
 
@@ -24,7 +24,7 @@ const abiertos = reactive<Record<string, boolean>>(Object.fromEntries(estados.ma
     <Variant v-for="estado in estados" :id="`nebulahotkeyshelp-${estado.id}`" :key="estado.id" :title="estado.id">
       <div data-testid="story-root" class="story-root">
         <NebulaProvider :ambient="false" />
-        <NButton @click="abiertos[estado.id] = true">Abrir</NButton>
+        <NebulaButton @click="abiertos[estado.id] = true">Abrir</NebulaButton>
         <NebulaHotkeysHelp v-model="abiertos[estado.id]" :items="estado.items" />
       </div>
     </Variant>

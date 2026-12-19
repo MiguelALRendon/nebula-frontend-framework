@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { nextTick, ref, toRef, watch } from 'vue'
-import NButton from './NButton.vue'
-import NIcon from './NIcon.vue'
+import NebulaButton from './NebulaButton.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import { useI18n } from '../utils/i18n'
 import { useDrag, type Point } from '../utils/useDrag'
 import { useOverlay } from '../utils/useOverlay'
@@ -73,13 +73,13 @@ async function release(velocity: Point | null): Promise<void> {
           :style="{ translate: offset.y ? `0 ${offset.y}px` : undefined }"
         >
           <div v-if="mobile" ref="handle" class="sheet-handle" :title="i18n.t('nebula.bottomsheet.handle')" @pointerdown="grab">
-            <NIcon name="minus" :size="40" />
+            <NebulaIcon name="minus" :size="40" />
           </div>
           <div class="sheet-head">
             <div class="sheet-heading">
               <h3 v-if="title">{{ title }}</h3>
             </div>
-            <NButton class="sheet-close" icon="close" variant="bordered" size="sm" :label="i18n.t('nebula.bottomsheet.close')" @click="close" />
+            <NebulaButton class="sheet-close" icon="close" variant="bordered" size="sm" :label="i18n.t('nebula.bottomsheet.close')" @click="close" />
           </div>
           <div class="sheet-body" tabindex="0"><slot /></div>
           <div v-if="$slots.footer" class="sheet-foot slot-buttons"><slot name="footer" /></div>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import NButton from '../../src/components/NButton.vue'
+import NebulaButton from '../../src/components/NebulaButton.vue'
 import NebulaContextMenu from '../../src/components/NebulaContextMenu.vue'
 import NebulaDrawer from '../../src/components/NebulaDrawer.vue'
 import NebulaProvider from '../../src/components/NebulaProvider.vue'
@@ -14,7 +14,7 @@ const items = [{ label: 'Editar' }, { label: 'Duplicar' }]
     <Variant id="menu-en-panel-reposo" title="reposo">
       <div data-testid="story-root" class="story-root">
         <NebulaProvider :ambient="false" />
-        <NButton @click="open = true">Abrir panel</NButton>
+        <NebulaButton @click="open = true">Abrir panel</NebulaButton>
         <NebulaDrawer v-model="open" title="Detalle">
           <NebulaContextMenu :items="items"><p class="area">Clic derecho aquí</p></NebulaContextMenu>
         </NebulaDrawer>

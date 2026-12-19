@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onScopeDispose, ref, shallowRef, useId, watch } from 'vue'
-import NButton from './NButton.vue'
-import NIcon from './NIcon.vue'
+import NebulaButton from './NebulaButton.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import NebulaDropdown from './NebulaDropdown.vue'
 import { useI18n } from '../utils/i18n'
 import { useLayer } from '../utils/layers'
@@ -290,7 +290,7 @@ onScopeDispose(() => observer.disconnect())
               :items="menuOf(win.id)"
               :title="i18n.t('nebula.window.menu', { title: win.title })"
             />
-            <NButton
+            <NebulaButton
               class="win-close"
               icon="close"
               variant="bordered"
@@ -309,7 +309,7 @@ onScopeDispose(() => observer.disconnect())
             @pointerdown="grab(win.id, $event, startResize)"
             @keydown="stretch(win.id, $event)"
           >
-            <NIcon name="grip" :size="16" />
+            <NebulaIcon name="grip" :size="16" />
           </span>
         </div>
       </Transition>

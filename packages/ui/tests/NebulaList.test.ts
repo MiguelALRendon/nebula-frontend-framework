@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
-import { NebulaList, NebulaListItem, NIcon, NSkeleton } from '../src'
+import { NebulaList, NebulaListItem, NebulaIcon, NebulaSkeleton } from '../src'
 import type { ListItemData } from '../src'
 import { setLocale } from '../src/utils/i18n'
 
@@ -39,7 +39,7 @@ describe('NebulaList', () => {
     const wrapper = list({ loading: true })
     expect(wrapper.find('[role="status"]').attributes('aria-busy')).toBe('true')
     expect(wrapper.find('.sr-only').text()).toBe('Cargando lista')
-    expect(wrapper.findAllComponents(NSkeleton).length).toBeGreaterThan(0)
+    expect(wrapper.findAllComponents(NebulaSkeleton).length).toBeGreaterThan(0)
     expect(wrapper.find('ul').exists()).toBe(false)
   })
 
@@ -85,7 +85,7 @@ describe('NebulaList', () => {
     const status = wrapper.find('.li-status .badge')
     expect(status.text()).toBe('Pagado')
     expect(status.classes()).toContain('t-success')
-    expect(status.findComponent(NIcon).props('name')).toBe('badge-check')
+    expect(status.findComponent(NebulaIcon).props('name')).toBe('badge-check')
   })
 
   it('en seleccion unica reemplaza', async () => {

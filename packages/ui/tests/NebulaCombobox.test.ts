@@ -3,8 +3,8 @@ import { resolve } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mount, type VueWrapper, flushPromises } from '@vue/test-utils'
 import { defineComponent, h, nextTick } from 'vue'
-import NIcon from '../src/components/NIcon.vue'
-import NLoader from '../src/components/NLoader.vue'
+import NebulaIcon from '../src/components/NebulaIcon.vue'
+import NebulaLoader from '../src/components/NebulaLoader.vue'
 import NebulaCombobox from '../src/components/NebulaCombobox.vue'
 import { icons, registerIcons } from '../src/icons'
 import { createI18n } from '../src/utils/i18n'
@@ -227,7 +227,7 @@ describe('NebulaCombobox estados', () => {
     expect(document.body.querySelector('[role=listbox]')!.getAttribute('aria-busy')).toBe('true')
     expect(pop()!.textContent).not.toContain('Sin resultados')
     expect(pop()!.querySelector('svg.loader')!.getAttribute('aria-label')).toBe('Cargando…')
-    expect(pop()!.querySelector('svg')!.getAttribute('width')).toBe('20')
+    expect(pop()!.querySelector('svg')!.getAttribute('style')).toContain('width: 20px')
   })
 
   it('sin cargar el listbox no está ocupado', async () => {
@@ -269,7 +269,7 @@ describe('NebulaCombobox estados', () => {
     const note = w.find('.cb-note')
     expect(note.attributes('role')).toBe('alert')
     expect(note.text()).toContain('No se pudo cargar: Sin conexión')
-    expect(note.findComponent(NIcon).props('name')).toBe('warning')
+    expect(note.findComponent(NebulaIcon).props('name')).toBe('warning')
     expect(input(w).attributes('aria-invalid')).toBe('true')
     expect(input(w).attributes('aria-describedby')).toBe(note.attributes('id'))
   })
@@ -290,8 +290,8 @@ describe('NebulaCombobox estados', () => {
     const w = combo({ options: [], loading: true })
     await input(w).trigger('click')
     await settle()
-    expect(w.findComponent(NLoader).exists()).toBe(true)
-    expect(w.findComponent(NLoader).props('size')).toBe(20)
+    expect(w.findComponent(NebulaLoader).exists()).toBe(true)
+    expect(w.findComponent(NebulaLoader).props('size')).toBe(20)
   })
 })
 
@@ -880,7 +880,7 @@ describe('NebulaCombobox textos e iconos', () => {
     const w = combo({ modelValue: 'mad' })
     await input(w).trigger('click')
     await type(w, 'Mad')
-    const used = w.findAllComponents(NIcon).map((icon) => icon.props('name'))
+    const used = w.findAllComponents(NebulaIcon).map((icon) => icon.props('name'))
     expect(used).toEqual(expect.arrayContaining(['search', 'close', 'down']))
   })
 })

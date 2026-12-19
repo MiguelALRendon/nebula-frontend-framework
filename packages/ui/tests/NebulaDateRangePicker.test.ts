@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { DOMWrapper, mount, type VueWrapper } from '@vue/test-utils'
-import NIcon from '../src/components/NIcon.vue'
+import NebulaIcon from '../src/components/NebulaIcon.vue'
 import NebulaDateRangePicker from '../src/components/NebulaDateRangePicker.vue'
 import { createI18n } from '../src/utils/i18n'
 import { echoI18n, provideI18n } from './support/echo-i18n'
@@ -245,7 +245,7 @@ describe('NebulaDateRangePicker formato regional y textos', () => {
     const button = w.find('button.dr-field')
     expect(button.attributes('role')).toBe('combobox')
     expect(button.attributes('aria-haspopup')).toBe('dialog')
-    expect(w.findComponent(NIcon).props('name')).toBe('date')
+    expect(w.findComponent(NebulaIcon).props('name')).toBe('date')
     expect(w.find('.dr-value').classes()).toContain('n-num')
     await open(w)
     expect(button.attributes('aria-expanded')).toBe('true')

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mount, type VueWrapper } from '@vue/test-utils'
 import { nextTick } from 'vue'
-import NIcon from '../src/components/NIcon.vue'
+import NebulaIcon from '../src/components/NebulaIcon.vue'
 import NebulaTextarea from '../src/components/NebulaTextarea.vue'
 import { echoI18n, provideI18n } from './support/echo-i18n'
 
@@ -103,7 +103,7 @@ describe('NebulaTextarea niveles del contador', () => {
     const w = textarea({ maxlength: 10, modelValue: 'x'.repeat(length) })
     expect(counter(w).classes()).toContain(`is-${level}`)
     expect(w.find('.ta-limit').classes()).toContain(`is-${level}`)
-    const iconNode = w.find('.ta-limit').findComponent(NIcon)
+    const iconNode = w.find('.ta-limit').findComponent(NebulaIcon)
     if (icon) expect(iconNode.props('name')).toBe(icon)
     else expect(iconNode.exists()).toBe(false)
   })
@@ -199,7 +199,7 @@ describe('NebulaTextarea mensajes y bloqueos', () => {
     const w = textarea({ error: 'Obligatorio' })
     const alert = w.find('[role=alert]')
     expect(alert.text()).toBe('Obligatorio')
-    expect(alert.findComponent(NIcon).props('name')).toBe('error')
+    expect(alert.findComponent(NebulaIcon).props('name')).toBe('error')
     expect(area(w).attributes('aria-invalid')).toBe('true')
     expect(area(w).attributes('aria-describedby')).toBe(w.find('.ta-foot').attributes('id'))
     expect(w.classes()).toContain('is-error')

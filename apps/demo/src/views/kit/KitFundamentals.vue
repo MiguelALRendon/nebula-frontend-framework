@@ -1,19 +1,19 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
 import {
-  NButton,
-  NField,
-  NSelect,
-  NBadge,
-  NCard,
-  NLoader,
-  NSkeleton,
-  NSwitch,
-  NCheckbox,
-  NSegmented,
+  NebulaButton,
+  NebulaField,
+  NebulaSelect,
+  NebulaBadge,
+  NebulaCard,
+  NebulaLoader,
+  NebulaSkeleton,
+  NebulaSwitch,
+  NebulaCheckbox,
+  NebulaSegmented,
   NebulaDialog,
-  NProgress,
-  FloatingBar,
+  NebulaProgress,
+  NebulaFloatingBar,
   openMenu,
   notify,
   vTooltip,
@@ -138,7 +138,7 @@ const swatches = [
   <div class="kit-family">
     <p class="muted">Los estados «Hover», «Presionado» y «Foco» están forzados para poder compararlos.</p>
 
-    <NCard title="Botones" class="enter" style="--i: 1">
+    <NebulaCard title="Botones" class="enter" style="--i: 1">
       <div class="span-all scroll"
         ><table class="mx"
           ><thead
@@ -150,7 +150,7 @@ const swatches = [
             ><tr v-for="c in combos" :key="c.n"
               ><th>{{ c.n }}</th>
               <td v-for="(s, i) in states" :key="s">
-                <NButton
+                <NebulaButton
                   v-if="c.text"
                   :variant="c.v"
                   :danger="'danger' in c"
@@ -158,20 +158,20 @@ const swatches = [
                   :class="fs(i)"
                   :disabled="i === 4"
                   :loading="i === 5"
-                  >Guardar</NButton
+                  >Guardar</NebulaButton
                 >
-                <NButton v-else :variant="c.v" icon="plus" :label="c.n" :class="fs(i)" :disabled="i === 4" :loading="i === 5" /> </td></tr></tbody></table
+                <NebulaButton v-else :variant="c.v" icon="plus" :label="c.n" :class="fs(i)" :disabled="i === 4" :loading="i === 5" /> </td></tr></tbody></table
       ></div>
-    </NCard>
+    </NebulaCard>
 
     <div class="grid">
-      <NCard title="Campos" class="s7 enter" :columns="2" style="--i: 2">
-        <NField label="Vacío" placeholder="Escribe aquí…" model-value="" />
-        <NField label="Enfocado" class="sunk focus" model-value="" placeholder="Foco con anillo" />
-        <NField v-model="txt" label="Con contenido" success="Se ve bien" />
-        <NField label="Inválido" model-value="ab" error="Usa al menos 5 caracteres." required />
-        <NField label="Deshabilitado" model-value="Solo lectura" disabled />
-        <NSelect
+      <NebulaCard title="Campos" class="s7 enter" :columns="2" style="--i: 2">
+        <NebulaField label="Vacío" placeholder="Escribe aquí…" model-value="" />
+        <NebulaField label="Enfocado" class="sunk focus" model-value="" placeholder="Foco con anillo" />
+        <NebulaField v-model="txt" label="Con contenido" success="Se ve bien" />
+        <NebulaField label="Inválido" model-value="ab" error="Usa al menos 5 caracteres." required />
+        <NebulaField label="Deshabilitado" model-value="Solo lectura" disabled />
+        <NebulaSelect
           v-model="sel"
           label="Selector"
           :options="[
@@ -181,7 +181,7 @@ const swatches = [
           ]"
         />
         <div class="span-all inline lg"
-          ><NCheckbox v-model="chk" label="Casilla" /><NSwitch v-model="sw" label="Interruptor" /><NSegmented
+          ><NebulaCheckbox v-model="chk" label="Casilla" /><NebulaSwitch v-model="sw" label="Interruptor" /><NebulaSegmented
             v-model="seg"
             label="Segmentado"
             :options="[
@@ -190,25 +190,25 @@ const swatches = [
               { value: 'c', label: 'C', textLabel: 'Mes' },
             ]"
         /></div>
-      </NCard>
+      </NebulaCard>
       <div class="s5 stack">
-        <NCard title="Indicadores semánticos" class="enter" style="--i: 3"
+        <NebulaCard title="Indicadores semánticos" class="enter" style="--i: 3"
           ><div class="span-all inline"
-            ><NBadge tone="success">Éxito</NBadge><NBadge tone="info">Información</NBadge><NBadge tone="warning">Advertencia</NBadge
-            ><NBadge tone="error">Error</NBadge><NBadge tone="neutral">Neutro</NBadge></div
-          ></NCard
-        >
-        <NCard title="Carga" class="enter" style="--i: 4"
+            ><NebulaBadge tone="success">Éxito</NebulaBadge><NebulaBadge tone="info">Información</NebulaBadge
+            ><NebulaBadge tone="warning">Advertencia</NebulaBadge><NebulaBadge tone="error">Error</NebulaBadge
+            ><NebulaBadge status="aprobado" size="sm"></NebulaBadge></div
+        ></NebulaCard>
+        <NebulaCard title="Carga" class="enter" style="--i: 4"
           ><div class="span-all stack"
             ><div class="inline lg"
-              ><NLoader :size="56" /><NLoader :size="40" mode="static" /><div class="grow"
-                ><NSkeleton h="14px" /><div style="height: 8px" /><NSkeleton w="70%" h="14px" /></div></div
-            ><NProgress :value="64" thick /></div
-        ></NCard>
+              ><NebulaLoader :size="56" /><NebulaLoader :size="40" mode="static" /><div class="grow"
+                ><NebulaSkeleton h="var(--sp-3)" /><div style="height: var(--sp-2)" /><NebulaSkeleton w="70%" h="var(--sp-3)" /></div></div
+            ><NebulaProgress :value="64" thick /></div
+        ></NebulaCard>
       </div>
     </div>
 
-    <NCard title="Entrada y selección" class="enter" style="--i: 5" :columns="3">
+    <NebulaCard title="Entrada y selección" class="enter" style="--i: 5" :columns="3">
       <NebulaRadioGroup v-model="entry.radio" legend="Opciones únicas" :options="options" />
       <NebulaCheckboxGroup v-model="entry.checks" legend="Opciones múltiples" :options="options" />
       <div class="stack"><NebulaSlider v-model="entry.level" label="Nivel" /><NebulaRangeSlider v-model="entry.range" label="Intervalo" /></div>
@@ -227,31 +227,33 @@ const swatches = [
         <NebulaRadio v-model="solo" value="ninguno" name="kit-solo" label="No avisar" />
       </div>
       <div class="span-all"><NebulaTextarea v-model="entry.notes" label="Notas" :maxlength="280" /></div>
-    </NCard>
+    </NebulaCard>
 
-    <NCard title="Superficies · niveles de profundidad" class="enter" style="--i: 5">
+    <NebulaCard title="Superficies · niveles de profundidad" class="enter" style="--i: 5">
       <div class="span-all levels">
         <div v-for="(l, i) in ['Plano', 'Superficie', 'Interactivo', 'Flotante', 'Modal']" :key="l" class="lvl" :class="`l${i}`"
           ><b>Nivel {{ i }}</b
           ><span>{{ l }}</span></div
         >
       </div>
-    </NCard>
+    </NebulaCard>
 
-    <NCard title="Elementos flotantes" class="enter" style="--i: 6">
+    <NebulaCard title="Elementos flotantes" class="enter" style="--i: 6">
       <div class="span-all inline lg">
-        <NButton variant="bordered" icon="down" @click="dd">Dropdown</NButton>
-        <NButton variant="bordered" icon="info" v-tooltip="'Tooltip de vidrio con desenfoque'">Tooltip</NButton>
+        <NebulaButton variant="bordered" icon="down" @click="dd">Dropdown</NebulaButton>
+        <NebulaButton variant="bordered" icon="info" v-tooltip="'Tooltip de vidrio con desenfoque'">Tooltip</NebulaButton>
         <div class="ctx" tabindex="0" @contextmenu="ctx">Clic derecho aquí</div>
-        <NButton variant="bordered" icon="bell" @click="notify('success', 'Notificación', 'Entra desde la esquina superior derecha.')">Notificación</NButton>
-        <NButton variant="bordered" icon="layers" @click="modal = true">Modal</NButton>
-        <NButton variant="bordered" icon="sliders" @click="bar = !bar">Barra flotante</NButton>
-        <NButton variant="bordered" icon="external" @click="floating = true">Ventana flotante</NButton>
+        <NebulaButton variant="bordered" icon="bell" @click="notify('success', 'Notificación', 'Entra desde la esquina superior derecha.')"
+          >Notificación</NebulaButton
+        >
+        <NebulaButton variant="bordered" icon="layers" @click="modal = true">Modal</NebulaButton>
+        <NebulaButton variant="bordered" icon="sliders" @click="bar = !bar">Barra flotante</NebulaButton>
+        <NebulaButton variant="bordered" icon="external" @click="floating = true">Ventana flotante</NebulaButton>
       </div>
       <p class="muted" style="margin-top: var(--sp-4)">El selector (arriba, en «Campos») también es de vidrio.</p>
-    </NCard>
+    </NebulaCard>
 
-    <NCard title="Color y tipografía" class="enter" style="--i: 7" :columns="2">
+    <NebulaCard title="Color y tipografía" class="enter" style="--i: 7" :columns="2">
       <div class="span-all sws"
         ><div v-for="s in swatches" :key="s[0]" class="swt"
           ><i :style="{ background: `var(${s[0]})` }" /><span>{{ s[1] }}</span
@@ -262,22 +264,22 @@ const swatches = [
         ><h1 class="t1">Sora · Encabezados</h1><p>Onest · Interfaz y formularios: densidad cómoda para trabajar durante horas.</p
         ><p class="mono">JetBrains Mono · PRY-1042 · 2026-11-20T09:42</p></div
       >
-    </NCard>
+    </NebulaCard>
 
     <NebulaDialog v-model="modal" title="Ventana modal" size="sm"
       ><p class="muted">Escala desde el punto donde hiciste clic y el fondo se desenfoca. Pulsa Esc para cerrar.</p
       ><template #footer
-        ><NButton variant="bordered" @click="modal = false">Cerrar</NButton
-        ><NButton icon="check" data-autofocus @click="confirmModal">Confirmar</NButton></template
+        ><NebulaButton variant="bordered" @click="modal = false">Cerrar</NebulaButton
+        ><NebulaButton icon="check" data-autofocus @click="confirmModal">Confirmar</NebulaButton></template
       ></NebulaDialog
     >
     <NebulaFloatingWindow v-model="floating" title="Ventana flotante">
       <p class="muted">Se arrastra por la cabecera y se redimensiona desde la esquina.</p>
-      <template #footer><NButton @click="floating = false">Entendido</NButton></template>
+      <template #footer><NebulaButton @click="floating = false">Entendido</NebulaButton></template>
     </NebulaFloatingWindow>
-    <FloatingBar :show="bar && ws.active === 'kit'"
-      ><b>Barra flotante</b><NButton size="sm" variant="bordered" icon="copy">Duplicar</NButton
-      ><NButton size="sm" icon="check" @click="bar = false">Listo</NButton></FloatingBar
+    <NebulaFloatingBar :show="bar && ws.active === 'kit'"
+      ><b>Barra flotante</b><NebulaButton size="sm" variant="bordered" icon="copy">Duplicar</NebulaButton
+      ><NebulaButton size="sm" icon="check" @click="bar = false">Listo</NebulaButton></NebulaFloatingBar
     >
   </div>
 </template>
@@ -287,7 +289,7 @@ const swatches = [
 <style scoped>
 .scroll {
   overflow-x: auto;
-  padding: 8px 4px 16px;
+  padding: var(--sp-2) var(--sp-1) var(--sp-4);
 }
 .mx {
   border-spacing: 0;
@@ -301,11 +303,11 @@ const swatches = [
   font-weight: var(--fw-bold);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  padding: 8px 12px;
+  padding: var(--sp-2) var(--sp-3);
   white-space: nowrap;
 }
 .mx td {
-  padding: 14px 10px;
+  padding: var(--sp-4) var(--sp-3);
 }
 .lg {
   gap: var(--sp-5);
@@ -329,7 +331,7 @@ const swatches = [
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 4px;
+  gap: var(--sp-1);
   font-size: var(--fs-sm);
 }
 .lvl b {
@@ -357,7 +359,7 @@ const swatches = [
   box-shadow: var(--modal-shadow), var(--glass-edge);
 }
 .ctx {
-  padding: 12px 20px;
+  padding: var(--sp-3) var(--sp-5);
   border-radius: var(--r-pill);
   box-shadow: var(--inset);
   color: var(--text-2);
@@ -372,7 +374,7 @@ const swatches = [
 .swt {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--sp-1);
   font-size: var(--fs-xs);
 }
 .swt i {

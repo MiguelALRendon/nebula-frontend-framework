@@ -1,16 +1,18 @@
 <script setup lang="ts">
 import { TODAY_ISO } from '@/data/clock'
 import { computed, ref } from 'vue'
-import { NCard, NBadge, NButton, NField, NIcon, notify, type IconName } from '@nebula/ui'
+import { NebulaCard, NebulaBadge, NebulaButton, NebulaChip, NebulaField, NebulaIcon, notify, type NebulaTone } from '@nebula/ui'
 import UserAvatar from '@/components/UserAvatar.vue'
-import { activity, activityMeta, userById, users, type ActivityItem } from '@/data/mock'
-import { dayLabel, relative } from '@/utils/format'
-import { projects } from '@/data/mock'
+import { activity, activityMeta, projects, userById, users, type ActivityItem } from '@/data/mock'
+import { dayLabel, fmtCount, relative, t } from '@/utils/format'
 import { openProject } from '@/stores/projectTabs'
 
 const items = ref<ActivityItem[]>([...activity])
 const filter = ref<string>('todo')
-const types = [['todo', 'Todo', 'layers'], ...Object.entries(activityMeta).map(([k, m]) => [k, m.label, m.icon])] as [string, string, IconName][]
+const types: [string, string, NebulaTone][] = [
+  ['todo', 'Todo', 'info'],
+  ...Object.entries(activityMeta).map(([k, m]): [string, string, NebulaTone] => [k, m.label, m.tone]),
+]
 const shown = computed(() => items.value.filter((a) => filter.value === 'todo' || a.type === filter.value))
 const groups = computed(() => {
   const g: Record<string, ActivityItem[]> = {}
@@ -49,7 +51,7 @@ const note = ref('')
 const noteErr = ref('')
 function post() {
   if (note.value.trim().length < 3) {
-    noteErr.value = 'Escribe al menos 3 caracteres.'
+    noteErr.value = t('demo.val.minChars', { n: fmtCount(3) })
     return
   }
   items.value.unshift({
@@ -74,27 +76,27 @@ function post() {
     >
     <div class="grid">
       <div class="s8 stack">
-        <NCard class="enter" style="--i: 1">
+        <NebulaCard class="enter" style="--i: 1">
           <form class="compose" @submit.prevent="post"
-            ><UserAvatar id="u1" :size="44" /><NField
+            ><UserAvatar id="u1" :size="44" /><NebulaField
               v-model="note"
               placeholder="Comparte una actualización con tu equipo…"
               :error="noteErr"
               class="grow"
-            /><NButton type="submit" icon="send">Publicar</NButton></form
+            /><NebulaButton type="submit" icon="send">Publicar</NebulaButton></form
           >
-        </NCard>
+        </NebulaCard>
         <div class="chips" role="group" aria-label="Tipo de actividad">
-          <button v-for="t in types" :key="t[0]" class="chip" :class="{ on: filter === t[0] }" :aria-pressed="filter === t[0]" @click="filter = t[0]"
-            ><NIcon :name="t[2]" :size="14" :filled="filter === t[0]" />{{ t[1] }}</button
-          >
+          <NebulaChip v-for="t in types" :key="t[0]" :tone="t[2]" selectable :selected="filter === t[0]" @update:selected="filter = t[0]">{{
+            t[1]
+          }}</NebulaChip>
         </div>
         <TransitionGroup tag="div" name="tl" class="stack days">
           <section v-for="[day, list] in groups" :key="day" class="day">
             <h3 class="dl">{{ day }}</h3>
             <ol class="rail">
               <li v-for="a in list" :key="a.id" class="ev" :class="activityMeta[a.type].tone">
-                <span class="node"><NIcon :name="activityMeta[a.type].icon" :size="16" filled /></span>
+                <span class="node"><NebulaIcon :name="activityMeta[a.type].icon" :size="16" filled /></span>
                 <article class="bubble" v-ctx="() => evMenu(a)">
                   <header
                     ><UserAvatar :id="a.user" :size="30" /><p
@@ -104,7 +106,7 @@ function post() {
                   <blockquote v-if="a.detail && a.type === 'comentario'">{{ a.detail }}</blockquote>
                   <p v-else-if="a.detail" class="mono det">{{ a.detail }}</p>
                   <footer
-                    ><NBadge :tone="activityMeta[a.type].tone" :icon="activityMeta[a.type].icon" size="sm">{{ activityMeta[a.type].label }}</NBadge
+                    ><NebulaBadge :tone="activityMeta[a.type].tone" :icon="activityMeta[a.type].icon" size="sm">{{ activityMeta[a.type].label }}</NebulaBadge
                     ><time class="faint">{{ relative(a.date) }}</time></footer
                   >
                 </article>
@@ -112,20 +114,20 @@ function post() {
             </ol>
           </section>
         </TransitionGroup>
-        <div v-if="!shown.length" class="empty-state"><NIcon name="inbox" :size="36" /><b>Nada por aquí todavía</b></div>
+        <div v-if="!shown.length" class="empty-state"><NebulaIcon name="inbox" :size="36" /><b>Nada por aquí todavía</b></div>
       </div>
       <div class="s4 stack">
-        <NCard title="Resumen" class="enter" style="--i: 2"
+        <NebulaCard title="Resumen" class="enter" style="--i: 2"
           ><div class="span-all stack"
             ><div v-for="c in counts" :key="c.k" class="inline between"
-              ><NBadge :tone="activityMeta[c.k as ActivityItem['type']].tone" :icon="activityMeta[c.k as ActivityItem['type']].icon">{{
+              ><NebulaBadge :tone="activityMeta[c.k as ActivityItem['type']].tone" :icon="activityMeta[c.k as ActivityItem['type']].icon">{{
                 activityMeta[c.k as ActivityItem['type']].label
-              }}</NBadge
+              }}</NebulaBadge
               ><b class="mono">{{ c.n }}</b></div
             ></div
-          ></NCard
+          ></NebulaCard
         >
-        <NCard title="Más activos" class="enter" style="--i: 3"
+        <NebulaCard title="Más activos" class="enter" style="--i: 3"
           ><div class="span-all stack"
             ><div v-for="u in users.slice(0, 5)" :key="u.id" class="inline"
               ><UserAvatar :id="u.id" :size="36" /><div class="grow"
@@ -133,7 +135,7 @@ function post() {
                 ><br /><small class="faint">{{ items.filter((a) => a.user === u.id).length }} movimientos</small></div
               ></div
             ></div
-          ></NCard
+          ></NebulaCard
         >
       </div>
     </div>
@@ -154,38 +156,6 @@ function post() {
   gap: var(--sp-2);
   flex-wrap: wrap;
 }
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 36px;
-  padding: 0 14px;
-  border-radius: var(--r-pill);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
-  color: var(--text-2);
-  background: var(--surface);
-  box-shadow: var(--elev-1);
-  transition:
-    box-shadow var(--dur),
-    transform var(--dur-spring) var(--ease-spring);
-}
-.chip:hover {
-  box-shadow: var(--elev-2);
-  transform: translateY(-1px);
-}
-.chip:active {
-  box-shadow: var(--inset);
-  transform: none;
-}
-.chip.on {
-  box-shadow: var(--inset);
-  color: var(--s-700);
-  background: var(--primary-tint);
-}
-[data-theme='dark'] .chip.on {
-  color: var(--p-300);
-}
 .days {
   gap: var(--sp-7);
 }
@@ -203,7 +173,7 @@ function post() {
   display: flex;
   flex-direction: column;
   gap: var(--sp-4);
-  padding-left: 52px;
+  padding-left: calc(var(--sp-8) + var(--sp-3));
 }
 .rail::before {
   content: '';
@@ -234,10 +204,10 @@ function post() {
 }
 .node {
   position: absolute;
-  left: -52px;
+  left: calc((var(--sp-8) + var(--sp-3)) * -1);
   top: 8px;
-  width: 40px;
-  height: 40px;
+  width: var(--sp-8);
+  height: var(--sp-8);
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -294,22 +264,26 @@ small {
   font-size: var(--fs-xs);
 }
 .tl-enter-active {
-  transition: all 480ms var(--ease-out);
+  transition:
+    opacity var(--dur-organic) var(--ease-out),
+    transform var(--dur-organic) var(--ease-out);
 }
 .tl-leave-active {
-  transition: all 160ms;
+  transition:
+    opacity var(--dur),
+    transform var(--dur);
 }
 .tl-enter-from,
 .tl-leave-to {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(var(--sp-3));
 }
 @media (max-width: 720px) {
   .rail {
-    padding-left: 40px;
+    padding-left: var(--sp-8);
   }
   .node {
-    left: -40px;
+    left: calc(var(--sp-8) * -1);
     width: 32px;
     height: 32px;
   }

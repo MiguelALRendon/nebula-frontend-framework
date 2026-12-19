@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { DOMWrapper, mount, type VueWrapper } from '@vue/test-utils'
-import NIcon from '../src/components/NIcon.vue'
+import NebulaIcon from '../src/components/NebulaIcon.vue'
 import NebulaDateTimePicker from '../src/components/NebulaDateTimePicker.vue'
 import { createI18n } from '../src/utils/i18n'
 import { echoI18n, provideI18n } from './support/echo-i18n'
@@ -300,7 +300,7 @@ describe('NebulaDateTimePicker formato regional y textos', () => {
     expect(button.attributes('role')).toBe('combobox')
     expect(button.attributes('aria-haspopup')).toBe('dialog')
     expect(button.attributes('aria-expanded')).toBe('false')
-    expect(w.findComponent(NIcon).props('name')).toBe('calendar-clock')
+    expect(w.findComponent(NebulaIcon).props('name')).toBe('calendar-clock')
     expect(w.find('.dt-value').classes()).toContain('n-num')
     expect(button.attributes('aria-labelledby')).toContain(w.find('.dt-label').attributes('id'))
   })

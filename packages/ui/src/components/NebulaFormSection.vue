@@ -64,7 +64,7 @@ const columnCount = computed(() => clamp(Math.trunc(props.columns ?? MIN_COLUMNS
 .fs-grid.cols-3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-@media (width < 640px) {
+@media (max-width: 720px) {
   .fs-grid.cols-2,
   .fs-grid.cols-3 {
     grid-template-columns: minmax(0, 1fr);

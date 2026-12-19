@@ -3,14 +3,14 @@ import { enableAutoUnmount, mount } from '@vue/test-utils'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { defineComponent, h, nextTick, withDirectives, ref, type Ref } from 'vue'
-import GlassMenu from '../src/components/GlassMenu.vue'
+import NebulaGlassMenu from '../src/components/NebulaGlassMenu.vue'
 import NebulaDialog from '../src/components/NebulaDialog.vue'
 import NebulaFloatingWindow from '../src/components/NebulaFloatingWindow.vue'
 import WindowFrame from '../src/components/internal/WindowFrame.vue'
 import { setLocale } from '../src/utils/i18n'
 import { useWindowDrag } from '../src/utils/useWindowDrag'
 import { useModalFocus } from '../src/utils/useModalFocus'
-import TooltipHost from '../src/components/TooltipHost.vue'
+import NebulaTooltipHost from '../src/components/NebulaTooltipHost.vue'
 import { closeMenu, menu, openMenu } from '../src/stores/menu'
 import { vCtx } from '../src/utils/ctx'
 import { lastPointer, trackPointer } from '../src/utils/pointer'
@@ -19,7 +19,7 @@ import { createToastsStore, NEBULA_TOASTS } from '../src/stores/toasts'
 import { createMenuStore, NEBULA_MENU } from '../src/stores/menu'
 import { createTooltipStore, NEBULA_TOOLTIP } from '../src/utils/tooltip'
 import { createCtxDirective } from '../src/utils/ctx'
-import ToastHost from '../src/components/ToastHost.vue'
+import NebulaToastHost from '../src/components/NebulaToastHost.vue'
 
 enableAutoUnmount(afterEach)
 
@@ -59,9 +59,9 @@ describe('menu store', () => {
   })
 })
 
-describe('GlassMenu', () => {
+describe('NebulaGlassMenu', () => {
   function host() {
-    return mount(GlassMenu, { attachTo: document.body })
+    return mount(NebulaGlassMenu, { attachTo: document.body })
   }
   const items = () => [...document.body.querySelectorAll<HTMLElement>('[role=menuitem]')]
   const surface = () => document.body.querySelector<HTMLElement>('[role=menu]')
@@ -248,7 +248,7 @@ describe('vCtx', () => {
   })
 })
 
-describe('vTooltip y TooltipHost', () => {
+describe('vTooltip y NebulaTooltipHost', () => {
   const Host = defineComponent({
     props: { text: { type: String, required: true } },
     setup: (props) => () => withDirectives(h('button', { id: 'boton' }, 'b'), [[vTooltip, props.text]]),
@@ -257,7 +257,7 @@ describe('vTooltip y TooltipHost', () => {
 
   it('tras 320 ms al pasar el ratón muestra el texto arriba del elemento y al salir lo oculta', async () => {
     mount(Host, { props: { text: 'Guardar' }, attachTo: document.body })
-    const host = mount(TooltipHost, { attachTo: document.body })
+    const host = mount(NebulaTooltipHost, { attachTo: document.body })
     const button = document.getElementById('boton')!
     button.getBoundingClientRect = () => ({ left: 100, width: 40, top: 200, bottom: 230 }) as DOMRect
     button.dispatchEvent(new Event('mouseenter'))
@@ -277,7 +277,7 @@ describe('vTooltip y TooltipHost', () => {
 
   it('cerca del borde superior se muestra debajo', async () => {
     mount(Host, { props: { text: 'Arriba' }, attachTo: document.body })
-    const host = mount(TooltipHost, { attachTo: document.body })
+    const host = mount(NebulaTooltipHost, { attachTo: document.body })
     const button = document.getElementById('boton')!
     button.getBoundingClientRect = () => ({ left: 0, width: 20, top: 63, bottom: 80 }) as DOMRect
     button.dispatchEvent(new Event('focus'))
@@ -543,8 +543,8 @@ describe('NebulaDialog y NebulaFloatingWindow', () => {
     expect((document.activeElement as HTMLElement).tagName).toBe('BUTTON')
   })
 
-  it('desmontar GlassMenu retira el escucha de clic fuera', async () => {
-    const w = mount(GlassMenu, { attachTo: document.body })
+  it('desmontar NebulaGlassMenu retira el escucha de clic fuera', async () => {
+    const w = mount(NebulaGlassMenu, { attachTo: document.body })
     openMenu([{ label: 'A' }], 1, 1)
     await settle()
     w.unmount()
@@ -626,14 +626,20 @@ describe('directivas sin escuchas huérfanas', () => {
 })
 
 describe('hosts con un almacén inyectado', () => {
-  it('ToastHost, GlassMenu y TooltipHost leen el suyo en lugar del global', async () => {
+  it('NebulaToastHost, NebulaGlassMenu y NebulaTooltipHost leen el suyo en lugar del global', async () => {
     const toastsStore = createToastsStore()
     const menuStore = createMenuStore()
     const tooltipStore = createTooltipStore()
-    const host = mount(defineComponent({ components: { ToastHost, GlassMenu, TooltipHost }, template: '<ToastHost /><GlassMenu /><TooltipHost />' }), {
-      global: { provide: { [NEBULA_TOASTS as symbol]: toastsStore, [NEBULA_MENU as symbol]: menuStore, [NEBULA_TOOLTIP as symbol]: tooltipStore } },
-      attachTo: document.body,
-    })
+    const host = mount(
+      defineComponent({
+        components: { NebulaToastHost, NebulaGlassMenu, NebulaTooltipHost },
+        template: '<NebulaToastHost /><NebulaGlassMenu /><NebulaTooltipHost />',
+      }),
+      {
+        global: { provide: { [NEBULA_TOASTS as symbol]: toastsStore, [NEBULA_MENU as symbol]: menuStore, [NEBULA_TOOLTIP as symbol]: tooltipStore } },
+        attachTo: document.body,
+      },
+    )
     toastsStore.notify('info', 'aviso propio')
     menuStore.openMenu([{ label: 'opción propia' }], 1, 1)
     Object.assign(tooltipStore.tip, { show: true, text: 'pista propia' })
@@ -737,10 +743,10 @@ describe('useModalFocus', () => {
   })
 })
 
-describe('ToastHost y v-tooltip, actualización y cierre', () => {
+describe('NebulaToastHost y v-tooltip, actualización y cierre', () => {
   it('pinta el texto opcional y el botón cierra su aviso', async () => {
     const store = createToastsStore()
-    const host = mount(ToastHost, { global: { provide: { [NEBULA_TOASTS as symbol]: store } }, attachTo: document.body })
+    const host = mount(NebulaToastHost, { global: { provide: { [NEBULA_TOASTS as symbol]: store } }, attachTo: document.body })
     store.notify('info', 'con texto', 'detalle del aviso')
     store.notify('error', 'sin texto')
     await nextTick()
@@ -870,9 +876,9 @@ describe('useWindowDrag al encoger la ventana', () => {
   })
 })
 
-describe('GlassMenu en vuelo', () => {
+describe('NebulaGlassMenu en vuelo', () => {
   it('reabrir con el menú abierto lo recoloca', async () => {
-    mount(GlassMenu, { attachTo: document.body, global: { stubs: { transition: true } } })
+    mount(NebulaGlassMenu, { attachTo: document.body, global: { stubs: { transition: true } } })
     openMenu([{ label: 'A' }], 20, 30)
     await settle()
     openMenu([{ label: 'A' }], 200, 300)
@@ -884,7 +890,7 @@ describe('GlassMenu en vuelo', () => {
   it('desmontar antes de colocarse no lanza ni deja la escucha de clic fuera', async () => {
     const errors: unknown[] = []
     const add = vi.spyOn(document, 'addEventListener')
-    const host = mount(GlassMenu, { attachTo: document.body, global: { config: { errorHandler: (error) => errors.push(error) } } })
+    const host = mount(NebulaGlassMenu, { attachTo: document.body, global: { config: { errorHandler: (error) => errors.push(error) } } })
     openMenu([{ label: 'A' }], 20, 30)
     await nextTick()
     host.unmount()
@@ -895,7 +901,7 @@ describe('GlassMenu en vuelo', () => {
 
   it('cerrar antes de colocarse no lanza', async () => {
     const errors: unknown[] = []
-    mount(GlassMenu, { attachTo: document.body, global: { config: { errorHandler: (error) => errors.push(error) }, stubs: { transition: false } } })
+    mount(NebulaGlassMenu, { attachTo: document.body, global: { config: { errorHandler: (error) => errors.push(error) }, stubs: { transition: false } } })
     openMenu([{ label: 'A' }], 20, 30)
     await Promise.resolve()
     closeMenu()

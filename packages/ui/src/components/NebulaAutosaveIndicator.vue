@@ -21,8 +21,8 @@ const REGIONS = [
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import NButton from './NButton.vue'
-import NIcon from './NIcon.vue'
+import NebulaButton from './NebulaButton.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import { useI18n } from '../utils/i18n'
 import { formatDate } from '../utils/region'
 import { resolveStatus } from '../utils/status'
@@ -42,14 +42,14 @@ const time = computed(() => (props.status === 'saved' && props.savedAt ? formatD
   <div v-if="enabled" class="n-autosave">
     <p v-for="region in REGIONS" :key="region.role" class="as-region" :role="region.role" :aria-live="region.live">
       <span v-if="current && current.urgent === region.urgent" class="as-state" :class="`is-${current.tone}`">
-        <NIcon :name="current.icon" :size="16" />
+        <NebulaIcon :name="current.icon" :size="16" />
         <span class="as-label">{{ i18n.t(`nebula.autosave.${status}`) }}</span>
         <time v-if="time" class="as-time n-num" :datetime="savedAt!.toISOString()">{{ time }}</time>
       </span>
     </p>
-    <NButton v-if="status === 'error'" class="as-retry" size="sm" variant="bordered" @click="emit('retry')">
+    <NebulaButton v-if="status === 'error'" class="as-retry" size="sm" variant="bordered" @click="emit('retry')">
       {{ i18n.t('nebula.autosave.retry') }}
-    </NButton>
+    </NebulaButton>
   </div>
 </template>
 

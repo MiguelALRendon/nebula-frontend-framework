@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, shallowRef, useId, useModel, watch } from 'vue'
 import ExpandedView from './internal/ExpandedView.vue'
-import NIcon from './NIcon.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import NebulaFormField from './NebulaFormField.vue'
 import NebulaTree, { type TreeNode } from './NebulaTree.vue'
 import { useI18n } from '../utils/i18n'
@@ -143,7 +143,7 @@ watch(
             <span class="n-picker-value ts-value" :class="{ 'is-empty': !display }">{{
               display ?? placeholder ?? i18n.t('nebula.treeselect.placeholder')
             }}</span>
-            <NIcon name="down" :size="18" class="n-picker-lead" />
+            <NebulaIcon name="down" :size="18" class="n-picker-lead" />
           </button>
           <button
             v-if="value != null && !disabled"
@@ -152,7 +152,7 @@ watch(
             :aria-label="i18n.t('nebula.treeselect.clear')"
             @click="clear"
           >
-            <NIcon name="close" :size="16" />
+            <NebulaIcon name="close" :size="16" />
           </button>
         </div>
       </template>

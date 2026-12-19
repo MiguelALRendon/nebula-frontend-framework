@@ -39,4 +39,4 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-22 | cumple | Neumorfismo solo en interactivos; contenedores planos | Revisión de estilos |
 | CL-23 | no aplica | No es una superficie flotante | - |
 | CL-24 | cumple | mx, us, ca y `test-de` con separadores y símbolo distintos | `packages/ui/tests/NebulaNumberInput.test.ts` (mx, us, ca y `test-de`) |
-| CL-25 | cumple | `plus` y `minus` con `NIcon`; funciona con el registro ampliado | `packages/ui/tests/NebulaNumberInput.test.ts` (con y sin registro ampliado) |
+| CL-25 | cumple | `plus` y `minus` con `NebulaIcon`; funciona con el registro ampliado | `packages/ui/tests/NebulaNumberInput.test.ts` (con y sin registro ampliado) |

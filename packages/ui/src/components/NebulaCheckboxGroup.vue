@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import NCheckbox from './NCheckbox.vue'
+import NebulaCheckbox from './NebulaCheckbox.vue'
 import { useI18n } from '../utils/i18n'
 import { allState, toggleAll, toggleValue, type ChoiceValue, type NebulaCheckboxOption } from '../utils/choice'
 
@@ -30,7 +30,7 @@ const onToggleAll = (on: boolean): void => emit('update:modelValue', toggleAll(p
     <legend class="cg-legend">{{ legend }}</legend>
     <div class="cg-items">
       <label v-if="selectAll" class="cg-row cg-all" :class="{ 'is-disabled': state.enabled.length === 0 }">
-        <NCheckbox
+        <NebulaCheckbox
           :model-value="state.checked"
           :indeterminate="state.mixed"
           :label="i18n.t('nebula.checkboxgroup.selectAll')"
@@ -40,7 +40,7 @@ const onToggleAll = (on: boolean): void => emit('update:modelValue', toggleAll(p
         <span class="cg-text">{{ i18n.t('nebula.checkboxgroup.selectAll') }}</span>
       </label>
       <label v-for="option in options" :key="option.value" class="cg-row" :class="{ 'is-disabled': isDisabled(option) }">
-        <NCheckbox
+        <NebulaCheckbox
           :model-value="modelValue.includes(option.value)"
           :label="option.label"
           :disabled="isDisabled(option)"

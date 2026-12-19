@@ -19,7 +19,7 @@ export type { MentionOption }
 
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import NebulaFileUpload, { type UploadFile } from './NebulaFileUpload.vue'
 import CommentComposer from './internal/CommentComposer.vue'
 import CommentItem, { type CommentView } from './internal/CommentItem.vue'
@@ -255,7 +255,7 @@ async function closeReply(id: CommentId): Promise<void> {
         @cancel="emit('cancel-attachment', $event)"
       />
       <div class="actions">
-        <NButton icon="send" @click="send">{{ i18n.t('nebula.comments.send') }}</NButton>
+        <NebulaButton icon="send" @click="send">{{ i18n.t('nebula.comments.send') }}</NebulaButton>
       </div>
     </div>
   </section>

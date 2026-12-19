@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import NButton from '../NButton.vue'
-import NIcon from '../NIcon.vue'
+import NebulaButton from '../NebulaButton.vue'
+import NebulaIcon from '../NebulaIcon.vue'
 import { resolveTone, toneClass, toneIcon, toneRole, type NebulaTone } from '../../utils/tones'
 
 const props = defineProps<{ tone: NebulaTone; dismissible?: boolean; dismissLabel: string }>()
@@ -11,10 +11,10 @@ const icon = computed(() => toneIcon[resolveTone(props.tone)])
 
 <template>
   <div class="notice" :class="toneClass(tone)" :role="toneRole(tone)">
-    <NIcon :name="icon" class="ic" />
+    <NebulaIcon :name="icon" class="ic" />
     <div class="body"><slot /></div>
     <div v-if="$slots.action" class="action slot-buttons"><slot name="action" /></div>
-    <NButton v-if="dismissible" class="close" icon="close" size="sm" variant="bordered" :label="dismissLabel" @click="emit('dismiss')" />
+    <NebulaButton v-if="dismissible" class="close" icon="close" size="sm" variant="bordered" :label="dismissLabel" @click="emit('dismiss')" />
   </div>
 </template>
 

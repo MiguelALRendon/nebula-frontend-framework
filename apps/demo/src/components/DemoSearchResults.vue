@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { NIcon, NBadge } from '@nebula/ui'
+import { NebulaIcon, NebulaBadge } from '@nebula/ui'
 import { searchTopbar } from '@/data/topbarSearch'
 import { statusMeta } from '@/data/mock'
 import { openProject } from '@/stores/projectTabs'
@@ -23,12 +23,12 @@ function pickClient() {
 
 <template>
   <button v-for="p in results.projects" :key="p.id" type="button" class="hit" @mousedown.prevent @click="pickProject(p.id)"
-    ><NIcon name="folder" :size="17" /><span
+    ><NebulaIcon name="folder" :size="17" /><span
       >{{ p.name }}<small class="mono">{{ p.id }}</small></span
-    ><NBadge :tone="statusMeta[p.status].tone" size="sm">{{ statusMeta[p.status].label }}</NBadge></button
+    ><NebulaBadge :tone="statusMeta[p.status].tone" size="sm">{{ statusMeta[p.status].label }}</NebulaBadge></button
   >
   <button v-for="c in results.clients" :key="c.id" type="button" class="hit" @mousedown.prevent @click="pickClient"
-    ><NIcon name="clients" :size="17" /><span
+    ><NebulaIcon name="clients" :size="17" /><span
       >{{ c.name }}<small>{{ c.sector }}</small></span
     ></button
   >

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, toRef, useId, watch, watchEffect } from 'vue'
-import NIcon from './NIcon.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import NebulaSearchInput from './NebulaSearchInput.vue'
 import NebulaKbd from './NebulaKbd.vue'
 import { searchCommands, type CommandAction, type CommandChoice, type CommandResult } from '../utils/commandSearch'
@@ -145,7 +145,7 @@ const resultIcon = (result: CommandResult) => result.icon ?? (result.kind === 'm
               @pointermove="active = index"
               @click="choose(result)"
             >
-              <NIcon :name="resultIcon(result)" :size="18" />
+              <NebulaIcon :name="resultIcon(result)" :size="18" />
               <span class="text">
                 <span class="label">{{ result.label }}</span>
                 <span v-if="result.path" class="path">{{ result.path }}</span>

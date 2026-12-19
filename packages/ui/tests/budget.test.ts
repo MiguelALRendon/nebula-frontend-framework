@@ -29,15 +29,15 @@ const chunk = (fileName: string, over: Partial<ChunkInfo> = {}): ChunkInfo => ({
 
 describe('evaluateBudget', () => {
   it('falla con 61 kB de JS sobre la base de 60', () => {
-    const result = evaluateBudget('NButton', { js: 61, css: 1 }, budget())
+    const result = evaluateBudget('NebulaButton', { js: 61, css: 1 }, budget())
     expect(result.exitCode).toBe(1)
-    expect(result.failures).toEqual(['NButton: js 61 kB supera el limite de 60 kB'])
+    expect(result.failures).toEqual(['NebulaButton: js 61 kB supera el limite de 60 kB'])
   })
 
   it('falla con 10.1 kB de CSS sobre la base de 10', () => {
-    const result = evaluateBudget('NButton', { js: 1, css: 10.1 }, budget())
+    const result = evaluateBudget('NebulaButton', { js: 1, css: 10.1 }, budget())
     expect(result.exitCode).toBe(1)
-    expect(result.failures).toEqual(['NButton: css 10.1 kB supera el limite de 10 kB'])
+    expect(result.failures).toEqual(['NebulaButton: css 10.1 kB supera el limite de 10 kB'])
   })
 
   it('falla cuando un limite mayor que la base no trae reason', () => {
@@ -95,22 +95,22 @@ describe('evaluateBudget', () => {
 
   it('evalua un presupuesto sin la seccion de entries', () => {
     const withoutEntries: Budget = { base: { js: 60, css: 10 }, cap: { js: 100, css: 15 } }
-    expect(evaluateBudget('NButton', { js: 61, css: 1 }, withoutEntries).exitCode).toBe(1)
+    expect(evaluateBudget('NebulaButton', { js: 61, css: 1 }, withoutEntries).exitCode).toBe(1)
   })
 
   it('acepta CSS en 10 kB exactos', () => {
-    expect(evaluateBudget('NButton', { js: 1, css: 10 }, budget()).exitCode).toBe(0)
+    expect(evaluateBudget('NebulaButton', { js: 1, css: 10 }, budget()).exitCode).toBe(0)
   })
 
   it('acepta 60 kB de JS exactos y 10 de CSS', () => {
-    const result = evaluateBudget('NButton', { js: 60, css: 10 }, budget())
+    const result = evaluateBudget('NebulaButton', { js: 60, css: 10 }, budget())
     expect(result).toEqual({ exitCode: 0, failures: [], limit: { js: 60, css: 10 } })
   })
 })
 
 describe('limitFor', () => {
   it('usa la base cuando la entrada no esta declarada', () => {
-    expect(limitFor('NButton', budget())).toEqual({ js: 60, css: 10 })
+    expect(limitFor('NebulaButton', budget())).toEqual({ js: 60, css: 10 })
   })
 
   it('combina el limite declarado con la base de la otra dimension', () => {
@@ -118,7 +118,7 @@ describe('limitFor', () => {
   })
 
   it('tolera un presupuesto sin entries', () => {
-    expect(limitFor('NButton', { base: { js: 60, css: 10 }, cap: { js: 100, css: 15 } })).toEqual({ js: 60, css: 10 })
+    expect(limitFor('NebulaButton', { base: { js: 60, css: 10 }, cap: { js: 100, css: 15 } })).toEqual({ js: 60, css: 10 })
   })
 })
 
@@ -152,7 +152,7 @@ describe('detectHeavy', () => {
   })
 
   it('no marca modulos propios que no estan en node_modules', () => {
-    expect(detectHeavy(['/repo/src/components/NButton.vue'], markers)).toEqual([])
+    expect(detectHeavy(['/repo/src/components/NebulaButton.vue'], markers)).toEqual([])
   })
 
   it('acepta un marcador crudo para la fixture', () => {
@@ -216,8 +216,8 @@ describe('parsePerfArgs', () => {
   })
 
   it('acepta nombres, --heavy repetido y las formas con igual', () => {
-    expect(parsePerfArgs(['NButton', '--heavy', 'a', '--heavy=b', '--entries=e.json', '--budget', 'b.json', 'NCard'])).toEqual({
-      names: ['NButton', 'NCard'],
+    expect(parsePerfArgs(['NebulaButton', '--heavy', 'a', '--heavy=b', '--entries=e.json', '--budget', 'b.json', 'NebulaCard'])).toEqual({
+      names: ['NebulaButton', 'NebulaCard'],
       heavy: ['a', 'b'],
       entries: 'e.json',
       budget: 'b.json',
@@ -226,10 +226,10 @@ describe('parsePerfArgs', () => {
 })
 
 describe('selectEntries', () => {
-  const all = { NButton: 'a.vue', NCard: 'b.vue' }
+  const all = { NebulaButton: 'a.vue', NebulaCard: 'b.vue' }
 
   it('rechaza un nombre desconocido y lo nombra', () => {
-    expect(() => selectEntries(all, ['NButton', 'NFoo'])).toThrow('entrada desconocida: NFoo')
+    expect(() => selectEntries(all, ['NebulaButton', 'NFoo'])).toThrow('entrada desconocida: NFoo')
   })
 
   it('lista todos los nombres desconocidos separados por coma', () => {
@@ -245,13 +245,13 @@ describe('selectEntries', () => {
   })
 
   it('con nombres devuelve solo esas', () => {
-    expect(selectEntries(all, ['NCard'])).toEqual({ NCard: 'b.vue' })
+    expect(selectEntries(all, ['NebulaCard'])).toEqual({ NebulaCard: 'b.vue' })
   })
 })
 
 describe('validateBudget', () => {
   const valid = { base: { js: 60, css: 10 }, cap: { js: 100, css: 15 } }
-  const KNOWN = ['NButton', 'NTable']
+  const KNOWN = ['NebulaButton', 'NTable']
 
   it('rechaza algo que no es un objeto', () => {
     expect(() => validateBudget(null, KNOWN)).toThrow('perf-budget: debe ser un objeto')

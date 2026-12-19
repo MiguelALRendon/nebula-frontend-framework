@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { defineAsyncComponent, ref, type Component } from 'vue'
-import { NLoader, NebulaTabs, type TabsItem } from '@nebula/ui'
+import { NebulaLoader, NebulaTabs, type TabsItem } from '@nebula/ui'
 
-const lazy = (loader: () => Promise<{ default: Component }>) => defineAsyncComponent({ loader, loadingComponent: NLoader })
+const lazy = (loader: () => Promise<{ default: Component }>) => defineAsyncComponent({ loader, loadingComponent: NebulaLoader })
 
 const families: (TabsItem & { view: Component })[] = [
   { id: 'base', label: 'Fundamentos', icon: 'palette', view: lazy(() => import('./kit/KitFundamentals.vue')) },

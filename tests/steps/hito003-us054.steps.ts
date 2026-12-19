@@ -130,8 +130,8 @@ Then('la historia declara los estados {string}', function (this: VisualWorld, st
   const story = read(this.storyPath)
   const declared = [...story.matchAll(/\{\s*id:\s*'([a-z]+)'/g)].map((match) => match[1])
   assert.deepEqual(declared, listOf(states))
-  assert.match(story, /<Story id="nbutton"/)
-  assert.match(story, /:id="`nbutton-\$\{estado\.id\}`"/)
+  assert.match(story, /<Story id="nebulabutton"/)
+  assert.match(story, /:id="`nebulabutton-\$\{estado\.id\}`"/)
 })
 
 Then('el spec visual captura los mismos estados', function (this: VisualWorld) {

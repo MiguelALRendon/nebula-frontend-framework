@@ -28,7 +28,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-11 | no aplica | Sin estados de negocio | - |
 | CL-12 | cumple | Claro y oscuro; la comparación de capturas corre en CI con referencias pendientes de generar | `e2e/NebulaBottomSheet.visual.spec.ts` |
 | CL-13 | cumple | Hoja a todo el ancho a 320 px sin desbordar | `e2e/NebulaBottomSheet.browsers.spec.ts` |
-| CL-14 | cumple | Estados de interacción de `NButton`; asa con cursor de arrastre | `NebulaBottomSheet.story.vue` |
+| CL-14 | cumple | Estados de interacción de `NebulaButton`; asa con cursor de arrastre | `NebulaBottomSheet.story.vue` |
 | CL-15 | no cumple | Cobertura sobre 80 %; la mutación se mide solo en CI | `npm run check:changed -w @nebula/ui -- --base f1d33db` |
 | CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebula/ui -- NebulaBottomSheet`: JS 22.95 kB, CSS 1.98 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `NebulaBottomSheet.story.vue` |

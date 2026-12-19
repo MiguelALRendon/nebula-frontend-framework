@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { mount, type VueWrapper } from '@vue/test-utils'
-import NIcon from '../src/components/NIcon.vue'
+import NebulaIcon from '../src/components/NebulaIcon.vue'
 import NebulaMaskedInput from '../src/components/NebulaMaskedInput.vue'
 import { createI18n } from '../src/utils/i18n'
 import { registerRegion } from '../src/utils/region'
@@ -115,7 +115,7 @@ describe('NebulaMaskedInput validación', () => {
     expect(validations(w)).toEqual([{ valid: false, reason: 'incomplete' }])
     const alert = w.find('[role=alert]')
     expect(alert.text()).toBe('Completa el formato.')
-    expect(alert.findComponent(NIcon).props('name')).toBe('error')
+    expect(alert.findComponent(NebulaIcon).props('name')).toBe('error')
     expect(w.find('input').attributes('aria-invalid')).toBe('true')
     expect(w.find('input').attributes('aria-describedby')).toBe(alert.attributes('id'))
     expect(alert.attributes('id')).toMatch(/\S/)
@@ -136,7 +136,7 @@ describe('NebulaMaskedInput validación', () => {
     expect(w.find('.mi-ok').exists()).toBe(true)
     expect(w.find('.mi-okmsg').text()).toBe('Formato válido')
     expect(w.find('.mi-okmsg').attributes('role')).toBe('status')
-    expect(w.find('.mi-okmsg').findComponent(NIcon).props('name')).toBe('success')
+    expect(w.find('.mi-okmsg').findComponent(NebulaIcon).props('name')).toBe('success')
     expect(w.find('input').attributes('aria-describedby')).toBe(w.find('.mi-okmsg').attributes('id'))
     expect(w.find('[role=alert]').exists()).toBe(false)
   })

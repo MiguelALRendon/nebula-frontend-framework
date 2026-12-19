@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { enableAutoUnmount, mount } from '@vue/test-utils'
 import NebulaBanner from '../src/components/NebulaBanner.vue'
-import NIcon from '../src/components/NIcon.vue'
+import NebulaIcon from '../src/components/NebulaIcon.vue'
 import { setLocale } from '../src/utils/i18n'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -50,7 +50,7 @@ describe('NebulaBanner', () => {
     const wrapper = mount(NebulaBanner, { props: { tone: 'warning' }, slots: { default: 'Plan expira', action: '<a href="#plan">Renovar</a>' } })
     expect(banner(wrapper).classes()).toContain('t-warning')
     expect(banner(wrapper).attributes('role')).toBe('alert')
-    expect(wrapper.findComponent(NIcon).props('name')).toBe('warning')
+    expect(wrapper.findComponent(NebulaIcon).props('name')).toBe('warning')
     expect(wrapper.find('.body').text()).toBe('Plan expira')
     expect(wrapper.find('.action a').text()).toBe('Renovar')
     expect(wrapper.find('button').attributes('aria-label')).toBe('Dismiss banner')

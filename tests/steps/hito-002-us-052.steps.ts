@@ -2,9 +2,9 @@ import assert from 'node:assert/strict'
 import { After, Before, Given, Then, When } from '@cucumber/cucumber'
 import { mount, type VueWrapper } from '@vue/test-utils'
 import { h, nextTick } from 'vue'
-import NDatePicker from '../../packages/ui/src/components/NDatePicker.vue'
+import NebulaDatePicker from '../../packages/ui/src/components/NebulaDatePicker.vue'
 import NebulaProvider from '../../packages/ui/src/components/NebulaProvider.vue'
-import NObjectPicker from '../../packages/ui/src/components/NObjectPicker.vue'
+import NebulaObjectPicker from '../../packages/ui/src/components/NebulaObjectPicker.vue'
 import { createI18n, extendDictionary, setLocale, useI18n, type NebulaI18n, type NebulaLocale } from '../../packages/ui/src/utils/i18n'
 
 interface TextWorld {
@@ -39,7 +39,7 @@ Given('una instancia con {string} igual a {string} y otra sin él', function (th
 })
 
 Given('un selector de fecha abierto', async function (this: TextWorld) {
-  this.wrapper = mount(NDatePicker, { props: { today: '2026-03-15' }, global: { stubs } })
+  this.wrapper = mount(NebulaDatePicker, { props: { today: '2026-03-15' }, global: { stubs } })
   await this.wrapper.find('button.control').trigger('click')
   assert.equal(this.wrapper.find('.cal footer button').text(), 'Hoy')
 })
@@ -47,7 +47,7 @@ Given('un selector de fecha abierto', async function (this: TextWorld) {
 Given('un proveedor en {string} con los selectores de fecha y de objetos', async function (this: TextWorld, locale: string) {
   this.wrapper = mount(NebulaProvider, {
     props: { locale: locale as NebulaLocale },
-    slots: { default: () => [h(NDatePicker), h(NObjectPicker, { title: 'Elementos', items: [], modelValue: [] })] },
+    slots: { default: () => [h(NebulaDatePicker), h(NebulaObjectPicker, { title: 'Elementos', items: [], modelValue: [] })] },
     global: { stubs },
   })
   await nextTick()

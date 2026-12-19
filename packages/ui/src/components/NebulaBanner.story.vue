@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import NebulaBanner from './NebulaBanner.vue'
 import NebulaProvider from './NebulaProvider.vue'
 
@@ -21,7 +21,7 @@ const estados = [
           <NebulaBanner :tone="estado.tone">
             {{ estado.text }}
             <template #action>
-              <NButton size="sm" variant="bordered">Ver detalle</NButton>
+              <NebulaButton size="sm" variant="bordered">Ver detalle</NebulaButton>
             </template>
           </NebulaBanner>
           <template v-if="estado.id === 'fijo'">

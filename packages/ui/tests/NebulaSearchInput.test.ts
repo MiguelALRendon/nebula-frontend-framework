@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mount, type VueWrapper } from '@vue/test-utils'
-import NIcon from '../src/components/NIcon.vue'
+import NebulaIcon from '../src/components/NebulaIcon.vue'
 import NebulaSearchInput from '../src/components/NebulaSearchInput.vue'
 import { echoI18n, provideI18n } from './support/echo-i18n'
 
@@ -141,7 +141,7 @@ describe('NebulaSearchInput limpiar', () => {
   it('el botón tiene etiqueta accesible del diccionario y un icono close', () => {
     const w = search({ modelValue: 'a' }, { provide: provideI18n(echoI18n) })
     expect(w.find('.si-clear').attributes('aria-label')).toBe('⟦nebula.searchinput.clear⟧')
-    expect(w.find('.si-clear').findComponent(NIcon).props('name')).toBe('close')
+    expect(w.find('.si-clear').findComponent(NebulaIcon).props('name')).toBe('close')
     expect(w.find('.si-clear').attributes('type')).toBe('button')
   })
 
@@ -224,7 +224,7 @@ describe('NebulaSearchInput estructura', () => {
     expect(w.attributes('aria-label')).toBe('Buscar clientes')
     expect(field(w).attributes('type')).toBe('search')
     expect(field(w).attributes('aria-label')).toBe('Buscar clientes')
-    expect(w.findComponent(NIcon).props('name')).toBe('search')
+    expect(w.findComponent(NebulaIcon).props('name')).toBe('search')
   })
 
   it('el marcador de posición sale del diccionario salvo que se pase uno', () => {

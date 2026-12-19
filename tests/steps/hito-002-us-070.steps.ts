@@ -4,7 +4,7 @@ import path from 'node:path'
 import { After, Before, Given, Then, When } from '@cucumber/cucumber'
 import { mount, type VueWrapper } from '@vue/test-utils'
 import { nextTick } from 'vue'
-import NDatePicker from '../../packages/ui/src/components/NDatePicker.vue'
+import NebulaDatePicker from '../../packages/ui/src/components/NebulaDatePicker.vue'
 import { setLocale } from '../../packages/ui/src/utils/i18n'
 import { formatDate, formatMoney, loadRegions, regionState, registerRegion, setRegion } from '../../packages/ui/src/utils/region'
 
@@ -51,7 +51,7 @@ Given('la región activa {string}', function (id: string) {
 })
 
 Given('un calendario abierto en la región por defecto', async function (this: RegionWorld) {
-  this.wrapper = mount(NDatePicker, { props: { today: '2026-03-15' }, global: { stubs: { teleport: true } } })
+  this.wrapper = mount(NebulaDatePicker, { props: { today: '2026-03-15' }, global: { stubs: { teleport: true } } })
   await this.wrapper.find('button.control').trigger('click')
   assert.equal(this.wrapper.find('[role=columnheader]').text(), 'L')
 })

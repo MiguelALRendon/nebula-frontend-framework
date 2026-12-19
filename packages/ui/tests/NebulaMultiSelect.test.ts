@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mount, type VueWrapper, flushPromises } from '@vue/test-utils'
 import { nextTick, h } from 'vue'
-import NIcon from '../src/components/NIcon.vue'
+import NebulaIcon from '../src/components/NebulaIcon.vue'
 import NebulaMultiSelect from '../src/components/NebulaMultiSelect.vue'
 import { createI18n } from '../src/utils/i18n'
 import { echoI18n, provideI18n } from './support/echo-i18n'
@@ -471,7 +471,7 @@ describe('NebulaMultiSelect estados y textos', () => {
     const note = w.find('.ms-note')
     expect(note.attributes('role')).toBe('alert')
     expect(note.text()).toBe('Elige al menos uno')
-    expect(note.findComponent(NIcon).props('name')).toBe('warning')
+    expect(note.findComponent(NebulaIcon).props('name')).toBe('warning')
     expect(input(w).attributes('aria-invalid')).toBe('true')
     expect(input(w).attributes('aria-describedby')).toBe(note.attributes('id'))
   })
@@ -509,7 +509,7 @@ describe('NebulaMultiSelect estados y textos', () => {
   it('usa los iconos down, close y check del registro', async () => {
     const w = multi({ modelValue: ['alv'] })
     await open(w)
-    const names = w.findAllComponents(NIcon).map((icon) => icon.props('name'))
+    const names = w.findAllComponents(NebulaIcon).map((icon) => icon.props('name'))
     expect(names).toEqual(expect.arrayContaining(['down', 'close', 'check']))
   })
 })

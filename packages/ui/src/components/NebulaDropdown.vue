@@ -4,8 +4,8 @@ export type { MenuItem } from '../stores/menu'
 
 <script setup lang="ts">
 import { computed, ref, useSlots } from 'vue'
-import NButton from './NButton.vue'
-import NIcon from './NIcon.vue'
+import NebulaButton from './NebulaButton.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import type { IconName } from '../icons'
 import type { MenuItem } from '../stores/menu'
 import { useI18n } from '../utils/i18n'
@@ -25,14 +25,14 @@ const props = withDefaults(
 
 const i18n = useI18n()
 const slots = useSlots()
-const button = ref<InstanceType<typeof NButton> | null>(null)
+const button = ref<InstanceType<typeof NebulaButton> | null>(null)
 const element = () => button.value?.$el as HTMLElement | undefined
 const { open, press, reveal } = useAnchoredMenu(element, () => ({ items: props.items, align: props.align, title: props.title }))
 const iconOnly = computed(() => !props.label && !slots.default)
 </script>
 
 <template>
-  <NButton
+  <NebulaButton
     ref="button"
     class="n-dropdown"
     variant="bordered"
@@ -46,9 +46,9 @@ const iconOnly = computed(() => !props.label && !slots.default)
   >
     <template v-if="!iconOnly" #default>
       <slot>{{ props.label }}</slot>
-      <NIcon name="down" :size="16" class="dd-chevron" />
+      <NebulaIcon name="down" :size="16" class="dd-chevron" />
     </template>
-  </NButton>
+  </NebulaButton>
 </template>
 
 <style scoped>

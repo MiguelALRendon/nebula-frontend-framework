@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import NIcon from './NIcon.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import { useI18n } from '../utils/i18n'
 import { containsId, isNavigable, visibleChildren, type NavItem } from '../utils/shell/nav'
 import { vCtx, type CtxSpec } from '../utils/ctx'
@@ -63,7 +63,7 @@ function contextMenu(): CtxSpec {
         :aria-haspopup="hasChildren ? 'menu' : undefined"
         @click="press"
       >
-        <NIcon v-if="item.icon" :name="item.icon" :size="20" :filled="active || holdsActive" />
+        <NebulaIcon v-if="item.icon" :name="item.icon" :size="20" :filled="active || holdsActive" />
         <span v-else class="sb-dot" />
       </button>
       <button
@@ -80,11 +80,11 @@ function contextMenu(): CtxSpec {
         :aria-disabled="(inlineToggle && forceOpen) || undefined"
         @click="press"
       >
-        <NIcon v-if="item.icon" :name="item.icon" :size="20" :filled="active" />
+        <NebulaIcon v-if="item.icon" :name="item.icon" :size="20" :filled="active" />
         <span v-else class="sb-dot" />
         <span class="sb-label">{{ item.label }}</span>
         <span v-if="holdsActive && !expanded" class="sb-mark" />
-        <NIcon v-if="inlineToggle" name="down" :size="16" class="sb-chevron" :class="{ flip: expanded }" />
+        <NebulaIcon v-if="inlineToggle" name="down" :size="16" class="sb-chevron" :class="{ flip: expanded }" />
       </button>
       <button
         v-if="splitToggle"
@@ -96,7 +96,7 @@ function contextMenu(): CtxSpec {
         :aria-label="i18n.t(expanded ? 'nebula.sidebar.collapseItem' : 'nebula.sidebar.expandItem', { label: item.label })"
         @click="emit('toggle', item.id)"
       >
-        <NIcon name="down" :size="16" class="sb-chevron" :class="{ flip: expanded }" />
+        <NebulaIcon name="down" :size="16" class="sb-chevron" :class="{ flip: expanded }" />
       </button>
     </div>
     <ul v-if="expanded" class="sb-sub">

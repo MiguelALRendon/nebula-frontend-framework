@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import NebulaPopover from './NebulaPopover.vue'
 import NebulaProvider from './NebulaProvider.vue'
 
@@ -20,7 +20,7 @@ const abiertos = reactive<Record<string, boolean>>(Object.fromEntries(estados.ma
         <NebulaProvider :ambient="false" />
         <div class="slot" :class="{ bottom: estado.alPie }">
           <NebulaPopover v-model="abiertos[estado.id]" :dismissible="estado.dismissible">
-            <template #trigger="{ toggle }"><NButton @click="toggle">Ver detalle</NButton></template>
+            <template #trigger="{ toggle }"><NebulaButton @click="toggle">Ver detalle</NebulaButton></template>
             <p>Contenido de ejemplo con texto suficiente para medir su contraste.</p>
           </NebulaPopover>
         </div>

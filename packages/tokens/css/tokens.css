@@ -44,6 +44,17 @@
   --op-disabled-control: 0.55;
   --op-disabled-input: 0.6;
   --press-scale: 0.94;
+  --press-scale-soft: 0.975;
+  --lift: -2px;
+  --lift-sm: -1px;
+  --sink: 1px;
+  --tilt: -4deg;
+  --gray-disabled: 0.6;
+  --float-offset: 40px;
+  --float-scale: 0.9;
+  --op-faint: 0.3;
+  --op-soft: 0.7;
+  --fill-top: 0.38;
   --hover-scale: 1.08;
   --scrim-blur: 10px;
   --z-sticky: 1;
@@ -68,12 +79,23 @@
   --stroke-fine: 0.7px;
   --stroke-base: 1.5px;
   --stroke-strong: 2px;
+  --stroke-thick: 3px;
+  --stroke-line: 3.5px;
+  --donut-stroke: 15px;
+  --donut-stroke-hover: 18px;
+  --dash-grid: 3 5;
+  --dash-cursor: 3 3;
+  --menu-min-w: 220px;
+  --menu-max-w: 300px;
+  --menu-label-max: 260px;
+  --menu-margin: 12px;
+  --h-textarea: 96px;
   --node-w: 224px;
   --table-col-min: 128px;
-  --avatar-size: 34px;
   --gantt-header-gap: 10px;
   --window-min-w: 360px;
   --window-min-h: 320px;
+  --toast-w: 400px;
   --window-w-sm: 460px;
   --window-w-md: 560px;
   --window-w-lg: 620px;
@@ -86,6 +108,7 @@
   --halo-success-strong: 0 0 0 2px var(--success-ic), 0 0 0 5px color-mix(in srgb, var(--success-em) 25%, transparent);
   --row-focus-mark: inset 3px 0 0 var(--focus);
 
+  --sp-0: 2px;
   --sp-1: 4px;
   --sp-7: 32px;
   --sp-8: 40px;
@@ -101,6 +124,13 @@
   --dur-swing: 420ms;
   --dur-pop: 500ms;
   --dur-organic: 520ms;
+  --dur-quick: 200ms;
+  --dur-slow: 600ms;
+  --dur-grow: 800ms;
+  --dur-reveal: 900ms;
+  --dur-draw: 1.2s;
+  --dur-pulse: 1.6s;
+  --dur-loop: 2.2s;
   --dur-ambient: 28s;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -119,6 +149,24 @@
   --h-control-sm: 36px;
   --h-control-lg: 52px;
   --h-row: 52px;
+  --pad-window: var(--sp-7);
+  --h-badge: 28px;
+  --h-badge-sm: 24px;
+  --h-bar: 8px;
+  --h-bar-thick: 12px;
+  --h-option: 40px;
+  --h-seg: 34px;
+  --avatar-size: 34px;
+  --loader-size: 48px;
+  --sw-w: 56px;
+  --sw-h: 32px;
+  --check-size: 26px;
+  --day-size: 38px;
+  --spark-w: 88px;
+  --spark-h: 32px;
+  --chart-h: 190px;
+  --chart-area-h: 220px;
+  --donut-size: 170px;
   --sp-2: 8px;
   --sp-3: 12px;
   --sp-4: 16px;
@@ -132,6 +180,24 @@
   --h-control-sm: 28px;
   --h-control-lg: 44px;
   --h-row: 36px;
+  --pad-window: var(--sp-6);
+  --h-badge: 24px;
+  --h-badge-sm: 20px;
+  --h-bar: 6px;
+  --h-bar-thick: 10px;
+  --h-option: 32px;
+  --h-seg: 28px;
+  --avatar-size: 28px;
+  --loader-size: 36px;
+  --sw-w: 44px;
+  --sw-h: 24px;
+  --check-size: 24px;
+  --day-size: 28px;
+  --spark-w: 72px;
+  --spark-h: 26px;
+  --chart-h: 150px;
+  --chart-area-h: 170px;
+  --donut-size: 140px;
   --sp-2: 6px;
   --sp-3: 9px;
   --sp-4: 12px;
@@ -142,6 +208,9 @@
 :root,
 [data-theme='light'] {
   color-scheme: light;
+  --avatar-from: 55% 84%;
+  --avatar-to: 45% 72%;
+  --avatar-ink: 55% 17%;
 
   --bg: #f5f5f5;
   --surface: #f5f5f5;
@@ -222,6 +291,9 @@
 
 [data-theme='dark'] {
   color-scheme: dark;
+  --avatar-from: 45% 42%;
+  --avatar-to: 45% 30%;
+  --avatar-ink: 60% 94%;
 
   --bg: #131518;
   --surface: #1a1d20;

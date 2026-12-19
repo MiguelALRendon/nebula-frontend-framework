@@ -103,7 +103,7 @@ Given('el módulo del botón importado sin montar', function (this: EditorsWorld
       if (target && /\.(ts|vue)$/.test(target)) walk(target)
     }
   }
-  walk(resolve('packages/ui/src/components/NButton.vue'))
+  walk(resolve('packages/ui/src/components/NebulaButton.vue'))
   this.reachable = [...seen]
 })
 

@@ -14,9 +14,9 @@ export interface CommentView {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import NAvatar from '../NAvatar.vue'
-import NButton from '../NButton.vue'
-import NIcon from '../NIcon.vue'
+import NebulaAvatar from '../NebulaAvatar.vue'
+import NebulaButton from '../NebulaButton.vue'
+import NebulaIcon from '../NebulaIcon.vue'
 import CommentComposer from './CommentComposer.vue'
 import { useI18n } from '../../utils/i18n'
 import type { MentionOption } from '../../utils/mentions'
@@ -37,7 +37,7 @@ const author = computed(() => props.view.author ?? i18n.t('nebula.comments.noAut
 <template>
   <div class="item">
     <div class="head">
-      <NAvatar v-if="view.author" :name="view.author" :size="32" />
+      <NebulaAvatar v-if="view.author" :name="view.author" :size="32" />
       <span class="author">{{ author }}</span>
       <time v-if="view.stamp" class="when n-num" :datetime="view.stamp.iso">{{ view.stamp.text }}</time>
     </div>
@@ -49,12 +49,12 @@ const author = computed(() => props.view.author ?? i18n.t('nebula.comments.noAut
     </p>
     <ul v-if="showFiles && view.files.length" class="files" :aria-label="i18n.t('nebula.comments.attachments')">
       <li v-for="(file, index) in view.files" :key="index" class="file">
-        <NIcon name="clip" :size="16" class="file-ic" />
+        <NebulaIcon name="clip" :size="16" class="file-ic" />
         <span class="file-name">{{ file.name }}</span>
         <span v-if="file.size" class="file-size n-num">{{ file.size }}</span>
       </li>
     </ul>
-    <NButton
+    <NebulaButton
       variant="bordered"
       size="sm"
       icon="reply"
@@ -62,7 +62,7 @@ const author = computed(() => props.view.author ?? i18n.t('nebula.comments.noAut
       :aria-label="i18n.t('nebula.comments.replyTo', { author })"
       :aria-expanded="replying"
       @click="emit('open')"
-      >{{ i18n.t('nebula.comments.reply') }}</NButton
+      >{{ i18n.t('nebula.comments.reply') }}</NebulaButton
     >
     <div v-if="replying" class="reply-form">
       <CommentComposer
@@ -78,8 +78,8 @@ const author = computed(() => props.view.author ?? i18n.t('nebula.comments.noAut
         @submit="emit('send')"
       />
       <div class="actions">
-        <NButton size="sm" icon="send" @click="emit('send')">{{ i18n.t('nebula.comments.sendReply') }}</NButton>
-        <NButton size="sm" variant="bordered" @click="emit('close')">{{ i18n.t('nebula.comments.cancel') }}</NButton>
+        <NebulaButton size="sm" icon="send" @click="emit('send')">{{ i18n.t('nebula.comments.sendReply') }}</NebulaButton>
+        <NebulaButton size="sm" variant="bordered" @click="emit('close')">{{ i18n.t('nebula.comments.cancel') }}</NebulaButton>
       </div>
     </div>
   </div>

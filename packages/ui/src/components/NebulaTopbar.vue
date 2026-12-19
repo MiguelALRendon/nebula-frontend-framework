@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, useSlots, useTemplateRef, type InputHTMLAttributes } from 'vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import NebulaSearchInput from './NebulaSearchInput.vue'
 import NebulaBreadcrumb from './NebulaBreadcrumb.vue'
 import { useI18n } from '../utils/i18n'
@@ -107,7 +107,7 @@ function pickCrumb(crumb: ShellCrumb, index: number, event: MouseEvent): void {
 
 <template>
   <header class="n-topbar" :class="{ mobile }">
-    <NButton v-if="mobile" class="tb-menu" icon="menu" variant="bordered" :label="i18n.t('nebula.topbar.openNavigation')" @click="openNavigation" />
+    <NebulaButton v-if="mobile" class="tb-menu" icon="menu" variant="bordered" :label="i18n.t('nebula.topbar.openNavigation')" @click="openNavigation" />
     <div class="tb-title">
       <NebulaBreadcrumb
         v-if="crumbs.length && !mobile"

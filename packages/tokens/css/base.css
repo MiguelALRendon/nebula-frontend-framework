@@ -86,7 +86,7 @@ ol {
   outline: none;
 }
 :where(:focus-visible) {
-  outline: 2.5px solid var(--focus);
+  outline: var(--focus-w) solid var(--focus);
   outline-offset: 3px;
 }
 

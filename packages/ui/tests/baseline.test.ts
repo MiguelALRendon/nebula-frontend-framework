@@ -17,10 +17,11 @@ describe('exportedComponents', () => {
   })
 
   it('lee componentes y graficas con comillas simples o dobles', () => {
-    const source = 'export { default as NButton } from \'./components/NButton.vue\'\nexport { default as BarChart } from "./charts/BarChart.vue"\n'
+    const source =
+      'export { default as NebulaButton } from \'./components/NebulaButton.vue\'\nexport { default as NebulaBarChart } from "./charts/NebulaBarChart.vue"\n'
     expect(exportedComponents(source)).toEqual([
-      { name: 'NButton', file: 'packages/ui/src/components/NButton.vue' },
-      { name: 'BarChart', file: 'packages/ui/src/charts/BarChart.vue' },
+      { name: 'NebulaButton', file: 'packages/ui/src/components/NebulaButton.vue' },
+      { name: 'NebulaBarChart', file: 'packages/ui/src/charts/NebulaBarChart.vue' },
     ])
   })
 

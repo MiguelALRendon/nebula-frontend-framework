@@ -17,7 +17,7 @@ function isImage({ src, mimeType }: LightboxImage): boolean {
 
 <script setup lang="ts">
 import { computed, nextTick, ref, toRef, watch } from 'vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import { useI18n } from '../utils/i18n'
 import { useOverlay } from '../utils/useOverlay'
 
@@ -111,7 +111,7 @@ function onKeydown(event: KeyboardEvent): void {
           @keydown="onKeydown"
         >
           <div class="lightbox-head">
-            <NButton class="lightbox-close" icon="close" variant="bordered" size="sm" :label="i18n.t('nebula.lightbox.close')" @click="close" />
+            <NebulaButton class="lightbox-close" icon="close" variant="bordered" size="sm" :label="i18n.t('nebula.lightbox.close')" @click="close" />
           </div>
           <figure v-if="shown" class="lightbox-figure">
             <img :key="shown.index" class="lightbox-image" :src="shown.image.src" :alt="shown.image.alt ?? ''" />
@@ -121,7 +121,7 @@ function onKeydown(event: KeyboardEvent): void {
           </figure>
           <p v-else class="lightbox-empty">{{ i18n.t('nebula.lightbox.empty') }}</p>
           <div v-if="shown" class="lightbox-foot">
-            <NButton
+            <NebulaButton
               class="lightbox-step previous"
               icon="left"
               variant="bordered"
@@ -131,7 +131,7 @@ function onKeydown(event: KeyboardEvent): void {
             />
             <span class="lightbox-count n-num" aria-hidden="true">{{ counter.n }} / {{ counter.total }}</span>
             <span class="sr-only" aria-live="polite">{{ i18n.t('nebula.lightbox.position', counter) }}</span>
-            <NButton
+            <NebulaButton
               class="lightbox-step next"
               icon="right"
               variant="bordered"

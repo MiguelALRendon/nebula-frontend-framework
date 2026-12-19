@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useId } from 'vue'
 import FieldShell from './internal/FieldShell.vue'
-import NIcon from './NIcon.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import { useI18n } from '../utils/i18n'
 import { passwordStrength, type Strength } from '../utils/passwordStrength'
 
@@ -51,7 +51,7 @@ const shown = computed(() => props.showStrength && props.modelValue !== '')
       :disabled="disabled"
       @click="visible = !visible"
     >
-      <NIcon :name="visible ? 'eye-off' : 'eye'" :size="18" />
+      <NebulaIcon :name="visible ? 'eye-off' : 'eye'" :size="18" />
     </button>
     <template #footer>
       <div :id="describeId" class="pw-info" aria-live="polite">
@@ -59,7 +59,7 @@ const shown = computed(() => props.showStrength && props.modelValue !== '')
           <span class="pw-bars" aria-hidden="true">
             <i v-for="segment in 4" :key="segment" class="pw-seg" :class="{ 'is-on': segment <= level }" />
           </span>
-          <NIcon :name="tone" :size="16" class="pw-icon" />
+          <NebulaIcon :name="tone" :size="16" class="pw-icon" />
           <span class="pw-text">{{ strengthText }}</span>
         </div>
         <p v-if="hint" class="pw-hint">{{ hint }}</p>

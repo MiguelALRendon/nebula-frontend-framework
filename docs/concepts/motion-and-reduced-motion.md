@@ -5,7 +5,7 @@ type: concept
 status: current
 source: both
 last_verified: 2026-11-28
-symbols: [theme.motion, --dur, --ease-spring, NLoader, NebulaDialog, NebulaFloatingWindow, TabStrip]
+symbols: [theme.motion, --dur, --ease-spring, NebulaLoader, NebulaDialog, NebulaFloatingWindow, TabStrip]
 related: [ref-ui-services, skill-theme-motion, adr-0010]
 ---
 
@@ -13,7 +13,7 @@ related: [ref-ui-services, skill-theme-motion, adr-0010]
 
 ## Para qué se mueve algo
 
-El movimiento refuerza una respuesta: un botón se **eleva** al pasar el cursor y se **hunde** al pulsar; un menú o modal **escala desde el punto donde se hizo clic** (`lastPointer`); una pestaña activa se desliza con un **indicador líquido** que estira primero el borde delantero y luego el trasero; las notificaciones **entran por la esquina superior derecha**; el isotipo `NLoader` separa y fusiona gotas mientras carga.
+El movimiento refuerza una respuesta: un botón se **eleva** al pasar el cursor y se **hunde** al pulsar; un menú o modal **escala desde el punto donde se hizo clic** (`lastPointer`); una pestaña activa se desliza con un **indicador líquido** que estira primero el borde delantero y luego el trasero; las notificaciones **entran por la esquina superior derecha**; el isotipo `NebulaLoader` separa y fusiona gotas mientras carga.
 
 Nada se anima solo por demostrar capacidad técnica, y la información nunca depende de una animación.
 

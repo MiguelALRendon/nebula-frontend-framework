@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, toRef } from 'vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import { useI18n } from '../utils/i18n'
 import { useOverlay } from '../utils/useOverlay'
 
@@ -42,7 +42,7 @@ function close(): void {
                 ><h3 v-if="title">{{ title }}</h3></slot
               >
             </div>
-            <NButton class="drawer-close" icon="close" variant="bordered" size="sm" :label="i18n.t('nebula.drawer.close')" @click="close" />
+            <NebulaButton class="drawer-close" icon="close" variant="bordered" size="sm" :label="i18n.t('nebula.drawer.close')" @click="close" />
           </div>
           <div class="drawer-body" tabindex="0"><slot /></div>
           <div v-if="$slots.footer" class="drawer-foot slot-buttons"><slot name="footer" /></div>

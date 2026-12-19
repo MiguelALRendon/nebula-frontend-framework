@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import NButton from '../../src/components/NButton.vue'
-import NDatePicker from '../../src/components/NDatePicker.vue'
+import NebulaButton from '../../src/components/NebulaButton.vue'
+import NebulaDatePicker from '../../src/components/NebulaDatePicker.vue'
 import NebulaDialog from '../../src/components/NebulaDialog.vue'
 import NebulaProvider from '../../src/components/NebulaProvider.vue'
-import NSelect from '../../src/components/NSelect.vue'
+import NebulaSelect from '../../src/components/NebulaSelect.vue'
 import { confirm } from '../../src/stores/dialogs'
 import { notify } from '../../src/stores/toasts'
 import { vCtx } from '../../src/utils/ctx'
@@ -27,15 +27,15 @@ const ask = async () => (answer.value = String(await confirm({ title: '¿Continu
     <Variant id="nebulalayers-reposo" title="reposo">
       <div data-testid="story-root" class="story-root">
         <NebulaProvider :ambient="false" />
-        <NButton @click="open = true">Abrir ventana</NButton>
+        <NebulaButton @click="open = true">Abrir ventana</NebulaButton>
         <output data-testid="answer">{{ answer }}</output>
         <NebulaDialog v-model="open" title="Capas">
-          <NSelect v-model="choice" label="Opción" :options="options" />
-          <NDatePicker v-model="date" label="Fecha" today="2026-03-20" />
+          <NebulaSelect v-model="choice" label="Opción" :options="options" />
+          <NebulaDatePicker v-model="date" label="Fecha" today="2026-03-20" />
           <div v-ctx="actions" class="area" data-testid="area">Clic derecho aquí</div>
           <div class="actions">
-            <NButton variant="bordered" @click="notify('info', 'Aviso', 'Sobre la ventana')">Avisar</NButton>
-            <NButton variant="bordered" @click="ask">Confirmar</NButton>
+            <NebulaButton variant="bordered" @click="notify('info', 'Aviso', 'Sobre la ventana')">Avisar</NebulaButton>
+            <NebulaButton variant="bordered" @click="ask">Confirmar</NebulaButton>
           </div>
         </NebulaDialog>
       </div>

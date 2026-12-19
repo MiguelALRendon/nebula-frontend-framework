@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useId, useModel, watch } from 'vue'
-import NButton from './NButton.vue'
-import NSelect from './NSelect.vue'
+import NebulaButton from './NebulaButton.vue'
+import NebulaSelect from './NebulaSelect.vue'
 import { useI18n } from '../utils/i18n'
 import { clampPage, MIN_ROWS_FOR_PAGING, pageCount, pageItems } from '../utils/pageRange'
 import { formatNumber } from '../utils/region'
@@ -106,10 +106,10 @@ function submitJump() {
     <p class="summary" role="status">{{ summary }}</p>
     <template v-if="paged">
       <div class="size">
-        <NSelect :model-value="String(size)" :options="sizeOptions" :label="i18n.t('nebula.pagination.pageSize')" @update:model-value="chooseSize" />
+        <NebulaSelect :model-value="String(size)" :options="sizeOptions" :label="i18n.t('nebula.pagination.pageSize')" @update:model-value="chooseSize" />
       </div>
       <nav ref="nav" class="pages" :aria-label="i18n.t('nebula.pagination.label')">
-        <NButton
+        <NebulaButton
           class="previous"
           variant="bordered"
           size="sm"
@@ -134,7 +134,7 @@ function submitJump() {
             </button>
           </li>
         </ul>
-        <NButton
+        <NebulaButton
           class="next"
           variant="bordered"
           size="sm"

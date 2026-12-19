@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { onBeforeUnmount, reactive, ref, useTemplateRef } from 'vue'
 import {
-  NButton,
-  NCard,
-  NSelect,
-  NSwitch,
+  NebulaButton,
+  NebulaCard,
+  NebulaSelect,
+  NebulaSwitch,
   NebulaForm,
   NebulaFormSection,
   NebulaFormField,
@@ -106,11 +106,11 @@ function chooseRole(value: string) {
 
 <template>
   <div class="kit-family">
-    <NCard title="Formulario declarativo">
+    <NebulaCard title="Formulario declarativo">
       <div class="span-all stack">
         <div class="inline">
-          <span class="inline"><NSwitch v-model="readonly" label="Solo lectura" /><span aria-hidden="true">Solo lectura</span></span>
-          <span class="inline"><NSwitch v-model="loose" label="Barra de acciones suelta" /><span aria-hidden="true">Barra de acciones suelta</span></span>
+          <span class="inline"><NebulaSwitch v-model="readonly" label="Solo lectura" /><span aria-hidden="true">Solo lectura</span></span>
+          <span class="inline"><NebulaSwitch v-model="loose" label="Barra de acciones suelta" /><span aria-hidden="true">Barra de acciones suelta</span></span>
         </div>
         <NebulaForm
           ref="form"
@@ -125,23 +125,23 @@ function chooseRole(value: string) {
           @cancel="cancel"
         />
       </div>
-    </NCard>
-    <NCard title="Piezas sueltas">
+    </NebulaCard>
+    <NebulaCard title="Piezas sueltas">
       <div class="span-all stack">
         <NebulaFormSection title="Sección con campos" :columns="2">
           <NebulaFormField v-slot="{ id, describedBy, invalid: wrong }" label="Permiso" hint="Envuelve cualquier control.">
-            <NSelect :id="id" :described-by="describedBy" :invalid="wrong" :options="roles" :model-value="piece.role" @update:model-value="chooseRole" />
+            <NebulaSelect :id="id" :described-by="describedBy" :invalid="wrong" :options="roles" :model-value="piece.role" @update:model-value="chooseRole" />
           </NebulaFormField>
           <NebulaReadonlyField label="Última revisión" :value="NOW" />
         </NebulaFormSection>
         <div class="inline">
-          <NButton variant="bordered" icon="save" @click="simulateAutosave">Simular autoguardado</NButton>
-          <NButton variant="bordered" icon="warning" @click="failAutosave">Simular fallo</NButton>
+          <NebulaButton variant="bordered" icon="save" @click="simulateAutosave">Simular autoguardado</NebulaButton>
+          <NebulaButton variant="bordered" icon="warning" @click="failAutosave">Simular fallo</NebulaButton>
           <NebulaAutosaveIndicator :status="piece.status" :saved-at="NOW" @retry="simulateAutosave" />
         </div>
         <NebulaFormActions v-if="loose" :dirty="piece.dirty" :saving="piece.status === 'saving'" @save="simulateAutosave" @cancel="cancel" />
       </div>
-    </NCard>
+    </NebulaCard>
   </div>
 </template>
 

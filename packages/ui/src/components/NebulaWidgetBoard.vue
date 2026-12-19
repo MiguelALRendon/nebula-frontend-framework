@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onScopeDispose, ref, useId, watch } from 'vue'
-import NButton from './NButton.vue'
-import NIcon from './NIcon.vue'
+import NebulaButton from './NebulaButton.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import type { IconName } from '../icons/index'
 import { cellDelta, columnCount, moveWidget, reorderWidget, resizeWidget, sameLayout, sanitizeLayout, stackOrder, type BoardWidget } from '../utils/gridLayout'
 import { useI18n } from '../utils/i18n'
@@ -203,10 +203,10 @@ onScopeDispose(() => stopGesture?.())
 <template>
   <section class="board" :class="{ editing: isEditing, stacked: mobile }" :aria-label="ariaLabel || i18n.t('nebula.widgetboard.label')" @keydown="onKeydown">
     <div class="bar">
-      <NButton v-if="!isEditing" icon="edit" variant="bordered" size="sm" @click="startEditing">{{ i18n.t('nebula.widgetboard.edit') }}</NButton>
+      <NebulaButton v-if="!isEditing" icon="edit" variant="bordered" size="sm" @click="startEditing">{{ i18n.t('nebula.widgetboard.edit') }}</NebulaButton>
       <template v-else>
-        <NButton icon="check" size="sm" @click="commit">{{ i18n.t('nebula.widgetboard.save') }}</NButton>
-        <NButton icon="close" variant="bordered" size="sm" @click="cancel">{{ i18n.t('nebula.widgetboard.cancel') }}</NButton>
+        <NebulaButton icon="check" size="sm" @click="commit">{{ i18n.t('nebula.widgetboard.save') }}</NebulaButton>
+        <NebulaButton icon="close" variant="bordered" size="sm" @click="cancel">{{ i18n.t('nebula.widgetboard.cancel') }}</NebulaButton>
         <p :id="hintId" class="hint">{{ i18n.t(mobile ? 'nebula.widgetboard.hintStack' : 'nebula.widgetboard.hint') }}</p>
       </template>
     </div>
@@ -226,13 +226,13 @@ onScopeDispose(() => stopGesture?.())
       >
         <header class="head">
           <span v-if="isEditing && !mobile" class="grip" aria-hidden="true" @pointerdown="begin($event, item.id, 'move')"
-            ><NIcon name="grip" :size="18"
+            ><NebulaIcon name="grip" :size="18"
           /></span>
           <span :id="titleId(item)" class="title">{{ titleOf(item) }}</span>
         </header>
         <div class="body"><slot :name="`widget-${item.id}`" :widget="item" /></div>
         <div v-if="isEditing" class="tools" role="group" :aria-label="i18n.t('nebula.widgetboard.tools', { title: titleOf(item) })">
-          <NButton
+          <NebulaButton
             v-for="tool in tools"
             :key="tool.command"
             :icon="tool.icon"
@@ -243,7 +243,7 @@ onScopeDispose(() => stopGesture?.())
           />
         </div>
         <span v-if="isEditing && !mobile" class="resize" aria-hidden="true" @pointerdown="begin($event, item.id, 'resize')"
-          ><NIcon name="maximize" :size="14"
+          ><NebulaIcon name="maximize" :size="14"
         /></span>
       </article>
     </div>

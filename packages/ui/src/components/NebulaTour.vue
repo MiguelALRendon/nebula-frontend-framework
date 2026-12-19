@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onScopeDispose, ref, shallowRef, useId, watch } from 'vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import NebulaPopover from './NebulaPopover.vue'
 import { useI18n } from '../utils/i18n'
 import { useLayer } from '../utils/layers'
 import { POINT_MARGIN } from '../utils/popoverLayer'
 import { BP, useMedia } from '../utils/useMedia'
 import { useReducedMotion } from '../utils/useReducedMotion'
+import { clamp } from '../utils/number'
 
 export interface TourStep {
   target: string
@@ -117,7 +118,7 @@ function prev(): void {
 }
 
 function start(): void {
-  const from = Math.max(0, Math.min(props.index ?? 0, props.steps.length - 1))
+  const from = clamp(props.index ?? 0, 0, props.steps.length - 1)
   if (!seek(from, 1)) close()
 }
 
@@ -234,13 +235,13 @@ const counter = computed(() => ({ n: current.value! + 1, total: props.steps.leng
         <div class="nebula-tour-foot">
           <span class="nebula-tour-count n-num" aria-hidden="true">{{ counter.n }} / {{ counter.total }}</span>
           <span class="sr-only" aria-live="polite">{{ i18n.t('nebula.tour.position', counter) }}</span>
-          <NButton class="nebula-tour-skip" variant="bordered" size="sm" icon="close" @click="skip">{{ i18n.t('nebula.tour.skip') }}</NButton>
-          <NButton class="nebula-tour-prev" variant="bordered" size="sm" icon="left" :disabled="!hasPrevious" @click="prev">
+          <NebulaButton class="nebula-tour-skip" variant="bordered" size="sm" icon="close" @click="skip">{{ i18n.t('nebula.tour.skip') }}</NebulaButton>
+          <NebulaButton class="nebula-tour-prev" variant="bordered" size="sm" icon="left" :disabled="!hasPrevious" @click="prev">
             {{ i18n.t('nebula.tour.previous') }}
-          </NButton>
-          <NButton class="nebula-tour-next" size="sm" :icon="hasNext ? 'right' : 'check'" @click="next">
+          </NebulaButton>
+          <NebulaButton class="nebula-tour-next" size="sm" :icon="hasNext ? 'right' : 'check'" @click="next">
             {{ i18n.t(hasNext ? 'nebula.tour.next' : 'nebula.tour.finish') }}
-          </NButton>
+          </NebulaButton>
         </div>
       </NebulaPopover>
     </template>

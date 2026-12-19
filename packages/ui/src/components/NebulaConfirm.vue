@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, useId } from 'vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import NebulaDialog from './NebulaDialog.vue'
-import NIcon from './NIcon.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import { useI18n } from '../utils/i18n'
 import { resolveTone, toneClass, toneIcon } from '../utils/tones'
 import { useDialogHost } from '../utils/useDialogHost'
@@ -24,14 +24,16 @@ const tone = computed(() => resolveTone(shown.value?.options.tone))
     @update:model-value="answer(false)"
   >
     <div class="confirm" :class="toneClass(tone)">
-      <span class="badge"><NIcon :name="toneIcon[tone]" class="ic" /></span>
+      <span class="badge"><NebulaIcon :name="toneIcon[tone]" class="ic" /></span>
       <p v-if="shown.options.message" :id="messageId" class="message">{{ shown.options.message }}</p>
     </div>
     <template #footer>
-      <NButton class="cancel" variant="bordered" data-autofocus @click="answer(false)">{{
+      <NebulaButton class="cancel" variant="bordered" data-autofocus @click="answer(false)">{{
         shown.options.cancelLabel ?? i18n.t('nebula.confirm.cancel')
-      }}</NButton>
-      <NButton class="accept" :danger="tone === 'error'" @click="answer(true)">{{ shown.options.confirmLabel ?? i18n.t('nebula.confirm.accept') }}</NButton>
+      }}</NebulaButton>
+      <NebulaButton class="accept" :danger="tone === 'error'" @click="answer(true)">{{
+        shown.options.confirmLabel ?? i18n.t('nebula.confirm.accept')
+      }}</NebulaButton>
     </template>
   </NebulaDialog>
 </template>

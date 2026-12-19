@@ -435,3 +435,29 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 - Interpretación conservadora: la paleta compone `NebulaSearchInput`, así que Escape limpia el texto y, con el campo vacío, cierra; lista como máximo `maxResults` (50) opciones y avisa cuando hay más; `select` entrega `{ kind, item | action }`.
 - Interpretación conservadora: el tablero ordena el DOM por el arreglo del modelo (el apilado móvil usa `order` de CSS) para no perder el foco al mover; `y` se acota a 48 filas y `h` a 24.
 - La demo monta la paleta en `App.vue` y es la dueña de `Ctrl+K`: se retira el `Ctrl+K` que enfocaba la búsqueda, que pasa a ser la acción «Buscar proyectos y clientes» de la paleta; el buscador de la barra superior se conserva sin la pista `Ctrl K`, y la barra suma un botón para abrir la paleta (también en móvil).
+
+## Decisiones de HITO-019 (responsable, 2026-12-19)
+
+- `NebulaBadge` pierde el tono `neutral`: el defecto pasa a `info`, la demo se ajusta y `primary` queda solo como énfasis fuera de los estados de negocio.
+- Los `@media (max-width: 640px)` de `NebulaToastHost`, `NebulaFloatingBar` y los que queden en 720 px se unifican en `BP.mobile` (720 px).
+- Las cuatro gráficas antiguas conservan sus props (`a`/`b`, `data`, `items`) y solo ganan protecciones contra datos raros, `chartScale`, `chartPalette` y `color` opcional en `NebulaDonutChart`.
+- Las cifras tabulares se marcan «no aplica: motivo» donde no hay cifras; la minigráfica mapea subida y bajada a éxito y error con icono y texto accesible.
+- El 80 % de cobertura y el 60 % de mutación se miden por archivo; las capturas de referencia solo se generan en CI; `NebulaField` convive con `NebulaFormField`.
+- Se paga aquí TD-09 (`NebulaSelect` y `NebulaDatePicker` sobre `useFloating`, `useDismiss` y las capas) con pruebas de caracterización previas, y se resuelve toda la deuda abierta asignada a este hito o sin dueño.
+- Los 25 existentes pasan al prefijo `Nebula` sin alias (paquete sin publicar), con changeset mayor: `NebulaButton`, `NebulaIcon`, `NebulaLoader`, `NebulaBadge`, `NebulaAvatar`, `NebulaAvatarStack`, `NebulaProgress`, `NebulaSkeleton`, `NebulaCard`, `NebulaField`, `NebulaSelect`, `NebulaDatePicker`, `NebulaObjectPicker`, `NebulaSwitch`, `NebulaCheckbox`, `NebulaSegmented`, `NebulaFloatingBar`, `NebulaGlassMenu`, `NebulaToastHost`, `NebulaTooltipHost`, `NebulaAreaChart`, `NebulaBarChart`, `NebulaDonutChart` y `NebulaSparkline`.
+
+## Densidad, cifras y estados de los 26 (HITO-019, incremento 2)
+
+- La demo deja de usar el tono `neutral`: `Tone` queda en los cuatro tonos y los estados que eran neutros pasan a información (`planificacion`, `pendiente`, `comentario` y `archivo`); `toastTone` se retira. La vista Kit muestra el distintivo por `status` en lugar del neutro.
+- Interpretación conservadora: `NebulaSelect` y `NebulaDatePicker` posicionan y cierran con `usePopoverLayer` (capas y `outsidePress`, la misma pieza que `useDismiss` usa por debajo) en lugar de `useFloating`, porque `useFloating` no calcula alto máximo ni evita cubrir el campo (HITO-010). La lista del selector toma el ancho del campo (antes era su mínimo).
+- Interpretación conservadora: `NebulaProgress` con `warning`, `error` o `success` pinta el icono de su tono y el texto como texto solo para lector de pantalla (también en `aria-valuetext`); no añade texto visible junto a la barra.
+- Interpretación conservadora: los valores de las barras de `NebulaBarChart` siguen en el `title` nativo, que no admite estilo; «cifras tabulares: no aplica» queda anotado en su registro.
+- `NebulaDatePicker` usa `CalendarGrid`: los días son botones con foco real, los nombres de día salen de `Intl` (letra inicial) y se retiran las claves `nebula.datepicker.prevMonth`, `nextMonth` y `weekdays` (sustituidas por `nebula.calendar.*`).
+- Anillo de foco por debajo de 3:1 en tema claro que queda pendiente de decisión: `NebulaSegmented` con el segmento elegido (2.5:1) y el botón de elegir de `NebulaObjectPicker` sin valor (2.46:1) miden menos de 3:1 porque el anillo cae sobre su propia sombra; el segmento no elegido y el botón con valor miden 3.15:1 y 3.27:1 y son los que cubren las pruebas.
+
+## Decisiones del responsable de HITO-019 (2026-12-19)
+
+- Aprobado el [ADR 0021](docs/adr/0021-renombrado-prefijo-nebula-sin-alias.md) (renombrado al prefijo `Nebula` sin alias): `accepted`.
+- Aprobadas las interpretaciones del hito: `NebulaSelect` y `NebulaDatePicker` con `usePopoverLayer` y la lista al ancho del campo; el texto de estado de `NebulaProgress` solo para lector de pantalla con el icono visible; `NebulaAreaChart` con foco no abre el tooltip (solo las flechas); píxeles sueltos a la escala `--sp-*` (3 y 5 a 4, 6 a 8, 10 a 12) con las capturas comparadas en CI; los textos con cifras de la demo salen del diccionario y el resto de etiquetas de la demo sigue en español fijo; valores negativos de barras y dona no válidos con aviso; `Infinity` acotado a 100; `warnChart` renombrado a `warnOnce`.
+- `NebulaBarChart` gana la prop opcional `dataToggle`: botón «Ver datos» («View data»; «Ocultar datos» al abrir) con una tabla visible con los mismos valores, igual que `NebulaStackedBarChart` y `NebulaWaterfallChart` (comparte `internal/ChartDataTable.vue`). Sin la prop no hay tabla; el resumen oculto y el `title` de cada barra siguen. La tabla no es seleccionable porque la gráfica no emite `select`. Raíz nueva `.bar-chart` que envuelve la gráfica (`role="img"`) y la tabla.
+- `NebulaCheckbox`, `NebulaSegmented` y `NebulaObjectPicker` ganan `disabled` (CL-14 pasa a cumple): `disabled` real en el botón, `--op-disabled`, sin hover ni presionado, fuera del orden de Tab. `NebulaSegmented` también admite `disabled` por opción y declara `aria-disabled` en el grupo cuando se deshabilita completo. `NebulaObjectPicker` deshabilitado no abre la ventana y bloquea el botón de quitar de cada chip.

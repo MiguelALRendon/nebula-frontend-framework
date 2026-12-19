@@ -6,7 +6,7 @@ import { seriesColor } from '../utils/chartPalette'
 import type { ChartSelection, ChartStep } from '../utils/chartTypes'
 import { formatNumber } from '../utils/region'
 import { useActiveMark, useRovingMarks } from '../utils/useRovingMarks'
-import NIcon from './NIcon.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import ChartDataTable from './internal/ChartDataTable.vue'
 import ChartYAxis from './internal/ChartYAxis.vue'
 
@@ -117,7 +117,7 @@ const { onKey } = useActiveMark(roving)
               :transform="`translate(${xAt(bar.index) - ICON_SIZE / 2},${bar.y - ICON_GAP - ICON_SIZE})`"
               :style="{ color: bar.color }"
             >
-              <NIcon :name="bar.icon" :size="ICON_SIZE" />
+              <NebulaIcon :name="bar.icon" :size="ICON_SIZE" />
             </g>
             <text class="chart-label n-num value" text-anchor="middle" :x="xAt(bar.index)" :y="bar.y - LABEL_GAP">{{ bar.text }}</text>
           </template>

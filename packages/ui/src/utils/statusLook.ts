@@ -1,5 +1,6 @@
 import { computed } from 'vue'
 import type { IconName } from '../icons'
+import { warnOnce } from './chartScale'
 import { useI18n } from './i18n'
 import { hasStatus, resolveStatus } from './status'
 import { resolveTone, toneIcon, type NebulaTone } from './tones'
@@ -12,10 +13,15 @@ export interface StatusLook {
 }
 
 export function statusLook(substate: string | undefined, tone: unknown): StatusLook {
-  if (substate === undefined) return { tone: resolveTone(tone), icon: toneIcon[resolveTone(tone)] }
-  if (!hasStatus(substate)) return { tone: 'info', icon: 'info', raw: substate }
-  const { tone: own, icon, labelKey } = resolveStatus(substate)
-  return { tone: own, icon: icon as IconName, labelKey }
+  const own = { tone: resolveTone(tone), icon: toneIcon[resolveTone(tone)] }
+  if (substate === undefined) return own
+  if (!hasStatus(substate)) {
+    if (substate.trim() === '') return own
+    warnOnce(`Sub-estado no registrado: «${substate}». Se usa el tono indicado.`)
+    return { ...own, raw: substate }
+  }
+  const { tone: registered, icon, labelKey } = resolveStatus(substate)
+  return { tone: registered, icon: icon as IconName, labelKey }
 }
 
 export function useStatusLook(source: () => { substate?: string; tone?: unknown }) {

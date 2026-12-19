@@ -24,6 +24,7 @@ Formato MADR. Los ADR `accepted` son inmutables: un cambio se registra con un AD
 | [0018](0018-paleta-de-comandos.md) | Paleta de comandos de navegación y acciones | accepted | aplicada |
 | [0019](0019-cuatro-tonos-y-objetivo-tactil-24px.md) | Cuatro tonos de estado y objetivo táctil de 24 px | accepted | aplicada |
 | [0020](0020-lucide-vue-y-animateicons-punto-de-extension.md) | `@lucide/vue` como registro base y AnimateIcons solo como punto de extensión | accepted | — |
+| [0021](0021-renombrado-prefijo-nebula-sin-alias.md) | Renombrado de los componentes existentes al prefijo `Nebula` sin alias | accepted | — |
 | [0022](0022-pdfjs-dist-visor-de-documentos.md) | `pdfjs-dist` para el visor de documentos | accepted | — |
 | [0023](0023-biblioteca-del-gantt.md) | `frappe-gantt` para el diagrama de Gantt | accepted | — |
 | [0024](0024-tiptap-editor-de-texto-enriquecido.md) | Tiptap para el editor de texto enriquecido | accepted | — |

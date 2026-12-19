@@ -11,7 +11,7 @@ export type DiffChange = 'added' | 'removed' | 'modified' | 'unchanged'
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import NIcon from './NIcon.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import NebulaTag from './NebulaTag.vue'
 import { useI18n } from '../utils/i18n'
 import { formatDate, formatNumber } from '../utils/region'
@@ -115,7 +115,7 @@ const rows = computed(() =>
               i18n.t(`nebula.diff.${row.change}`)
             }}</NebulaTag>
             <span v-else class="none"
-              ><NIcon name="equal" class="none-ic" /><span>{{ i18n.t('nebula.diff.unchanged') }}</span></span
+              ><NebulaIcon name="equal" class="none-ic" /><span>{{ i18n.t('nebula.diff.unchanged') }}</span></span
             >
           </td>
         </tr>

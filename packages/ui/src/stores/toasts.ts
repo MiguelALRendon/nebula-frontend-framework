@@ -11,6 +11,7 @@ export interface Toast {
   text?: string
   icon: IconName
   ttl: number
+  substate?: string
 }
 
 const TOAST_TTL_MS = 5200
@@ -28,8 +29,8 @@ export function createToastsStore(history: Pick<NotificationsStore, 'pushNotific
     if (i >= 0) toasts.splice(i, 1)
   }
 
-  function notify(tone: ToastTone, title: string, text?: string, ttl = TOAST_TTL_MS, opts: { history?: boolean } = {}) {
-    const t: Toast = { id: ++n, tone, title, text, icon: toneIcon[tone], ttl }
+  function notify(tone: ToastTone, title: string, text?: string, ttl = TOAST_TTL_MS, opts: { history?: boolean; substate?: string } = {}) {
+    const t: Toast = { id: ++n, tone, title, text, icon: toneIcon[tone], ttl, substate: opts.substate }
     toasts.push(t)
     if (toasts.length > TOAST_MAX) dismiss(toasts[0].id)
     timers.set(

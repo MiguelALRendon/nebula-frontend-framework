@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import NAvatar from './NAvatar.vue'
-import NButton from './NButton.vue'
+import NebulaAvatar from './NebulaAvatar.vue'
+import NebulaButton from './NebulaButton.vue'
 import NebulaListItem from './NebulaListItem.vue'
 
 const estados = [
@@ -32,9 +32,9 @@ const events = ref('')
           :disabled="estado.disabled"
           @click="events = 'click'"
         >
-          <template v-if="estado.avatar" #avatar><NAvatar name="Comercializadora del Norte" /></template>
+          <template v-if="estado.avatar" #avatar><NebulaAvatar name="Comercializadora del Norte" /></template>
           <template v-if="estado.actions" #actions>
-            <NButton size="sm" variant="bordered" icon="edit" label="Editar pedido" @click="events = 'editar'" />
+            <NebulaButton size="sm" variant="bordered" icon="edit" label="Editar pedido" @click="events = 'editar'" />
           </template>
         </NebulaListItem>
         <output data-testid="events">{{ events }}</output>

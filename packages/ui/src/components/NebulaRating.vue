@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId } from 'vue'
-import NIcon from './NIcon.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import { useI18n } from '../utils/i18n'
 
 const props = withDefaults(
@@ -113,13 +113,13 @@ function clear(): void {
           @keydown="onKeydown($event, step)"
           @pointerenter="editable && (hover = step)"
         >
-          <NIcon v-if="mode === 'stars'" name="star" :size="22" :filled="lit(step)" />
+          <NebulaIcon v-if="mode === 'stars'" name="star" :size="22" :filled="lit(step)" />
           <span v-else class="rt-bar" />
         </button>
       </div>
       <span class="rt-value" :class="{ 'n-num': mode === 'stars' }" aria-hidden="true">{{ shownValue }}</span>
       <button v-if="clearable && editable && value > 0" class="rt-clear" type="button" :aria-label="i18n.t('nebula.rating.clear')" @click="clear">
-        <NIcon name="close" :size="16" />
+        <NebulaIcon name="close" :size="16" />
       </button>
     </div>
   </div>

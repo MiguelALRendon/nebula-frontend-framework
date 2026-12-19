@@ -1,4 +1,4 @@
-import type { Opt as SelectOption } from './NSelect.vue'
+import type { Opt as SelectOption } from './NebulaSelect.vue'
 
 export type FormControl = 'text' | 'number' | 'email' | 'textarea' | 'select' | 'checkbox' | 'switch' | 'date'
 

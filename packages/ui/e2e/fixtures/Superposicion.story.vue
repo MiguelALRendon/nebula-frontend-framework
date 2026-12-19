@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import GlassMenu from '../../src/components/GlassMenu.vue'
-import NDatePicker from '../../src/components/NDatePicker.vue'
+import NebulaGlassMenu from '../../src/components/NebulaGlassMenu.vue'
+import NebulaDatePicker from '../../src/components/NebulaDatePicker.vue'
 import NebulaDialog from '../../src/components/NebulaDialog.vue'
 import NebulaFloatingWindow from '../../src/components/NebulaFloatingWindow.vue'
 import NebulaDateRangePicker from '../../src/components/NebulaDateRangePicker.vue'
 import NebulaDateTimePicker from '../../src/components/NebulaDateTimePicker.vue'
-import NSelect from '../../src/components/NSelect.vue'
+import NebulaSelect from '../../src/components/NebulaSelect.vue'
 import { openMenu } from '../../src/stores/menu'
 
 const abierto = ref(false)
@@ -33,18 +33,18 @@ function menu(event: MouseEvent): void {
         <button type="button" @click="fondo++">Fondo {{ fondo }}</button>
         <button type="button" @click="abierto = true">Abrir ventana</button>
         <NebulaDialog v-model="abierto" title="Ventana">
-          <NSelect v-model="opcion" label="Opción" :options="opciones" />
-          <NDatePicker v-model="fecha" label="Fecha" today="2026-03-20" min="2026-03-15" />
+          <NebulaSelect v-model="opcion" label="Opción" :options="opciones" />
+          <NebulaDatePicker v-model="fecha" label="Fecha" today="2026-03-20" min="2026-03-15" />
           <button type="button" @click="menu">Menú</button>
           <button type="button" @click="arriba = true">Apilar</button>
         </NebulaDialog>
         <NebulaDialog v-model="arriba" title="Encima"><button type="button">Dentro</button></NebulaDialog>
-        <GlassMenu />
+        <NebulaGlassMenu />
       </div>
     </Variant>
     <Variant id="superposicion-angosto" title="angosto">
       <div data-testid="story-root" class="story-root">
-        <div class="ancho"><NSelect v-model="opcion" label="Opción" :options="opciones" /></div>
+        <div class="ancho"><NebulaSelect v-model="opcion" label="Opción" :options="opciones" /></div>
         <NebulaDateTimePicker label="Entrega" today="2026-03-20" region="mx" />
         <NebulaDateRangePicker label="Periodo" today="2026-03-20" region="mx" />
       </div>

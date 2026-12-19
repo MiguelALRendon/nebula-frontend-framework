@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import {
-  NBadge,
-  NButton,
-  NCard,
-  NSelect,
+  NebulaBadge,
+  NebulaButton,
+  NebulaCard,
+  NebulaSelect,
   NebulaTable,
   NebulaVirtualTable,
   NebulaPivotTable,
@@ -173,7 +173,7 @@ const query = ref<QueryGroup>({ id: 'root', combinator: 'and', children: [{ id: 
 
 <template>
   <div class="kit-family">
-    <NCard title="Tabla con barra de herramientas">
+    <NebulaCard title="Tabla con barra de herramientas">
       <div class="span-all stack">
         <NebulaTableToolbar
           v-model:search="search"
@@ -205,17 +205,17 @@ const query = ref<QueryGroup>({ id: 'root', combinator: 'and', children: [{ id: 
           @row-click="openRow"
         >
           <template #cell-sector="{ value }"
-            ><NBadge tone="info">{{ value }}</NBadge></template
+            ><NebulaBadge tone="info">{{ value }}</NebulaBadge></template
           >
-          <template #row-actions="{ row }"><NButton size="sm" variant="bordered" icon="eye" :label="`Ver ${row.name}`" @click="openRow(row)" /></template>
+          <template #row-actions="{ row }"><NebulaButton size="sm" variant="bordered" icon="eye" :label="`Ver ${row.name}`" @click="openRow(row)" /></template>
           <template #expanded="{ row }"
             ><p class="muted">Contacto: {{ row.contact }} · {{ row.email }}</p></template
           >
         </NebulaTable>
         <NebulaPagination v-model:page="page" v-model:page-size="pageSize" :total="found.length" :page-size-options="[5, 10]" jump />
       </div>
-    </NCard>
-    <NCard title="Tabla virtualizada">
+    </NebulaCard>
+    <NebulaCard title="Tabla virtualizada">
       <div class="span-all">
         <NebulaVirtualTable
           v-model:sort="movementSort"
@@ -227,10 +227,10 @@ const query = ref<QueryGroup>({ id: 'root', combinator: 'and', children: [{ id: 
           @row-click="openMovement"
         />
       </div>
-    </NCard>
-    <NCard title="Tabla dinámica">
+    </NebulaCard>
+    <NebulaCard title="Tabla dinámica">
       <div class="span-all stack">
-        <NSelect v-model="aggregate" label="Operación" :options="aggregateOptions" />
+        <NebulaSelect v-model="aggregate" label="Operación" :options="aggregateOptions" />
         <NebulaPivotTable
           :rows="sales"
           :row-fields="['sector']"
@@ -242,17 +242,17 @@ const query = ref<QueryGroup>({ id: 'root', combinator: 'and', children: [{ id: 
           ariaLabel="Ventas por sector, año y trimestre"
         />
       </div>
-    </NCard>
-    <NCard title="Rejilla de renglones">
+    </NebulaCard>
+    <NebulaCard title="Rejilla de renglones">
       <div class="span-all">
         <NebulaEditableLineGrid v-model="lines" row-key="id" :columns="lineColumns" :new-row="newLine" ariaLabel="Renglones de la cotización" />
       </div>
-    </NCard>
-    <NCard title="Constructor de consultas">
+    </NebulaCard>
+    <NebulaCard title="Constructor de consultas">
       <div class="span-all stack">
         <NebulaQueryBuilder v-model="query" :fields="fields" :max-depth="3" />
       </div>
-    </NCard>
+    </NebulaCard>
   </div>
 </template>
 

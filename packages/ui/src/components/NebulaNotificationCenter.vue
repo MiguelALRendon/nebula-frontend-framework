@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, inject, nextTick, ref, useId, useTemplateRef } from 'vue'
-import NButton from './NButton.vue'
-import NIcon from './NIcon.vue'
+import NebulaButton from './NebulaButton.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import NebulaCounterBadge from './NebulaCounterBadge.vue'
 import { NEBULA_NOTIFICATIONS, notificationsStore, type NebulaNotification } from '../stores/notifications'
 import { useI18n } from '../utils/i18n'
@@ -17,7 +17,7 @@ const emit = defineEmits<{ read: [id: number]; 'read-all': []; remove: [id: numb
 const i18n = useI18n()
 const store = inject(NEBULA_NOTIFICATIONS, notificationsStore)
 const panelId = useId()
-const bell = useTemplateRef<InstanceType<typeof NButton>>('bell')
+const bell = useTemplateRef<InstanceType<typeof NebulaButton>>('bell')
 const panel = useTemplateRef<HTMLElement>('panel')
 const anchor = computed(() => (bell.value?.$el as HTMLElement | undefined) ?? null)
 const layer = usePopoverLayer(anchor, panel, PANEL_WIDTH, { alignRight: true, underModals: true })
@@ -62,7 +62,7 @@ async function remove(id: number, index: number): Promise<void> {
   <div class="center">
     <NebulaCounterBadge :value="unread" :label="i18n.t('nebula.notifications.unreadCount')">
       <span class="bell">
-        <NButton
+        <NebulaButton
           ref="bell"
           icon="bell"
           variant="bordered"
@@ -91,14 +91,14 @@ async function remove(id: number, index: number): Promise<void> {
       >
         <header class="head">
           <h3>{{ i18n.t('nebula.notifications.title') }}</h3>
-          <NButton v-if="rows.length" class="all" size="sm" variant="bordered" icon="check" @click="readAll">{{
+          <NebulaButton v-if="rows.length" class="all" size="sm" variant="bordered" icon="check" @click="readAll">{{
             i18n.t('nebula.notifications.markAllRead')
-          }}</NButton>
+          }}</NebulaButton>
         </header>
         <ul v-if="rows.length" class="rows">
           <li v-for="(item, index) in rows" :key="item.id" class="row" :class="[toneClass(item.tone), { unread: !item.read }]">
             <button class="main" type="button" @click="read(item)">
-              <NIcon :name="toneIcon[resolveTone(item.tone)]" class="tone" />
+              <NebulaIcon :name="toneIcon[resolveTone(item.tone)]" class="tone" />
               <span class="content">
                 <span class="title">{{ item.title }}</span>
                 <span v-if="item.text" class="text">{{ item.text }}</span>
@@ -107,7 +107,14 @@ async function remove(id: number, index: number): Promise<void> {
               </span>
               <span v-if="!item.read" class="dot" aria-hidden="true" />
             </button>
-            <NButton class="drop" size="sm" variant="bordered" icon="close" :label="i18n.t('nebula.notifications.remove')" @click="remove(item.id, index)" />
+            <NebulaButton
+              class="drop"
+              size="sm"
+              variant="bordered"
+              icon="close"
+              :label="i18n.t('nebula.notifications.remove')"
+              @click="remove(item.id, index)"
+            />
           </li>
         </ul>
         <p v-else class="empty">{{ i18n.t('nebula.notifications.empty') }}</p>

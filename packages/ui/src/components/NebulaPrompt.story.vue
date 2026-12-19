@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import NebulaProvider from './NebulaProvider.vue'
 import { prompt, type PromptOptions } from '../stores/dialogs'
 
@@ -21,7 +21,7 @@ const ask = async (options: PromptOptions) => (answer.value = String(await promp
     <Variant v-for="estado in estados" :id="`nebulaprompt-${estado.id}`" :key="estado.id" :title="estado.id">
       <div data-testid="story-root" class="story-root">
         <NebulaProvider :ambient="false" :locale="estado.locale" />
-        <NButton @click="ask(estado.options)">Abrir</NButton>
+        <NebulaButton @click="ask(estado.options)">Abrir</NebulaButton>
         <output data-testid="answer">{{ answer }}</output>
       </div>
     </Variant>

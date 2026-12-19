@@ -8,7 +8,7 @@ export interface TransferItem {
 
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, useModel, watch } from 'vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import DragGrip from './internal/DragGrip.vue'
 import NebulaList from './NebulaList.vue'
 import { useI18n } from '../utils/i18n'
@@ -114,7 +114,7 @@ watch(() => props.modelValue, cancel)
   <div class="n-transfer" :class="{ stacked: mobile }">
     <template v-for="side in SIDES" :key="side">
       <div v-if="side === 'assigned'" class="moves">
-        <NButton
+        <NebulaButton
           class="move-right"
           variant="bordered"
           size="sm"
@@ -123,7 +123,7 @@ watch(() => props.modelValue, cancel)
           :disabled="!movable('available', picked.available).length"
           @click="move('available', picked.available, $event)"
         />
-        <NButton
+        <NebulaButton
           class="move-all-right"
           variant="bordered"
           size="sm"
@@ -132,7 +132,7 @@ watch(() => props.modelValue, cancel)
           :disabled="!allOf('available').length"
           @click="move('available', allOf('available'), $event)"
         />
-        <NButton
+        <NebulaButton
           class="move-left"
           variant="bordered"
           size="sm"
@@ -141,7 +141,7 @@ watch(() => props.modelValue, cancel)
           :disabled="!movable('assigned', picked.assigned).length"
           @click="move('assigned', picked.assigned, $event)"
         />
-        <NButton
+        <NebulaButton
           class="move-all-left"
           variant="bordered"
           size="sm"
@@ -170,7 +170,7 @@ watch(() => props.modelValue, cancel)
           </template>
         </NebulaList>
         <div v-if="side === 'assigned'" class="order">
-          <NButton
+          <NebulaButton
             class="up"
             variant="bordered"
             size="sm"
@@ -179,7 +179,7 @@ watch(() => props.modelValue, cancel)
             :disabled="single <= 0"
             @click="step('up', $event)"
           />
-          <NButton
+          <NebulaButton
             class="down"
             variant="bordered"
             size="sm"

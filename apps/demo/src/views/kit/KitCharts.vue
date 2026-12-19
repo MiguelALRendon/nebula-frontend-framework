@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import {
-  NButton,
-  NCard,
+  NebulaButton,
+  NebulaCard,
   NebulaBulletChart,
   NebulaCalendarHeatmap,
   NebulaChartLegend,
@@ -17,7 +17,7 @@ import {
   NebulaStackedBarChart,
   NebulaTreemapChart,
   NebulaWaterfallChart,
-  Sparkline,
+  NebulaSparkline,
   type ChartThreshold,
 } from '@nebula/ui'
 
@@ -112,44 +112,44 @@ const toggleMix = () => (mix.value = mix.value === 'absolute' ? 'percent' : 'abs
 
 <template>
   <div class="kit-family">
-    <NCard title="Mini-gráfica"><Sparkline :data="[12, 18, 15, 22, 30, 28]" /></NCard>
-    <NCard title="Líneas y combinada">
+    <NebulaCard title="Mini-gráfica"><NebulaSparkline :data="[12, 18, 15, 22, 30, 28]" /></NebulaCard>
+    <NebulaCard title="Líneas y combinada">
       <div class="span-all stack">
         <NebulaChartLegend v-model="shown" :items="lines" />
         <NebulaLineChart :categories="months" :series="lines" :hiddenIds="hidden" ariaLabel="Ventas, costos y margen" />
         <NebulaComboChart :categories="months" :bars="bars" :line="margin" ariaLabel="Ventas, costos y margen combinados" />
       </div>
-    </NCard>
-    <NCard title="Barras" :columns="2">
+    </NebulaCard>
+    <NebulaCard title="Barras" :columns="2">
       <div class="stack">
-        <NButton size="sm" variant="bordered" @click="toggleMix">{{ mix === 'absolute' ? 'Ver en porcentaje' : 'Ver en valores' }}</NButton>
+        <NebulaButton size="sm" variant="bordered" @click="toggleMix">{{ mix === 'absolute' ? 'Ver en porcentaje' : 'Ver en valores' }}</NebulaButton>
         <NebulaStackedBarChart :categories="months" :series="stacks" :mode="mix" data-toggle ariaLabel="Ventas por producto" />
       </div>
       <div class="stack">
         <NebulaHorizontalBarChart :items="ranking" sort="desc" ariaLabel="Ranking de ventas por ciudad" @select="pick" />
         <p v-if="picked" class="muted">Elegido: {{ picked }}</p>
       </div>
-    </NCard>
-    <NCard title="Medidor y bala" :columns="2">
+    </NebulaCard>
+    <NebulaCard title="Medidor y bala" :columns="2">
       <NebulaGaugeChart :value="55" :target="80" :thresholds="levels" ariaLabel="Avance del mes" />
       <NebulaBulletChart :value="70" :target="90" :ranges="levels" label="Ingresos del trimestre" />
-    </NCard>
-    <NCard title="Embudo y cascada" :columns="2">
+    </NebulaCard>
+    <NebulaCard title="Embudo y cascada" :columns="2">
       <NebulaFunnelChart :stages="stages" ariaLabel="Conversión de ventas" />
       <NebulaWaterfallChart :steps="steps" data-toggle ariaLabel="Flujo de caja" />
-    </NCard>
-    <NCard title="Calor y calendario">
+    </NebulaCard>
+    <NebulaCard title="Calor y calendario">
       <div class="span-all stack">
         <NebulaHeatmapChart :rows="weekdays" :cols="shifts" :values="load" ariaLabel="Carga por turno" />
         <NebulaCalendarHeatmap :year="2026" :days="activity" ariaLabel="Actividad de 2026" @select="day = $event" />
         <p v-if="day" class="muted">Día elegido: {{ day }}</p>
       </div>
-    </NCard>
-    <NCard title="Jerarquía, radar y dispersión" :columns="2">
+    </NebulaCard>
+    <NebulaCard title="Jerarquía, radar y dispersión" :columns="2">
       <NebulaTreemapChart :nodes="budget" ariaLabel="Presupuesto por área" />
       <NebulaRadarChart :axes="axes" :series="radar" :max="10" ariaLabel="Comparativo de productos" />
       <NebulaScatterChart :points="clients" ariaLabel="Clientes por ingreso y antigüedad" />
-    </NCard>
+    </NebulaCard>
   </div>
 </template>
 

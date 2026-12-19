@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import NebulaPivotTable from './NebulaPivotTable.vue'
 import NebulaProvider from './NebulaProvider.vue'
-import NSelect from './NSelect.vue'
+import NebulaSelect from './NebulaSelect.vue'
 import type { PivotAggregate } from '../utils/pivot'
 
 const regions = ['Norte', 'Sur', 'Este', 'Oeste']
@@ -44,7 +44,7 @@ const options = [
     <Variant v-for="item in cases" :id="`nebulapivottable-${item.id}`" :key="item.id" :title="item.id">
       <div data-testid="story-root" class="story-root">
         <NebulaProvider :ambient="false" :locale="'locale' in item ? item.locale : 'es'" />
-        <NSelect v-model="aggregates[item.id]" :options="options" label="Operación" class="picker" />
+        <NebulaSelect v-model="aggregates[item.id]" :options="options" label="Operación" class="picker" />
         <NebulaPivotTable
           :rows="item.rows as Record<string, unknown>[]"
           :row-fields="['region']"

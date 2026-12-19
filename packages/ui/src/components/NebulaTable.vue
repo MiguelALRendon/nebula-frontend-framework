@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, ref, useId, useModel, useSlots, watch } from 'vue'
-import NButton from './NButton.vue'
-import NCheckbox from './NCheckbox.vue'
-import NIcon from './NIcon.vue'
-import NSelect from './NSelect.vue'
-import NSkeleton from './NSkeleton.vue'
+import NebulaButton from './NebulaButton.vue'
+import NebulaCheckbox from './NebulaCheckbox.vue'
+import NebulaIcon from './NebulaIcon.vue'
+import NebulaSelect from './NebulaSelect.vue'
+import NebulaSkeleton from './NebulaSkeleton.vue'
 import { useI18n } from '../utils/i18n'
 import { useRegion } from '../utils/region'
 import { toggle, toggleAll } from '../utils/choice'
@@ -152,7 +152,7 @@ function openContextMenu(row: TableRow, event: MouseEvent) {
     <div v-if="mobile" class="compact">
       <div v-if="selectable || sorter || filterable.length" class="tools">
         <div v-if="selectable" class="tool">
-          <NCheckbox
+          <NebulaCheckbox
             :model-value="allSelected"
             :indeterminate="someSelected"
             :label="i18n.t('nebula.table.selectAll')"
@@ -162,8 +162,8 @@ function openContextMenu(row: TableRow, event: MouseEvent) {
           <span aria-hidden="true">{{ i18n.t('nebula.table.selectAll') }}</span>
         </div>
         <div v-if="sorter" class="tool sorter">
-          <NSelect :model-value="sort?.key" :options="sortOptions" :label="i18n.t('nebula.table.sortBy')" @update:model-value="chooseSort" />
-          <NButton
+          <NebulaSelect :model-value="sort?.key" :options="sortOptions" :label="i18n.t('nebula.table.sortBy')" @update:model-value="chooseSort" />
+          <NebulaButton
             class="direction"
             variant="bordered"
             size="sm"
@@ -182,7 +182,7 @@ function openContextMenu(row: TableRow, event: MouseEvent) {
       <ul v-if="loading || entries.length" class="cards" :aria-label="ariaLabel" :aria-busy="loading || undefined">
         <template v-if="loading">
           <li v-for="index in SKELETON_ROWS" :key="index" class="card">
-            <NSkeleton v-for="column in columns" :key="column.key" />
+            <NebulaSkeleton v-for="column in columns" :key="column.key" />
           </li>
         </template>
         <template v-else>
@@ -197,13 +197,13 @@ function openContextMenu(row: TableRow, event: MouseEvent) {
             @contextmenu="openContextMenu(entry.row, $event)"
           >
             <div v-if="selectable || expandable || hasActions" class="card-head">
-              <NCheckbox
+              <NebulaCheckbox
                 v-if="selectable"
                 :model-value="chosen.has(entry.id)"
                 :label="i18n.t('nebula.table.selectRow', { row: entry.name })"
                 @update:model-value="toggleRow(entry.id)"
               />
-              <NButton
+              <NebulaButton
                 v-if="expandable"
                 class="expander"
                 variant="bordered"
@@ -236,7 +236,7 @@ function openContextMenu(row: TableRow, event: MouseEvent) {
       </ul>
       <div v-else class="empty">
         <slot name="empty">
-          <NIcon name="inbox" :size="28" />
+          <NebulaIcon name="inbox" :size="28" />
           <span>{{ i18n.t('nebula.table.empty') }}</span>
         </slot>
       </div>
@@ -265,7 +265,7 @@ function openContextMenu(row: TableRow, event: MouseEvent) {
           <thead ref="head">
             <tr>
               <th v-if="selectable" scope="col" class="control-cell">
-                <NCheckbox
+                <NebulaCheckbox
                   :model-value="allSelected"
                   :indeterminate="someSelected"
                   :label="i18n.t('nebula.table.selectAll')"
@@ -280,7 +280,7 @@ function openContextMenu(row: TableRow, event: MouseEvent) {
                 <span class="head">
                   <button v-if="column.sortable" type="button" class="sort" :class="{ active: !!sortedDir(column) }" @click="toggleSort(column.key)">
                     {{ column.label }}
-                    <NIcon :name="sortIcon(column)" :size="15" />
+                    <NebulaIcon :name="sortIcon(column)" :size="15" />
                   </button>
                   <span v-else>{{ column.label }}</span>
                   <slot :name="`header-${column.key}`" :column="column" />
@@ -294,14 +294,14 @@ function openContextMenu(row: TableRow, event: MouseEvent) {
           <tbody>
             <template v-if="loading">
               <tr v-for="index in SKELETON_ROWS" :key="index" class="skeleton">
-                <td v-for="cell in span" :key="cell"><NSkeleton /></td>
+                <td v-for="cell in span" :key="cell"><NebulaSkeleton /></td>
               </tr>
             </template>
             <tr v-else-if="!entries.length">
               <td :colspan="span">
                 <div class="empty">
                   <slot name="empty">
-                    <NIcon name="inbox" :size="28" />
+                    <NebulaIcon name="inbox" :size="28" />
                     <span>{{ i18n.t('nebula.table.empty') }}</span>
                   </slot>
                 </div>
@@ -318,14 +318,14 @@ function openContextMenu(row: TableRow, event: MouseEvent) {
                 @contextmenu="openContextMenu(entry.row, $event)"
               >
                 <td v-if="selectable" class="control-cell" data-row-control>
-                  <NCheckbox
+                  <NebulaCheckbox
                     :model-value="chosen.has(entry.id)"
                     :label="i18n.t('nebula.table.selectRow', { row: entry.name })"
                     @update:model-value="toggleRow(entry.id)"
                   />
                 </td>
                 <td v-if="expandable" class="control-cell" data-row-control>
-                  <NButton
+                  <NebulaButton
                     class="expander"
                     variant="bordered"
                     size="sm"

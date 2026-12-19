@@ -30,7 +30,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-13 | cumple | Sin desbordamiento a 360 px | `packages/ui/e2e/NebulaPageHeader.browsers.spec.ts` |
 | CL-14 | no aplica | No es interactivo; las acciones y las migas conservan sus propios estados | - |
 | CL-15 | no cumple | Cobertura de 80 % cumplida en local; la mutación de 60 % se mide en CI y todavía no se ha ejecutado | `npm run check:changed -w @nebula/ui -- --base e9d5f40` |
-| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebula/ui -- NebulaPageHeader`: JS 22.11 kB, CSS 1.96 kB (incluye NebulaBreadcrumb y NBadge) |
+| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebula/ui -- NebulaPageHeader`: JS 22.11 kB, CSS 1.96 kB (incluye NebulaBreadcrumb y NebulaBadge) |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `packages/ui/src/components/NebulaPageHeader.story.vue` y `packages/ui/e2e/NebulaPageHeader.visual.spec.ts` |
 | CL-18 | cumple | Solo props y slots; prefijo `Nebula` | `packages/ui/src/index.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
+import { capitalize, fmtCount, fmtMoney, fmtPercent, monthName, t } from '@/utils/format'
 import {
-  NCard,
-  NIcon,
+  NebulaCard,
+  NebulaIcon,
   NebulaActivityFeed,
   NebulaApprovalTrail,
   NebulaCommentThread,
@@ -29,12 +30,12 @@ const board = ref<BoardWidget[]>([
   { id: 'pendientes', title: 'Pendientes', x: 0, y: 2, w: 12, h: 2 },
 ])
 const boardEditing = ref(false)
-const boardTexts: Record<string, string> = {
-  ventas: '$1,234,567 este mes',
-  entregas: '91 % a tiempo',
-  clientes: '482 activos',
-  pendientes: '36 pedidos por revisar y 4 por autorizar',
-}
+const boardTexts = computed<Record<string, string>>(() => ({
+  ventas: t('demo.stat.thisMonth', { value: fmtMoney(1234567) }),
+  entregas: t('demo.stat.onTime', { value: fmtPercent(91) }),
+  clientes: t('demo.kit.active', { n: fmtCount(482) }),
+  pendientes: t('demo.kit.pending', { review: fmtCount(36), authorize: fmtCount(4) }),
+}))
 const sales = [12, 18, 15, 22, 30, 28]
 const events: TimelineItem[] = [
   { id: 1, type: 'create', title: 'Pedido creado', at: '2026-11-18T09:15:00', icon: 'plus' },
@@ -111,14 +112,21 @@ function detach(id: string): void {
 
 <template>
   <div class="kit-family">
-    <NCard title="Indicador clave" :columns="3">
-      <NebulaStat label="Ventas" :value="1234567" trend="up" tone="success" :comparison="{ value: 1100000, label: 'Mes anterior' }" :series="sales">
-        <template #icon><NIcon name="wallet" :size="20" filled /></template>
+    <NebulaCard title="Indicador clave" :columns="3">
+      <NebulaStat
+        label="Ventas"
+        :value="1234567"
+        trend="up"
+        tone="success"
+        :comparison="{ value: 1100000, label: t('demo.stat.previousMonth') }"
+        :series="sales"
+      >
+        <template #icon><NebulaIcon name="wallet" :size="20" filled /></template>
       </NebulaStat>
-      <NebulaStat label="Entregas a tiempo" :value="91" unit="%" trend="down" tone="warning" :comparison="{ value: 93, label: 'Octubre' }" />
+      <NebulaStat label="Entregas a tiempo" :value="91" unit="%" trend="down" tone="warning" :comparison="{ value: 93, label: capitalize(monthName(10)) }" />
       <NebulaStat label="Clientes" :value="482" trend="flat" />
-    </NCard>
-    <NCard title="Tablero de widgets">
+    </NebulaCard>
+    <NebulaCard title="Tablero de widgets">
       <div class="span-all">
         <NebulaWidgetBoard v-model="board" v-model:editing="boardEditing" aria-label="Panel de control de ejemplo">
           <template v-for="widget in board" #[`widget-${widget.id}`] :key="widget.id">
@@ -126,19 +134,19 @@ function detach(id: string): void {
           </template>
         </NebulaWidgetBoard>
       </div>
-    </NCard>
-    <NCard title="Línea de tiempo y etapas" :columns="2">
+    </NebulaCard>
+    <NebulaCard title="Línea de tiempo y etapas" :columns="2">
       <NebulaTimeline :items="events" />
       <NebulaStatusPipeline :stages="stages" current="revision" />
-    </NCard>
-    <NCard title="Historial de aprobaciones">
+    </NebulaCard>
+    <NebulaCard title="Historial de aprobaciones">
       <div class="span-all"><NebulaApprovalTrail :entries="trail" /></div>
-    </NCard>
-    <NCard title="Comparación de valores y actividad" :columns="2">
+    </NebulaCard>
+    <NebulaCard title="Comparación de valores y actividad" :columns="2">
       <NebulaDiffViewer :fields="changes" />
       <NebulaActivityFeed :events="activity" />
-    </NCard>
-    <NCard title="Hilo de comentarios">
+    </NebulaCard>
+    <NebulaCard title="Hilo de comentarios">
       <div class="span-all">
         <NebulaCommentThread
           v-model="draft"
@@ -156,7 +164,7 @@ function detach(id: string): void {
           @cancel-attachment="detach"
         />
       </div>
-    </NCard>
+    </NebulaCard>
   </div>
 </template>
 

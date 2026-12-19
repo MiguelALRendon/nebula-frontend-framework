@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, useId } from 'vue'
-import NIcon from './NIcon.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import PickerField from './internal/PickerField.vue'
 import TimeColumns from './internal/TimeColumns.vue'
 import { isTimeDisabled, normalizeTime, snapTimeToStep, splitTime } from '../utils/date/time'
@@ -171,7 +171,7 @@ function onHour(value: number): void {
         :disabled="disabled"
         @click="picker?.toggle()"
       >
-        <NIcon name="clock" :size="18" />
+        <NebulaIcon name="clock" :size="18" />
       </button>
     </template>
     <TimeColumns

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onScopeDispose, onUpdated, ref, useId, watch } from 'vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import { useI18n } from '../utils/i18n'
 import { useLayer } from '../utils/layers'
 import { tabStops } from '../utils/trapTab'
@@ -161,7 +161,15 @@ const position = computed(() => ({ left: `${floating.x.value}px`, top: `${floati
         :style="position"
         @keydown="onTab"
       >
-        <NButton v-if="dismissible" class="popover-close" icon="close" variant="bordered" size="sm" :label="i18n.t('nebula.popover.close')" @click="dismiss" />
+        <NebulaButton
+          v-if="dismissible"
+          class="popover-close"
+          icon="close"
+          variant="bordered"
+          size="sm"
+          :label="i18n.t('nebula.popover.close')"
+          @click="dismiss"
+        />
         <div class="popover-body"><slot /></div>
       </div>
     </Transition>

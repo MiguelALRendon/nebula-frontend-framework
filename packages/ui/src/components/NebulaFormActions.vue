@@ -8,8 +8,8 @@ export interface NebulaFormActionsProps {
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, useTemplateRef } from 'vue'
-import NButton from './NButton.vue'
-import NIcon from './NIcon.vue'
+import NebulaButton from './NebulaButton.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import { useI18n } from '../utils/i18n'
 import { reserveScrollPadding } from '../utils/scrollPadding'
 
@@ -50,17 +50,17 @@ onBeforeUnmount(() => {
     <div ref="bar" class="glass fa-bar" role="group" :aria-label="i18n.t('nebula.formActions.label')" :style="{ '--fa-raise': raised }">
       <p class="fa-notice" role="status">
         <template v-if="dirty"
-          ><NIcon name="info" :size="16" /><span>{{ i18n.t('nebula.formActions.dirty') }}</span></template
+          ><NebulaIcon name="info" :size="16" /><span>{{ i18n.t('nebula.formActions.dirty') }}</span></template
         >
       </p>
       <div class="fa-actions slot-buttons">
         <slot name="extra" />
-        <NButton class="fa-save" size="sm" :disabled="!dirty || saving || disabled" @click="emit('save')">
+        <NebulaButton class="fa-save" size="sm" :disabled="!dirty || saving || disabled" @click="emit('save')">
           {{ i18n.t('nebula.formActions.save') }}
-        </NButton>
-        <NButton class="fa-cancel" size="sm" variant="bordered" :disabled="saving || disabled" @click="emit('cancel')">
+        </NebulaButton>
+        <NebulaButton class="fa-cancel" size="sm" variant="bordered" :disabled="saving || disabled" @click="emit('cancel')">
           {{ i18n.t('nebula.formActions.cancel') }}
-        </NButton>
+        </NebulaButton>
       </div>
     </div>
   </div>

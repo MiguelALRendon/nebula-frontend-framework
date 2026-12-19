@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, watch } from 'vue'
-import NButton from './NButton.vue'
-import NField from './NField.vue'
-import NSelect from './NSelect.vue'
+import NebulaButton from './NebulaButton.vue'
+import NebulaField from './NebulaField.vue'
+import NebulaSelect from './NebulaSelect.vue'
 import NebulaCurrencyInput from './NebulaCurrencyInput.vue'
 import NebulaNumberInput from './NebulaNumberInput.vue'
 import { useI18n } from '../utils/i18n'
@@ -285,7 +285,7 @@ async function removeLine(index: number) {
                 />
                 <template v-else-if="column.type === 'select'">
                   <label class="sr-only" :for="controlId(r, c)">{{ cellName(column, r) }}</label>
-                  <NSelect
+                  <NebulaSelect
                     :id="controlId(r, c)"
                     :key="editorKey(r, c)"
                     :model-value="typeof row[column.key] === 'string' ? (row[column.key] as string) : undefined"
@@ -297,7 +297,7 @@ async function removeLine(index: number) {
                 </template>
                 <template v-else>
                   <label class="sr-only" :for="controlId(r, c)">{{ cellName(column, r) }}</label>
-                  <NField
+                  <NebulaField
                     :id="controlId(r, c)"
                     :key="editorKey(r, c)"
                     :model-value="row[column.key] === null || row[column.key] === undefined ? '' : String(row[column.key])"
@@ -309,7 +309,7 @@ async function removeLine(index: number) {
               </div>
             </div>
             <div role="gridcell" class="cell actions">
-              <NButton
+              <NebulaButton
                 variant="bordered"
                 size="sm"
                 icon="trash"
@@ -333,7 +333,9 @@ async function removeLine(index: number) {
     <div v-if="rows.length === 0" class="empty">{{ i18n.t('nebula.editablelinegrid.empty') }}</div>
     <p v-if="atLimit" class="limit" role="status">{{ i18n.t('nebula.editablelinegrid.limit', { max: limit, shown: shownRows.length, total: rows.length }) }}</p>
     <div class="bar">
-      <NButton ref="addButton" icon="plus" variant="bordered" :disabled="atLimit" @click="addLine">{{ i18n.t('nebula.editablelinegrid.add') }}</NButton>
+      <NebulaButton ref="addButton" icon="plus" variant="bordered" :disabled="atLimit" @click="addLine">{{
+        i18n.t('nebula.editablelinegrid.add')
+      }}</NebulaButton>
     </div>
     <p class="sr-only" role="status" aria-live="polite">{{ announcement }}</p>
   </div>

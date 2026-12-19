@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, provide, ref } from 'vue'
-import NButton from '../NButton.vue'
+import NebulaButton from '../NebulaButton.vue'
 import { useI18n } from '../../utils/i18n'
 import { NEBULA_SHELL, useShell } from '../../utils/shell/context'
 import { useModalFocus } from '../../utils/useModalFocus'
@@ -28,7 +28,7 @@ onMounted(() => dialog.value!.focus())
       </Transition>
       <Transition name="pop" appear>
         <div ref="dialog" class="glass drawer-panel" role="dialog" aria-modal="true" tabindex="-1" :aria-label="i18n.t('nebula.appcontainer.navigation')">
-          <NButton class="drawer-close" icon="close" variant="bordered" size="sm" :label="i18n.t('nebula.appcontainer.close')" @click="emit('close')" />
+          <NebulaButton class="drawer-close" icon="close" variant="bordered" size="sm" :label="i18n.t('nebula.appcontainer.close')" @click="emit('close')" />
           <div class="drawer-body"><slot /></div>
         </div>
       </Transition>

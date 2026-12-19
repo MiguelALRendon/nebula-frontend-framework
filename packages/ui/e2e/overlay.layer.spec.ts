@@ -74,7 +74,7 @@ test('@layer un día deshabilitado no deja el calendario sin teclado', async ({ 
   await dialog.getByRole('button', { name: 'Fecha' }).click()
   const calendar = page.getByRole('dialog', { name: /^Calendario/ })
   await settled(calendar)
-  await calendar.locator('.d.off').first().click({ force: true })
+  await calendar.locator('.cg-day.is-off').first().click({ force: true })
   await page.keyboard.press('PageDown')
   expect(await calendar.evaluate((element) => element.contains(document.activeElement))).toBe(true)
   await page.keyboard.press('Escape')

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import NIcon from '../NIcon.vue'
+import NebulaIcon from '../NebulaIcon.vue'
 import FieldLabel from './FieldLabel.vue'
 import type { IconName } from '../../icons/index'
 
@@ -70,7 +70,7 @@ const labelProps = computed(() => ({
         :class="[`${prefix}-note`, `${prefix}-msg`, { 'is-small': small }]"
         :role="errorRole"
         :aria-live="errorRole === 'status' ? 'polite' : undefined"
-        ><NIcon :name="errorIcon" :size="noteIconSize" :filled="errorIconFilled" /><span>{{ error }}</span></p
+        ><NebulaIcon :name="errorIcon" :size="noteIconSize" :filled="errorIconFilled" /><span>{{ error }}</span></p
       >
       <p
         v-else-if="success"
@@ -78,7 +78,7 @@ const labelProps = computed(() => ({
         class="n-field-note is-success"
         :class="[`${prefix}-note`, `${prefix}-msg`, `${prefix}-okmsg`, { 'is-small': small }]"
         role="status"
-        ><NIcon :name="successIcon" :size="noteIconSize" :class="`${prefix}-ok`" /><span>{{ success }}</span></p
+        ><NebulaIcon :name="successIcon" :size="noteIconSize" :class="`${prefix}-ok`" /><span>{{ success }}</span></p
       >
       <p v-else-if="status" :id="messageId" class="n-field-note" :class="[`${prefix}-note`, { 'is-small': small }]" role="status">{{ status }}</p>
       <p v-else-if="hint" :id="messageId" class="n-field-note" :class="[`${prefix}-note`, `${prefix}-hint`, { 'is-small': small }]">{{ hint }}</p>

@@ -1,0 +1,9 @@
+---
+'@nebula/ui': major
+'@nebula/tokens': minor
+---
+
+`NebulaBadge` pierde el tono `neutral` (el tono por defecto pasa a `info`) y gana la prop `status`. `NebulaProgress` pinta icono y texto en `warning`, `error` y `success`. `NebulaSparkline` pinta `up` y `down` como éxito y error con icono y texto accesible. `notify` admite `substate`. `NebulaDonutChart` admite `color` opcional y las cuatro gráficas antiguas toleran datos vacíos, un punto y valores no finitos. `NebulaSelect` y `NebulaDatePicker` usan las capas, asocian su mensaje con `aria-describedby` y el selector de fecha usa el calendario compartido. Los componentes existentes toman alturas y tamaños de los tokens de densidad y cambian a móvil en 720 px. Se retiran las claves `nebula.datepicker.prevMonth`, `nextMonth` y `weekdays`.
+Tokens nuevos de densidad: `--pad-window`, `--h-badge`, `--h-badge-sm`, `--h-bar`, `--h-bar-thick`, `--h-option`, `--h-seg`, `--loader-size`, `--sw-w`, `--sw-h`, `--check-size`, `--day-size`, `--spark-w`, `--spark-h`, `--chart-h`, `--chart-area-h` y `--donut-size`; `--avatar-size` pasa a depender de la densidad; también `--toast-w`, `--avatar-from`, `--avatar-to` y `--avatar-ink`.
+Los textos fijos de `NebulaLoader`, `NebulaToastHost`, `NebulaFloatingBar`, `NebulaField` y las gráficas de área, barras y dona salen del diccionario (claves `nebula.loader.*`, `nebula.toast.*`, `nebula.floatingbar.label`, `nebula.field.required` y `nebula.chart.areaLabel`, `barLabel` y `donutLabel`). `v-tooltip` se descarta con Escape. `NebulaAreaChart` recibe foco y se recorre con las flechas, y `NebulaAreaChart` y `NebulaBarChart` describen sus valores a lectores de pantalla.
+`NebulaBarChart` admite `dataToggle` (botón «Ver datos» con una tabla visible). `NebulaCheckbox`, `NebulaSegmented` (también por opción) y `NebulaObjectPicker` admiten `disabled`.

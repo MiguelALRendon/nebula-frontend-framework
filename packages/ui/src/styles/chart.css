@@ -89,6 +89,6 @@
   background: var(--card-sunken);
 }
 .chart-row:focus-visible {
-  outline: 2.5px solid var(--focus);
+  outline: var(--focus-w) solid var(--focus);
   outline-offset: 0;
 }

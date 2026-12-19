@@ -15,7 +15,7 @@ import {
   polylineRuns,
   resetChartWarnings,
   stackSeries,
-  warnChart,
+  warnOnce,
 } from '../src/utils/chartScale'
 
 describe('linearScale', () => {
@@ -159,11 +159,11 @@ describe('magnitudes seguras', () => {
     expect(niceTicks(-1e15, 1e15).every(Number.isFinite)).toBe(true)
   })
 
-  it('warnChart no repite el mismo aviso', () => {
+  it('warnOnce no repite el mismo aviso', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
-    warnChart('uno')
-    warnChart('uno')
-    warnChart('dos')
+    warnOnce('uno')
+    warnOnce('uno')
+    warnOnce('dos')
     expect(warn).toHaveBeenCalledTimes(2)
     warn.mockRestore()
   })

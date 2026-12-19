@@ -12,8 +12,8 @@ const look = (props: Record<string, unknown>) => {
 }
 
 describe('NebulaStatusDot', () => {
-  it('un sub-estado desconocido cae a información y muestra la clave', () => {
-    expect(look({ substate: 'inventado', tone: 'error' })).toMatchObject({ tone: 't-info', text: 'inventado' })
+  it('un sub-estado desconocido conserva el tono explícito y muestra el texto crudo', () => {
+    expect(look({ substate: 'inventado', tone: 'error' })).toMatchObject({ tone: 't-error', text: 'inventado' })
   })
 
   it.each([

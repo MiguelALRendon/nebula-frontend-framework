@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useId, watch } from 'vue'
-import NIcon from './NIcon.vue'
-import NProgress from './NProgress.vue'
+import NebulaIcon from './NebulaIcon.vue'
+import NebulaProgress from './NebulaProgress.vue'
 import { useI18n } from '../utils/i18n'
 import { formatNumber, formatSize } from '../utils/region'
 import { partitionFiles, type UploadRejection } from '../utils/fileRules'
@@ -124,14 +124,14 @@ const statusOf = (file: UploadFile) => resolveStatus(file.status)
       @dragleave="onDragLeave"
       @drop="onDrop"
     >
-      <NIcon name="upload" :size="24" class="fu-zone-icon" />
+      <NebulaIcon name="upload" :size="24" class="fu-zone-icon" />
       <span class="fu-drop">{{ over ? i18n.t('nebula.fileUpload.release') : i18n.t('nebula.fileUpload.drop') }}</span>
       <button class="fu-choose" type="button" :disabled="disabled" :aria-describedby="`${id}-limits`" @click="pickFiles"
         ><span class="fu-choose-text">{{ i18n.t('nebula.fileUpload.choose') }}</span></button
       >
     </div>
     <button v-else class="fu-choose fu-choose-solo" type="button" :disabled="disabled" :aria-describedby="`${id}-limits`" @click="pickFiles">
-      <NIcon name="upload" :size="18" />
+      <NebulaIcon name="upload" :size="18" />
       <span class="fu-choose-text">{{ i18n.t('nebula.fileUpload.choose') }}</span>
     </button>
     <input ref="picker" class="fu-input" type="file" hidden :multiple="multiple" :accept="accept?.join(',')" :disabled="disabled" @change="onChange" />
@@ -139,26 +139,26 @@ const statusOf = (file: UploadFile) => resolveStatus(file.status)
       <span v-for="(part, index) in limits" :key="index" class="fu-limit n-num">{{ part }}</span>
     </p>
     <div v-if="rejected.length > 0" class="n-field-note fu-rejected is-error" role="alert">
-      <NIcon name="warning" :size="16" />
+      <NebulaIcon name="warning" :size="16" />
       <ul class="fu-reasons">
         <li v-for="(item, index) in rejected" :key="index">{{ i18n.t(`nebula.fileUpload.reject.${item.reason}`, { name: item.name }) }}</li>
       </ul>
     </div>
     <ul v-if="showList && files.length > 0" class="fu-list" :aria-label="i18n.t('nebula.fileUpload.list')" aria-live="polite">
       <li v-for="(file, index) in files" :key="file.id" class="fu-row" :class="`is-${statusOf(file).tone}`" :data-status="file.status">
-        <NIcon name="file" :size="20" class="fu-file" />
+        <NebulaIcon name="file" :size="20" class="fu-file" />
         <div class="fu-main">
           <span class="fu-name">{{ file.name }}</span>
           <span class="fu-meta">
             <span class="fu-size n-num">{{ formatSize(file.size) }}</span>
             <span class="fu-status">
-              <NIcon :name="statusOf(file).icon" :size="16" />
+              <NebulaIcon :name="statusOf(file).icon" :size="16" />
               <span>{{ i18n.t(statusOf(file).labelKey) }}</span>
             </span>
             <span v-if="file.error && file.status === 'fallido'" class="fu-error">{{ file.error }}</span>
           </span>
           <span v-if="showProgress && file.status === 'subiendo'" class="fu-progress">
-            <NProgress class="fu-bar" :value="percent(file)" :label="i18n.t('nebula.fileUpload.progress', { name: file.name })" />
+            <NebulaProgress class="fu-bar" :value="percent(file)" :label="i18n.t('nebula.fileUpload.progress', { name: file.name })" />
             <span class="fu-percent n-num">{{ formatNumber(percent(file) / 100, { style: 'percent', maximumFractionDigits: 0 }) }}</span>
           </span>
         </div>
@@ -171,7 +171,7 @@ const statusOf = (file: UploadFile) => resolveStatus(file.status)
             :disabled="disabled"
             @click="discard('cancel', file, index)"
           >
-            <NIcon name="close" :size="16" />
+            <NebulaIcon name="close" :size="16" />
           </button>
           <button
             v-if="file.status === 'fallido'"
@@ -181,7 +181,7 @@ const statusOf = (file: UploadFile) => resolveStatus(file.status)
             :disabled="disabled"
             @click="emit('retry', file.id)"
           >
-            <NIcon name="refresh" :size="16" />
+            <NebulaIcon name="refresh" :size="16" />
           </button>
           <button
             class="fu-action fu-remove"
@@ -190,7 +190,7 @@ const statusOf = (file: UploadFile) => resolveStatus(file.status)
             :disabled="disabled"
             @click="discard('remove', file, index)"
           >
-            <NIcon name="trash" :size="16" />
+            <NebulaIcon name="trash" :size="16" />
           </button>
         </div>
       </li>

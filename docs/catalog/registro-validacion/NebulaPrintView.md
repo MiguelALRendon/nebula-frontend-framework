@@ -22,7 +22,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-03 | cumple | El botón mide al menos 24×24 px en cómodo y compacto | `packages/ui/e2e/NebulaPrintView.density.spec.ts` |
 | CL-04 | cumple | Texto 4.5:1 e iconos 3:1 en claro y oscuro | `packages/ui/e2e/NebulaPrintView.a11y.spec.ts` |
 | CL-05 | cumple | El botón es nativo: Tab, Enter y Espacio, con anillo de foco global | `packages/ui/e2e/NebulaPrintView.a11y.spec.ts` |
-| CL-06 | no aplica | No comunica estados; el botón cargando se anuncia ocupado por `NButton` | - |
+| CL-06 | no aplica | No comunica estados; el botón cargando se anuncia ocupado por `NebulaButton` | - |
 | CL-07 | cumple | Sin animaciones; las transiciones se anulan con movimiento reducido por la regla global de `base.css` | `packages/ui/e2e/NebulaPrintView.visual.spec.ts` y regla global de `base.css` |
 | CL-08 | no aplica | Sin controles de solo icono | - |
 | CL-09 | cumple | «Imprimir» y «Print» del diccionario | `packages/ui/tests/NebulaPrintView.test.ts` |
@@ -30,7 +30,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-11 | no aplica | Sin estados de negocio | - |
 | CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaPrintView.a11y.spec.ts`; la comparación visual corre en CI (referencias pendientes de generar) |
 | CL-13 | cumple | Sin desbordamiento a 320 px, con textos sin espacios | `packages/ui/e2e/NebulaPrintView.a11y.spec.ts` (`narrowSuite` y `textOverflowSuite`) |
-| CL-14 | cumple | Reposo, hover, presionado, foco y cargando (mientras imprime) por `NButton` | `packages/ui/tests/NebulaPrintView.test.ts` |
+| CL-14 | cumple | Reposo, hover, presionado, foco y cargando (mientras imprime) por `NebulaButton` | `packages/ui/tests/NebulaPrintView.test.ts` |
 | CL-15 | no cumple | Cobertura 100 % en líneas, ramas, funciones y sentencias; la mutación se mide solo en CI | `npm run check:changed -w @nebula/ui -- --base 7a3477b` |
 | CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS: JS 23.37 kB, CSS 1.68 kB | `npm run perf -w @nebula/ui -- NebulaPrintView` |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `packages/ui/e2e/NebulaPrintView.visual.spec.ts` y `NebulaPrintView.story.vue` |

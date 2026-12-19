@@ -1,7 +1,7 @@
 import { mount, type VueWrapper } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { nextTick } from 'vue'
-import { NButton, NDatePicker, NebulaNumberInput, NebulaQueryBuilder, NField, NSegmented, NSelect, registerRegion } from '../src'
+import { NebulaButton, NebulaDatePicker, NebulaNumberInput, NebulaQueryBuilder, NebulaField, NebulaSegmented, NebulaSelect, registerRegion } from '../src'
 import type { QueryCondition, QueryField, QueryGroup } from '../src'
 import { setLocale } from '../src/utils/i18n'
 import { en } from '../src/utils/i18n/en'
@@ -44,7 +44,7 @@ function builder(query: QueryGroup = group('g0'), extra: Record<string, unknown>
 }
 type View = ReturnType<typeof builder>
 const last = (wrapper: View) => wrapper.emitted<[QueryGroup]>('update:modelValue')!.at(-1)![0]
-const selects = (wrapper: View, kind: string) => wrapper.findAllComponents(NSelect).filter((item) => item.classes().includes(kind))
+const selects = (wrapper: View, kind: string) => wrapper.findAllComponents(NebulaSelect).filter((item) => item.classes().includes(kind))
 const operators = (wrapper: View) =>
   selects(wrapper, 'operator')[0]
     .props('options')
@@ -130,17 +130,17 @@ describe('NebulaQueryBuilder en linea', () => {
   })
 
   it.each([
-    ['client', ['contains', 'eq', 'neq'], NField],
+    ['client', ['contains', 'eq', 'neq'], NebulaField],
     ['amount', ['eq', 'neq', 'gte', 'lte'], NebulaNumberInput],
-    ['state', ['eq', 'neq'], NSelect],
-    ['date', ['eq', 'before', 'after'], NDatePicker],
+    ['state', ['eq', 'neq'], NebulaSelect],
+    ['date', ['eq', 'before', 'after'], NebulaDatePicker],
   ])('el campo %s ofrece sus operadores y su control de valor', (field, expected, control) => {
     const wrapper = builder(single(field as string, (expected as string[])[0]))
     expect(operators(wrapper)).toEqual(expected)
     expect(
       wrapper
         .find('.value')
-        .findComponent(control as typeof NField)
+        .findComponent(control as typeof NebulaField)
         .exists(),
     ).toBe(true)
   })
@@ -155,17 +155,17 @@ describe('NebulaQueryBuilder en linea', () => {
   })
 
   it('cada control escribe su valor con el tipo correcto', async () => {
-    const value = async (field: string, control: typeof NField, typed: unknown) => {
+    const value = async (field: string, control: typeof NebulaField, typed: unknown) => {
       const wrapper = builder(single(field, 'eq'))
       wrapper.find('.value').findComponent(control).vm.$emit('update:modelValue', typed)
       await nextTick()
       return (last(wrapper).children[0] as QueryCondition).value
     }
-    expect(await value('client', NField, 'Norte')).toBe('Norte')
-    expect(await value('amount', NebulaNumberInput as unknown as typeof NField, 1234.5)).toBe(1234.5)
-    expect(await value('state', NSelect as unknown as typeof NField, 'on')).toBe('on')
-    expect(await value('date', NDatePicker as unknown as typeof NField, '2026-11-01')).toBe('2026-11-01')
-    expect(await value('date', NDatePicker as unknown as typeof NField, '')).toBeNull()
+    expect(await value('client', NebulaField, 'Norte')).toBe('Norte')
+    expect(await value('amount', NebulaNumberInput as unknown as typeof NebulaField, 1234.5)).toBe(1234.5)
+    expect(await value('state', NebulaSelect as unknown as typeof NebulaField, 'on')).toBe('on')
+    expect(await value('date', NebulaDatePicker as unknown as typeof NebulaField, '2026-11-01')).toBe('2026-11-01')
+    expect(await value('date', NebulaDatePicker as unknown as typeof NebulaField, '')).toBeNull()
   })
 
   it('cambia el operador y el combinador', async () => {
@@ -173,7 +173,7 @@ describe('NebulaQueryBuilder en linea', () => {
     selects(wrapper, 'operator')[0].vm.$emit('update:modelValue', 'neq')
     await nextTick()
     expect(last(wrapper).children[0]).toEqual(condition('c1', 'client', 'neq', 'a'))
-    wrapper.findComponent(NSegmented).vm.$emit('update:modelValue', 'or')
+    wrapper.findComponent(NebulaSegmented).vm.$emit('update:modelValue', 'or')
     await nextTick()
     expect(last(wrapper).combinator).toBe('or')
     expect(wrapper.find('.group').attributes('aria-label')).toBe('Grupo 1, Cualquiera (O)')
@@ -330,7 +330,7 @@ describe('NebulaQueryBuilder en panel', () => {
   it('pasa la region a los controles de numero y fecha', () => {
     const wrapper = builder(group('g0', condition('c1', 'amount', 'eq'), condition('c2', 'date', 'eq')), { region: 'us' })
     expect(wrapper.findComponent(NebulaNumberInput).props('region')).toBe('us')
-    expect(wrapper.findComponent(NDatePicker).props('region')).toBe('us')
+    expect(wrapper.findComponent(NebulaDatePicker).props('region')).toBe('us')
   })
 })
 
@@ -401,7 +401,7 @@ describe('NebulaQueryBuilder textos', () => {
     setLocale('en')
     const wrapper = builder(single('client', 'contains'))
     expect(wrapper.attributes('aria-label')).toBe('Query builder')
-    expect(wrapper.findAllComponents(NButton).map((button) => button.text() || button.attributes('aria-label'))).toEqual([
+    expect(wrapper.findAllComponents(NebulaButton).map((button) => button.text() || button.attributes('aria-label'))).toEqual([
       'Remove condition 1.1',
       'Add condition',
       'Add group',

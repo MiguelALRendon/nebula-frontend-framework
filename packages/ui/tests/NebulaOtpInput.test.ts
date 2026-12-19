@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { mount, type VueWrapper } from '@vue/test-utils'
 import { nextTick } from 'vue'
-import NIcon from '../src/components/NIcon.vue'
+import NebulaIcon from '../src/components/NebulaIcon.vue'
 import NebulaOtpInput from '../src/components/NebulaOtpInput.vue'
 import { createI18n } from '../src/utils/i18n'
 import { echoI18n, provideI18n } from './support/echo-i18n'
@@ -244,7 +244,7 @@ describe('NebulaOtpInput estado y ARIA', () => {
     const w = otp({ error: true })
     const note = w.find('[role=alert]')
     expect(note.text()).toBe('El código no es válido.')
-    expect(note.findComponent(NIcon).props('name')).toBe('warning')
+    expect(note.findComponent(NebulaIcon).props('name')).toBe('warning')
     expect(cells(w).every((cell) => cell.attributes('aria-invalid') === 'true')).toBe(true)
     expect(w.find('[role=group]').attributes('aria-describedby')).toBe(note.attributes('id'))
   })

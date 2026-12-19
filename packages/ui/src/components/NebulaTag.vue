@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import NIcon from './NIcon.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import type { IconName } from '../icons'
 import { useStatusLook } from '../utils/statusLook'
 import { toneClass, type NebulaTone } from '../utils/tones'
@@ -12,7 +12,7 @@ const icon = computed(() => (props.substate === undefined ? (props.icon ?? look.
 
 <template>
   <span class="tag" :class="toneClass(look.tone)">
-    <NIcon :name="icon" class="ic" />
+    <NebulaIcon :name="icon" class="ic" />
     <span class="text"
       ><slot>{{ look.text }}</slot></span
     >

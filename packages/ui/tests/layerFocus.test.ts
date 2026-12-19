@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
 import { defineComponent, h, ref } from 'vue'
-import GlassMenu from '../src/components/GlassMenu.vue'
+import NebulaGlassMenu from '../src/components/NebulaGlassMenu.vue'
 import NebulaDialog from '../src/components/NebulaDialog.vue'
 import NebulaDrawer from '../src/components/NebulaDrawer.vue'
 import { closeMenu, menu, openMenu } from '../src/stores/menu'
@@ -97,7 +97,7 @@ describe('el velo cierra solo la capa de arriba', () => {
         render: () =>
           h('div', [
             h(NebulaDrawer, { modelValue: open.value, title: 'Panel', 'onUpdate:modelValue': (value: boolean) => (open.value = value) }),
-            h(GlassMenu),
+            h(NebulaGlassMenu),
           ]),
       }),
       { attachTo: document.body },
@@ -122,7 +122,7 @@ describe('el velo cierra solo la capa de arriba', () => {
         render: () =>
           h('div', [
             h(NebulaDialog, { modelValue: open.value, title: 'Fondo', 'onUpdate:modelValue': (value: boolean) => (open.value = value) }),
-            h(GlassMenu),
+            h(NebulaGlassMenu),
           ]),
       }),
       { attachTo: document.body },

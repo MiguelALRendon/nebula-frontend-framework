@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUpdated, ref, useTemplateRef } from 'vue'
 import TagChip from './internal/TagChip.vue'
-import NIcon from './NIcon.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import { useI18n } from '../utils/i18n'
 import { useStatusLook } from '../utils/statusLook'
 import { toneClass, type NebulaTone } from '../utils/tones'
@@ -47,8 +47,8 @@ function remove(): void {
     @keydown.delete="remove"
   >
     <button class="chip-main" type="button" :aria-pressed="selectable ? !!selected : undefined" :disabled="disabled" @click="toggle" @keydown.delete="remove">
-      <NIcon v-if="selected" name="check" class="chip-check" />
-      <NIcon :name="look.icon" class="chip-ic" />
+      <NebulaIcon v-if="selected" name="check" class="chip-check" />
+      <NebulaIcon :name="look.icon" class="chip-ic" />
       <span ref="content" class="chip-text"
         ><slot>{{ look.text }}</slot></span
       >

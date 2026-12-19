@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
-import NAvatar from './NAvatar.vue'
-import NButton from './NButton.vue'
+import NebulaAvatar from './NebulaAvatar.vue'
+import NebulaButton from './NebulaButton.vue'
 import NebulaList, { type ListItemData } from './NebulaList.vue'
 
 const items: ListItemData[] = [
@@ -46,9 +46,9 @@ const events = ref('')
           :loading="estado.loading"
           @activate="events = `activate:${$event}`"
         >
-          <template #avatar="{ item }"><NAvatar :name="item.title" /></template>
+          <template #avatar="{ item }"><NebulaAvatar :name="item.title" /></template>
           <template #actions="{ item }">
-            <NButton size="sm" variant="bordered" icon="edit" :label="`Editar ${item.title}`" @click="events = `editar:${item.id}`" />
+            <NebulaButton size="sm" variant="bordered" icon="edit" :label="`Editar ${item.title}`" @click="events = `editar:${item.id}`" />
           </template>
         </NebulaList>
         <output data-testid="events">{{ events }}</output>

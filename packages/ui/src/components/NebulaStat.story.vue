@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import NebulaStat from './NebulaStat.vue'
 import NebulaProvider from './NebulaProvider.vue'
-import NIcon from './NIcon.vue'
+import NebulaIcon from './NebulaIcon.vue'
 
 const series = [12, 18, 15, 22, 30, 28]
 type StatProps = InstanceType<typeof NebulaStat>['$props']
@@ -66,7 +66,7 @@ const casos: { id: string; locale: 'es' | 'en'; props: StatProps }[] = [
       <div data-testid="story-root" class="story-root">
         <NebulaProvider :ambient="false" :locale="caso.locale" />
         <NebulaStat v-bind="caso.props">
-          <template #icon><NIcon name="wallet" :size="20" filled /></template>
+          <template #icon><NebulaIcon name="wallet" :size="20" filled /></template>
         </NebulaStat>
       </div>
     </Variant>

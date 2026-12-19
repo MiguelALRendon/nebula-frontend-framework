@@ -10,7 +10,7 @@ export interface TabsItem {
 </script>
 
 <script setup lang="ts">
-import NIcon from '../NIcon.vue'
+import NebulaIcon from '../NebulaIcon.vue'
 
 const props = defineProps<{ item: TabsItem; selected: boolean; focusable: boolean; tabId: string; panelId: string }>()
 const emit = defineEmits<{ select: []; key: [event: KeyboardEvent] }>()
@@ -31,7 +31,7 @@ const emit = defineEmits<{ select: []; key: [event: KeyboardEvent] }>()
     @click="emit('select')"
     @keydown="emit('key', $event)"
   >
-    <NIcon v-if="props.item.icon" :name="props.item.icon" :size="17" :filled="props.selected" />
+    <NebulaIcon v-if="props.item.icon" :name="props.item.icon" :size="17" :filled="props.selected" />
     <span class="pt-label">{{ props.item.label }}</span>
   </button>
 </template>

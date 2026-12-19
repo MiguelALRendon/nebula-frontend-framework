@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 import TagChip from './internal/TagChip.vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import { useI18n } from '../utils/i18n'
 
 export interface FilterChip {
@@ -54,7 +54,7 @@ watch(
         @remove="remove(filter.id)"
       />
     </ul>
-    <NButton v-if="filters.length > 1" class="clear" variant="bordered" size="sm" @click="clear">{{ i18n.t('nebula.filterchips.clear') }}</NButton>
+    <NebulaButton v-if="filters.length > 1" class="clear" variant="bordered" size="sm" @click="clear">{{ i18n.t('nebula.filterchips.clear') }}</NebulaButton>
   </div>
 </template>
 

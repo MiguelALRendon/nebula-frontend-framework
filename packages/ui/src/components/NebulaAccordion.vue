@@ -8,7 +8,7 @@ export interface AccordionItem {
 
 <script setup lang="ts">
 import { ref, useId } from 'vue'
-import NIcon from './NIcon.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import { domId } from '../utils/domId'
 import { rovingTarget } from '../utils/roving'
 
@@ -50,7 +50,7 @@ function keydown(id: string, event: KeyboardEvent): void {
           @keydown="keydown(item.id, $event)"
         >
           <span class="ac-title">{{ item.title }}</span>
-          <NIcon name="down" :size="18" class="ac-chevron" />
+          <NebulaIcon name="down" :size="18" class="ac-chevron" />
         </button>
       </h3>
       <div :id="panelId(item.id)" class="ac-panel" role="region" :aria-labelledby="headId(item.id)" :inert="!isOpen(item.id)">

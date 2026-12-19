@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, useId, watch } from 'vue'
 import FieldShell from './internal/FieldShell.vue'
-import NIcon from './NIcon.vue'
-import NLoader from './NLoader.vue'
+import NebulaIcon from './NebulaIcon.vue'
+import NebulaLoader from './NebulaLoader.vue'
 import { useI18n } from '../utils/i18n'
 import { usePopoverLayer } from '../utils/popoverLayer'
 import { useListbox } from '../utils/useListbox'
@@ -210,7 +210,7 @@ onBeforeUnmount(cancel)
     :hint="hint"
     @box-click="onFieldClick"
   >
-    <NIcon name="search" :size="18" class="cb-lead" />
+    <NebulaIcon name="search" :size="18" class="cb-lead" />
     <input
       :id="id"
       ref="input"
@@ -232,9 +232,9 @@ onBeforeUnmount(cancel)
       @keydown="onKeydown"
     />
     <button v-if="clearable" class="n-field-action cb-clear" type="button" :aria-label="i18n.t('nebula.combobox.clear')" @click="clear">
-      <NIcon name="close" :size="16" />
+      <NebulaIcon name="close" :size="16" />
     </button>
-    <NIcon name="down" :size="18" class="cb-chev" />
+    <NebulaIcon name="down" :size="18" class="cb-chev" />
     <template #after>
       <Teleport to="body">
         <div
@@ -274,7 +274,7 @@ onBeforeUnmount(cancel)
             >
               <span class="n-option-text cb-text">{{ option.label }}</span>
               <span v-if="option.hint" class="cb-hint">{{ option.hint }}</span>
-              <NIcon v-if="option.value === modelValue" name="check" :size="16" />
+              <NebulaIcon v-if="option.value === modelValue" name="check" :size="16" />
             </li>
             <li
               v-if="offersCreate"
@@ -285,16 +285,16 @@ onBeforeUnmount(cancel)
               aria-selected="false"
               @click="pick(visible.length)"
             >
-              <NIcon name="plus" :size="16" />
+              <NebulaIcon name="plus" :size="16" />
               <span class="n-option-text cb-text">{{ i18n.t('nebula.combobox.create', { text: typed }) }}</span>
             </li>
           </ul>
           <p v-if="loading" class="n-listbox-status cb-status is-info" role="status">
-            <NLoader :size="20" :label="i18n.t('nebula.combobox.loading')" />
+            <NebulaLoader :size="20" :label="i18n.t('nebula.combobox.loading')" />
             <span>{{ i18n.t('nebula.combobox.loading') }}</span>
           </p>
           <p v-if="error" class="n-listbox-status cb-status is-error" role="alert">
-            <NIcon name="warning" :size="16" />
+            <NebulaIcon name="warning" :size="16" />
             <span>{{ i18n.t('nebula.combobox.error', { message: error }) }}</span>
           </p>
           <p v-if="showEmpty" class="n-listbox-status cb-status" role="status">{{ i18n.t('nebula.combobox.empty') }}</p>

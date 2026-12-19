@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import NebulaAlert from './NebulaAlert.vue'
-import NLoader from './NLoader.vue'
+import NebulaLoader from './NebulaLoader.vue'
 import { useI18n } from '../utils/i18n'
 import { clamp } from '../utils/number'
 import { loadPdfLibrary, type PdfDocument, type PdfLoadingTask, type PdfRenderTask } from '../utils/pdfViewerConfig'
@@ -206,13 +206,13 @@ onBeforeUnmount(() => {
 <template>
   <section ref="root" class="viewer" :data-state="status" role="region" tabindex="0" :aria-label="heading" @keydown="onKey">
     <div v-if="status === 'ready'" class="toolbar">
-      <NButton icon="left" :label="i18n.t('nebula.documentviewer.previous')" :disabled="current <= 1" @click="go(current - 1)" />
+      <NebulaButton icon="left" :label="i18n.t('nebula.documentviewer.previous')" :disabled="current <= 1" @click="go(current - 1)" />
       <span class="status n-num" aria-live="polite">{{ pageLabel }}</span>
-      <NButton icon="right" :label="i18n.t('nebula.documentviewer.next')" :disabled="current >= total" @click="go(current + 1)" />
+      <NebulaButton icon="right" :label="i18n.t('nebula.documentviewer.next')" :disabled="current >= total" @click="go(current + 1)" />
     </div>
     <div class="stage">
       <div v-if="status === 'loading'" class="placeholder">
-        <slot name="loading"><NLoader :size="40" :label="i18n.t('nebula.documentviewer.loading')" /></slot>
+        <slot name="loading"><NebulaLoader :size="40" :label="i18n.t('nebula.documentviewer.loading')" /></slot>
       </div>
       <div v-else-if="status === 'error'" class="placeholder">
         <slot name="error" :error="failure"

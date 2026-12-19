@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import NebulaProvider from './NebulaProvider.vue'
 import NebulaWindowManager, { type WindowSpec } from './NebulaWindowManager.vue'
 
@@ -25,7 +25,7 @@ const abrir = (id: string) => (ventanas[id] = nuevas(1))
     <Variant v-for="estado in estados" :id="`nebulawindowmanager-${estado.id}`" :key="estado.id" :title="estado.id">
       <div data-testid="story-root" class="story-root">
         <NebulaProvider :ambient="false" />
-        <NButton @click="abrir(estado.id)">Abrir</NButton>
+        <NebulaButton @click="abrir(estado.id)">Abrir</NebulaButton>
         <div class="area">
           <NebulaWindowManager v-model:windows="ventanas[estado.id]">
             <template v-for="ventana in pedidos" :key="ventana.id" #[`window-${ventana.id}`]>

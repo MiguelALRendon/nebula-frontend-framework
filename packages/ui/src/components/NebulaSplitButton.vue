@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import type { IconName } from '../icons'
 import type { MenuItem } from '../stores/menu'
 import { useI18n } from '../utils/i18n'
@@ -20,17 +20,17 @@ const emit = defineEmits<{ click: [event: MouseEvent] }>()
 
 const i18n = useI18n()
 const group = ref<HTMLElement | null>(null)
-const more = ref<InstanceType<typeof NButton> | null>(null)
+const more = ref<InstanceType<typeof NebulaButton> | null>(null)
 const element = () => more.value?.$el as HTMLElement | undefined
 const { open, press, reveal } = useAnchoredMenu(element, () => ({ items: props.items, align: 'right', frame: group.value }))
 </script>
 
 <template>
   <div ref="group" class="n-split" role="group" :aria-label="props.label">
-    <NButton class="sb-main" :variant="props.variant" :icon="props.icon" :disabled="props.disabled" @click="emit('click', $event)">
+    <NebulaButton class="sb-main" :variant="props.variant" :icon="props.icon" :disabled="props.disabled" @click="emit('click', $event)">
       {{ props.label }}
-    </NButton>
-    <NButton
+    </NebulaButton>
+    <NebulaButton
       ref="more"
       class="sb-more"
       :variant="props.variant"

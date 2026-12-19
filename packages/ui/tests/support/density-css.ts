@@ -2,7 +2,27 @@ export type Mode = 'comfortable' | 'compact'
 
 export const MODES: Mode[] = ['comfortable', 'compact']
 export const REDUCED_TOKENS = ['--h-control', '--h-control-sm', '--h-control-lg', '--h-row', '--sp-2', '--sp-3', '--sp-4', '--sp-5', '--sp-6']
-export const TARGET_TOKENS = ['--tap', '--h-control-sm', '--h-control', '--h-control-lg', '--h-row']
+export const COMPONENT_TOKENS = [
+  '--h-badge',
+  '--h-badge-sm',
+  '--h-bar',
+  '--h-bar-thick',
+  '--h-option',
+  '--h-seg',
+  '--avatar-size',
+  '--loader-size',
+  '--sw-w',
+  '--sw-h',
+  '--check-size',
+  '--day-size',
+  '--spark-w',
+  '--spark-h',
+  '--chart-h',
+  '--chart-area-h',
+  '--donut-size',
+]
+export const COMPONENT_TARGETS = ['--h-option', '--h-seg', '--sw-w', '--sw-h', '--check-size', '--day-size']
+export const TARGET_TOKENS = ['--tap', '--h-control-sm', '--h-control', '--h-control-lg', '--h-row', ...COMPONENT_TARGETS]
 export const MIN_TARGET = 24
 
 export interface Block {

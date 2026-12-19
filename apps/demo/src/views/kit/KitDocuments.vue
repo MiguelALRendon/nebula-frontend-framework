@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 import sample from '@/assets/muestra.pdf?url'
-import { NCard, NebulaDivider, NebulaGrid, NebulaKbd, NebulaPrintView, NebulaScrollArea, NebulaStack } from '@nebula/ui'
+import { NebulaCard, NebulaDivider, NebulaGrid, NebulaKbd, NebulaPrintView, NebulaScrollArea, NebulaStack } from '@nebula/ui'
 import { NebulaDocumentViewer, configurePdfViewer } from '@nebula/ui/document-viewer'
 
 configurePdfViewer({ workerSrc })
@@ -15,7 +15,7 @@ const lines = ['Pedido 1042 · Cliente Aurora · 12 piezas', 'Pedido 1043 · Cli
 
 <template>
   <div class="kit-family">
-    <NCard title="Disposición" :columns="2">
+    <NebulaCard title="Disposición" :columns="2">
       <NebulaStack :gap="3">
         <span>Elementos en pila vertical</span>
         <NebulaStack direction="horizontal" :gap="4" align="center">
@@ -40,18 +40,18 @@ const lines = ['Pedido 1042 · Cliente Aurora · 12 piezas', 'Pedido 1043 · Cli
           <NebulaKbd :keys="['Shift', 'Alt', 'ArrowDown']" />.
         </p>
       </NebulaStack>
-    </NCard>
-    <NCard title="Vista de impresión">
+    </NebulaCard>
+    <NebulaCard title="Vista de impresión">
       <div class="span-all">
         <NebulaPrintView document-title="Resumen de pedidos">
           <h4>Resumen de pedidos</h4>
           <p v-for="line in lines" :key="line">{{ line }}</p>
         </NebulaPrintView>
       </div>
-    </NCard>
-    <NCard title="Visor de documentos">
+    </NebulaCard>
+    <NebulaCard title="Visor de documentos">
       <div class="span-all"><NebulaDocumentViewer v-model:page="page" :src="sample" label="Informe de ejemplo" /></div>
-    </NCard>
+    </NebulaCard>
   </div>
 </template>
 

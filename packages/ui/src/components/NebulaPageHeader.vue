@@ -7,7 +7,7 @@ export interface PageHeaderStatus {
 
 <script setup lang="ts">
 import { computed, watch } from 'vue'
-import NBadge from './NBadge.vue'
+import NebulaBadge from './NebulaBadge.vue'
 import NebulaBreadcrumb, { type BreadcrumbItem } from './NebulaBreadcrumb.vue'
 import { useI18n } from '../utils/i18n'
 import { useStatusLook } from '../utils/statusLook'
@@ -47,7 +47,7 @@ watch(
       <div class="ph-title">
         <component :is="`h${props.headingLevel}`" class="ph-heading">{{ props.title }}</component>
         <slot name="status">
-          <NBadge v-if="badge" :tone="badge.tone" :icon="badge.icon">{{ badge.label }}</NBadge>
+          <NebulaBadge v-if="badge" :tone="badge.tone" :icon="badge.icon">{{ badge.label }}</NebulaBadge>
         </slot>
       </div>
       <div v-if="$slots.actions" class="ph-actions slot-buttons" role="group" :aria-label="i18n.t('nebula.nebulapageheader.actions')">

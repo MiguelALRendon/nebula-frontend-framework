@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { enableAutoUnmount, mount } from '@vue/test-utils'
 import NebulaApprovalTrail from '../src/components/NebulaApprovalTrail.vue'
 import NebulaTag from '../src/components/NebulaTag.vue'
-import NAvatar from '../src/components/NAvatar.vue'
+import NebulaAvatar from '../src/components/NebulaAvatar.vue'
 import { NebulaApprovalTrail as Exported } from '../src/index'
 import { setLocale } from '../src/utils/i18n'
 import { setRegion } from '../src/utils/region'
@@ -38,7 +38,7 @@ describe('NebulaApprovalTrail', () => {
     expect(rows).toHaveLength(3)
     expect(rows.map((row) => row.find('.name').text())).toEqual(['Ana Pérez', 'Luis Gómez', 'Marta Ríos'])
     expect(rows.map((row) => row.find('time').attributes('datetime'))).toEqual(Array(3).fill(new Date(AT).toISOString()))
-    expect(view.findAllComponents(NAvatar).map((avatar) => avatar.props('name'))).toEqual(['Ana Pérez', 'Luis Gómez', 'Marta Ríos'])
+    expect(view.findAllComponents(NebulaAvatar).map((avatar) => avatar.props('name'))).toEqual(['Ana Pérez', 'Luis Gómez', 'Marta Ríos'])
     expect(view.find('ol').attributes('aria-label')).toBe('Historial de aprobaciones')
   })
 
@@ -52,7 +52,7 @@ describe('NebulaApprovalTrail', () => {
     for (const approver of ['', '   ', undefined]) {
       const view = trail({ entries: [{ id: 1, approver, at: AT, decision: 'aprobado' }] })
       expect(view.find('.name').text()).toBe('Sin responsable')
-      expect(view.findComponent(NAvatar).exists()).toBe(false)
+      expect(view.findComponent(NebulaAvatar).exists()).toBe(false)
     }
   })
 

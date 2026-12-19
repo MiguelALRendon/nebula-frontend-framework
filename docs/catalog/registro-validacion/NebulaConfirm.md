@@ -28,7 +28,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-11 | no aplica | Sin estados de negocio propios | - |
 | CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaConfirm.visual.spec.ts` (la comparación corre en CI; referencias pendientes de generar) |
 | CL-13 | cumple | Sin desbordamiento a 320 px, con textos sin espacios | `packages/ui/e2e/NebulaConfirm.a11y.spec.ts` (`@browsers`) |
-| CL-14 | cumple | Los estados de interacción son los de `NButton`; sin estado deshabilitado ni de carga propios | `NebulaConfirm.story.vue` |
+| CL-14 | cumple | Los estados de interacción son los de `NebulaButton`; sin estado deshabilitado ni de carga propios | `NebulaConfirm.story.vue` |
 | CL-15 | no cumple | Cobertura 100 %; la mutación se mide solo en CI | `npm run check:changed -w @nebula/ui -- --base 49cb2f5` |
 | CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebula/ui -- NebulaConfirm`: JS 22.3 kB, CSS 2.1 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `packages/ui/e2e/NebulaConfirm.visual.spec.ts` y `NebulaConfirm.story.vue` |

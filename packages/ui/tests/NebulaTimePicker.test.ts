@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { DOMWrapper, mount, type VueWrapper, flushPromises } from '@vue/test-utils'
-import NIcon from '../src/components/NIcon.vue'
+import NebulaIcon from '../src/components/NebulaIcon.vue'
 import NebulaTimePicker from '../src/components/NebulaTimePicker.vue'
 import { createI18n } from '../src/utils/i18n'
 import { echoI18n, provideI18n } from './support/echo-i18n'
@@ -159,7 +159,7 @@ describe('NebulaTimePicker paso de minutos y avisos', () => {
     expect(field(w).element.value).toBe('08:15')
     const alert = w.find('[role=alert]')
     expect(alert.text()).toBe('Escribe una hora válida, por ejemplo 14:30.')
-    expect(alert.findComponent(NIcon).props('name')).toBe('error')
+    expect(alert.findComponent(NebulaIcon).props('name')).toBe('error')
     expect(field(w).attributes('aria-invalid')).toBe('true')
     expect(field(w).attributes('aria-describedby')).toBe(alert.attributes('id'))
     expect(alert.attributes('id')).toMatch(/\S/)
@@ -369,7 +369,7 @@ describe('NebulaTimePicker estructura y textos', () => {
     expect(field(w).attributes('aria-haspopup')).toBe('dialog')
     expect(field(w).attributes('aria-expanded')).toBe('false')
     expect(w.find('label').attributes('for')).toBe(field(w).attributes('id'))
-    expect(w.find('.tp-open').findComponent(NIcon).props('name')).toBe('clock')
+    expect(w.find('.tp-open').findComponent(NebulaIcon).props('name')).toBe('clock')
   })
 
   it('los textos salen del diccionario y en inglés se traducen', () => {

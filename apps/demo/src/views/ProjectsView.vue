@@ -1,21 +1,21 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref, shallowRef, watch } from 'vue'
 import {
-  NButton,
-  NBadge,
-  NCard,
-  NSelect,
-  NProgress,
-  NIcon,
+  NebulaButton,
+  NebulaBadge,
+  NebulaChip,
+  NebulaCard,
+  NebulaSelect,
+  NebulaProgress,
+  NebulaIcon,
   NebulaDialog,
   NebulaTable,
   NebulaPagination,
   NebulaQueryBuilder,
-  FloatingBar,
+  NebulaFloatingBar,
   openMenu,
   useMedia,
   BP,
-  type MenuItem,
   type QueryGroup,
   type TableColumn,
   type TableSort,
@@ -28,7 +28,9 @@ import { countConditions, emptyQuery, projectFields, queryTest } from '@/data/pr
 import { ws } from '@/stores/workspace'
 import { openProject, newProject, editProject } from '@/stores/projectTabs'
 import { projectFilter } from '@/stores/filters'
-import { fmtShort, fmtMoney, daysUntil, fmtPercent } from '@/utils/format'
+import { statusMenuItems } from '@/utils/statusMenu'
+import { fmtCount, fmtShort, fmtMoney, daysUntil, fmtPercent, t } from '@/utils/format'
+import { progressTone } from '@/utils/tones'
 
 const loading = ref(true)
 onMounted(() => window.setTimeout(() => (loading.value = false), 650))
@@ -106,7 +108,6 @@ const rows = computed(() => filtered.value.slice((page.value - 1) * perPage.valu
 const tableRows = computed(() => rows.value as unknown as Record<string, unknown>[])
 const asProject = (row: Record<string, unknown>) => row as unknown as Project
 const isLate = (p: Project) => p.status !== 'completado' && daysUntil(p.due) < 14
-const progressTones: Partial<Record<ProjectStatus, 'warning' | 'error' | 'success'>> = { riesgo: 'warning', bloqueado: 'error', completado: 'success' }
 watch([q, statusSel, perPage, applied], () => (page.value = 1), { deep: true })
 
 const sel = reactive(new Set<string>())
@@ -153,12 +154,7 @@ function setStatus(p: Project, s: ProjectStatus) {
   notify('success', 'Estado actualizado', `${p.id} ahora está «${statusMeta[s].label}».`)
 }
 function rowMenu(p: Project, x: number, y: number, placement: { align?: 'left' | 'right'; anchorTop?: number } = {}) {
-  const st: MenuItem[] = (Object.keys(statusMeta) as ProjectStatus[]).map((s) => ({
-    label: statusMeta[s].label,
-    icon: statusMeta[s].icon,
-    checked: p.status === s,
-    action: () => setStatus(p, s),
-  }))
+  const st = statusMenuItems({ meta: statusMeta, isChecked: (s) => p.status === s, pick: (s) => setStatus(p, s) })
   openMenu(
     [
       { label: 'Abrir detalle', icon: 'external', hint: '↵', action: () => openProject(p.id) },
@@ -197,14 +193,13 @@ function colFilter(e: MouseEvent) {
     [
       { label: 'Todos los estados', checked: !statusSel.value.length, action: () => (statusSel.value = []) },
       { divider: true },
-      ...(Object.keys(statusMeta) as ProjectStatus[]).map((s) => ({
-        label: statusMeta[s].label,
-        icon: statusMeta[s].icon,
-        checked: statusSel.value.includes(s),
-        action: () => {
+      ...statusMenuItems({
+        meta: statusMeta,
+        isChecked: (s) => statusSel.value.includes(s),
+        pick: (s) => {
           statusSel.value = statusSel.value.includes(s) ? statusSel.value.filter((x) => x !== s) : [...statusSel.value, s]
         },
-      })),
+      }),
     ],
     r.left,
     r.bottom + 8,
@@ -234,46 +229,51 @@ function exportSel() {
         ></div
       >
       <div class="tools"
-        ><NButton variant="bordered" icon="download" @click="notify('success', 'Exportación lista', 'Se generó proyectos.csv (simulado).')">Exportar</NButton
-        ><NButton icon="plus" @click="newProject">Nuevo proyecto</NButton></div
+        ><NebulaButton variant="bordered" icon="download" @click="notify('success', 'Exportación lista', 'Se generó proyectos.csv (simulado).')"
+          >Exportar</NebulaButton
+        ><NebulaButton icon="plus" @click="newProject">Nuevo proyecto</NebulaButton></div
       >
     </div>
 
     <div class="toolbar enter" style="--i: 1">
       <div class="search"
-        ><NIcon name="search" :size="18" /><input v-model="q" type="search" placeholder="Buscar por nombre, código o cliente…" aria-label="Buscar proyectos"
+        ><NebulaIcon name="search" :size="18" /><input
+          v-model="q"
+          type="search"
+          placeholder="Buscar por nombre, código o cliente…"
+          aria-label="Buscar proyectos"
       /></div>
       <div class="chips" role="group" aria-label="Filtro rápido por estado">
-        <button
+        <NebulaChip
           v-for="(m, s) in statusMeta"
           :key="s"
-          class="chip"
-          :class="{ on: statusSel.includes(s as ProjectStatus) }"
-          :aria-pressed="statusSel.includes(s as ProjectStatus)"
-          @click="statusSel = statusSel.includes(s as ProjectStatus) ? statusSel.filter((x) => x !== s) : [...statusSel, s as ProjectStatus]"
-          ><NIcon :name="m.icon" :size="14" :filled="statusSel.includes(s as ProjectStatus)" />{{ m.label }}</button
+          :tone="m.tone"
+          selectable
+          :selected="statusSel.includes(s as ProjectStatus)"
+          @update:selected="statusSel = statusSel.includes(s as ProjectStatus) ? statusSel.filter((x) => x !== s) : [...statusSel, s as ProjectStatus]"
+          >{{ m.label }}</NebulaChip
         >
       </div>
       <div class="sortbox"
-        ><NSelect v-model="sortKey" :options="sortOptions" icon="sort" aria-label="Ordenar por" /><NButton
+        ><NebulaSelect v-model="sortKey" :options="sortOptions" icon="sort" aria-label="Ordenar por" /><NebulaButton
           :icon="sortDir === 1 ? 'up' : 'arrowdown'"
           variant="bordered"
           :label="sortDir === 1 ? 'Orden ascendente' : 'Orden descendente'"
           v-tooltip="sortDir === 1 ? 'Ascendente' : 'Descendente'"
           @click="sortDir = sortDir === 1 ? -1 : 1"
       /></div>
-      <NButton variant="bordered" icon="sliders" :aria-expanded="showQB" @click="toggleQueryBuilder"
-        >Consulta<span v-if="conditions" class="cnt">{{ conditions }}</span></NButton
+      <NebulaButton variant="bordered" icon="sliders" :aria-expanded="showQB" @click="toggleQueryBuilder"
+        >Consulta<span v-if="conditions" class="cnt">{{ conditions }}</span></NebulaButton
       >
     </div>
 
     <Transition name="qb">
-      <NCard v-if="showQB" title="Constructor de consultas">
+      <NebulaCard v-if="showQB" title="Constructor de consultas">
         <div class="span-all stack">
           <NebulaQueryBuilder :model-value="draft" :fields="projectFields" @update:model-value="editQuery" />
-          <div v-if="!mobile" class="inline"><NButton size="sm" icon="check" @click="applyQuery">Aplicar</NButton></div>
+          <div v-if="!mobile" class="inline"><NebulaButton size="sm" icon="check" @click="applyQuery">Aplicar</NebulaButton></div>
         </div>
-      </NCard>
+      </NebulaCard>
     </Transition>
 
     <div class="stack enter" style="--i: 2">
@@ -300,7 +300,7 @@ function exportSel() {
             aria-label="Filtrar columna Estado"
             v-tooltip="'Filtrar estado'"
             @click="colFilter"
-            ><NIcon name="filter" :size="14" :filled="!!statusSel.length" /></button
+            ><NebulaIcon name="filter" :size="14" :filled="!!statusSel.length" /></button
         ></template>
         <template #cell-name="{ row }"
           ><div class="nm"
@@ -310,49 +310,50 @@ function exportSel() {
         >
         <template #cell-client="{ row }">{{ clientById(asProject(row).client).name }}</template>
         <template #cell-status="{ row }"
-          ><NBadge :tone="statusMeta[asProject(row).status].tone" :icon="statusMeta[asProject(row).status].icon">{{
+          ><NebulaBadge :tone="statusMeta[asProject(row).status].tone" :icon="statusMeta[asProject(row).status].icon">{{
             statusMeta[asProject(row).status].label
-          }}</NBadge></template
+          }}</NebulaBadge></template
         >
         <template #cell-owners="{ row }"><UserAvatarStack :ids="asProject(row).owners" :size="30" /></template>
         <template #cell-progress="{ row }"
           ><div class="pgc"
-            ><NProgress :value="asProject(row).progress" :tone="progressTones[asProject(row).status] ?? 'primary'" /><span class="mono">{{
+            ><NebulaProgress :value="asProject(row).progress" :tone="progressTone(statusMeta[asProject(row).status].tone)" /><span class="mono">{{
               fmtPercent(asProject(row).progress)
             }}</span></div
           ></template
         >
         <template #cell-due="{ row }"
           ><span class="due" :class="{ late: isLate(asProject(row)) }"
-            >{{ fmtShort(asProject(row).due) }}<small v-if="isLate(asProject(row))" class="faint"> · {{ daysUntil(asProject(row).due) }} d</small></span
+            >{{ fmtShort(asProject(row).due)
+            }}<small v-if="isLate(asProject(row))" class="faint"> · {{ t('demo.due.short', { n: fmtCount(daysUntil(asProject(row).due)) }) }}</small></span
           ></template
         >
         <template #row-actions="{ row }"
-          ><NButton icon="more" variant="bordered" size="sm" :label="`Acciones de ${asProject(row).name}`" @click="rowActions(row, $event)"
+          ><NebulaButton icon="more" variant="bordered" size="sm" :label="`Acciones de ${asProject(row).name}`" @click="rowActions(row, $event)"
         /></template>
         <template #empty
-          ><NIcon name="search" :size="34" /><b>Ningún proyecto coincide</b><span>Ajusta la búsqueda o limpia los filtros activos.</span
-          ><NButton variant="bordered" icon="close" @click="clearAll">Limpiar filtros ({{ activeFilters }})</NButton></template
+          ><NebulaIcon name="search" :size="34" /><b>Ningún proyecto coincide</b><span>Ajusta la búsqueda o limpia los filtros activos.</span
+          ><NebulaButton variant="bordered" icon="close" @click="clearAll">Limpiar filtros ({{ activeFilters }})</NebulaButton></template
         >
       </NebulaTable>
       <NebulaPagination v-model:page="page" v-model:page-size="perPage" :total="filtered.length" />
     </div>
 
-    <FloatingBar :show="ws.active === 'projects' && selectedShown.length > 0">
+    <NebulaFloatingBar :show="ws.active === 'projects' && selectedShown.length > 0">
       <b>{{ selectedShown.length }} seleccionado{{ selectedShown.length > 1 ? 's' : '' }}</b>
-      <NButton size="sm" variant="bordered" icon="download" @click="exportSel">Exportar</NButton>
-      <NButton size="sm" variant="bordered" icon="archive" @click="archive(selectedShown)">Archivar</NButton>
-      <NButton size="sm" icon="trash" danger @click="askDelete(selectedShown)">Eliminar</NButton>
-      <NButton size="sm" variant="bordered" icon="close" label="Limpiar selección" @click="sel.clear()" />
-    </FloatingBar>
+      <NebulaButton size="sm" variant="bordered" icon="download" @click="exportSel">Exportar</NebulaButton>
+      <NebulaButton size="sm" variant="bordered" icon="archive" @click="archive(selectedShown)">Archivar</NebulaButton>
+      <NebulaButton size="sm" icon="trash" danger @click="askDelete(selectedShown)">Eliminar</NebulaButton>
+      <NebulaButton size="sm" variant="bordered" icon="close" label="Limpiar selección" @click="sel.clear()" />
+    </NebulaFloatingBar>
 
     <NebulaDialog v-model="confirmDel" title="¿Eliminar proyectos?" size="sm">
       <p class="muted"
         >Se eliminarán <b>{{ pendingDel.length }}</b> proyecto(s) y sus tareas asociadas. Esta acción no se puede deshacer.</p
       >
       <template #footer
-        ><NButton variant="bordered" @click="confirmDel = false">Cancelar</NButton
-        ><NButton danger icon="trash" data-autofocus @click="doDelete">Eliminar</NButton></template
+        ><NebulaButton variant="bordered" @click="confirmDel = false">Cancelar</NebulaButton
+        ><NebulaButton danger icon="trash" data-autofocus @click="doDelete">Eliminar</NebulaButton></template
       >
     </NebulaDialog>
   </div>
@@ -368,7 +369,7 @@ function exportSel() {
 .search {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--sp-3);
   height: var(--h-control);
   flex: 1 1 280px;
   min-width: 220px;
@@ -398,40 +399,6 @@ function exportSel() {
   gap: var(--sp-2);
   flex-wrap: wrap;
 }
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: var(--h-control-sm);
-  min-height: var(--tap);
-  padding: 0 14px;
-  border-radius: var(--r-pill);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
-  color: var(--text-2);
-  background: var(--surface);
-  box-shadow: var(--elev-1);
-  transition:
-    box-shadow var(--dur),
-    transform var(--dur-spring) var(--ease-spring),
-    color var(--dur);
-}
-.chip:hover {
-  box-shadow: var(--elev-2);
-  transform: translateY(-1px);
-}
-.chip:active {
-  box-shadow: var(--inset);
-  transform: none;
-}
-.chip.on {
-  box-shadow: var(--inset);
-  color: var(--s-700);
-  background: var(--primary-tint);
-}
-[data-theme='dark'] .chip.on {
-  color: var(--p-300);
-}
 .sortbox {
   display: flex;
   gap: var(--sp-2);
@@ -442,25 +409,29 @@ function exportSel() {
   flex: 1;
 }
 .cnt {
-  margin-left: 8px;
+  margin-left: var(--sp-2);
   min-width: 22px;
   height: 22px;
   border-radius: var(--r-pill);
   display: inline-grid;
   place-items: center;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   background: var(--primary-tint);
 }
 .qb-enter-active {
-  transition: all 520ms var(--ease-spring);
+  transition:
+    opacity var(--dur-organic) var(--ease-spring),
+    transform var(--dur-organic) var(--ease-spring);
 }
 .qb-leave-active {
-  transition: all 200ms var(--ease-soft);
+  transition:
+    opacity var(--dur-quick) var(--ease-soft),
+    transform var(--dur-quick) var(--ease-soft);
 }
 .qb-enter-from,
 .qb-leave-to {
   opacity: 0;
-  transform: translateY(-12px) scale(0.98);
+  transform: translateY(calc(var(--sp-3) * -1)) scale(var(--press-scale-soft));
 }
 
 .hf {
@@ -485,7 +456,7 @@ function exportSel() {
   overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--sp-0);
 }
 .nm .mono {
   font-size: var(--fs-xs);
@@ -493,7 +464,7 @@ function exportSel() {
 .pgc {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--sp-3);
 }
 .pgc :deep(.prog) {
   flex: 1;

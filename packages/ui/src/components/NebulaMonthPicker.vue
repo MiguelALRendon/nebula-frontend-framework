@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import PickerField from './internal/PickerField.vue'
 import { monthIso, parseMonth } from '../utils/date/month'
 import { useI18n } from '../utils/i18n'
@@ -117,9 +117,9 @@ function onKeydown(event: KeyboardEvent): void {
     @keydown="onKeydown"
   >
     <header class="mp-head">
-      <NButton icon="left" variant="bordered" size="sm" :label="i18n.t('nebula.monthpicker.prevYear')" @click="shiftYear(-1)" />
+      <NebulaButton icon="left" variant="bordered" size="sm" :label="i18n.t('nebula.monthpicker.prevYear')" @click="shiftYear(-1)" />
       <b class="mp-year n-num" aria-live="polite">{{ year }}</b>
-      <NButton icon="right" variant="bordered" size="sm" :label="i18n.t('nebula.monthpicker.nextYear')" @click="shiftYear(1)" />
+      <NebulaButton icon="right" variant="bordered" size="sm" :label="i18n.t('nebula.monthpicker.nextYear')" @click="shiftYear(1)" />
     </header>
     <div class="mp-grid" role="grid" :aria-label="String(year)">
       <div v-for="(row, index) in rows" :key="index" class="mp-row" role="row">

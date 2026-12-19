@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, useModel } from 'vue'
-import NButton from './NButton.vue'
-import NSegmented from './NSegmented.vue'
+import NebulaButton from './NebulaButton.vue'
+import NebulaSegmented from './NebulaSegmented.vue'
 import NebulaSearchInput from './NebulaSearchInput.vue'
 import type { IconName } from '../icons/index'
 import type { DensityMode } from '../stores/density'
@@ -75,7 +75,7 @@ function toggleFilter(id: string) {
         />
       </div>
       <div v-if="quickFilters.length" class="row filters" role="group" :aria-label="i18n.t('nebula.tabletoolbar.quickFilters')">
-        <NButton
+        <NebulaButton
           v-for="filter in quickFilters"
           :key="filter.id"
           class="quick"
@@ -85,10 +85,10 @@ function toggleFilter(id: string) {
           :icon="active.has(filter.id) ? 'check' : undefined"
           :aria-pressed="active.has(filter.id)"
           @click="toggleFilter(filter.id)"
-          >{{ filter.label }}</NButton
+          >{{ filter.label }}</NebulaButton
         >
       </div>
-      <NSegmented
+      <NebulaSegmented
         class="density"
         variant="bordered"
         :model-value="density"
@@ -100,7 +100,7 @@ function toggleFilter(id: string) {
     <div class="selection" :class="{ idle: !hasSelection }">
       <span class="count" role="status">{{ selectionText }}</span>
       <div v-if="hasSelection && bulkActions.length" class="row" role="group" :aria-label="i18n.t('nebula.tabletoolbar.bulkActions')">
-        <NButton
+        <NebulaButton
           v-for="action in bulkActions"
           :key="action.id"
           class="bulk"
@@ -108,7 +108,7 @@ function toggleFilter(id: string) {
           size="sm"
           :icon="action.icon"
           @click="emit('bulk-action', action.id)"
-          >{{ action.label }}</NButton
+          >{{ action.label }}</NebulaButton
         >
       </div>
     </div>

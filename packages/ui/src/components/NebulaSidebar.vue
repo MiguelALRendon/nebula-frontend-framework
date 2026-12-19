@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, inject, nextTick, reactive, ref, watch } from 'vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import NebulaSearchInput from './NebulaSearchInput.vue'
 import NebulaSidebarNode from './NebulaSidebarNode.vue'
 import { NEBULA_MENU, menuStore, type MenuItem } from '../stores/menu'
@@ -112,7 +112,7 @@ async function openSearch(): Promise<void> {
   <nav ref="root" class="n-sidebar" :class="{ collapsed: compact, floating }" :aria-label="i18n.t('nebula.sidebar.label')">
     <div class="sb-top">
       <div v-if="$slots.brand" class="sb-brand"><slot name="brand" :collapsed="compact" /></div>
-      <NButton
+      <NebulaButton
         v-if="!floating"
         v-tooltip="i18n.t(compact ? 'nebula.sidebar.expandBar' : 'nebula.sidebar.collapseBar')"
         class="sb-collapse"
@@ -124,7 +124,7 @@ async function openSearch(): Promise<void> {
       />
     </div>
 
-    <NButton
+    <NebulaButton
       v-if="compact"
       v-tooltip="i18n.t('nebula.sidebar.search')"
       class="sb-search-mini"

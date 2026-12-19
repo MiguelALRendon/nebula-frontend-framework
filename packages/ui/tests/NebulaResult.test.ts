@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { enableAutoUnmount, mount } from '@vue/test-utils'
 import NebulaResult from '../src/components/NebulaResult.vue'
-import NIcon from '../src/components/NIcon.vue'
+import NebulaIcon from '../src/components/NebulaIcon.vue'
 import { setLocale } from '../src/utils/i18n'
 
 enableAutoUnmount(afterEach)
@@ -21,7 +21,7 @@ describe('NebulaResult', () => {
   it.each(VARIANTS)('la variante %s fija tono %s, icono %s y código', (variant, tone, icon, digits, spanish, english) => {
     const wrapper = mount(NebulaResult, { props: { variant } })
     expect(wrapper.classes()).toContain(`t-${tone}`)
-    expect(wrapper.findComponent(NIcon).props('name')).toBe(icon)
+    expect(wrapper.findComponent(NebulaIcon).props('name')).toBe(icon)
     expect([code(wrapper), wrapper.find('h2').text()]).toEqual([digits, spanish])
     setLocale('en')
     expect(mount(NebulaResult, { props: { variant } }).find('h2').text()).toBe(english)

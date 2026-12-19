@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { enableAutoUnmount, flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import NebulaCommentThread, { type ThreadComment } from '../src/components/NebulaCommentThread.vue'
 import NebulaFileUpload from '../src/components/NebulaFileUpload.vue'
-import NAvatar from '../src/components/NAvatar.vue'
+import NebulaAvatar from '../src/components/NebulaAvatar.vue'
 import { NebulaCommentThread as Exported } from '../src/index'
 import { setLocale } from '../src/utils/i18n'
 import { setRegion } from '../src/utils/region'
@@ -55,7 +55,7 @@ describe('NebulaCommentThread', () => {
     expect(roots[0].find('ul.replies').attributes('aria-label')).toBe('Respuestas a Ana Pérez')
     expect(roots[0].find('.author').text()).toBe('Ana Pérez')
     expect(roots[0].find('time').attributes('datetime')).toBe(new Date(AT).toISOString())
-    expect(view.findAllComponents(NAvatar).map((avatar) => avatar.props('name'))).toEqual(['Ana Pérez', 'Luis Gómez', 'Marta Ríos'])
+    expect(view.findAllComponents(NebulaAvatar).map((avatar) => avatar.props('name'))).toEqual(['Ana Pérez', 'Luis Gómez', 'Marta Ríos'])
     expect(view.find('section').attributes('aria-label')).toBe('Comentarios')
   })
 
@@ -103,7 +103,7 @@ describe('NebulaCommentThread', () => {
   it('un autor vacío muestra «Sin autor» y sin avatar y una fecha inválida no pinta time', () => {
     const view = thread({ comments: [{ id: 1, author: '  ', at: 'ayer', body: 'x' }] })
     expect(view.find('.author').text()).toBe('Sin autor')
-    expect(view.findComponent(NAvatar).exists()).toBe(false)
+    expect(view.findComponent(NebulaAvatar).exists()).toBe(false)
     expect(view.find('time').exists()).toBe(false)
   })
 

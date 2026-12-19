@@ -1,7 +1,7 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
-import { NebulaTree, NIcon, NLoader } from '../src'
+import { NebulaTree, NebulaIcon, NebulaLoader } from '../src'
 import type { TreeNode } from '../src'
 import { setLocale } from '../src/utils/i18n'
 
@@ -146,7 +146,7 @@ describe('NebulaTree adversarial', () => {
     await toggle(wrapper, 'r')
     expect(loadChildren).toHaveBeenCalledTimes(1)
     expect(item(wrapper, 'r').attributes('aria-busy')).toBe('true')
-    expect(wrapper.findComponent(NLoader).props('label')).toBe('Cargando')
+    expect(wrapper.findComponent(NebulaLoader).props('label')).toBe('Cargando')
     expect(wrapper.find('[role="status"]').text()).toBe('Cargando')
     request.resolve(kids)
     await flushPromises()
@@ -229,12 +229,12 @@ describe('NebulaTree', () => {
     expect(item(wrapper, '111').attributes('style')).toContain('--level: 2')
     expect(
       item(wrapper, '1')
-        .findAllComponents(NIcon)
+        .findAllComponents(NebulaIcon)
         .map((icon) => icon.props('name')),
     ).toEqual(['right', 'folder'])
     expect(
       item(wrapper, '12')
-        .findAllComponents(NIcon)
+        .findAllComponents(NebulaIcon)
         .map((icon) => icon.props('name')),
     ).toEqual(['file'])
   })
@@ -321,7 +321,7 @@ describe('NebulaTree', () => {
     const request = deferred()
     const wrapper = tree({ nodes: remote, loadChildren: () => request.promise })
     await toggle(wrapper, 'r')
-    expect(wrapper.findComponent(NLoader).props('label')).toBe('Loading')
+    expect(wrapper.findComponent(NebulaLoader).props('label')).toBe('Loading')
     request.reject(new Error('offline'))
     await flushPromises()
     expect(wrapper.find('.tree-error').text()).toContain('Could not load')

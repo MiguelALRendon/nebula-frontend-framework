@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { mount, type VueWrapper } from '@vue/test-utils'
 import { nextTick } from 'vue'
-import NIcon from '../src/components/NIcon.vue'
+import NebulaIcon from '../src/components/NebulaIcon.vue'
 import NebulaTagInput from '../src/components/NebulaTagInput.vue'
 import { createI18n } from '../src/utils/i18n'
 import { echoI18n, provideI18n } from './support/echo-i18n'
@@ -146,7 +146,7 @@ describe('NebulaTagInput validación por reglas', () => {
     const note = message(w)
     expect(note.attributes('role')).toBe('status')
     expect(note.attributes('aria-live')).toBe('polite')
-    expect(note.findComponent(NIcon).props('name')).toBe('warning')
+    expect(note.findComponent(NebulaIcon).props('name')).toBe('warning')
     expect(input(w).attributes('aria-describedby')).toBe(note.attributes('id'))
     expect(input(w).attributes('aria-invalid')).toBe('true')
     expect(w.find('.tg').classes()).toContain('is-error')

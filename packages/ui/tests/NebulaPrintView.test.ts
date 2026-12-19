@@ -2,7 +2,7 @@ import { h } from 'vue'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
 import NebulaPrintView from '../src/components/NebulaPrintView.vue'
-import NButton from '../src/components/NButton.vue'
+import NebulaButton from '../src/components/NebulaButton.vue'
 import { NebulaPrintView as Exported } from '../src/index'
 import { setLocale } from '../src/utils/i18n'
 
@@ -39,7 +39,7 @@ describe('NebulaPrintView', () => {
     const view = mountView()
     expect(view.get('.body').text()).toBe('contenido')
     expect(view.get('button').text()).toBe('Imprimir')
-    expect(view.findComponent(NButton).props('icon')).toBe('printer')
+    expect(view.findComponent(NebulaButton).props('icon')).toBe('printer')
     expect(target(view).attributes('data-nebula-print-target')).toBeUndefined()
     expect(root.hasAttribute('data-nebula-printing')).toBe(false)
   })

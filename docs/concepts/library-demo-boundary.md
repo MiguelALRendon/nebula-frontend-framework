@@ -5,7 +5,7 @@ type: concept
 status: current
 source: both
 last_verified: 2026-11-28
-symbols: [NAvatar, UserAvatar, NebulaProvider, initTheme]
+symbols: [NebulaAvatar, UserAvatar, NebulaProvider, initTheme]
 related: [adr-0002, adr-0003, ref-ui-components]
 ---
 
@@ -17,11 +17,11 @@ related: [adr-0002, adr-0003, ref-ui-components]
 
 ## Qué se desacopló
 
-- `NAvatar` recibe `name` y `hue`; la demo lo adapta con `UserAvatar` y `UserAvatarStack`, que resuelven un id de usuario ficticio.
-- `NObjectPicker` recibe `avatar: { name, hue }` en cada ítem.
+- `NebulaAvatar` recibe `name` y `hue`; la demo lo adapta con `UserAvatar` y `UserAvatarStack`, que resuelven un id de usuario ficticio.
+- `NebulaObjectPicker` recibe `avatar: { name, hue }` en cada ítem.
 - El tema es un estado de la librería (`theme`) con `storageKey` configurable, no un store de la demo.
 - Los servicios flotantes se montan una vez con `NebulaProvider`.
-- `NDatePicker` acepta `today` en vez de una fecha fija.
+- `NebulaDatePicker` acepta `today` en vez de una fecha fija.
 
 ## Estado actual y destino
 

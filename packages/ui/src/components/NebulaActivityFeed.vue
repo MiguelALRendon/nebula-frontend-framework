@@ -10,7 +10,7 @@ export interface FeedEvent {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import NIcon from './NIcon.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import { icons } from '../icons'
 import { addDays, toIso } from '../utils/date/iso'
 import { useI18n } from '../utils/i18n'
@@ -65,7 +65,7 @@ const groups = computed(() => {
       <ul class="events">
         <li v-for="entry in group.entries" :key="entry.index" class="event">
           <span class="marker" aria-hidden="true">
-            <NIcon v-if="entry.icon" :name="entry.icon" class="marker-ic" />
+            <NebulaIcon v-if="entry.icon" :name="entry.icon" class="marker-ic" />
             <span v-else class="dot" />
           </span>
           <div class="body">

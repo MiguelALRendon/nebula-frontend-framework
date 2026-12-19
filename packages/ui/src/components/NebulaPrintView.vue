@@ -4,7 +4,7 @@ let owner: symbol | null = null
 
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, ref } from 'vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import { useI18n } from '../utils/i18n'
 
 const props = withDefaults(defineProps<{ documentTitle?: string; showButton?: boolean }>(), { showButton: true })
@@ -92,7 +92,7 @@ onBeforeUnmount(() => finish(false))
   <div class="print-view">
     <div class="print-actions">
       <slot name="actions" :print="print" :printing="printing">
-        <NButton v-if="showButton" icon="printer" :loading="printing" @click="printFromButton">{{ i18n.t('nebula.printview.print') }}</NButton>
+        <NebulaButton v-if="showButton" icon="printer" :loading="printing" @click="printFromButton">{{ i18n.t('nebula.printview.print') }}</NebulaButton>
       </slot>
     </div>
     <div class="print-content" :data-nebula-print-target="printing ? '' : undefined"><slot /></div>

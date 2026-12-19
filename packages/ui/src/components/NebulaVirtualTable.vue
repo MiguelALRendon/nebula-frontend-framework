@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, useModel, watch } from 'vue'
-import NIcon from './NIcon.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import { useI18n } from '../utils/i18n'
 import { useRegion } from '../utils/region'
 import { cellText, nextSort, rowIds, sortRows, type TableColumn, type TableRow, type TableSort } from '../utils/table'
@@ -200,7 +200,7 @@ function onRowClick(row: TableRow, event: MouseEvent) {
             @click="toggleSort(column.key)"
           >
             <span class="label">{{ column.label }}</span>
-            <NIcon :name="sortIcon(column)" :size="15" />
+            <NebulaIcon :name="sortIcon(column)" :size="15" />
           </button>
           <span v-else class="label plain" :data-cell="cellId(0, c)" :tabindex="tabStop(0, c)">{{ column.label }}</span>
         </div>
@@ -225,7 +225,7 @@ function onRowClick(row: TableRow, event: MouseEvent) {
     </div>
     <div v-if="count === 0" class="empty">
       <slot name="empty">
-        <NIcon name="inbox" :size="28" />
+        <NebulaIcon name="inbox" :size="28" />
         <span>{{ i18n.t('nebula.virtualtable.empty') }}</span>
       </slot>
     </div>

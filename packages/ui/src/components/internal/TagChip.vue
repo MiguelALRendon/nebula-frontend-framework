@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import NIcon from '../NIcon.vue'
+import NebulaIcon from '../NebulaIcon.vue'
 
 withDefaults(
   defineProps<{
@@ -36,7 +36,7 @@ const emit = defineEmits<{ remove: []; keydown: [event: KeyboardEvent] }>()
       @click.stop="emit('remove')"
       @keydown="emit('keydown', $event)"
     >
-      <NIcon name="close" :size="iconSize" :stroke="iconStroke" />
+      <NebulaIcon name="close" :size="iconSize" :stroke="iconStroke" />
     </button>
   </component>
 </template>
@@ -92,8 +92,8 @@ const emit = defineEmits<{ remove: []; keydown: [event: KeyboardEvent] }>()
   min-width: 0;
   max-width: 100%;
   min-height: auto;
-  gap: 6px;
-  padding: 3px 6px 3px 4px;
+  gap: var(--sp-2);
+  padding: var(--sp-1) var(--sp-2) var(--sp-1) var(--sp-1);
   color: inherit;
   background: var(--primary-tint);
   box-shadow: none;
@@ -102,7 +102,7 @@ const emit = defineEmits<{ remove: []; keydown: [event: KeyboardEvent] }>()
   animation: pop var(--dur-spring) var(--ease-spring);
 }
 .tag-chip.is-tinted:not(:has(.avatar)) {
-  padding-left: 12px;
+  padding-left: var(--sp-3);
 }
 .tag-chip.is-tinted .tag-chip-remove {
   flex: none;

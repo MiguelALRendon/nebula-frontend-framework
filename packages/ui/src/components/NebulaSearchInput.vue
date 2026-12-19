@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, useId, type InputHTMLAttributes } from 'vue'
 import FieldShell from './internal/FieldShell.vue'
-import NIcon from './NIcon.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import { useI18n } from '../utils/i18n'
 import { shouldFocusSearch } from '../utils/searchShortcut'
 
@@ -89,7 +89,7 @@ onBeforeUnmount(() => {
 
 <template>
   <FieldShell prefix="si" :disabled="disabled" role="search" :aria-label="label">
-    <NIcon name="search" :size="18" class="si-lead" />
+    <NebulaIcon name="search" :size="18" class="si-lead" />
     <input
       v-bind="inputAttrs"
       :id="id ?? autoId"
@@ -113,7 +113,7 @@ onBeforeUnmount(() => {
       :disabled="disabled"
       @click="clear"
     >
-      <NIcon name="close" :size="16" />
+      <NebulaIcon name="close" :size="16" />
     </button>
     <kbd v-else-if="(hint || shortcut) && !disabled" class="si-key" :title="shortcut ? i18n.t('nebula.searchinput.shortcut', { key: shortcut }) : undefined">{{
       hint || shortcut

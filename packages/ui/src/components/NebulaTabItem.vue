@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import NIcon from './NIcon.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import { useI18n } from '../utils/i18n'
 import { isClosable, type ShellTab } from '../utils/shell/tabs'
 import { vCtx, type CtxSpec } from '../utils/ctx'
@@ -30,7 +30,7 @@ const context = () => props.menu()
       @click="emit('select')"
       @keydown="emit('key', $event)"
     >
-      <NIcon v-if="tab.icon" :name="tab.icon" :size="17" :filled="selected" />
+      <NebulaIcon v-if="tab.icon" :name="tab.icon" :size="17" :filled="selected" />
       <span class="tab-title">{{ tab.title }}</span>
     </button>
     <button
@@ -43,7 +43,7 @@ const context = () => props.menu()
       @mousedown.prevent
       @click="emit('close')"
     >
-      <NIcon name="close" :size="13" :stroke="3" />
+      <NebulaIcon name="close" :size="13" :stroke="3" />
     </button>
   </div>
 </template>

@@ -9,8 +9,8 @@ export interface StatComparison {
 
 <script setup lang="ts">
 import { computed, useId } from 'vue'
-import NIcon from './NIcon.vue'
-import Sparkline from '../charts/Sparkline.vue'
+import NebulaIcon from './NebulaIcon.vue'
+import NebulaSparkline from '../charts/NebulaSparkline.vue'
 import type { IconName } from '../icons'
 import { useI18n } from '../utils/i18n'
 import { formatNumber } from '../utils/region'
@@ -61,9 +61,9 @@ const comparison = computed(() => {
       >
     </div>
     <div v-if="trend || comparison || points.length > 1 || $slots.footer" class="foot">
-      <Sparkline v-if="points.length > 1" :data="points" />
+      <NebulaSparkline v-if="points.length > 1" :data="points" />
       <span v-if="trend" class="trend" :class="[toned, { neutral: !toned }]">
-        <NIcon :name="TREND_ICON[trend]" class="trend-ic" />
+        <NebulaIcon :name="TREND_ICON[trend]" class="trend-ic" />
         <span>{{ i18n.t(`nebula.stat.${trend}`) }}</span>
       </span>
       <span v-if="comparison" class="cmp">

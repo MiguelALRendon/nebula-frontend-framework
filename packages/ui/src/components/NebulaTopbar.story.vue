@@ -2,8 +2,8 @@
 import { reactive, ref } from 'vue'
 import NebulaProvider from './NebulaProvider.vue'
 import NebulaTopbar from './NebulaTopbar.vue'
-import NButton from './NButton.vue'
-import NAvatar from './NAvatar.vue'
+import NebulaButton from './NebulaButton.vue'
+import NebulaAvatar from './NebulaAvatar.vue'
 
 const crumbs = [{ label: 'Gestión' }, { label: 'Proyectos', href: '#proyectos' }]
 
@@ -38,13 +38,13 @@ const events = ref('')
           @crumb-click="(crumb) => (events = `miga:${crumb.label}`)"
         >
           <template v-if="estado.results" #search-results="{ query }">
-            <NButton variant="bordered" size="sm" @click="events = 'resultado'">Proyecto Atlas ({{ query }})</NButton>
+            <NebulaButton variant="bordered" size="sm" @click="events = 'resultado'">Proyecto Atlas ({{ query }})</NebulaButton>
           </template>
           <template v-if="estado.actions" #actions>
-            <NButton icon="plus" label="Nuevo proyecto" />
+            <NebulaButton icon="plus" label="Nuevo proyecto" />
           </template>
           <template v-if="estado.actions" #user>
-            <NAvatar name="Ana Ruiz" :hue="158" />
+            <NebulaAvatar name="Ana Ruiz" :hue="158" />
           </template>
         </NebulaTopbar>
         <output data-testid="events">{{ events }}</output>

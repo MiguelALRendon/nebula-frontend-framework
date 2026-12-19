@@ -39,4 +39,4 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-22 | cumple | Campo hundido, contenedores planos | Revisión de estilos |
 | CL-23 | no aplica | Sin superficie flotante | - |
 | CL-24 | no aplica | Sin fechas, importes ni números con formato regional | - |
-| CL-25 | cumple | `close` y `warning` del registro vía `NIcon` | `packages/ui/tests/NebulaTagInput.test.ts` (iconos y fuente sin Lucide) |
+| CL-25 | cumple | `close` y `warning` del registro vía `NebulaIcon` | `packages/ui/tests/NebulaTagInput.test.ts` (iconos y fuente sin Lucide) |

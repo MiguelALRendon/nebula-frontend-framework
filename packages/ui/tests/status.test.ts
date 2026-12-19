@@ -129,10 +129,10 @@ describe('tabla inicial frente al catálogo, fila por fila', () => {
     expect([...tonesByIcon].filter(([, tones]) => tones.size > 1)).toEqual([])
   })
 
-  it('NIcon pinta un svg con contenido para cada estado', async () => {
-    const NIcon = (await import('../src/components/NIcon.vue')).default
+  it('NebulaIcon pinta un svg con contenido para cada estado', async () => {
+    const NebulaIcon = (await import('../src/components/NebulaIcon.vue')).default
     const empty = rows.filter((row) => {
-      const wrapper = mount(NIcon, { props: { name: status.resolveStatus(row.id).icon } })
+      const wrapper = mount(NebulaIcon, { props: { name: status.resolveStatus(row.id).icon } })
       const painted = wrapper.element.nodeName.toLowerCase() === 'svg' && wrapper.element.childElementCount > 0
       wrapper.unmount()
       return !painted
@@ -252,13 +252,13 @@ describe('registerStatuses', () => {
 
   it('un estado propio con un glifo fuera del registro no pinta nada hasta registrarlo', async () => {
     const { icons, registerIcons } = await import('../src/icons')
-    const NIcon = (await import('../src/components/NIcon.vue')).default
+    const NebulaIcon = (await import('../src/components/NebulaIcon.vue')).default
     status.registerStatuses({ 'erp-x': definition('info', { icon: 'erp-glifo' }) })
     const { icon } = status.resolveStatus('erp-x')
     expect(Object.hasOwn(icons, icon)).toBe(false)
     registerIcons({ [icon]: { render: () => null, name: 'ErpGlifo' } })
     expect(
-      mount(NIcon, { props: { name: icon } })
+      mount(NebulaIcon, { props: { name: icon } })
         .findComponent({ name: 'ErpGlifo' })
         .exists(),
     ).toBe(true)

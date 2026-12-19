@@ -2,7 +2,7 @@
 import { computed, nextTick, ref, useModel } from 'vue'
 import QueryGroupEditor from './internal/QueryGroupEditor.vue'
 import ModalPanel from './internal/ModalPanel.vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import { useI18n } from '../utils/i18n'
 import { describeQuery, freshId, type QueryField, type QueryGroup } from '../utils/queryTree'
 import { formatDate, formatNumber } from '../utils/region'
@@ -52,9 +52,9 @@ function apply() {
   <div ref="root" class="n-query" role="group" :aria-label="i18n.t('nebula.querybuilder.label')">
     <div v-if="panelSize || draft" class="summary">
       <p class="text">{{ summary }}</p>
-      <NButton class="edit" variant="bordered" size="sm" icon="edit" aria-haspopup="dialog" @click="openPanel">{{
+      <NebulaButton class="edit" variant="bordered" size="sm" icon="edit" aria-haspopup="dialog" @click="openPanel">{{
         i18n.t('nebula.querybuilder.edit')
-      }}</NButton>
+      }}</NebulaButton>
     </div>
     <QueryGroupEditor
       v-else
@@ -69,8 +69,8 @@ function apply() {
     <ModalPanel v-if="draft" :size="panelSize ?? 'popup'" :title="i18n.t('nebula.querybuilder.edit')" @close="closePanel">
       <QueryGroupEditor :group="draft" path="1" :fields="fields" :max-depth="maxDepth" :region="region" :create-id="createId" @update:group="draft = $event" />
       <template #footer>
-        <NButton class="cancel" variant="bordered" size="sm" @click="closePanel">{{ i18n.t('nebula.common.cancel') }}</NButton>
-        <NButton class="apply" size="sm" @click="apply">{{ i18n.t('nebula.querybuilder.apply') }}</NButton>
+        <NebulaButton class="cancel" variant="bordered" size="sm" @click="closePanel">{{ i18n.t('nebula.common.cancel') }}</NebulaButton>
+        <NebulaButton class="apply" size="sm" @click="apply">{{ i18n.t('nebula.querybuilder.apply') }}</NebulaButton>
       </template>
     </ModalPanel>
   </div>

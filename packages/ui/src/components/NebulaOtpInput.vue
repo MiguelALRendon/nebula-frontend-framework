@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, watch } from 'vue'
 import FieldShell from './internal/FieldShell.vue'
-import NIcon from './NIcon.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import { useI18n } from '../utils/i18n'
+import { clamp } from '../utils/number'
 
 const props = withDefaults(
   defineProps<{
@@ -34,7 +35,7 @@ watch(code, (value) => {
 })
 
 function focusCell(index: number): void {
-  void nextTick(() => group.value?.querySelector<HTMLInputElement>(`[data-cell="${Math.max(0, Math.min(size.value - 1, index))}"]`)?.focus())
+  void nextTick(() => group.value?.querySelector<HTMLInputElement>(`[data-cell="${clamp(index, 0, size.value - 1)}"]`)?.focus())
 }
 
 function commit(next: string, focusAt: number): void {

@@ -102,3 +102,35 @@ export async function expectLongLabelFits(control: Locator, width: number): Prom
   expect(inner.y).toBeGreaterThanOrEqual(outer.y)
   expect(inner.y + inner.height).toBeLessThanOrEqual(outer.y + outer.height)
 }
+
+export const MIN_FPS = 55
+export const FPS_DURATION_MS = 2000
+
+export async function measureFps(page: Page, label: string, drive: (step: number) => Promise<void>): Promise<number> {
+  await page.evaluate(() => {
+    const counter = { frames: 0, running: true }
+    ;(window as unknown as { __fps: typeof counter }).__fps = counter
+    const tick = () => {
+      if (!counter.running) return
+      counter.frames += 1
+      requestAnimationFrame(tick)
+    }
+    requestAnimationFrame(tick)
+  })
+  const startedAt = Date.now()
+  let step = 0
+  while (Date.now() - startedAt < FPS_DURATION_MS) {
+    await drive(step)
+    step += 1
+  }
+  const elapsed = Date.now() - startedAt
+  const frames = await page.evaluate(() => {
+    const counter = (window as unknown as { __fps: { frames: number; running: boolean } }).__fps
+    counter.running = false
+    return counter.frames
+  })
+  const fps = (frames * 1000) / elapsed
+  console.log(`${label}: ${fps.toFixed(1)} fps medios (${frames} cuadros en ${elapsed} ms)`)
+  expect(fps).toBeGreaterThanOrEqual(MIN_FPS)
+  return fps
+}

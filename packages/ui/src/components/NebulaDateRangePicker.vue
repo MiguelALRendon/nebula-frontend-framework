@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import CalendarGrid, { type CalendarView } from './internal/CalendarGrid.vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import PickerField from './internal/PickerField.vue'
 import { isDisabled, orderRange, rangeShortcut, type IsoRange } from '../utils/date/range'
 import { parseIso, toIso } from '../utils/date/iso'
@@ -115,9 +115,9 @@ function onKeydown(event: KeyboardEvent): void {
     @keydown="onKeydown"
   >
     <div class="dr-shortcuts" role="group" :aria-label="i18n.t('nebula.daterangepicker.shortcuts')">
-      <NButton v-for="shortcut in list" :key="shortcut.id" size="sm" variant="bordered" :disabled="blocked(shortcut)" @click="applyShortcut(shortcut)">{{
+      <NebulaButton v-for="shortcut in list" :key="shortcut.id" size="sm" variant="bordered" :disabled="blocked(shortcut)" @click="applyShortcut(shortcut)">{{
         shortcut.label
-      }}</NButton>
+      }}</NebulaButton>
     </div>
     <CalendarGrid
       ref="grid"

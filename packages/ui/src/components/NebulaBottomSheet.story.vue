@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import NebulaBottomSheet from './NebulaBottomSheet.vue'
 import NebulaProvider from './NebulaProvider.vue'
 
@@ -18,12 +18,12 @@ const cerrar = (id: string) => (abiertos[id] = false)
     <Variant v-for="estado in estados" :id="`nebulabottomsheet-${estado.id}`" :key="estado.id" :title="estado.id">
       <div data-testid="story-root" class="story-root">
         <NebulaProvider :ambient="false" />
-        <NButton @click="abiertos[estado.id] = true">Abrir</NButton>
+        <NebulaButton @click="abiertos[estado.id] = true">Abrir</NebulaButton>
         <NebulaBottomSheet v-model="abiertos[estado.id]" title="Opciones del pedido">
           <p>Contenido de ejemplo con texto suficiente para medir su contraste.</p>
           <template v-if="estado.pie" #footer>
-            <NButton variant="bordered" @click="cerrar(estado.id)">Cancelar</NButton>
-            <NButton @click="cerrar(estado.id)">Aceptar</NButton>
+            <NebulaButton variant="bordered" @click="cerrar(estado.id)">Cancelar</NebulaButton>
+            <NebulaButton @click="cerrar(estado.id)">Aceptar</NebulaButton>
           </template>
         </NebulaBottomSheet>
       </div>

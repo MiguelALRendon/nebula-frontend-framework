@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import FieldShell from './internal/FieldShell.vue'
-import NIcon from './NIcon.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import { useI18n } from '../utils/i18n'
 import { clipText, limitLevel, normalizeLimit } from '../utils/textLimit'
 
@@ -90,12 +90,12 @@ onBeforeUnmount(() => observer?.disconnect())
     />
     <template #footer>
       <div v-if="error || hint || showCount" :id="describeId" class="ta-foot">
-        <p v-if="error" class="ta-msg" role="alert"><NIcon name="error" :size="16" />{{ error }}</p>
+        <p v-if="error" class="ta-msg" role="alert"><NebulaIcon name="error" :size="16" />{{ error }}</p>
         <p v-else-if="hint" class="ta-hint">{{ hint }}</p>
         <span v-if="showCount" class="ta-count n-num" :class="`is-${level}`">{{ counterText }}</span>
       </div>
       <p class="ta-limit" :class="`is-${level}`" aria-live="polite">
-        <template v-if="levelText"><NIcon :name="level === 'warning' ? 'warning' : 'error'" :size="16" />{{ levelText }}</template>
+        <template v-if="levelText"><NebulaIcon :name="level === 'warning' ? 'warning' : 'error'" :size="16" />{{ levelText }}</template>
       </p>
     </template>
   </FieldShell>

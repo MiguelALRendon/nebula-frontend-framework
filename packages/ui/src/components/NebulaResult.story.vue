@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import NebulaProvider from './NebulaProvider.vue'
 import NebulaResult from './NebulaResult.vue'
 
@@ -20,7 +20,7 @@ const estados = [
         <NebulaProvider :ambient="false" :locale="estado.locale" />
         <NebulaResult :variant="estado.variant">
           <template #actions>
-            <NButton size="sm">{{ estado.locale === 'en' ? 'Go home' : 'Volver al inicio' }}</NButton>
+            <NebulaButton size="sm">{{ estado.locale === 'en' ? 'Go home' : 'Volver al inicio' }}</NebulaButton>
           </template>
         </NebulaResult>
       </div>

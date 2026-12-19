@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, h, mergeProps, useSlots } from 'vue'
-import NIcon from './NIcon.vue'
+import NebulaIcon from './NebulaIcon.vue'
 import { useI18n } from '../utils/i18n'
 import { isOtherOrigin, isScriptHref } from '../utils/url'
 
@@ -29,7 +29,7 @@ const hidden = (key: string) => h('span', { class: 'sr-only' }, ` ${i18n.t(key)}
 
 const Content = () => [
   slots.default?.(),
-  outside.value ? h(NIcon, { name: 'external', size: 14 }) : null,
+  outside.value ? h(NebulaIcon, { name: 'external', size: 14 }) : null,
   outside.value ? hidden('nebula.nebulalink.external') : null,
   newTab.value ? hidden('nebula.nebulalink.newTab') : null,
 ]

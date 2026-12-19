@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from '../../utils/i18n'
 import type { PanelSize } from '../../utils/usePanelSize'
-import NButton from '../NButton.vue'
+import NebulaButton from '../NebulaButton.vue'
 import NebulaDialog from '../NebulaDialog.vue'
 import ModalPanel from './ModalPanel.vue'
 
@@ -17,7 +17,7 @@ const i18n = useI18n()
   <ModalPanel v-else-if="open" size="full" :title="title" @close="emit('close')">
     <slot />
     <template #footer>
-      <NButton class="close" variant="bordered" size="sm" @click="emit('close')">{{ i18n.t('nebula.common.close') }}</NButton>
+      <NebulaButton class="close" variant="bordered" size="sm" @click="emit('close')">{{ i18n.t('nebula.common.close') }}</NebulaButton>
     </template>
   </ModalPanel>
 </template>

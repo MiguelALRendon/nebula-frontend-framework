@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NAvatar, NCard } from '@nebula/ui'
+import { NebulaAvatar, NebulaCard } from '@nebula/ui'
 import { NebulaOrgChart, type OrgNode } from '@nebula/ui/org-chart'
 import { NebulaRichTextEditor } from '@nebula/ui/rich-text-editor'
 import { NebulaFlowEditor, type FlowModel } from '@nebula/ui/flow-editor'
@@ -81,7 +81,7 @@ function unlink(change: GanttDependencyChange): void {
 
 <template>
   <div class="kit-family">
-    <NCard title="Diagrama de Gantt">
+    <NebulaCard title="Diagrama de Gantt">
       <div class="span-all">
         <NebulaGanttChart
           v-model:view-mode="view"
@@ -93,8 +93,8 @@ function unlink(change: GanttDependencyChange): void {
         />
         <p class="note">{{ lastChange }}</p>
       </div>
-    </NCard>
-    <NCard title="Agenda de recursos">
+    </NebulaCard>
+    <NebulaCard title="Agenda de recursos">
       <div class="span-all">
         <NebulaResourceScheduler
           v-model:view="agendaView"
@@ -106,13 +106,13 @@ function unlink(change: GanttDependencyChange): void {
         />
         <p class="note">Evento elegido: {{ picked }}</p>
       </div>
-    </NCard>
-    <NCard title="Organigrama">
+    </NebulaCard>
+    <NebulaCard title="Organigrama">
       <div class="span-all">
         <NebulaOrgChart :nodes="people" label="Equipo directivo" @node-select="selected = $event">
           <template #node="{ node }">
             <img v-if="photos[node.id]" class="photo" :src="photos[node.id]" alt="" />
-            <NAvatar v-else :name="node.name" :hue="node.hue" />
+            <NebulaAvatar v-else :name="node.name" :hue="node.hue" />
             <span class="who">
               <strong>{{ node.name }}</strong>
               <span>{{ node.title }}</span>
@@ -121,19 +121,19 @@ function unlink(change: GanttDependencyChange): void {
         </NebulaOrgChart>
         <p class="note">Nodo elegido: {{ selected }}</p>
       </div>
-    </NCard>
-    <NCard title="Editor de texto enriquecido">
+    </NebulaCard>
+    <NebulaCard title="Editor de texto enriquecido">
       <div class="span-all">
         <NebulaRichTextEditor v-model="note" label="Acta de la reunión" placeholder="Escribe el acta" />
         <p class="note">HTML guardado: {{ note.length }} caracteres</p>
       </div>
-    </NCard>
-    <NCard title="Editor de flujos">
+    </NebulaCard>
+    <NebulaCard title="Editor de flujos">
       <div class="span-all">
         <NebulaFlowEditor v-model="flow" label="Flujo de aprobación" />
         <p class="note">{{ flow.nodes.length }} nodos y {{ flow.edges.length }} conexiones</p>
       </div>
-    </NCard>
+    </NebulaCard>
   </div>
 </template>
 

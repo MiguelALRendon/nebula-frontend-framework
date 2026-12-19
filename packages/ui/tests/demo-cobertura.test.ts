@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 
 const UI = resolve(__dirname, '../src')
 const DEMO = resolve(__dirname, '../../../apps/demo/src')
-const MOUNTED_BY_PROVIDER = ['GlassMenu', 'ToastHost', 'TooltipHost', 'NebulaConfirm', 'NebulaPrompt']
+const MOUNTED_BY_PROVIDER = ['NebulaGlassMenu', 'NebulaToastHost', 'NebulaTooltipHost', 'NebulaConfirm', 'NebulaPrompt']
 const SERVICES: Record<string, RegExp> = { NebulaConfirm: /\bconfirm\(\{/, NebulaPrompt: /\bprompt\(\{/ }
 
 const exported = [...readFileSync(resolve(UI, 'index.ts'), 'utf8').matchAll(/export \{ default as (\w+) \} from '\.\/(?:components|charts)\//g)].map(

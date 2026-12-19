@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import NButton from '../../src/components/NButton.vue'
+import NebulaButton from '../../src/components/NebulaButton.vue'
 
 const variantes = [
   { id: 'legible', superficie: 'strong' },
@@ -14,8 +14,8 @@ const variantes = [
         <div class="backdrop" />
         <div class="glass" :class="`glass-${variante.superficie}`">
           <p class="glass-text">Resumen del pedido</p>
-          <NButton>Guardar</NButton>
-          <NButton icon="plus" label="Agregar" />
+          <NebulaButton>Guardar</NebulaButton>
+          <NebulaButton icon="plus" label="Agregar" />
         </div>
       </div>
     </Variant>

@@ -3,7 +3,7 @@ import { After, Before, Given, Then, When } from '@cucumber/cucumber'
 import { mount, type VueWrapper } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import NebulaQueryBuilder from '../../packages/ui/src/components/NebulaQueryBuilder.vue'
-import NSelect from '../../packages/ui/src/components/NSelect.vue'
+import NebulaSelect from '../../packages/ui/src/components/NebulaSelect.vue'
 import { isGroup, type QueryField, type QueryGroup, type QueryNode } from '../../packages/ui/src/utils/queryTree'
 import { registerRegion } from '../../packages/ui/src/utils/region'
 
@@ -91,7 +91,7 @@ Given(
 )
 
 When('se cambia el campo de la condición de consulta a {string}', async function (this: QueryWorld, key: string) {
-  const subject = this.view!.findAllComponents(NSelect).find((select) => select.classes().includes('subject'))!
+  const subject = this.view!.findAllComponents(NebulaSelect).find((select) => select.classes().includes('subject'))!
   subject.vm.$emit('update:modelValue', key)
   await nextTick()
 })

@@ -246,10 +246,41 @@ for (const width of [1280, 360]) {
     await expect(stats.locator('.k')).toHaveText(['Proyectos activos', 'Tareas hechas · semana', 'Ingreso recurrente', 'Entregas a tiempo'])
     await expect(stats.nth(1).locator('.sp')).toHaveCount(1)
     await expect(stats.nth(2).getByRole('progressbar', { name: 'Avance de la meta mensual' })).toBeVisible()
-    await expect(stats.nth(3).locator('.num')).toHaveText('91 %')
+    await expect(stats.nth(3).locator('.num')).toHaveText('91%')
     for (const stat of await stats.all()) expect(await spill(stat)).toBeLessThanOrEqual(0)
     expect(await spill(pane(page).locator('.grid').first())).toBeLessThanOrEqual(0)
     const { violations } = await new AxeBuilder({ page }).include('article.stat').analyze()
     expect(violations.filter((violation) => violation.impact === 'serious' || violation.impact === 'critical')).toEqual([])
   })
 }
+
+test('los porcentajes de Inicio siguen la región pedida', async ({ page }) => {
+  await page.goto('/?region=us&locale=en')
+  const main = page.locator('.pane:not([inert])')
+  await expect(main.getByText('+12%', { exact: true })).toBeVisible()
+  await expect(main.getByText('82% de la meta')).toBeVisible()
+  await expect(main.getByText('91%', { exact: true })).toBeVisible()
+})
+
+test('los textos con cifras de Inicio salen del diccionario en español e inglés', async ({ page }) => {
+  await page.goto('/?region=mx&locale=es')
+  const main = page.locator('.pane:not([inert])')
+  await expect(main.getByText('+3 este mes', { exact: true })).toBeVisible()
+  await expect(main.getByText(/pts vs\. octubre/)).toBeVisible()
+  await expect(main.getByText('Últimos 6 meses', { exact: true })).toBeVisible()
+  await expect(main.getByText(/Tienes .* tareas.* que vencen esta semana y .* proyectos.* que necesitan atención\./)).toBeVisible()
+  await page.goto('/?region=us&locale=en')
+  await expect(main.getByText('+3 this month', { exact: true })).toBeVisible()
+  await expect(main.getByText(/pts vs\. October/)).toBeVisible()
+  await expect(main.getByText('Last 6 months', { exact: true })).toBeVisible()
+  await expect(main.getByText(/You have .* tasks.* due this week and .* projects.* that need attention\./)).toBeVisible()
+})
+
+test('Estadísticas y Preferencias formatean unidades y horas con la región y el idioma', async ({ page }) => {
+  await page.goto('/?region=us&locale=en')
+  await go(page, 'Estadísticas')
+  await expect(pane(page).getByText('+35% in 6 months', { exact: true })).toBeVisible()
+  await expect(pane(page).getByText(/USD \/ month/)).toBeVisible()
+  await go(page, 'Preferencias')
+  await expect(pane(page).getByText(/Mondays at 8:00\s?AM\./)).toBeVisible()
+})

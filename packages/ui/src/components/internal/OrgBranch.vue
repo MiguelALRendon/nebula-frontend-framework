@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { inject } from 'vue'
-import NAvatar from '../NAvatar.vue'
-import NButton from '../NButton.vue'
+import NebulaAvatar from '../NebulaAvatar.vue'
+import NebulaButton from '../NebulaButton.vue'
 import { orgContextKey } from '../../utils/orgContext'
 import type { OrgItem, OrgNode } from '../../utils/orgModel'
 
@@ -33,12 +33,12 @@ function onSelect(item: OrgItem, event: MouseEvent): void {
     >
       <div class="card">
         <slot name="node" :node="{ id: item.id, name: item.name, title: item.title, hue: item.hue }" :expanded="context.isOpen(item.id)">
-          <span class="avatar" aria-hidden="true"><NAvatar :name="item.name" :hue="item.hue" /></span>
+          <span class="avatar" aria-hidden="true"><NebulaAvatar :name="item.name" :hue="item.hue" /></span>
           <span class="text">
             <span class="name">{{ item.name || context.untitled() }}</span> <span v-if="item.title" class="role">{{ item.title }}</span>
           </span>
         </slot>
-        <NButton
+        <NebulaButton
           v-if="item.children.length > 0"
           class="toggle"
           size="sm"

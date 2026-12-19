@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, useId, useModel } from 'vue'
-import NButton from './NButton.vue'
-import NCheckbox from './NCheckbox.vue'
+import NebulaButton from './NebulaButton.vue'
+import NebulaCheckbox from './NebulaCheckbox.vue'
 import DragGrip from './internal/DragGrip.vue'
 import { isFixed, selectionOf, setVisible, type ColumnChoice, type ColumnSelection } from '../utils/columns'
 import { useI18n } from '../utils/i18n'
@@ -56,7 +56,7 @@ function step(key: string, way: MoveWay) {
   <div class="n-chooser" role="group" :aria-labelledby="titleId">
     <div class="head">
       <span :id="titleId" class="title">{{ i18n.t('nebula.columnchooser.title') }}</span>
-      <NButton class="reset" variant="bordered" size="sm" @click="emit('reset')">{{ i18n.t('nebula.columnchooser.reset') }}</NButton>
+      <NebulaButton class="reset" variant="bordered" size="sm" @click="emit('reset')">{{ i18n.t('nebula.columnchooser.reset') }}</NebulaButton>
     </div>
     <ul ref="list">
       <li
@@ -66,10 +66,15 @@ function step(key: string, way: MoveWay) {
         :class="{ dragging: dragging === column.key, over: over === index && dragging !== column.key }"
       >
         <DragGrip icon="menu" :dragging="dragging === column.key" @pointerdown="start($event, column.key)" />
-        <NCheckbox :model-value="column.visible" :label="column.label" :disabled="isFixed(columns, column)" @update:model-value="show(column.key, $event)" />
+        <NebulaCheckbox
+          :model-value="column.visible"
+          :label="column.label"
+          :disabled="isFixed(columns, column)"
+          @update:model-value="show(column.key, $event)"
+        />
         <span class="name" aria-hidden="true">{{ column.label }}</span>
         <span class="moves">
-          <NButton
+          <NebulaButton
             class="move"
             variant="bordered"
             size="sm"
@@ -79,7 +84,7 @@ function step(key: string, way: MoveWay) {
             :disabled="index === 0"
             @click="step(column.key, 'up')"
           />
-          <NButton
+          <NebulaButton
             class="move"
             variant="bordered"
             size="sm"

@@ -222,7 +222,7 @@ describe('contenido de los diccionarios (AC-052.2)', () => {
   it('todas las claves de ambos idiomas llevan el prefijo nebula', async () => {
     const { es, en } = await dictionariesOf()
     const keys = [...Object.keys(es), ...Object.keys(en)]
-    expect(keys).toHaveLength(1298)
+    expect(keys).toHaveLength(1322)
     expect(keys.filter((key) => !key.startsWith('nebula.'))).toEqual([])
   })
 
@@ -236,18 +236,9 @@ describe('contenido de los diccionarios (AC-052.2)', () => {
     expect(Object.keys(es).map((key) => [key, placeholders(en[key])])).toEqual(Object.keys(es).map((key) => [key, placeholders(es[key])]))
   })
 
-  it.each(['es', 'en'] as const)('los días de la cabecera en %s son siete y empiezan en domingo', async (locale) => {
-    const days = i18n.createI18n({ locale }).t('nebula.datepicker.weekdays').split(',')
-    expect(days).toHaveLength(7)
-    expect(days[0]).toBe(locale === 'es' ? 'D' : 'Su')
-  })
-
   it.each([
     ['nebula.datepicker.placeholder', 'Elegir fecha', 'Pick a date'],
     ['nebula.datepicker.calendar', 'Calendario, {month}', 'Calendar, {month}'],
-    ['nebula.datepicker.prevMonth', 'Mes anterior', 'Previous month'],
-    ['nebula.datepicker.nextMonth', 'Mes siguiente', 'Next month'],
-    ['nebula.datepicker.weekdays', 'D,L,M,X,J,V,S', 'Su,Mo,Tu,We,Th,Fr,Sa'],
     ['nebula.datepicker.today', 'Hoy', 'Today'],
     ['nebula.datepicker.clear', 'Borrar', 'Clear'],
     ['nebula.objectpicker.none', 'Sin selección', 'No selection'],

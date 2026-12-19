@@ -2,14 +2,14 @@
 import { TODAY_ISO } from '@/data/clock'
 import { computed, nextTick, reactive, ref } from 'vue'
 import {
-  NButton,
-  NCard,
-  NField,
-  NDatePicker,
-  NSelect,
-  NSwitch,
-  NObjectPicker,
-  NBadge,
+  NebulaButton,
+  NebulaCard,
+  NebulaField,
+  NebulaDatePicker,
+  NebulaSelect,
+  NebulaSwitch,
+  NebulaObjectPicker,
+  NebulaBadge,
   NebulaForm,
   NebulaFormSection,
   NebulaFormField,
@@ -18,6 +18,7 @@ import {
 import { projects, projectById, clients, users, statusMeta, PROJECT_NAME_MAX, type ProjectStatus, type Project } from '@/data/mock'
 import { openProject } from '@/stores/projectTabs'
 import { closeTab } from '@/stores/workspace'
+import { currencyCode, fmtCount, t } from '@/utils/format'
 
 const props = defineProps<{ id?: string; tabId?: string }>()
 const editing = computed(() => (props.id ? projectById(props.id) : undefined))
@@ -43,8 +44,8 @@ const submitted = ref(false)
 function nameError() {
   const { length } = f.name.trim()
   if (!length) return 'El nombre del proyecto es obligatorio.'
-  if (length < 5) return 'Usa al menos 5 caracteres para que sea reconocible.'
-  return length > PROJECT_NAME_MAX ? `Usa como máximo ${PROJECT_NAME_MAX} caracteres.` : ''
+  if (length < 5) return t('demo.val.minNameChars', { n: fmtCount(5) })
+  return length > PROJECT_NAME_MAX ? t('demo.val.maxNameChars', { n: fmtCount(PROJECT_NAME_MAX) }) : ''
 }
 
 const rules: Record<string, () => string> = {
@@ -144,20 +145,20 @@ function submit() {
         ><p>Los campos con <span class="req">*</span> son obligatorios.</p></div
       >
       <div class="tools"
-        ><NBadge v-if="submitted && invalid.length" tone="error">{{ invalid.length }} pendientes</NBadge
-        ><NBadge v-else-if="submitted" tone="success">Listo para guardar</NBadge
-        ><NButton variant="bordered" icon="close" @click="closeTab(tabId!)">Cancelar</NButton
-        ><NButton type="submit" icon="save" :loading="submitting">{{ editing ? 'Guardar cambios' : 'Crear proyecto' }}</NButton></div
+        ><NebulaBadge v-if="submitted && invalid.length" tone="error">{{ invalid.length }} pendientes</NebulaBadge
+        ><NebulaBadge v-else-if="submitted" tone="success">Listo para guardar</NebulaBadge
+        ><NebulaButton variant="bordered" icon="close" @click="closeTab(tabId!)">Cancelar</NebulaButton
+        ><NebulaButton type="submit" icon="save" :loading="submitting">{{ editing ? 'Guardar cambios' : 'Crear proyecto' }}</NebulaButton></div
       >
     </div>
 
     <div class="grid">
       <div class="s8 stack">
-        <NCard class="enter" style="--i: 1">
+        <NebulaCard class="enter" style="--i: 1">
           <NebulaFormSection title="Datos generales" :columns="2">
             <div class="span-all"
               ><NebulaFormField v-slot="{ id: controlId, describedBy, invalid: wrong }" label="Nombre del proyecto" required :error="err('name')"
-                ><NField
+                ><NebulaField
                   :id="controlId"
                   v-model="f.name"
                   :described-by="describedBy"
@@ -168,7 +169,7 @@ function submit() {
                   @blur="blur('name')" /></NebulaFormField
             ></div>
             <NebulaFormField v-slot="{ id: controlId, describedBy, invalid: wrong }" label="Cliente" required :error="err('client')">
-              <NSelect
+              <NebulaSelect
                 :id="controlId"
                 v-model="f.client"
                 :described-by="describedBy"
@@ -181,24 +182,32 @@ function submit() {
               />
             </NebulaFormField>
             <NebulaFormField v-slot="{ id: controlId }" label="Código">
-              <NField :id="controlId" :model-value="editing ? editing.id : 'Se asigna al crear'" disabled mono />
+              <NebulaField :id="controlId" :model-value="editing ? editing.id : 'Se asigna al crear'" disabled mono />
             </NebulaFormField>
             <NebulaFormField v-slot="{ id: controlId }" label="Estado">
-              <NSelect :id="controlId" v-model="f.status" :options="statusOpts" />
+              <NebulaSelect :id="controlId" v-model="f.status" :options="statusOpts" />
             </NebulaFormField>
             <NebulaFormField v-slot="{ id: controlId }" label="Prioridad">
-              <NSelect :id="controlId" v-model="f.priority" :options="prioOpts" icon="pinned" />
+              <NebulaSelect :id="controlId" v-model="f.priority" :options="prioOpts" icon="pinned" />
             </NebulaFormField>
           </NebulaFormSection>
-        </NCard>
+        </NebulaCard>
 
-        <NCard class="enter" style="--i: 2">
+        <NebulaCard class="enter" style="--i: 2">
           <NebulaFormSection title="Planeación" :columns="3">
             <NebulaFormField v-slot="{ id: controlId, describedBy, invalid: wrong }" label="Inicio" required :error="err('start')">
-              <NDatePicker :id="controlId" v-model="f.start" :described-by="describedBy" :invalid="wrong" :today="TODAY_ISO" required @blur="blur('start')" />
+              <NebulaDatePicker
+                :id="controlId"
+                v-model="f.start"
+                :described-by="describedBy"
+                :invalid="wrong"
+                :today="TODAY_ISO"
+                required
+                @blur="blur('start')"
+              />
             </NebulaFormField>
             <NebulaFormField v-slot="{ id: controlId, describedBy, invalid: wrong }" label="Fecha límite" required :error="err('due')">
-              <NDatePicker
+              <NebulaDatePicker
                 :id="controlId"
                 v-model="f.due"
                 :described-by="describedBy"
@@ -210,8 +219,13 @@ function submit() {
                 @blur="blur('due')"
               />
             </NebulaFormField>
-            <NebulaFormField v-slot="{ id: controlId, describedBy, invalid: wrong }" label="Progreso" hint="Entre 0 y 100" :error="err('progress')">
-              <NField
+            <NebulaFormField
+              v-slot="{ id: controlId, describedBy, invalid: wrong }"
+              label="Progreso"
+              :hint="t('demo.val.between', { min: fmtCount(0), max: fmtCount(100) })"
+              :error="err('progress')"
+            >
+              <NebulaField
                 :id="controlId"
                 v-model="f.progress"
                 :described-by="describedBy"
@@ -225,26 +239,26 @@ function submit() {
             </NebulaFormField>
             <div class="span-all"
               ><NebulaFormField v-slot="{ id: controlId, describedBy, invalid: wrong }" label="Presupuesto estimado" required :error="err('budget')"
-                ><NField
+                ><NebulaField
                   :id="controlId"
                   v-model="f.budget"
                   :described-by="describedBy"
                   :invalid="wrong"
                   type="number"
                   required
-                  suffix="MXN"
+                  :suffix="currencyCode()"
                   icon="wallet"
                   placeholder="0"
                   :success="ok('budget')"
                   @blur="blur('budget')" /></NebulaFormField
             ></div>
           </NebulaFormSection>
-        </NCard>
+        </NebulaCard>
 
-        <NCard class="enter" style="--i: 3">
+        <NebulaCard class="enter" style="--i: 3">
           <NebulaFormSection title="Descripción">
             <NebulaFormField v-slot="{ id: controlId, describedBy, invalid: wrong }" label="Alcance y objetivos" required :error="err('description')">
-              <NField
+              <NebulaField
                 :id="controlId"
                 v-model="f.description"
                 :described-by="describedBy"
@@ -258,13 +272,13 @@ function submit() {
               />
             </NebulaFormField>
           </NebulaFormSection>
-        </NCard>
+        </NebulaCard>
       </div>
 
       <div class="s4 stack">
-        <NCard class="enter" style="--i: 2">
+        <NebulaCard class="enter" style="--i: 2">
           <NebulaFormSection title="Personas y relaciones">
-            <NObjectPicker
+            <NebulaObjectPicker
               v-model="f.owner"
               :items="userItems"
               title="Seleccionar responsable"
@@ -275,7 +289,7 @@ function submit() {
               :error="err('owner')"
               @update:model-value="blur('owner')"
             />
-            <NObjectPicker
+            <NebulaObjectPicker
               v-model="f.team"
               :items="userItems"
               title="Seleccionar equipo"
@@ -284,7 +298,7 @@ function submit() {
               multiple
               placeholder="Nadie asignado aún"
             />
-            <NObjectPicker
+            <NebulaObjectPicker
               v-model="f.related"
               :items="projectItems"
               title="Proyectos relacionados"
@@ -294,15 +308,15 @@ function submit() {
               placeholder="Ninguno"
             />
           </NebulaFormSection>
-        </NCard>
-        <NCard class="enter" style="--i: 3">
+        </NebulaCard>
+        <NebulaCard class="enter" style="--i: 3">
           <NebulaFormSection title="Notificaciones">
             <label class="sw"
               ><span><b>Avisar al equipo</b><small class="faint">Envía un resumen cuando se guarde.</small></span
-              ><NSwitch v-model="f.notify" label="Avisar al equipo"
+              ><NebulaSwitch v-model="f.notify" label="Avisar al equipo"
             /></label>
           </NebulaFormSection>
-        </NCard>
+        </NebulaCard>
       </div>
     </div>
   </NebulaForm>

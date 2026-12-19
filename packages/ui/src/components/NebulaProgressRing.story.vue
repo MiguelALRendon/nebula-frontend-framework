@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { NEBULA_TONES, type NebulaTone } from '../utils/tones'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import { ref } from 'vue'
 import NebulaProgressRing from './NebulaProgressRing.vue'
 import NebulaProvider from './NebulaProvider.vue'
@@ -27,7 +27,7 @@ type Size = 'sm' | 'md' | 'lg'
             <NebulaProgressRing v-for="size in estado.sizes" :key="size" :value="adjusted ?? value" :tone="tone as Tone" :size="size as Size" />
           </template>
         </template>
-        <NButton v-if="estado.id === 'cincuenta'" size="sm" variant="bordered" @click="adjusted = 150">Subir a 150</NButton>
+        <NebulaButton v-if="estado.id === 'cincuenta'" size="sm" variant="bordered" @click="adjusted = 150">Subir a 150</NebulaButton>
       </div>
     </Variant>
   </Story>

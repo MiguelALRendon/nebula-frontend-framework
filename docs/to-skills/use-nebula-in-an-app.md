@@ -29,10 +29,10 @@ createApp(App).use(NebulaUI, { theme: { storageKey: 'mi-app' } }).mount('#app')
 
 ```vue
 <NebulaProvider>
-  <NButton icon="plus" @click="notify('success', 'Listo', 'Se guardó')">Guardar</NButton>
+  <NebulaButton icon="plus" @click="notify('success', 'Listo', 'Se guardó')">Guardar</NebulaButton>
 </NebulaProvider>
 ```
 
-3. Importa solo lo que uses: `import { NButton, NField, notify } from '@nebula/ui'`.
+3. Importa solo lo que uses: `import { NebulaButton, NebulaField, notify } from '@nebula/ui'`.
 
 Resultado: componentes con tokens aplicados, tema claro/oscuro, y menús, notificaciones y tooltips funcionando. Estilos globales y clases de composición: @docs/catalog/design-tokens.md.

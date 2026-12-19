@@ -5,7 +5,7 @@ type: concept
 status: current
 source: both
 last_verified: 2026-11-28
-symbols: [--hue, --ease-spring, BP, NebulaDialog, NebulaFloatingWindow, NObjectPicker]
+symbols: [--hue, --ease-spring, BP, NebulaDialog, NebulaFloatingWindow, NebulaObjectPicker]
 related: [ref-design-tokens, adr-0016, adr-0001]
 ---
 

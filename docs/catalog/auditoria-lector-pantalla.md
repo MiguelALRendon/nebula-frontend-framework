@@ -5,7 +5,7 @@ type: reference
 status: current
 source: code
 last_verified: 2026-12-05
-symbols: [packages/ui/e2e/NButton.a11y.spec.ts, docs/catalog/registro-validacion/NButton.md]
+symbols: [packages/ui/e2e/NebulaButton.a11y.spec.ts, docs/catalog/registro-validacion/NebulaButton.md]
 related: [adr-0010]
 ---
 
@@ -19,7 +19,7 @@ Pares lector y navegador (supuesto, por confirmar): NVDA con Firefox y VoiceOver
 2. Ejecuta el guion de abajo con cada par disponible.
 3. Firma en `docs/catalog/registro-validacion/<Componente>.md`, con fecha y resultado, la línea `Auditoria WCAG 2.2 AA: pendiente|pasada (fecha)`.
 
-Mientras no haya firma, la línea queda en `pendiente`. El piloto `NButton` está en `pendiente`.
+Mientras no haya firma, la línea queda en `pendiente`. El piloto `NebulaButton` está en `pendiente`.
 
 ## Guion
 

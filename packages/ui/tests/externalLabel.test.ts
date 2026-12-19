@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { enableAutoUnmount, mount } from '@vue/test-utils'
 import { nextTick, type Component } from 'vue'
-import { NCheckbox, NDatePicker, NField, NSelect, NSwitch } from '../src'
+import { NebulaCheckbox, NebulaDatePicker, NebulaField, NebulaSelect, NebulaSwitch } from '../src'
 import { setLocale } from '../src/utils/i18n'
 
 enableAutoUnmount(afterEach)
@@ -15,10 +15,10 @@ const render = (component: Component, props: Record<string, unknown>) => mount(c
 const external = { id: 'propio', describedBy: 'ayuda error', invalid: true }
 
 const cases: [string, Component, string, Record<string, unknown>][] = [
-  ['NField', NField, 'input', {}],
-  ['NField textarea', NField, 'textarea', { type: 'textarea' }],
-  ['NSelect', NSelect, 'button', { options: OPTIONS }],
-  ['NDatePicker', NDatePicker, 'button', {}],
+  ['NebulaField', NebulaField, 'input', {}],
+  ['NebulaField textarea', NebulaField, 'textarea', { type: 'textarea' }],
+  ['NebulaSelect', NebulaSelect, 'button', { options: OPTIONS }],
+  ['NebulaDatePicker', NebulaDatePicker, 'button', {}],
 ]
 
 describe.each(cases)('%s con etiqueta externa', (_name, component, selector, extra) => {
@@ -44,49 +44,49 @@ describe.each(cases)('%s con etiqueta externa', (_name, component, selector, ext
 })
 
 describe('ids derivados', () => {
-  it('NField conserva su aria-describedby y lo deriva del id externo', () => {
-    const own = render(NField, {}).find('input')
+  it('NebulaField conserva su aria-describedby y lo deriva del id externo', () => {
+    const own = render(NebulaField, {}).find('input')
     expect(own.attributes('aria-describedby')).toBe(`${own.attributes('id')}-m`)
-    const wrapper = render(NField, { id: 'uno' })
+    const wrapper = render(NebulaField, { id: 'uno' })
     expect(wrapper.find('input').attributes('aria-describedby')).toBe('uno-m')
     expect(wrapper.find('p').attributes('id')).toBe('uno-m')
   })
 
-  it('NSelect y NDatePicker sin id no ponen id ni descripción en el botón', () => {
-    for (const wrapper of [render(NSelect, { options: OPTIONS }), render(NDatePicker, {})]) {
+  it('NebulaSelect y NebulaDatePicker sin id no ponen id ni descripción en el botón', () => {
+    for (const wrapper of [render(NebulaSelect, { options: OPTIONS }), render(NebulaDatePicker, {})]) {
       expect(wrapper.find('button').attributes('id')).toBeUndefined()
       expect(wrapper.find('button').attributes('aria-describedby')).toBeUndefined()
     }
   })
 
-  it('NSelect deriva del id externo la etiqueta propia y las opciones', async () => {
-    const wrapper = render(NSelect, { id: 'dos', label: 'Letra', options: OPTIONS })
+  it('NebulaSelect deriva del id externo la etiqueta propia y las opciones', async () => {
+    const wrapper = render(NebulaSelect, { id: 'dos', label: 'Letra', options: OPTIONS })
     expect(wrapper.find('button').attributes('aria-labelledby')).toBe('dos-l dos-v')
     await wrapper.find('button').trigger('click')
     await nextTick()
     expect(document.body.querySelector('[role=option]')!.id).toBe('dos-opt-0')
   })
 
-  it('NDatePicker deriva del id externo su etiqueta y marca el icono de error', () => {
-    const wrapper = render(NDatePicker, { id: 'tres', label: 'Fecha', invalid: true, success: 'ok' })
+  it('NebulaDatePicker deriva del id externo su etiqueta y marca el icono de error', () => {
+    const wrapper = render(NebulaDatePicker, { id: 'tres', label: 'Fecha', invalid: true, success: 'ok' })
     expect(wrapper.find('button').attributes('aria-labelledby')).toBe('tres-l tres-v')
     expect(wrapper.find('.se').exists()).toBe(true)
     expect(wrapper.classes()).not.toContain('ok')
   })
 })
 
-describe('marcador de NSelect', () => {
+describe('marcador de NebulaSelect', () => {
   it('sale del diccionario activo y cede ante la prop', () => {
-    expect(render(NSelect, { options: OPTIONS }).find('.val').text()).toBe('Seleccionar…')
+    expect(render(NebulaSelect, { options: OPTIONS }).find('.val').text()).toBe('Seleccionar…')
     setLocale('en')
-    expect(render(NSelect, { options: OPTIONS }).find('.val').text()).toBe('Select…')
-    expect(render(NSelect, { options: OPTIONS, placeholder: 'Uno' }).find('.val').text()).toBe('Uno')
+    expect(render(NebulaSelect, { options: OPTIONS }).find('.val').text()).toBe('Select…')
+    expect(render(NebulaSelect, { options: OPTIONS, placeholder: 'Uno' }).find('.val').text()).toBe('Uno')
   })
 })
 
 describe.each([
-  ['NCheckbox', NCheckbox],
-  ['NSwitch', NSwitch],
+  ['NebulaCheckbox', NebulaCheckbox],
+  ['NebulaSwitch', NebulaSwitch],
 ])('%s hereda los atributos', (_name, component) => {
   it('recibe id y aria en el botón', () => {
     const wrapper = mount(component, {

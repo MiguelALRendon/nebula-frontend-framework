@@ -2,8 +2,8 @@
 import { ref } from 'vue'
 import { ui } from '@/stores/ui'
 import {
-  NButton,
-  NCard,
+  NebulaButton,
+  NebulaCard,
   NebulaTabs,
   NebulaBreadcrumb,
   NebulaSteps,
@@ -66,13 +66,13 @@ function next() {
 
 <template>
   <div class="kit-family">
-    <NCard title="Paleta de comandos">
+    <NebulaCard title="Paleta de comandos">
       <div class="span-all inline">
-        <NButton icon="zap" @click="ui.palette = true">Abrir la paleta</NButton>
+        <NebulaButton icon="zap" @click="ui.palette = true">Abrir la paleta</NebulaButton>
         <span class="palette-note">También con Ctrl K. Busca módulos y acciones, nunca registros.</span>
       </div>
-    </NCard>
-    <NCard title="Cabecera de página">
+    </NebulaCard>
+    <NebulaCard title="Cabecera de página">
       <div class="span-all">
         <NebulaPageHeader title="Implantación Aurora" :status="{ id: 'en-proceso' }" :breadcrumb="trail">
           <template #actions>
@@ -81,8 +81,8 @@ function next() {
           </template>
         </NebulaPageHeader>
       </div>
-    </NCard>
-    <NCard title="Migas, enlaces y menús" :columns="2">
+    </NebulaCard>
+    <NebulaCard title="Migas, enlaces y menús" :columns="2">
       <NebulaBreadcrumb :items="trail" label="Ruta de ejemplo" />
       <div class="inline">
         <NebulaLink href="#kit-anchor-scope">Enlace interno</NebulaLink>
@@ -90,8 +90,8 @@ function next() {
         <NebulaDropdown label="Acciones" icon="more" :items="actions" />
         <NebulaSplitButton label="Exportar" variant="bordered" :items="actions" @click="save" />
       </div>
-    </NCard>
-    <NCard title="Pestañas, pasos y acordeón" :columns="2">
+    </NebulaCard>
+    <NebulaCard title="Pestañas, pasos y acordeón" :columns="2">
       <NebulaTabs
         v-model="tab"
         :items="[
@@ -118,18 +118,18 @@ function next() {
       <div class="span-all stack">
         <NebulaSteps :steps="wizard" :current="stage" />
         <div class="inline">
-          <NButton variant="bordered" :disabled="stage === 0" @click="previous">Anterior</NButton>
-          <NButton :disabled="stage === wizard.length - 1" @click="next">Siguiente</NButton>
+          <NebulaButton variant="bordered" :disabled="stage === 0" @click="previous">Anterior</NebulaButton>
+          <NebulaButton :disabled="stage === wizard.length - 1" @click="next">Siguiente</NebulaButton>
         </div>
       </div>
-    </NCard>
-    <NCard title="Pestañas de trabajo">
+    </NebulaCard>
+    <NebulaCard title="Pestañas de trabajo">
       <div class="span-all stack">
         <p class="muted">La barra lateral, la barra superior y el contenedor de la aplicación son la propia carcasa que rodea esta página.</p>
         <NebulaTabStrip v-model:tabs="tabs" v-model:active="activeTab" v-model:collapsed-groups="collapsedGroups" />
       </div>
-    </NCard>
-    <NCard title="Navegación por anclas">
+    </NebulaCard>
+    <NebulaCard title="Navegación por anclas">
       <div class="span-all anchors">
         <NebulaAnchorNav :items="sections" />
         <div class="stack">
@@ -139,7 +139,7 @@ function next() {
           </section>
         </div>
       </div>
-    </NCard>
+    </NebulaCard>
   </div>
 </template>
 

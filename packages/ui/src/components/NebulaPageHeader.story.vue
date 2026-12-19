@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import NebulaProvider from './NebulaProvider.vue'
 import NebulaPageHeader from './NebulaPageHeader.vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 
 const crumbs = [
   { label: 'Inicio', href: '#inicio' },
@@ -28,8 +28,8 @@ const events = ref('')
           :breadcrumb="crumbs"
         >
           <template #actions>
-            <NButton variant="bordered" @click="events = 'duplicar'">Duplicar</NButton>
-            <NButton @click="events = 'guardar'">Guardar</NButton>
+            <NebulaButton variant="bordered" @click="events = 'duplicar'">Duplicar</NebulaButton>
+            <NebulaButton @click="events = 'guardar'">Guardar</NebulaButton>
           </template>
         </NebulaPageHeader>
         <output data-testid="events">{{ events }}</output>

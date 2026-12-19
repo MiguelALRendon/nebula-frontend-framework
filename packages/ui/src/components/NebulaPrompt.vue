@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref, useId, useTemplateRef, watch } from 'vue'
-import NButton from './NButton.vue'
+import NebulaButton from './NebulaButton.vue'
 import NebulaDialog from './NebulaDialog.vue'
-import NField from './NField.vue'
+import NebulaField from './NebulaField.vue'
 import { useI18n } from '../utils/i18n'
 import { useDialogHost } from '../utils/useDialogHost'
 
@@ -38,12 +38,12 @@ function submit(): void {
   <NebulaDialog v-if="shown" :key="shown.id" :model-value="open" :title="shown.options.title" size="sm" @update:model-value="answer(null)">
     <form :id="formId" novalidate @submit.prevent="submit">
       <div ref="field" data-autofocus tabindex="-1" @focus="focusInput">
-        <NField v-model="value" :label="shown.options.label ?? shown.options.title" :error="error" />
+        <NebulaField v-model="value" :label="shown.options.label ?? shown.options.title" :error="error" />
       </div>
     </form>
     <template #footer>
-      <NButton class="cancel" variant="bordered" @click="answer(null)">{{ i18n.t('nebula.prompt.cancel') }}</NButton>
-      <NButton class="accept" type="submit" :form="formId">{{ i18n.t('nebula.prompt.accept') }}</NButton>
+      <NebulaButton class="cancel" variant="bordered" @click="answer(null)">{{ i18n.t('nebula.prompt.cancel') }}</NebulaButton>
+      <NebulaButton class="accept" type="submit" :form="formId">{{ i18n.t('nebula.prompt.accept') }}</NebulaButton>
     </template>
   </NebulaDialog>
 </template>

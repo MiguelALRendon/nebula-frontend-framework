@@ -4,40 +4,40 @@ title: Linea base de calidad de los componentes
 type: reference
 status: current
 source: code
-last_verified: 2026-12-18
+last_verified: 2026-12-19
 symbols: [scripts/baseline-report.mjs, stryker-config.json, vitest.config.ts]
 related: [adr-0012]
 ---
 
 # Linea base de calidad de los componentes
 
-Generada por `npm run baseline -w @nebula/ui` el 2026-12-13. Umbral exigido al cierre de la epica: 80 % de cobertura y 60 % de mutacion (AC-056.3). Las filas de HITO-006, HITO-007, HITO-008, HITO-009, HITO-010, HITO-012 y las de US-035 y US-036 de HITO-013 se añadieron a mano con la cobertura medida en local; su mutación se mide en CI. Las filas de las catorce gráficas y la leyenda de US-039 a US-042 de HITO-014 se añadieron a mano con la cobertura medida en local. Tras la auditoría del 2026-12-18 se actualizaron las filas de las gráficas y se añadieron las piezas internas `ChartCursorPlot`, `ChartDataTable`, `ChartThresholdList` y `ChartYAxis`. Las filas de `NebulaStat`, `NebulaTimeline`, `NebulaStatusPipeline` y `NebulaApprovalTrail` de US-043 y US-044 de HITO-015 se añadieron a mano con la cobertura medida en local. Las filas de `NebulaDivider`, `NebulaStack`, `NebulaGrid`, `NebulaScrollArea`, `NebulaKbd` y `NebulaPrintView` de US-047 y US-065 de HITO-016 se añadieron a mano con la cobertura medida en local; `NebulaDocumentViewer` vive en la subruta `@nebula/ui/document-viewer`, no se exporta desde la raíz y su cobertura (100 % líneas, 87.91 % ramas, 100 % funciones, 96.02 % sentencias) consta en su registro de validación. HITO-013 actualizó a mano la cobertura de los componentes que integró al servicio de capas y, tras la auditoría del 2026-12-15, la de `NebulaPopover`, `NebulaWindowManager`, `NebulaTour` y `NebulaFloatingWindow`. `NebulaGanttChart` (US-061, parte del Gantt de HITO-017) se añadió a mano con la cobertura medida en local, junto con la lógica de `utils/gantt*.ts` y `utils/lazy/gantt.ts` (97 a 100 %); `NebulaResourceScheduler` y `NebulaOrgChart` (US-061) se añadieron a mano con la cobertura medida en local, junto con `OrgBranch` y la lógica de `utils/schedulerModel.ts` y `utils/orgModel.ts` (98 a 100 %). `NebulaRichTextEditor` y `NebulaFlowEditor` (US-062) se añadieron a mano con la cobertura medida en local, junto con la lógica de `utils/richTextHtml.ts`, `utils/richTextTools.ts`, `utils/flowModel.ts` y los cargadores `utils/lazy/richText.ts` y `utils/lazy/flow.ts` (92 a 100 %); su mutación se mide solo en CI. Tras la auditoría del 2026-12-18 se añadió `utils/useToday.ts` (100 %) y la cobertura de los componentes de HITO-017 se volvió a medir. `NebulaVirtualTable`, `NebulaPivotTable` y `NebulaEditableLineGrid` (US-063 de HITO-018) se añadieron a mano con la cobertura medida en local, junto con la lógica de `utils/pivot.ts`, `utils/lineGrid.ts`, `utils/gridNav.ts` y `utils/virtualWindow.ts` (100 %); su mutación se mide solo en CI. `NebulaWidgetBoard` y `NebulaCommandPalette` (US-064 de HITO-018) se añadieron a mano con la cobertura medida en local, junto con la lógica de `utils/gridLayout.ts`, `utils/commandSearch.ts` y `utils/hotkeyMatch.ts` (100 %); su mutación se mide solo en CI. Tras la auditoría del 2026-12-18 se añadió `utils/amount.ts` (100 %), `utils/gridNav.ts` ganó `posOf` y su prueba propia, `utils/lineGrid.ts` ganó `rowLimit` y la cobertura de los componentes de HITO-018 se volvió a medir en local (check:changed contra aa94c55: 99.19 % sentencias, 97.38 % ramas).
+Generada por `npm run baseline -w @nebula/ui` el 2026-12-13. Umbral exigido al cierre de la epica: 80 % de cobertura y 60 % de mutacion (AC-056.3). Las filas de HITO-006, HITO-007, HITO-008, HITO-009, HITO-010, HITO-012 y las de US-035 y US-036 de HITO-013 se añadieron a mano con la cobertura medida en local; su mutación se mide en CI. Las filas de las catorce gráficas y la leyenda de US-039 a US-042 de HITO-014 se añadieron a mano con la cobertura medida en local. Tras la auditoría del 2026-12-18 se actualizaron las filas de las gráficas y se añadieron las piezas internas `ChartCursorPlot`, `ChartDataTable`, `ChartThresholdList` y `ChartYAxis`. Las filas de `NebulaStat`, `NebulaTimeline`, `NebulaStatusPipeline` y `NebulaApprovalTrail` de US-043 y US-044 de HITO-015 se añadieron a mano con la cobertura medida en local. Las filas de `NebulaDivider`, `NebulaStack`, `NebulaGrid`, `NebulaScrollArea`, `NebulaKbd` y `NebulaPrintView` de US-047 y US-065 de HITO-016 se añadieron a mano con la cobertura medida en local; `NebulaDocumentViewer` vive en la subruta `@nebula/ui/document-viewer`, no se exporta desde la raíz y su cobertura (100 % líneas, 87.91 % ramas, 100 % funciones, 96.02 % sentencias) consta en su registro de validación. HITO-013 actualizó a mano la cobertura de los componentes que integró al servicio de capas y, tras la auditoría del 2026-12-15, la de `NebulaPopover`, `NebulaWindowManager`, `NebulaTour` y `NebulaFloatingWindow`. `NebulaGanttChart` (US-061, parte del Gantt de HITO-017) se añadió a mano con la cobertura medida en local, junto con la lógica de `utils/gantt*.ts` y `utils/lazy/gantt.ts` (97 a 100 %); `NebulaResourceScheduler` y `NebulaOrgChart` (US-061) se añadieron a mano con la cobertura medida en local, junto con `OrgBranch` y la lógica de `utils/schedulerModel.ts` y `utils/orgModel.ts` (98 a 100 %). `NebulaRichTextEditor` y `NebulaFlowEditor` (US-062) se añadieron a mano con la cobertura medida en local, junto con la lógica de `utils/richTextHtml.ts`, `utils/richTextTools.ts`, `utils/flowModel.ts` y los cargadores `utils/lazy/richText.ts` y `utils/lazy/flow.ts` (92 a 100 %); su mutación se mide solo en CI. Tras la auditoría del 2026-12-18 se añadió `utils/useToday.ts` (100 %) y la cobertura de los componentes de HITO-017 se volvió a medir. `NebulaVirtualTable`, `NebulaPivotTable` y `NebulaEditableLineGrid` (US-063 de HITO-018) se añadieron a mano con la cobertura medida en local, junto con la lógica de `utils/pivot.ts`, `utils/lineGrid.ts`, `utils/gridNav.ts` y `utils/virtualWindow.ts` (100 %); su mutación se mide solo en CI. `NebulaWidgetBoard` y `NebulaCommandPalette` (US-064 de HITO-018) se añadieron a mano con la cobertura medida en local, junto con la lógica de `utils/gridLayout.ts`, `utils/commandSearch.ts` y `utils/hotkeyMatch.ts` (100 %); su mutación se mide solo en CI. Tras la auditoría del 2026-12-18 se añadió `utils/amount.ts` (100 %), `utils/gridNav.ts` ganó `posOf` y su prueba propia, `utils/lineGrid.ts` ganó `rowLimit` y la cobertura de los componentes de HITO-018 se volvió a medir en local (check:changed contra aa94c55: 99.19 % sentencias, 97.38 % ramas). Las filas de los 24 componentes existentes, `NebulaDialog`, `NebulaFloatingWindow` y las piezas `CalendarGrid`, `WindowFrame`, `TagChip` y `useTokenSize` se actualizaron a mano en el incremento 2 de HITO-019 con la cobertura medida en local el 2026-12-19; su mutación se mide solo en CI.
 
 | Componente | Archivo | lines | branches | functions | statements | Mutacion | Auditoria WCAG 2.2 AA |
 |---|---|---|---|---|---|---|---|
-| NebulaProvider | `packages/ui/src/components/NebulaProvider.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente |
-| NButton | `packages/ui/src/components/NButton.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente |
-| NIcon | `packages/ui/src/components/NIcon.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente |
-| NLoader | `packages/ui/src/components/NLoader.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | sin mutantes validos | pendiente |
-| NBadge | `packages/ui/src/components/NBadge.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente |
-| NAvatar | `packages/ui/src/components/NAvatar.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente |
-| NAvatarStack | `packages/ui/src/components/NAvatarStack.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | sin mutantes validos | pendiente |
-| NProgress | `packages/ui/src/components/NProgress.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente |
-| NSkeleton | `packages/ui/src/components/NSkeleton.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | sin mutantes validos | pendiente |
-| NCard | `packages/ui/src/components/NCard.vue` | 100.00 % | 85.71 % | 100.00 % | 100.00 % | sin mutantes validos | pendiente |
-| NField | `packages/ui/src/components/NField.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 83.33 % | pendiente |
-| NSelect | `packages/ui/src/components/NSelect.vue` | 100.00 % | 92.72 % | 96.00 % | 95.45 % | 70.59 % | pendiente |
-| NDatePicker | `packages/ui/src/components/NDatePicker.vue` | 98.01 % | 96.59 % | 97.87 % | 96.77 % | 93.25 % | pendiente |
-| NObjectPicker | `packages/ui/src/components/NObjectPicker.vue` | 97.29 % | 100.00 % | 96.66 % | 98.33 % | 90.38 % | pendiente |
-| NSwitch | `packages/ui/src/components/NSwitch.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | sin mutantes validos | pendiente |
-| NCheckbox | `packages/ui/src/components/NCheckbox.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | sin mutantes validos | pendiente |
-| NSegmented | `packages/ui/src/components/NSegmented.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | sin mutantes validos | pendiente |
-| NebulaDialog | `packages/ui/src/components/NebulaDialog.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | sin mutantes validos | pendiente |
-| NebulaFloatingWindow | `packages/ui/src/components/NebulaFloatingWindow.vue` | 93.33 % | 100.00 % | 83.33 % | 93.75 % | 80.00 % | pendiente |
-| FloatingBar | `packages/ui/src/components/FloatingBar.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | sin mutantes validos | pendiente |
-| GlassMenu | `packages/ui/src/components/GlassMenu.vue` | 100.00 % | 98.00 % | 94.73 % | 98.61 % | 75.22 % | pendiente |
-| ToastHost | `packages/ui/src/components/ToastHost.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente |
-| TooltipHost | `packages/ui/src/components/TooltipHost.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 83.33 % | pendiente |
+| NebulaProvider | `packages/ui/src/components/NebulaProvider.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaButton | `packages/ui/src/components/NebulaButton.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaIcon | `packages/ui/src/components/NebulaIcon.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaLoader | `packages/ui/src/components/NebulaLoader.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaBadge | `packages/ui/src/components/NebulaBadge.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaAvatar | `packages/ui/src/components/NebulaAvatar.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaAvatarStack | `packages/ui/src/components/NebulaAvatarStack.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaProgress | `packages/ui/src/components/NebulaProgress.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaSkeleton | `packages/ui/src/components/NebulaSkeleton.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaCard | `packages/ui/src/components/NebulaCard.vue` | 100.00 % | 85.71 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaField | `packages/ui/src/components/NebulaField.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaSelect | `packages/ui/src/components/NebulaSelect.vue` | 100.00 % | 93.87 % | 100.00 % | 98.07 % | pendiente de CI | pendiente |
+| NebulaDatePicker | `packages/ui/src/components/NebulaDatePicker.vue` | 100.00 % | 98.52 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaObjectPicker | `packages/ui/src/components/NebulaObjectPicker.vue` | 97.91 % | 100.00 % | 96.66 % | 98.33 % | pendiente de CI | pendiente |
+| NebulaSwitch | `packages/ui/src/components/NebulaSwitch.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaCheckbox | `packages/ui/src/components/NebulaCheckbox.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaSegmented | `packages/ui/src/components/NebulaSegmented.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaDialog | `packages/ui/src/components/NebulaDialog.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaFloatingWindow | `packages/ui/src/components/NebulaFloatingWindow.vue` | 93.33 % | 100.00 % | 83.33 % | 93.75 % | pendiente de CI | pendiente |
+| NebulaFloatingBar | `packages/ui/src/components/NebulaFloatingBar.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaGlassMenu | `packages/ui/src/components/NebulaGlassMenu.vue` | 100.00 % | 98.00 % | 94.73 % | 98.61 % | pendiente de CI | pendiente |
+| NebulaToastHost | `packages/ui/src/components/NebulaToastHost.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaTooltipHost | `packages/ui/src/components/NebulaTooltipHost.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
 | NebulaRadio | `packages/ui/src/components/NebulaRadio.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 93.48 % | pendiente |
 | NebulaRadioGroup | `packages/ui/src/components/NebulaRadioGroup.vue` | 100.00 % | 87.50 % | 100.00 % | 97.29 % | 90.38 % | pendiente |
 | NebulaCheckboxGroup | `packages/ui/src/components/NebulaCheckboxGroup.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente |
@@ -106,10 +106,10 @@ Generada por `npm run baseline -w @nebula/ui` el 2026-12-13. Umbral exigido al c
 | NebulaSkeletonGroup | `packages/ui/src/components/NebulaSkeletonGroup.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
 | NebulaProgressRing | `packages/ui/src/components/NebulaProgressRing.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
 | NebulaNotificationCenter | `packages/ui/src/components/NebulaNotificationCenter.vue` | 100.00 % | 97.05 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
-| AreaChart | `packages/ui/src/charts/AreaChart.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 83.02 % | pendiente |
-| BarChart | `packages/ui/src/charts/BarChart.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 75.00 % | pendiente |
-| DonutChart | `packages/ui/src/charts/DonutChart.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente |
-| Sparkline | `packages/ui/src/charts/Sparkline.vue` | 0.00 % | 0.00 % | 0.00 % | 0.00 % | 0.00 % | pendiente |
+| NebulaAreaChart | `packages/ui/src/charts/NebulaAreaChart.vue` | 100.00 % | 91.17 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaBarChart | `packages/ui/src/charts/NebulaBarChart.vue` | 100.00 % | 94.44 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaDonutChart | `packages/ui/src/charts/NebulaDonutChart.vue` | 100.00 % | 95.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| NebulaSparkline | `packages/ui/src/charts/NebulaSparkline.vue` | 100.00 % | 95.65 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
 | NebulaDrawer | `packages/ui/src/components/NebulaDrawer.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
 | NebulaPopover | `packages/ui/src/components/NebulaPopover.vue` | 100.00 % | 95.23 % | 96.15 % | 97.75 % | pendiente de CI | pendiente |
 | NebulaContextMenu | `packages/ui/src/components/NebulaContextMenu.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
@@ -163,3 +163,7 @@ Generada por `npm run baseline -w @nebula/ui` el 2026-12-13. Umbral exigido al c
 | NebulaEditableLineGrid | `packages/ui/src/components/NebulaEditableLineGrid.vue` | 100.00 % | 96.15 % | 100.00 % | 99.37 % | pendiente de CI | pendiente |
 | NebulaWidgetBoard | `packages/ui/src/components/NebulaWidgetBoard.vue` | 100.00 % | 94.89 % | 100.00 % | 99.35 % | pendiente de CI | pendiente |
 | NebulaCommandPalette | `packages/ui/src/components/NebulaCommandPalette.vue` | 100.00 % | 98.27 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| CalendarGrid | `packages/ui/src/components/internal/CalendarGrid.vue` | 100.00 % | 97.50 % | 100.00 % | 98.61 % | pendiente de CI | pendiente |
+| WindowFrame | `packages/ui/src/components/internal/WindowFrame.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| TagChip | `packages/ui/src/components/internal/TagChip.vue` | 100.00 % | 100.00 % | 100.00 % | 100.00 % | pendiente de CI | pendiente |
+| useTokenSize | `packages/ui/src/utils/useTokenSize.ts` | 100.00 % | 83.33 % | 100.00 % | 93.33 % | pendiente de CI | pendiente |

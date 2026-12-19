@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { NOW, TODAY_ISO } from '@/data/clock'
 import { computed, ref } from 'vue'
-import { NCard, NButton, NBadge, formatDate, useRegion } from '@nebula/ui'
+import { NebulaCard, NebulaButton, NebulaBadge, formatDate, useRegion } from '@nebula/ui'
 import UserAvatar from '@/components/UserAvatar.vue'
 import { tasks, projects, taskStatusMeta } from '@/data/mock'
 import { openProject, newProject } from '@/stores/projectTabs'
@@ -56,12 +56,14 @@ const step = (n: number) => (cur.value = new Date(cur.value.getFullYear(), cur.v
     <div class="page-head enter"
       ><div><h2>Calendario</h2><p>Vencimientos de tareas y entregas de proyectos.</p></div>
       <div class="tools"
-        ><NButton icon="left" variant="bordered" label="Mes anterior" @click="step(-1)" /><b class="month">{{ label }}</b
-        ><NButton icon="right" variant="bordered" label="Mes siguiente" @click="step(1)" /><NButton variant="bordered" @click="goToday">Hoy</NButton></div
+        ><NebulaButton icon="left" variant="bordered" label="Mes anterior" @click="step(-1)" /><b class="month">{{ label }}</b
+        ><NebulaButton icon="right" variant="bordered" label="Mes siguiente" @click="step(1)" /><NebulaButton variant="bordered" @click="goToday"
+          >Hoy</NebulaButton
+        ></div
       ></div
     >
     <div class="grid">
-      <NCard class="s8 enter" style="--i: 1">
+      <NebulaCard class="s8 enter" style="--i: 1">
         <div class="cal span-all" role="grid" :aria-label="label">
           <div class="week" role="row">
             <span v-for="(d, i) in weekdays" :key="i" class="dow" role="columnheader">{{ d }}</span>
@@ -90,21 +92,23 @@ const step = (n: number) => (cur.value = new Date(cur.value.getFullYear(), cur.v
             </template>
           </div>
         </div>
-      </NCard>
-      <NCard class="s4 enter" style="--i: 2" :title="formatDate(sel, { weekday: 'long', day: 'numeric', month: 'long' })">
+      </NebulaCard>
+      <NebulaCard class="s4 enter" style="--i: 2" :title="formatDate(sel, { weekday: 'long', day: 'numeric', month: 'long' })">
         <div class="span-all stack">
           <div v-for="p in picked.p" :key="p.id" class="list-row"
-            ><NBadge tone="info" icon="flag" size="sm">Entrega</NBadge><button class="grow lk" @click="openProject(p.id)">{{ p.name }}</button></div
+            ><NebulaBadge tone="info" icon="flag" size="sm">Entrega</NebulaBadge><button class="grow lk" @click="openProject(p.id)">{{ p.name }}</button></div
           >
           <div v-for="t in picked.t" :key="t.id" class="list-row"
             ><UserAvatar :id="t.assignee" :size="30" /><div class="grow"
               ><b>{{ t.title }}</b
               ><br /><small class="mono faint">{{ t.id }}</small></div
-            ><NBadge :tone="taskStatusMeta[t.status].tone" :icon="taskStatusMeta[t.status].icon" size="sm">{{ taskStatusMeta[t.status].label }}</NBadge></div
+            ><NebulaBadge :tone="taskStatusMeta[t.status].tone" :icon="taskStatusMeta[t.status].icon" size="sm">{{
+              taskStatusMeta[t.status].label
+            }}</NebulaBadge></div
           >
           <p v-if="!picked.t.length && !picked.p.length" class="muted">Sin vencimientos este día. Un buen día para adelantar trabajo.</p>
         </div>
-      </NCard>
+      </NebulaCard>
     </div>
   </div>
 </template>
@@ -121,7 +125,7 @@ const step = (n: number) => (cur.value = new Date(cur.value.getFullYear(), cur.v
 .cal {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 6px;
+  gap: var(--sp-2);
 }
 .week {
   display: contents;
@@ -133,7 +137,7 @@ const step = (n: number) => (cur.value = new Date(cur.value.getFullYear(), cur.v
   text-transform: uppercase;
   letter-spacing: 0.07em;
   color: var(--text-3);
-  padding-bottom: 6px;
+  padding-bottom: var(--sp-2);
 }
 .day {
   aspect-ratio: 1 / 0.82;
@@ -142,7 +146,7 @@ const step = (n: number) => (cur.value = new Date(cur.value.getFullYear(), cur.v
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: var(--sp-2);
   background: var(--surface);
   box-shadow: var(--elev-1);
   transition:
@@ -176,7 +180,7 @@ const step = (n: number) => (cur.value = new Date(cur.value.getFullYear(), cur.v
 }
 .dots {
   display: flex;
-  gap: 3px;
+  gap: var(--sp-1);
   height: 8px;
 }
 .dots i {
@@ -211,7 +215,7 @@ small {
 }
 @media (max-width: 720px) {
   .cal {
-    gap: 3px;
+    gap: var(--sp-1);
   }
   .dow {
     letter-spacing: normal;

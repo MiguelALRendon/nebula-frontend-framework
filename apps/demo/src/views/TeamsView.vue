@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { fmtPercent } from '@/utils/format'
-import { NCard, NProgress, NBadge, NIcon, NButton, openMenu, notify } from '@nebula/ui'
+import { NebulaCard, NebulaProgress, NebulaBadge, NebulaIcon, NebulaButton, openMenu, notify } from '@nebula/ui'
 import UserAvatar from '@/components/UserAvatar.vue'
 import { teams, users, projects } from '@/data/mock'
 import { openView } from '@/stores/workspace'
@@ -36,7 +36,7 @@ function member(e: MouseEvent, id: string) {
       ></div
     >
     <div class="grid">
-      <NCard
+      <NebulaCard
         v-for="(t, i) in teams"
         :key="t.id"
         class="s6 enter"
@@ -54,18 +54,20 @@ function member(e: MouseEvent, id: string) {
       >
         <div class="span-all stack">
           <div class="inline"
-            ><span class="ti"><NIcon :name="t.icon" :size="22" filled /></span
+            ><span class="ti"><NebulaIcon :name="t.icon" :size="22" filled /></span
             ><div class="grow"
               ><h3>{{ t.name }}</h3
               ><small class="faint">{{ t.focus }}</small></div
-            ><NBadge :tone="t.load > 85 ? 'error' : t.load > 70 ? 'warning' : 'success'" :icon="t.load > 85 ? 'error' : t.load > 70 ? 'warning' : 'success'">{{
-              t.load > 85 ? 'Sobrecargado' : t.load > 70 ? 'Alta carga' : 'Con holgura'
-            }}</NBadge></div
+            ><NebulaBadge
+              :tone="t.load > 85 ? 'error' : t.load > 70 ? 'warning' : 'success'"
+              :icon="t.load > 85 ? 'error' : t.load > 70 ? 'warning' : 'success'"
+              >{{ t.load > 85 ? 'Sobrecargado' : t.load > 70 ? 'Alta carga' : 'Con holgura' }}</NebulaBadge
+            ></div
           >
           <div
             ><div class="inline between"
               ><small class="muted">Carga de trabajo</small><b class="mono">{{ fmtPercent(t.load) }}</b></div
-            ><NProgress thick :value="t.load" :tone="tone(t.load)" label="Carga del equipo"
+            ><NebulaProgress thick :value="t.load" :tone="tone(t.load)" label="Carga del equipo"
           /></div>
           <ul class="mem"
             ><li v-for="u in users.filter((x) => x.team === t.id)" :key="u.id" v-ctx="() => memberItems(u.id)"
@@ -82,7 +84,7 @@ function member(e: MouseEvent, id: string) {
             equipo</small
           >
         </div>
-      </NCard>
+      </NebulaCard>
     </div>
   </div>
 </template>
@@ -117,9 +119,9 @@ small {
 .mem button {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--sp-3);
   width: 100%;
-  padding: 8px;
+  padding: var(--sp-2);
   border-radius: var(--r-md);
   text-align: left;
   transition:

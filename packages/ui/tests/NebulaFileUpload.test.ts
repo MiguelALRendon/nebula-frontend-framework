@@ -3,8 +3,8 @@ import { resolve } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mount, type VueWrapper } from '@vue/test-utils'
 import { nextTick } from 'vue'
-import NIcon from '../src/components/NIcon.vue'
-import NProgress from '../src/components/NProgress.vue'
+import NebulaIcon from '../src/components/NebulaIcon.vue'
+import NebulaProgress from '../src/components/NebulaProgress.vue'
 import NebulaFileUpload, { type UploadFile } from '../src/components/NebulaFileUpload.vue'
 import { icons } from '../src/icons'
 import { createI18n } from '../src/utils/i18n'
@@ -237,7 +237,7 @@ describe('NebulaFileUpload lista, progreso y estados', () => {
     const w = upload({ files: [item] })
     const definition = resolveStatus(status)
     expect(w.find('.fu-row').classes()).toContain(`is-${definition.tone}`)
-    expect(w.find('.fu-status').findComponent(NIcon).props('name')).toBe(definition.icon)
+    expect(w.find('.fu-status').findComponent(NebulaIcon).props('name')).toBe(definition.icon)
     expect(w.find('.fu-status').text()).toBe(createI18n().t(definition.labelKey))
   })
 
@@ -373,7 +373,7 @@ describe('NebulaFileUpload textos e iconos', () => {
   it('usa upload, file, trash, close, refresh y warning del registro, que incluye upload y file', async () => {
     const w = upload({ files: LIST, accept: ['.pdf'] })
     await drop(w, [file('a.png')])
-    const names = w.findAllComponents(NIcon).map((icon) => icon.props('name'))
+    const names = w.findAllComponents(NebulaIcon).map((icon) => icon.props('name'))
     expect(names).toEqual(expect.arrayContaining(['upload', 'file', 'trash', 'close', 'refresh', 'warning']))
     expect(icons.upload).toBeDefined()
     expect(icons.file).toBeDefined()
@@ -446,10 +446,10 @@ describe('NebulaFileUpload regresiones de la segunda auditoría', () => {
     expect(source).toMatch(/\.fu-error \{[^}]*overflow-wrap: anywhere/)
   })
 
-  it('el progreso usa NProgress', () => {
+  it('el progreso usa NebulaProgress', () => {
     expect(
       upload({ files: [LIST[1]] })
-        .findComponent(NProgress)
+        .findComponent(NebulaProgress)
         .props('value'),
     ).toBe(50)
   })

@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { mount, type VueWrapper } from '@vue/test-utils'
 import { nextTick } from 'vue'
-import NIcon from '../src/components/NIcon.vue'
+import NebulaIcon from '../src/components/NebulaIcon.vue'
 import NebulaRating from '../src/components/NebulaRating.vue'
 import { createI18n } from '../src/utils/i18n'
 import { echoI18n, provideI18n } from './support/echo-i18n'
@@ -115,7 +115,7 @@ describe('NebulaRating estrellas', () => {
 
   it('la estrella encendida se rellena y la apagada no', () => {
     const icons = rating({ modelValue: 2 })
-      .findAllComponents(NIcon)
+      .findAllComponents(NebulaIcon)
       .filter((icon) => icon.props('name') === 'star')
     expect(icons.map((icon) => icon.props('filled'))).toEqual([true, true, false, false, false])
   })
@@ -255,7 +255,7 @@ describe('NebulaRating textos e iconos', () => {
   it('usa la estrella del registro y no Lucide directo', () => {
     expect(
       rating()
-        .findAllComponents(NIcon)
+        .findAllComponents(NebulaIcon)
         .every((icon) => icon.props('name') === 'star'),
     ).toBe(true)
     expect(readFileSync(resolve(import.meta.dirname, '../src/components/NebulaRating.vue'), 'utf8')).not.toMatch(/lucide/)

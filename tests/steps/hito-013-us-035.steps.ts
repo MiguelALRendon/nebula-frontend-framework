@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { After, Given, Then, When } from '@cucumber/cucumber'
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { h } from 'vue'
-import GlassMenu from '../../packages/ui/src/components/GlassMenu.vue'
+import NebulaGlassMenu from '../../packages/ui/src/components/NebulaGlassMenu.vue'
 import NebulaContextMenu from '../../packages/ui/src/components/NebulaContextMenu.vue'
 import NebulaDrawer from '../../packages/ui/src/components/NebulaDrawer.vue'
 import NebulaPopover from '../../packages/ui/src/components/NebulaPopover.vue'
@@ -53,7 +53,7 @@ Given('un panel lateral abierto con el lado {string}', async function (this: Ove
 })
 
 Given('un panel lateral abierto con un área de menú contextual dentro', async function (this: OverlayWorld) {
-  keep(this, mount(GlassMenu, { attachTo: document.body }) as never)
+  keep(this, mount(NebulaGlassMenu, { attachTo: document.body }) as never)
   await drawer(this, 'right', () => h(NebulaContextMenu, { items: actions }, { default: () => h('p', { class: 'zona' }, 'Zona') }))
 })
 
@@ -98,7 +98,7 @@ When('se hace clic derecho sobre esa área', async function () {
 })
 
 When('se abre un área de menú contextual y se hace clic derecho en ella', async function (this: OverlayWorld) {
-  keep(this, mount(GlassMenu, { attachTo: document.body }) as never)
+  keep(this, mount(NebulaGlassMenu, { attachTo: document.body }) as never)
   const view = mount(NebulaContextMenu, { props: { items: actions }, slots: { default: '<p>Fila</p>' }, attachTo: document.body })
   keep(this, view as never)
   await rightClick(view.element)

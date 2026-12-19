@@ -1,7 +1,7 @@
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
 import { h } from 'vue'
-import GlassMenu from '../src/components/GlassMenu.vue'
+import NebulaGlassMenu from '../src/components/NebulaGlassMenu.vue'
 import NebulaAppContainer from '../src/components/NebulaAppContainer.vue'
 import NebulaSidebar from '../src/components/NebulaSidebar.vue'
 import NebulaTabStrip from '../src/components/NebulaTabStrip.vue'
@@ -248,7 +248,7 @@ describe('NebulaAppContainer', () => {
   it('Esc con un menú abierto cierra solo el menú y deja el panel', async () => {
     await resize(PHONE)
     const view = render()
-    const host = mount(GlassMenu, { attachTo: document.body })
+    const host = mount(NebulaGlassMenu, { attachTo: document.body })
     await openDrawer(view)
     openMenu([{ label: 'x' }], 0, 0)
     await press('Escape')

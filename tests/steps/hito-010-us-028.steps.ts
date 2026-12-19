@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { After, Given, Then, When } from '@cucumber/cucumber'
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
-import GlassMenu from '../../packages/ui/src/components/GlassMenu.vue'
+import NebulaGlassMenu from '../../packages/ui/src/components/NebulaGlassMenu.vue'
 import NebulaDropdown from '../../packages/ui/src/components/NebulaDropdown.vue'
 import NebulaLink from '../../packages/ui/src/components/NebulaLink.vue'
 import NebulaSplitButton from '../../packages/ui/src/components/NebulaSplitButton.vue'
@@ -21,7 +21,7 @@ After({ tags: '@menus-enlaces' }, function (this: MenuWorld) {
 })
 
 function host(world: MenuWorld): void {
-  world.views = [mount(GlassMenu, { attachTo: document.body })]
+  world.views = [mount(NebulaGlassMenu, { attachTo: document.body })]
 }
 function dropdown(world: MenuWorld, items: { label: string }[]): void {
   world.views.push(mount(NebulaDropdown, { props: { items, label: 'Acciones' }, attachTo: document.body }))

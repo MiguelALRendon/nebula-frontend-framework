@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import NButton from '../NButton.vue'
-import NDatePicker from '../NDatePicker.vue'
+import NebulaButton from '../NebulaButton.vue'
+import NebulaDatePicker from '../NebulaDatePicker.vue'
 import NebulaNumberInput from '../NebulaNumberInput.vue'
-import NField from '../NField.vue'
-import NSegmented from '../NSegmented.vue'
-import NSelect from '../NSelect.vue'
+import NebulaField from '../NebulaField.vue'
+import NebulaSegmented from '../NebulaSegmented.vue'
+import NebulaSelect from '../NebulaSelect.vue'
 import { useI18n } from '../../utils/i18n'
 import {
   appendChild,
@@ -95,7 +95,7 @@ watch(
 <template>
   <div class="group" role="group" :aria-label="groupName">
     <div class="head">
-      <NSegmented
+      <NebulaSegmented
         class="combinator"
         variant="bordered"
         :model-value="group.combinator"
@@ -103,7 +103,7 @@ watch(
         :label="i18n.t('nebula.querybuilder.combinator', { n: path })"
         @update:model-value="setCombinator"
       />
-      <NButton
+      <NebulaButton
         v-if="depth > 1"
         class="remove-group"
         variant="bordered"
@@ -128,7 +128,7 @@ watch(
         />
         <div v-else class="condition" role="group" :aria-label="i18n.t('nebula.querybuilder.condition', { n: numberOf(index) })">
           <div class="cell">
-            <NSelect
+            <NebulaSelect
               class="subject"
               :model-value="node.field"
               :options="fieldOptions"
@@ -137,7 +137,7 @@ watch(
             />
           </div>
           <div class="cell comparison">
-            <NSelect
+            <NebulaSelect
               class="operator"
               :model-value="node.operator"
               :options="operatorOptions(node)"
@@ -153,23 +153,28 @@ watch(
               :region="region"
               @update:model-value="update(node, { value: $event })"
             />
-            <NSelect
+            <NebulaSelect
               v-else-if="fieldOf(fields, node.field).type === 'enum'"
               :model-value="String(node.value ?? '')"
               :options="fieldOf(fields, node.field).options ?? []"
               :label="i18n.t('nebula.querybuilder.value')"
               @update:model-value="update(node, { value: $event })"
             />
-            <NDatePicker
+            <NebulaDatePicker
               v-else-if="fieldOf(fields, node.field).type === 'date'"
               :model-value="String(node.value ?? '')"
               :label="i18n.t('nebula.querybuilder.value')"
               :region="region"
               @update:model-value="update(node, { value: $event || null })"
             />
-            <NField v-else :model-value="node.value ?? ''" :label="i18n.t('nebula.querybuilder.value')" @update:model-value="update(node, { value: $event })" />
+            <NebulaField
+              v-else
+              :model-value="node.value ?? ''"
+              :label="i18n.t('nebula.querybuilder.value')"
+              @update:model-value="update(node, { value: $event })"
+            />
           </div>
-          <NButton
+          <NebulaButton
             class="remove"
             variant="bordered"
             size="sm"
@@ -181,12 +186,12 @@ watch(
       </div>
     </div>
     <div ref="actions" class="actions">
-      <NButton class="add-condition" variant="bordered" size="sm" icon="plus" :disabled="!fields.length" @click="addCondition">{{
+      <NebulaButton class="add-condition" variant="bordered" size="sm" icon="plus" :disabled="!fields.length" @click="addCondition">{{
         i18n.t('nebula.querybuilder.addCondition')
-      }}</NButton>
-      <NButton class="add-group" variant="bordered" size="sm" icon="plus" :disabled="depth >= maxDepth" @click="addGroup">{{
+      }}</NebulaButton>
+      <NebulaButton class="add-group" variant="bordered" size="sm" icon="plus" :disabled="depth >= maxDepth" @click="addGroup">{{
         i18n.t('nebula.querybuilder.addGroup')
-      }}</NButton>
+      }}</NebulaButton>
     </div>
   </div>
 </template>

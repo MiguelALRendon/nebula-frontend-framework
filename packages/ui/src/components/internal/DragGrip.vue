@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import NIcon from '../NIcon.vue'
+import NebulaIcon from '../NebulaIcon.vue'
 import type { IconName } from '../../icons'
 
 withDefaults(defineProps<{ icon?: IconName; dragging?: boolean }>(), { icon: 'grip' })
@@ -7,7 +7,7 @@ withDefaults(defineProps<{ icon?: IconName; dragging?: boolean }>(), { icon: 'gr
 
 <template>
   <span class="grip" :class="{ dragging }" aria-hidden="true">
-    <NIcon :name="icon" :size="16" />
+    <NebulaIcon :name="icon" :size="16" />
   </span>
 </template>
 

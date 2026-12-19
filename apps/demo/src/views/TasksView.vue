@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { NButton, NBadge, NIcon, NSegmented, openMenu, notify } from '@nebula/ui'
+import { NebulaButton, NebulaBadge, NebulaIcon, NebulaSegmented, openMenu, notify } from '@nebula/ui'
 import UserAvatar from '@/components/UserAvatar.vue'
 import { tasks, taskStatusMeta, projectById, type Task } from '@/data/mock'
 import { openProject } from '@/stores/projectTabs'
+import { statusMenuItems } from '@/utils/statusMenu'
 import { fmtShort } from '@/utils/format'
 import { useBoardDrag } from '@/utils/boardDrag'
 
@@ -26,7 +27,7 @@ function menu(e: MouseEvent, t: Task) {
   const pressed = e.type === 'click'
   openMenu(
     [
-      ...cols.map((s) => ({ label: `Mover a ${taskStatusMeta[s].label}`, icon: taskStatusMeta[s].icon, checked: t.status === s, action: () => move(t, s) })),
+      ...statusMenuItems({ meta: taskStatusMeta, isChecked: (s) => t.status === s, pick: (s) => move(t, s), describe: (_, look) => `Mover a ${look.label}` }),
       { divider: true },
       { label: 'Abrir proyecto', icon: 'external', action: () => openProject(t.project) },
     ],
@@ -41,7 +42,7 @@ function menu(e: MouseEvent, t: Task) {
   <div class="page">
     <div class="page-head enter"
       ><div><h2>Tareas</h2><p>Arrastra una tarjeta entre columnas, o usa su menú para moverla con el teclado.</p></div>
-      <NSegmented
+      <NebulaSegmented
         v-model="mine"
         label="Filtro de asignación"
         :options="[
@@ -78,7 +79,7 @@ function menu(e: MouseEvent, t: Task) {
         :data-column="s"
       >
         <header
-          ><NBadge :tone="taskStatusMeta[s].tone" :icon="taskStatusMeta[s].icon">{{ taskStatusMeta[s].label }}</NBadge
+          ><NebulaBadge :tone="taskStatusMeta[s].tone" :icon="taskStatusMeta[s].icon">{{ taskStatusMeta[s].label }}</NebulaBadge
           ><span class="mono faint">{{ list.filter((t) => t.status === s).length }}</span></header
         >
         <TransitionGroup name="k" tag="div" class="cards">
@@ -94,13 +95,13 @@ function menu(e: MouseEvent, t: Task) {
           >
             <div class="th"
               ><p class="tt">{{ t.title }}</p
-              ><span class="grip" data-drag-handle aria-hidden="true"><NIcon name="updown" :size="16" /></span
+              ><span class="grip" data-drag-handle aria-hidden="true"><NebulaIcon name="updown" :size="16" /></span
             ></div>
             <button class="proj mono" @click="openProject(t.project)">{{ t.project }} · {{ projectById(t.project)?.name }}</button>
             <footer
               ><UserAvatar :id="t.assignee" :size="28" /><span class="due" :class="{ hi: t.priority === 'Alta' }"
-                ><NIcon :name="t.priority === 'Alta' ? 'flag' : 'clock'" :size="13" filled />{{ fmtShort(t.due) }}</span
-              ><NButton icon="more" size="sm" variant="bordered" :label="`Acciones de ${t.id}`" @click="menu($event, t)"
+                ><NebulaIcon :name="t.priority === 'Alta' ? 'flag' : 'clock'" :size="13" filled />{{ fmtShort(t.due) }}</span
+              ><NebulaButton icon="more" size="sm" variant="bordered" :label="`Acciones de ${t.id}`" @click="menu($event, t)"
             /></footer>
           </article>
         </TransitionGroup>
@@ -116,8 +117,8 @@ function menu(e: MouseEvent, t: Task) {
   grid-template-columns: repeat(4, minmax(240px, 1fr));
   gap: var(--sp-5);
   overflow-x: auto;
-  padding: 4px 6px 24px;
-  margin: 0 -6px;
+  padding: var(--sp-1) var(--sp-2) var(--sp-6);
+  margin: 0 calc(var(--sp-2) * -1);
   scroll-snap-type: x proximity;
   align-items: start;
 }
@@ -219,7 +220,7 @@ function menu(e: MouseEvent, t: Task) {
   flex: 1;
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--sp-1);
   font-size: var(--fs-sm);
   color: var(--text-2);
 }
@@ -234,12 +235,14 @@ function menu(e: MouseEvent, t: Task) {
 }
 .k-enter-active,
 .k-leave-active {
-  transition: all var(--dur-settle) var(--ease-spring);
+  transition:
+    opacity var(--dur-settle) var(--ease-spring),
+    transform var(--dur-settle) var(--ease-spring);
 }
 .k-enter-from,
 .k-leave-to {
   opacity: 0;
-  transform: scale(0.9);
+  transform: scale(var(--float-scale));
 }
 .k-move {
   transition: transform var(--dur-settle) var(--ease-spring);

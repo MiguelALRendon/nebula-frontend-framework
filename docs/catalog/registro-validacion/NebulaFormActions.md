@@ -28,7 +28,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-11 | no aplica | El aviso de cambios no es un estado de negocio | - |
 | CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaFormActions.visual.spec.ts` con las 8 combinaciones (la comparación corre en CI; referencias pendientes de generar) y `packages/ui/e2e/NebulaFormActions.a11y.spec.ts` |
 | CL-13 | cumple | Sin desbordamiento a 360 px; la barra pasa los botones a una segunda fila | `packages/ui/e2e/NebulaFormActions.browsers.spec.ts` |
-| CL-14 | cumple | Botones con los estados de `NButton`; la historia cubre limpio, con cambios y guardando (deshabilitado) | `NebulaFormActions.story.vue` |
+| CL-14 | cumple | Botones con los estados de `NebulaButton`; la historia cubre limpio, con cambios y guardando (deshabilitado) | `NebulaFormActions.story.vue` |
 | CL-15 | no cumple | Cobertura 100 % de líneas y ramas medida en local; la mutación de 60 % se mide en CI y todavía no se ha ejecutado | `npm run check:changed -w @nebula/ui -- --base HEAD` |
 | CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebula/ui -- NebulaFormActions`: JS 16.21 kB, CSS 1.58 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `NebulaFormActions.story.vue` y `packages/ui/e2e/NebulaFormActions.visual.spec.ts` |
@@ -39,4 +39,4 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-22 | cumple | Barra plana; solo los botones llevan relieve | Revisión visual y de estilos |
 | CL-23 | cumple | Barra flotante con la superficie de vidrio `.glass` (§6.1); contraste medido | `packages/ui/e2e/NebulaFormActions.a11y.spec.ts` |
 | CL-24 | no aplica | No formatea valores | - |
-| CL-25 | cumple | `info` del registro vía `NIcon`, sin `registerIcons` | `packages/ui/tests/NebulaFormActions.test.ts` |
+| CL-25 | cumple | `info` del registro vía `NebulaIcon`, sin `registerIcons` | `packages/ui/tests/NebulaFormActions.test.ts` |

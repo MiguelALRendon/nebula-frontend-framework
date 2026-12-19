@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mount, type VueWrapper, flushPromises } from '@vue/test-utils'
 import { nextTick, h } from 'vue'
-import NIcon from '../src/components/NIcon.vue'
+import NebulaIcon from '../src/components/NebulaIcon.vue'
 import NebulaCascader from '../src/components/NebulaCascader.vue'
 import { createI18n } from '../src/utils/i18n'
 import { echoI18n, provideI18n } from './support/echo-i18n'
@@ -481,7 +481,7 @@ describe('NebulaCascader estados y textos', () => {
     const note = w.find('.cs-note')
     expect(note.attributes('role')).toBe('alert')
     expect(note.text()).toBe('Elige una ciudad')
-    expect(note.findComponent(NIcon).props('name')).toBe('warning')
+    expect(note.findComponent(NebulaIcon).props('name')).toBe('warning')
     expect(trigger(w).attributes('aria-invalid')).toBe('true')
     expect(trigger(w).attributes('aria-describedby')).toBe(note.attributes('id'))
   })
@@ -529,7 +529,7 @@ describe('NebulaCascader estados y textos', () => {
   it('usa down, right y check del registro sin Lucide directo', async () => {
     const w = cascader({ modelValue: ['xx'] })
     await open(w)
-    const names = w.findAllComponents(NIcon).map((icon) => icon.props('name'))
+    const names = w.findAllComponents(NebulaIcon).map((icon) => icon.props('name'))
     expect(names).toEqual(expect.arrayContaining(['down', 'right', 'check']))
     const source = readFileSync(resolve(import.meta.dirname, '../src/components/NebulaCascader.vue'), 'utf8')
     expect(source).not.toMatch(/lucide|fetch|localStorage/)

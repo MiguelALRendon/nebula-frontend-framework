@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { mount, type VueWrapper } from '@vue/test-utils'
-import NIcon from '../src/components/NIcon.vue'
+import NebulaIcon from '../src/components/NebulaIcon.vue'
 import NebulaPasswordInput from '../src/components/NebulaPasswordInput.vue'
 import { icons } from '../src/icons'
 import { createI18n } from '../src/utils/i18n'
@@ -42,10 +42,10 @@ describe('NebulaPasswordInput mostrar y ocultar', () => {
 
   it('el botón cambia de icono y de etiqueta del diccionario', async () => {
     const w = password()
-    expect(eye(w).findComponent(NIcon).props('name')).toBe('eye')
+    expect(eye(w).findComponent(NebulaIcon).props('name')).toBe('eye')
     expect(eye(w).attributes('aria-label')).toBe('Mostrar contraseña')
     await eye(w).trigger('click')
-    expect(eye(w).findComponent(NIcon).props('name')).toBe('eye-off')
+    expect(eye(w).findComponent(NebulaIcon).props('name')).toBe('eye-off')
     expect(eye(w).attributes('aria-label')).toBe('Ocultar contraseña')
   })
 
@@ -77,7 +77,7 @@ describe('NebulaPasswordInput fortaleza', () => {
     const strength = w.find('.pw-strength')
     expect(strength.attributes('data-level')).toBe(String(level))
     expect(strength.classes()).toContain(`is-${tone}`)
-    expect(strength.findComponent(NIcon).props('name')).toBe(icon)
+    expect(strength.findComponent(NebulaIcon).props('name')).toBe(icon)
     expect(strength.find('.pw-text').text()).toBe(`Fortaleza: ${label}`)
     expect(w.findAll('.pw-seg.is-on')).toHaveLength(level)
     expect(w.findAll('.pw-seg')).toHaveLength(4)
@@ -107,7 +107,7 @@ describe('NebulaPasswordInput fortaleza', () => {
     const w = password({ modelValue: 'abc' })
     await input(w).setValue('Tr0ub4dor&3xyz')
     expect(w.find('.pw-text').text()).toBe('Fortaleza: Excelente')
-    expect(w.find('.pw-strength').findComponent(NIcon).props('name')).toBe('success')
+    expect(w.find('.pw-strength').findComponent(NebulaIcon).props('name')).toBe('success')
   })
 
   it('los textos salen del diccionario y en inglés se traducen', () => {
