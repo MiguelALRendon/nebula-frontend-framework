@@ -47,7 +47,7 @@ function keepClear(event: FocusEvent) {
     const hidden = box.bottom - barBox.top
     const beside = box.right <= barBox.left || box.left >= barBox.right
     if (hidden <= 0 || box.top >= barBox.bottom || beside) return
-    scrollableOf(target).scrollTop += hidden
+    scrollableOf(target).scrollTop += Math.ceil(hidden)
   })
 }
 

@@ -26,7 +26,14 @@ async function probe(locator: Locator, kind: ContrastKind): Promise<Probe> {
         return `rgba(${r}, ${g}, ${b}, ${a / 255})`
       }
       const box = element.getBoundingClientRect()
-      const rect = { x: box.x + window.scrollX, y: box.y + window.scrollY, width: box.width, height: box.height }
+      const left = Math.round(box.x + window.scrollX)
+      const top = Math.round(box.y + window.scrollY)
+      const rect = {
+        x: left,
+        y: top,
+        width: Math.round(box.x + window.scrollX + box.width) - left,
+        height: Math.round(box.y + window.scrollY + box.height) - top,
+      }
       const foreground = normalize(args.kind === 'foco' ? style.outlineColor : style.color)
       if (args.kind !== 'foco') {
         const edge = element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement ? args.fieldCorner : 0
