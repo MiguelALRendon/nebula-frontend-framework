@@ -26,7 +26,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-09 | cumple | Zona, botón, límites, motivos de rechazo, progreso y acciones salen del diccionario es y en; los estados salen de `nebula.status.<id>` | `packages/ui/tests/NebulaFileUpload.test.ts` (diccionario eco e inglés) |
 | CL-10 | cumple | Tamaño y porcentaje con `.n-num` | `packages/ui/tests/NebulaFileUpload.test.ts` |
 | CL-11 | cumple | `en-cola` y `subiendo` (información), `completado` (éxito) y `fallido` (error) del catálogo de sub-estados | `packages/ui/tests/NebulaFileUpload.test.ts` (resolveStatus por id) |
-| CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaFileUpload.visual.spec.ts` con las 8 combinaciones (referencias locales de Chromium y Firefox) |
+| CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaFileUpload.visual.spec.ts` con las 8 combinaciones (referencias locales de Chromium) |
 | CL-13 | cumple | Sin desbordamiento a 360 px | `packages/ui/e2e/NebulaFileUpload.browsers.spec.ts` |
 | CL-14 | cumple | Vacío, hover, presionado, foco, arrastrando, lista con los cuatro sub-estados, subiendo, rechazo, deshabilitado y sin arrastre | `NebulaFileUpload.story.vue` y `NebulaFileUpload.visual.spec.ts` |
 | CL-15 | cumple | Umbrales 80 % y 60 % por archivo | Vitest v8: 100 % líneas, 98.46 % ramas; Stryker: 90.10 % |

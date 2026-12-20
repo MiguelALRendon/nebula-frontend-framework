@@ -19,7 +19,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-02 | cumple | Alturas desde `--h-control` y `--sp-*` | `packages/ui/e2e/NebulaRadioGroup.density.spec.ts` mide ambos modos |
 | CL-03 | cumple | Objetivos de al menos 24x24 px (`--tap`) | `packages/ui/e2e/NebulaRadioGroup.density.spec.ts` |
 | CL-04 | cumple | Texto 4.5:1 y punto 3:1 medidos; el contorno del control usa `--ring-control` (3:1 medido en `NebulaRadio`) | `packages/ui/e2e/NebulaRadioGroup.a11y.spec.ts` (axe y contraste medido en claro y oscuro) |
-| CL-05 | cumple | Roving tabindex, flechas, Home y End | `packages/ui/e2e/NebulaRadioGroup.a11y.spec.ts` (Chromium y Firefox desde 2026-12-07) (Tab, flechas, Space/Enter y anillo medido) |
+| CL-05 | cumple | Roving tabindex, flechas, Home y End | `packages/ui/e2e/NebulaRadioGroup.a11y.spec.ts` (Chromium desde 2026-12-07) (Tab, flechas, Space/Enter y anillo medido) |
 | CL-06 | cumple | Elegida = hundida con punto interno | Historias por estado en `NebulaRadioGroup.story.vue` |
 | CL-07 | cumple | Transiciones de 0,001 ms con movimiento reducido | `packages/ui/e2e/NebulaRadioGroup.a11y.spec.ts` (movimiento reducido) |
 | CL-08 | no aplica | Sin controles de solo icono | - |

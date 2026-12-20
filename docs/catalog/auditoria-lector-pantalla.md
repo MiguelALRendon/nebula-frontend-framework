@@ -11,7 +11,7 @@ related: [adr-0010]
 
 # Guion de auditoría manual con lector de pantalla
 
-Pares lector y navegador (supuesto, por confirmar): NVDA con Firefox y VoiceOver con Safari. Se registra cuál se usó.
+Pares lector y navegador (supuesto, por confirmar): NVDA con Chrome o Edge y VoiceOver con Safari. Se registra cuál se usó.
 
 ## Antes de cada versión
 

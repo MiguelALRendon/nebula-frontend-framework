@@ -9,7 +9,7 @@
 
 Auditoria WCAG 2.2 AA: pendiente
 
-Limitaciones declaradas: las validaciones son obligatorio y número mayor o igual a 0; expone la validez global con `update:valid`; los editores de las celdas se vuelven inertes fuera del modo de edición. Firefox y WebKit se verifican en CI.
+Limitaciones declaradas: las validaciones son obligatorio y número mayor o igual a 0; expone la validez global con `update:valid`; los editores de las celdas se vuelven inertes fuera del modo de edición. WebKit se verifica en CI.
 
 ## Resultado por criterio
 

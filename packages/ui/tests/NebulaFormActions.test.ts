@@ -201,4 +201,34 @@ describe('NebulaFormActions', () => {
     wrapper.unmount()
     expect(disconnect).toHaveBeenCalledOnce()
   })
+
+  it('desplaza el contenedor cuando un campo enfocado queda bajo la barra', async () => {
+    vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
+      callback(0)
+      return 0
+    })
+    const wrapper = mount(NebulaFormActions, { attachTo: document.body })
+    const field = document.createElement('input')
+    document.body.append(field)
+    vi.spyOn(wrapper.find('[role=group]').element, 'getBoundingClientRect').mockReturnValue({ top: 200, bottom: 260, left: 0, right: 400 } as DOMRect)
+    const place = (box: Partial<DOMRect>) => vi.spyOn(field, 'getBoundingClientRect').mockReturnValue(box as DOMRect)
+    const scroller = document.documentElement
+    scroller.scrollTop = 0
+    place({ top: 150, bottom: 207, left: 10, right: 100 })
+    field.dispatchEvent(new FocusEvent('focusin', { bubbles: true }))
+    expect(scroller.scrollTop).toBe(7)
+    place({ top: 150, bottom: 190, left: 10, right: 100 })
+    field.dispatchEvent(new FocusEvent('focusin', { bubbles: true }))
+    place({ top: 150, bottom: 220, left: 500, right: 600 })
+    field.dispatchEvent(new FocusEvent('focusin', { bubbles: true }))
+    place({ top: 270, bottom: 300, left: 10, right: 100 })
+    field.dispatchEvent(new FocusEvent('focusin', { bubbles: true }))
+    wrapper.find('.fa-save').element.dispatchEvent(new FocusEvent('focusin', { bubbles: true }))
+    expect(scroller.scrollTop).toBe(7)
+    wrapper.unmount()
+    place({ top: 150, bottom: 207, left: 10, right: 100 })
+    field.dispatchEvent(new FocusEvent('focusin', { bubbles: true }))
+    expect(scroller.scrollTop).toBe(7)
+    field.remove()
+  })
 })

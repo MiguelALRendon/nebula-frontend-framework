@@ -9,7 +9,7 @@
 
 Auditoria WCAG 2.2 AA: pendiente
 
-Limitaciones declaradas: markup propio con roles ARIA, sin biblioteca; altura de fila fija (sin filas de alto variable); sin selección, totales ni filas expandibles; en móvil se desplaza de lado. Firefox y WebKit se verifican en CI.
+Limitaciones declaradas: markup propio con roles ARIA, sin biblioteca; altura de fila fija (sin filas de alto variable); sin selección, totales ni filas expandibles; en móvil se desplaza de lado. WebKit se verifica en CI.
 
 ## Resultado por criterio
 

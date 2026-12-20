@@ -79,7 +79,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: [firefox, webkit]
+        browser: [webkit]
         shard: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -106,10 +106,10 @@ jobs:
       - name: Install
         run: npm ci
       - name: Browsers
-        run: npx playwright install --with-deps chromium firefox webkit
+        run: npx playwright install --with-deps chromium webkit
         working-directory: packages/ui
-      - name: E2E de la demo en los tres navegadores
-        run: npm run test:e2e -w @nebulafrw/demo -- --project=firefox --project=webkit
+      - name: E2E de la demo en WebKit
+        run: npm run test:e2e -w @nebulafrw/demo -- --project=webkit
 
   mutation:
     runs-on: ubuntu-latest

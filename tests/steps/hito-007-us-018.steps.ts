@@ -6,6 +6,7 @@ import NebulaQueryBuilder from '../../packages/ui/src/components/NebulaQueryBuil
 import NebulaSelect from '../../packages/ui/src/components/NebulaSelect.vue'
 import { isGroup, type QueryField, type QueryGroup, type QueryNode } from '../../packages/ui/src/utils/queryTree'
 import { registerRegion } from '../../packages/ui/src/utils/region'
+import { nextFrame } from './frame'
 
 interface QueryWorld {
   view?: VueWrapper
@@ -33,6 +34,7 @@ async function render(world: QueryWorld, query: QueryGroup, extra: Record<string
     props: { modelValue: query, fields, ...extra, 'onUpdate:modelValue': (next: QueryGroup) => void world.view!.setProps({ modelValue: next }) },
   })
   await nextTick()
+  await nextFrame()
 }
 
 const lastQuery = (world: QueryWorld) => world.view!.emitted<[QueryGroup]>('update:modelValue')!.at(-1)![0]
@@ -98,6 +100,7 @@ When('se cambia el campo de la condición de consulta a {string}', async functio
 
 When('se agrega una condición en el panel de consulta y se cancela', async function (this: QueryWorld) {
   await this.view!.find('button.edit').trigger('click')
+  await nextFrame()
   await inPanel('button.add-condition')
   await inPanel('button.cancel')
 })
@@ -135,6 +138,7 @@ Then('el constructor de consultas se presenta como {string}', async function (th
   assert.equal(edit.exists(), form !== 'en línea')
   if (form === 'en línea') return
   await edit.trigger('click')
+  await nextFrame()
   const layer = document.body.querySelector('.modal-panel')!.closest('.panel-layer')!
   assert.ok(layer.classList.contains(form === 'completa' ? 'full' : 'popup'))
 })

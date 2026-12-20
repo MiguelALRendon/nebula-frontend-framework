@@ -9,7 +9,7 @@
 
 Auditoria WCAG 2.2 AA: pendiente
 
-Limitaciones declaradas: sin arrastrar campos entre ejes, sin cabeceras agrupadas, sin expandir ni orden; más de 200 combinaciones de columna se recortan y se reportan. Firefox y WebKit se verifican en CI.
+Limitaciones declaradas: sin arrastrar campos entre ejes, sin cabeceras agrupadas, sin expandir ni orden; más de 200 combinaciones de columna se recortan y se reportan. WebKit se verifica en CI.
 
 ## Resultado por criterio
 

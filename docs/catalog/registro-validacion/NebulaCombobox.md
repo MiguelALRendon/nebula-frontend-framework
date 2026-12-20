@@ -26,7 +26,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-09 | cumple | Todos los textos propios salen del diccionario es y en | `packages/ui/tests/NebulaCombobox.test.ts` (diccionario eco e inglés) |
 | CL-10 | no aplica | Texto libre sin cifras | - |
 | CL-11 | no aplica | Cargando y error son estados del control, no de negocio | - |
-| CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaCombobox.visual.spec.ts` con las 8 combinaciones (referencias locales de Chromium y Firefox) |
+| CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaCombobox.visual.spec.ts` con las 8 combinaciones (referencias locales de Chromium) |
 | CL-13 | cumple | Sin desbordamiento horizontal a 360 px, lista abierta dentro de la ventana | `packages/ui/e2e/NebulaCombobox.browsers.spec.ts` |
 | CL-14 | cumple | Historias de reposo, hover, presionado, foco, abierto, cargando, vacío, error, con «Crear» y deshabilitado | `NebulaCombobox.story.vue` |
 | CL-15 | cumple | Umbrales 80 % y 60 % por archivo | Vitest v8: líneas 100 %, ramas 99.26 %; Stryker: NebulaCombobox 86.80 %, popoverLayer 88.00 %, textFilter 100 %, useListbox 89.84 % |

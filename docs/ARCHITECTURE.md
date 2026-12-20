@@ -65,8 +65,8 @@ Principios de diseño de la arquitectura:
 - `npm run typecheck` ejecuta `vue-tsc` en la librería y en la demo.
 - `npm test -w @nebulafrw/ui` corre Vitest en happy-dom; `test:coverage` añade la cobertura sobre `packages/ui/src`.
 - `npm run story:dev -w @nebulafrw/ui` sirve el catálogo de Histoire en `http://localhost:6006`; `story:build` lo compila.
-- `npm run test:visual -w @nebulafrw/ui` compara capturas de las historias (48 por componente) y `npm run test:browsers -w @nebulafrw/ui` abre cada variante en chromium, firefox y webkit.
-- `npm run check:changed -w @nebulafrw/ui -- --base <ref>` evalúa 80 % de cobertura sobre los archivos cambiados respecto a `<ref>` (por defecto `main`); con `--mutation`, que usa CI, evalúa además 60 % de mutación. En local el e2e corre solo en Chromium; la mutación, Firefox y WebKit van en CI.
+- `npm run test:visual -w @nebulafrw/ui` compara capturas de las historias (48 por componente) y `npm run test:browsers -w @nebulafrw/ui` abre cada variante en chromium y webkit.
+- `npm run check:changed -w @nebulafrw/ui -- --base <ref>` evalúa 80 % de cobertura sobre los archivos cambiados respecto a `<ref>` (por defecto `main`); con `--mutation`, que usa CI, evalúa además 60 % de mutación. En local el e2e corre solo en Chromium; la mutación y WebKit van en CI.
 
 ## Decisiones
 

@@ -9,7 +9,7 @@
 
 Auditoria WCAG 2.2 AA: pendiente
 
-Limitaciones declaradas: HTML y CSS propios con roles ARIA, sin biblioteca; no se arrastran ni redimensionan eventos (decisión del responsable); en la semana un evento corto ocupa al menos 24 px y su título se recorta (el nombre completo va en el nombre accesible). Firefox y WebKit se verifican en CI.
+Limitaciones declaradas: HTML y CSS propios con roles ARIA, sin biblioteca; no se arrastran ni redimensionan eventos (decisión del responsable); en la semana un evento corto ocupa al menos 24 px y su título se recorta (el nombre completo va en el nombre accesible). WebKit se verifica en CI.
 
 ## Resultado por criterio
 

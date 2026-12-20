@@ -26,7 +26,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-09 | cumple | «n de max», «Limpiar valoración», «Nivel n» y «Sin valoración» salen del diccionario es y en | `packages/ui/tests/NebulaRating.test.ts` (diccionario eco e inglés) |
 | CL-10 | cumple | Valor visible con `.n-num` y `tabular-nums` medido | `packages/ui/e2e/NebulaRating.density.spec.ts` y `packages/ui/tests/NebulaRating.test.ts` |
 | CL-11 | no aplica | Sin estados de negocio | - |
-| CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaRating.visual.spec.ts` con las 8 combinaciones (referencias locales de Chromium y Firefox) |
+| CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaRating.visual.spec.ts` con las 8 combinaciones (referencias locales de Chromium) |
 | CL-13 | cumple | Sin desbordamiento a 360 px | `packages/ui/e2e/NebulaRating.browsers.spec.ts` |
 | CL-14 | cumple | Cero, hover, presionado, foco, parcial, máximo, niveles, solo lectura y deshabilitado | `NebulaRating.story.vue` y `NebulaRating.visual.spec.ts` |
 | CL-15 | cumple | Umbrales 80 % y 60 % por archivo | Vitest v8: 100 % líneas, 98.33 % ramas; Stryker: 96.49 % |

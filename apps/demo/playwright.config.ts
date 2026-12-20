@@ -15,7 +15,6 @@ export default defineConfig({
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'firefox', timeout: 60_000, expect: { timeout: 10_000 }, use: { ...devices['Desktop Firefox'] } },
     { name: 'webkit', timeout: 60_000, expect: { timeout: 10_000 }, use: { ...devices['Desktop Safari'] } },
   ],
 })

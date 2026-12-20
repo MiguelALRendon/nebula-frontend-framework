@@ -30,7 +30,29 @@ function scrollersOf(element: HTMLElement): HTMLElement[] {
   return found
 }
 
+function scrollableOf(element: HTMLElement): HTMLElement {
+  for (let node = element.parentElement; node && node !== document.documentElement; node = node.parentElement) {
+    if (/auto|scroll/.test(getComputedStyle(node).overflowY) && node.scrollHeight > node.clientHeight) return node
+  }
+  return document.documentElement
+}
+
+function keepClear(event: FocusEvent) {
+  const target = event.target
+  if (!(target instanceof HTMLElement) || !bar.value || bar.value.contains(target)) return
+  requestAnimationFrame(() => {
+    if (!bar.value) return
+    const barBox = bar.value.getBoundingClientRect()
+    const box = target.getBoundingClientRect()
+    const hidden = box.bottom - barBox.top
+    const beside = box.right <= barBox.left || box.left >= barBox.right
+    if (hidden <= 0 || box.top >= barBox.bottom || beside) return
+    scrollableOf(target).scrollTop += hidden
+  })
+}
+
 onMounted(() => {
+  document.addEventListener('focusin', keepClear)
   reservation.value = reserveScrollPadding(scrollersOf(bar.value!))
   observer = new ResizeObserver(() => {
     barHeight.value = `${bar.value!.offsetHeight}px`
@@ -39,6 +61,7 @@ onMounted(() => {
   observer.observe(bar.value!)
 })
 onBeforeUnmount(() => {
+  document.removeEventListener('focusin', keepClear)
   observer?.disconnect()
   reservation.value?.release()
 })

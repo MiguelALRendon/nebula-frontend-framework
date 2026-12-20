@@ -1,10 +1,13 @@
 ---
 status: accepted
 date: 2026-11-28
+amended-by: 0030 (Firefox)
 deciders: [Responsable del proyecto]
 ---
 
 # 0011. Soporte de navegadores evergreen modernos
+
+> Enmendado por [ADR 0030](0030-retiro-de-firefox.md) en lo relativo a Firefox.
 
 ## Context and Problem Statement
 

@@ -9,7 +9,7 @@
 
 Auditoria WCAG 2.2 AA: pendiente
 
-Limitaciones declaradas: envuelve Vue Flow (ADR 0025), cargado con `import()` (56.59 kB de JS gzip diferidos); no se usa su hoja de estilos ni su teclado. Las aristas no son enfocables: se gestionan desde el panel del nodo. Firefox y WebKit se verifican en CI.
+Limitaciones declaradas: envuelve Vue Flow (ADR 0025), cargado con `import()` (56.59 kB de JS gzip diferidos); no se usa su hoja de estilos ni su teclado. Las aristas no son enfocables: se gestionan desde el panel del nodo. WebKit se verifica en CI.
 
 ## Resultado por criterio
 

@@ -9,7 +9,7 @@
 
 Auditoria WCAG 2.2 AA: pendiente
 
-Limitaciones declaradas: HTML y CSS propios con roles ARIA, sin biblioteca; la jerarquía se corta a 50 niveles y 5 000 nodos. Firefox y WebKit se verifican en CI.
+Limitaciones declaradas: HTML y CSS propios con roles ARIA, sin biblioteca; la jerarquía se corta a 50 niveles y 5 000 nodos. WebKit se verifica en CI.
 
 ## Resultado por criterio
 

@@ -239,6 +239,25 @@ describe('NebulaTable en escritorio', () => {
     for (const name of ['tabindex', 'role', 'aria-label', 'style']) expect(scroll.attributes(name)).toBeUndefined()
   })
 
+  it('desplaza la región cuando el foco queda bajo la cabecera fija', async () => {
+    const wrapper = table({ stickyHeader: true })
+    const scroll = wrapper.find('.scroll').element as HTMLElement
+    const row = wrapper.find('tbody tr').element as HTMLElement
+    scroll.scrollTop = 100
+    const place = (element: Element, top: number, bottom: number) => vi.spyOn(element, 'getBoundingClientRect').mockReturnValue({ top, bottom } as DOMRect)
+    place(wrapper.find('thead').element, 0, 50)
+    place(row, 30, 60)
+    await wrapper.find('tbody tr').trigger('focusin')
+    expect(scroll.scrollTop).toBe(80)
+    place(row, 70, 100)
+    await wrapper.find('tbody tr').trigger('focusin')
+    expect(scroll.scrollTop).toBe(80)
+    place(wrapper.find('thead th').element, 0, 20)
+    await wrapper.find('thead th').trigger('focusin')
+    await wrapper.find('.scroll').trigger('focusin')
+    expect(scroll.scrollTop).toBe(80)
+  })
+
   it('pinta los totales que aporta la aplicación sin sumar', () => {
     const wrapper = table({ totals: { amount: 1234.5 }, selectable: true, expandable: true }, { 'row-actions': () => 'x' })
     const cells = wrapper.findAll('tfoot tr > *')

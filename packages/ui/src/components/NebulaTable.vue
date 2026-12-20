@@ -84,6 +84,14 @@ watch(
   },
   { flush: 'post' },
 )
+function clearStickyHeader(event: FocusEvent) {
+  const target = event.target
+  const scroller = event.currentTarget
+  if (!head.value || !(target instanceof HTMLElement) || !(scroller instanceof HTMLElement)) return
+  if (target === scroller || head.value.contains(target)) return
+  const hidden = head.value.getBoundingClientRect().bottom - target.getBoundingClientRect().top
+  if (hidden > 0) scroller.scrollTop -= hidden
+}
 const visibleIds = computed(() => entries.value.map((entry) => entry.id))
 const chosen = computed(() => new Set(selected.value))
 const open = computed(() => new Set(expanded.value))
@@ -260,6 +268,7 @@ function openContextMenu(row: TableRow, event: MouseEvent) {
         :tabindex="stickyHeader ? 0 : undefined"
         :role="stickyHeader ? 'region' : undefined"
         :aria-label="stickyHeader ? ariaLabel : undefined"
+        @focusin="stickyHeader && clearStickyHeader($event)"
       >
         <table :aria-label="ariaLabel" :aria-busy="loading || undefined">
           <thead ref="head">

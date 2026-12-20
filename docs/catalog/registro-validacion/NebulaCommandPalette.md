@@ -9,7 +9,7 @@
 
 Auditoria WCAG 2.2 AA: pendiente
 
-Limitaciones declaradas: solo busca en `modules` y `actions`, nunca registros (ADR 0018); lista como máximo `maxResults` (50) opciones y avisa cuando hay más; Escape limpia primero el texto y luego cierra; el atajo `mod+k` lo escucha el componente mientras está montado. Firefox y WebKit se verifican en CI.
+Limitaciones declaradas: solo busca en `modules` y `actions`, nunca registros (ADR 0018); lista como máximo `maxResults` (50) opciones y avisa cuando hay más; Escape limpia primero el texto y luego cierra; el atajo `mod+k` lo escucha el componente mientras está montado. WebKit se verifica en CI.
 
 ## Resultado por criterio
 

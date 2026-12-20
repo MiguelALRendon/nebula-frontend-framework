@@ -5,7 +5,7 @@
 | Componente | NebulaReadonlyField |
 | Hito | HITO-006 |
 | Fecha | 2026-12-12 |
-| Veredicto | no se acepta todavía: CL-15 no cumple hasta que CI mida la mutación; el resto de criterios verificables cumple en local; siguen pendientes la auditoría con lector de pantalla (AC-055.1), Firefox y WebKit (CI) y las referencias de capturas de CI |
+| Veredicto | no se acepta todavía: CL-15 no cumple hasta que CI mida la mutación; el resto de criterios verificables cumple en local; siguen pendientes la auditoría con lector de pantalla (AC-055.1), WebKit (CI) y las referencias de capturas de CI |
 
 Auditoria WCAG 2.2 AA: pendiente
 

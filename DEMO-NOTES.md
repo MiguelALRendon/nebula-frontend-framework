@@ -147,11 +147,11 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 - Solución sin bordes estructurales: `--ring-primary` (sombra inset de 1.5 px, permitida por DESIGN.md §10.4 y §6.2) pasa a usar `--link` en claro (antes `--primary-lo`, 2.28:1) y se suma a la sombra de campos, disparadores, botones internos, `NCheckbox`, días y horas elegidos del calendario, meses elegidos y opciones activas. Medido en Chromium: 4.25 a 4.40:1 en claro y 6.67 a 7.36:1 en oscuro contra la superficie exterior (`expectControlRings` en los specs de accesibilidad).
 - `NCheckbox` cambia la marca de `--s-700` (2.44:1 en oscuro) a `--link-strong`, y su radio de 9 px a `calc(var(--r-sm) * 0.65)`.
 - El cambio de `--ring-primary` también afecta a `NButton` con `variant="bordered"` (sube de 2.28:1 a 4.25:1 en claro); el filled principal suma el mismo contorno. Su registro quedó evaluado el 2026-12-07.
-- Firefox: el anillo de foco de `NebulaRadio` usa `--link-strong` y el halo de la perilla de `NebulaSlider` y `NebulaRangeSlider` crece `--sp-1`; en oscuro el degradado del botón de peligro relleno pasa a `--error-fg` → `--error-ic` (texto 6.27:1 como mínimo). La suite `@a11y` completa pasa en Chromium y Firefox.
+- El anillo de foco de `NebulaRadio` usa `--link-strong` y el halo de la perilla de `NebulaSlider` y `NebulaRangeSlider` crece `--sp-1`; en oscuro el degradado del botón de peligro relleno pasa a `--error-fg` → `--error-ic` (texto 6.27:1 como mínimo). La suite `@a11y` completa pasa en Chromium.
 
-## Pendientes de la regresión en Firefox (2026-12-07)
+## Pendientes de la regresión entre navegadores (2026-12-07)
 
-- Resuelto: la suite e2e completa pasa en Chromium, Firefox y WebKit, con referencias visuales locales para los tres.
+- Resuelto: la suite e2e completa pasa en Chromium y WebKit, con referencias visuales locales.
 - Paso del responsable: ejecutar `visual-baseline.yml` en GitHub, descargar el artefacto `visual-references` y commitearlo en `packages/ui/e2e/__screenshots__/`. En local ya no hay comparación visual (ADR 0029).
 
 ## Ambigüedades de HITO-005
@@ -165,7 +165,7 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 - Resuelto: `usePickerLayer` pasa a `usePopoverLayer` (`popoverLayer.ts`, `field` en `LayerOptions`, `deferCheck` compartido); `useListbox` reúne teclas, apertura y clic del campo, y lo usan también `NSelect` y la búsqueda de `NObjectPicker` (`matchesText`); `TagChip` usa clases estables; hoja compartida `field-listbox.css`.
 - Resuelto: tokens `--fw-soft`, `--fw-medium`, `--fw-strong`, `--fw-bold`, `--fw-heavy`, `--op-disabled` y sus variantes `-cell`, `-item`, `-control` e `-input`, `--press-scale`, `--dur-press`, `--dur-shake`, `--dur-spring`, `--dur-lift`, `--dur-swing`, `--dur-pop`, `--fs-2xs` y halos `--halo-focus`, `--halo-error`, `--halo-error-strong` y `--halo-success`; fuera de las definiciones de `tokens.css` no quedan literales de peso, opacidad deshabilitada, 360 ms ni `scale(0.94)` en `packages/ui/src` ni en `packages/tokens/css`. Sin comentarios en `packages/ui/src` (queda la directiva `/// <reference types="vite/client" />` de `env.d.ts`, que no es comentario sino instrucción del compilador).
 - Al tocar componentes heredados por estos cambios, quedaron con pruebas propias: gráficas, `GlassMenu` (que además ya retira su escucha de clic fuera al desmontarse), `NModal`, `TooltipHost`, `vTooltip`, `vCtx`, `lastPointer`, `theme`, `useMedia`, `NAvatarStack`, `NBadge`, `NCard`, `NField`, `NLoader`, `NSegmented`, `NSwitch` y `NSelect`.
-- `applyCombo` de los specs espera a que terminen las transiciones del cambio de tema: en Firefox se medían colores a medio camino.
+- `applyCombo` de los specs espera a que terminen las transiciones del cambio de tema: se medían colores a medio camino.
 
 ## Segunda ronda de auditorías de HITO-005 (2026-12-09)
 
@@ -182,7 +182,7 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 ## Doble anillo de foco y verificación local (2026-12-12)
 
 - Resuelto: el anillo global de `base.css` usa `:where(:focus-visible)`, así que el `outline: 0` de cada campo gana con cualquier orden de carga; un `NField` con estado de éxito muestra además el foco (`--halo-success-strong`). Lo cubre `apps/demo/e2e/focus.spec.ts`.
-- Decisión del responsable: en local el e2e corre solo en Chromium y sin mutación; la mutación, Firefox y WebKit van en CI (enmienda del ADR 0012).
+- Decisión del responsable: en local el e2e corre solo en Chromium y sin mutación; la mutación y WebKit van en CI (enmienda del ADR 0012).
 
 ## Decisiones de HITO-007 (2026-12-13)
 
@@ -384,7 +384,7 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 - Impresión: se fuerza el tema claro mientras dura. Imprimir desde el menú del navegador, sin el botón o `print()` del componente, no aísla el contenido ni fuerza el tema claro.
 - Aprobada la API de los siete componentes (`NebulaDivider`, `NebulaStack`, `NebulaGrid`, `NebulaScrollArea`, `NebulaKbd`, `NebulaPrintView`, `NebulaDocumentViewer`) como en el plan.
 - `NebulaHotkeysHelp` (HITO-013) dibuja sus teclas con `NebulaKbd` en este hito.
-- Medición de pdfjs (2026-12-18): el build estándar de `pdfjs-dist` 6.5.438 abre, dibuja y navega el PDF de ejemplo en Chromium 159; la compatibilidad de `Map.prototype.getOrInsertComputed` con las últimas dos versiones de Chrome, Edge, Firefox y Safari sale de la compatibilidad publicada, no se verificó en este repositorio, y Firefox y WebKit se comprueban en CI. El respaldo es el build `legacy` (ADR 0022).
+- Medición de pdfjs (2026-12-18): el build estándar de `pdfjs-dist` 6.5.438 abre, dibuja y navega el PDF de ejemplo en Chromium 159; la compatibilidad de `Map.prototype.getOrInsertComputed` con las últimas dos versiones de Chrome, Edge y Safari sale de la compatibilidad publicada, no se verificó en este repositorio, y WebKit se comprueba en CI. El respaldo es el build `legacy` (ADR 0022).
 - Interpretación conservadora (`NebulaPrintView`): al imprimir se oculta todo lo que no sea el contenido, sus ancestros ni sus descendientes, y los ancestros pasan a `display: block`, sin altura ni recorte; solo imprime una instancia a la vez (una segunda llamada mientras otra imprime se ignora). No aplica al menú de impresión del navegador.
 - Interpretación conservadora (`NebulaDocumentViewer`): escala acotada a 0,25 a 4 y lienzo acotado a 16 777 216 píxeles conservando la proporción; texto de página acotado a 50 000 caracteres; un PDF con contraseña muestra su propio mensaje (no hay petición de contraseña); una página sin texto lo declara con «Esta página no tiene texto disponible».
 - Interpretación conservadora (`NebulaScrollArea`): el contenido lleva un relleno de `--sp-2`; en `x` y `both` el contenido ocupa su ancho natural. `NebulaGrid` acepta un número en texto como número de columnas y descarta plantillas con caracteres que no sean de una plantilla de columnas.
@@ -471,3 +471,8 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 - Pendiente del responsable, con instrucciones exactas en `docs/to-skills/publicar-con-changesets.md`: primera publicación manual, publicador de confianza, protección de `main` tras el primer push (exige `RELEASE_PR_TOKEN`), referencias de capturas y firmas de accesibilidad.
 - La firma de la auditoría con lector de pantalla se comprueba en el job `audit-signoff` de `release.yml`, del que depende solo `publish` (corre antes de la aprobación del entorno y no bloquea la apertura del PR de versiones); faltan 141 firmas y es el comportamiento deseado (la constitución exige revisión manual antes de cada versión publicada). La primera publicación manual no pasa por esa compuerta (ADR 0027).
 - Las acciones externas de los tres workflows se fijan por SHA completo y los workflows declaran `permissions: contents: read` en la raíz.
+
+## Retiro de Firefox (responsable, 2026-12-20)
+
+- Decisión del responsable: Firefox deja de ser un navegador soportado; quedan Chrome, Edge y Safari (últimas 2 versiones). Constitución enmendada y [ADR 0030](docs/adr/0030-retiro-de-firefox.md); se retiran los proyectos de Firefox de Playwright y de CI.
+- Se conservan los ajustes visuales de tokens (anillos de `NebulaRadio` y `NebulaSlider`, degradado del peligro en oscuro) porque forman parte del sistema en todos los navegadores.

@@ -9,7 +9,7 @@
 
 Auditoria WCAG 2.2 AA: pendiente
 
-Limitaciones declaradas: envuelve Tiptap (ADR 0024), cargado con `import()`; el fragmento diferido pesa 152.6 kB de JS gzip, por encima de 100 kB, con motivo en el ADR. El `v-model` es HTML saneado con lista blanca propia. Firefox y WebKit se verifican en CI.
+Limitaciones declaradas: envuelve Tiptap (ADR 0024), cargado con `import()`; el fragmento diferido pesa 152.6 kB de JS gzip, por encima de 100 kB, con motivo en el ADR. El `v-model` es HTML saneado con lista blanca propia. WebKit se verifica en CI.
 
 ## Resultado por criterio
 

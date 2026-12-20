@@ -9,7 +9,7 @@
 
 Auditoria WCAG 2.2 AA: pendiente
 
-Limitaciones declaradas (ADR 0022): solo PDF; el texto de la página va en un contenedor solo para lectores y un PDF escaneado, sin capa de texto, no tiene alternativa textual (el visor lo declara con «Esta página no tiene texto disponible»); `pdfjs-dist` y su worker no se miden con límite; Firefox y WebKit se verifican en CI.
+Limitaciones declaradas (ADR 0022): solo PDF; el texto de la página va en un contenedor solo para lectores y un PDF escaneado, sin capa de texto, no tiene alternativa textual (el visor lo declara con «Esta página no tiene texto disponible»); `pdfjs-dist` y su worker no se miden con límite; WebKit se verifica en CI.
 
 ## Resultado por criterio
 

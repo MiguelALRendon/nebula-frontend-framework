@@ -26,7 +26,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-09 | cumple | Quitar, contador y los motivos `empty`, `duplicate`, `too-long` y `max` salen del diccionario es y en; un motivo propio pasa por `t` | `packages/ui/tests/NebulaTagInput.test.ts` (diccionario eco e inglés) |
 | CL-10 | cumple | Contador «n/max» con `.n-num` | `packages/ui/tests/NebulaTagInput.test.ts` (clase tabular) |
 | CL-11 | no aplica | Error y máximo son estados del control, no de negocio | - |
-| CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaTagInput.visual.spec.ts` con las 8 combinaciones (referencias locales de Chromium y Firefox) |
+| CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaTagInput.visual.spec.ts` con las 8 combinaciones (referencias locales de Chromium) |
 | CL-13 | cumple | Sin desbordamiento horizontal a 360 px | `packages/ui/e2e/NebulaTagInput.browsers.spec.ts` |
 | CL-14 | cumple | Historias vacío, hover, presionado, foco, con etiquetas, máximo, error y deshabilitado | `NebulaTagInput.story.vue` y `packages/ui/e2e/NebulaTagInput.visual.spec.ts` |
 | CL-15 | cumple | Umbrales 80 % y 60 % por archivo | Vitest v8: líneas 100 %, ramas 98.55 %; Stryker: 92.26 % |

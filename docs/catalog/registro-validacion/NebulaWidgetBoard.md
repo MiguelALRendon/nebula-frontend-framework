@@ -9,7 +9,7 @@
 
 Auditoria WCAG 2.2 AA: pendiente
 
-Limitaciones declaradas: solo se reorganiza en edición explícita; 12 columnas por defecto y como máximo 24; el empuje de solapes es hacia abajo y no compacta huecos; `y` se acota a 48 filas y `h` a 24; en móvil solo reordena con subir y bajar; el orden de lectura sigue el orden del arreglo. Firefox y WebKit se verifican en CI.
+Limitaciones declaradas: solo se reorganiza en edición explícita; 12 columnas por defecto y como máximo 24; el empuje de solapes es hacia abajo y no compacta huecos; `y` se acota a 48 filas y `h` a 24; en móvil solo reordena con subir y bajar; el orden de lectura sigue el orden del arreglo. WebKit se verifica en CI.
 
 ## Resultado por criterio
 

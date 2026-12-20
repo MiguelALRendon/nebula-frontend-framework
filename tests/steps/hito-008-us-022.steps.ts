@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { After, Given, Then, When } from '@cucumber/cucumber'
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import NebulaSortableList, { type SortItem } from '../../packages/ui/src/components/NebulaSortableList.vue'
+import { nextFrame } from './frame'
 
 interface SortWorld {
   view?: VueWrapper
@@ -85,6 +86,7 @@ When('se arrastra el paso {string} y el puntero se cancela', async function (thi
 })
 
 When('se pide reordenar la lista', async function (this: SortWorld) {
+  await nextFrame()
   await this.view!.find('button.expand').trigger('click')
   await flushPromises()
 })

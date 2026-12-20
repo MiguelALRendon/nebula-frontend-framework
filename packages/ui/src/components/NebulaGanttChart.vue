@@ -506,14 +506,12 @@ onBeforeUnmount(() => {
 }
 .board :deep(.current-highlight) {
   position: absolute;
-  pointer-events: none;
   z-index: var(--z-sticky);
   width: 1px;
   background: var(--link);
 }
 .board :deep(.current-ball-highlight) {
   position: absolute;
-  pointer-events: none;
   z-index: calc(var(--z-sticky) + 3);
   border-radius: 50%;
   background: var(--link);

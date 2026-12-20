@@ -23,6 +23,7 @@ ringSuite(ID, [
 
 for (const combo of buildMatrix()) {
   test(`@a11y ${ID} contraste de zona, límites, filas y estados ${combo.id}`, async ({ page }) => {
+    test.slow()
     const root = await openVariant(page, ID, `${ID}-lista`)
     await applyCombo(page, combo)
     await expectContrast(page, root.locator('.fu-drop'), 'texto', 1)

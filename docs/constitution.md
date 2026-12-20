@@ -41,7 +41,8 @@ Estas decisiones se formalizaron en ADR y ya están enmendadas en `DESIGN.md` (2
 
 **Técnicas**
 - Vue 3 + TypeScript + Vite; monorepo con npm workspaces; Node 22.
-- Navegadores: **evergreen modernos** (últimas 2 versiones de Chrome, Edge, Firefox y Safari). Se permiten `backdrop-filter`, container queries, `color-mix()` y `:has()` sin fallbacks complejos.
+- Navegadores: **evergreen modernos** (últimas 2 versiones de Chrome, Edge y Safari). Se permiten `backdrop-filter`, container queries, `color-mix()` y `:has()` sin fallbacks complejos. Firefox no se soporta oficialmente (ADR 0030).
+  > Enmienda del 2026-12-20, aprobada expresamente por el responsable: se retira Firefox de los navegadores soportados; antes la restricción incluía «Firefox» entre los navegadores evergreen.
 - Tipografía: Sora (encabezados), Onest (interfaz), JetBrains Mono (datos técnicos).
 
 **Internacionalización**
@@ -63,7 +64,7 @@ Estas decisiones se formalizaron en ADR y ya están enmendadas en `DESIGN.md` (2
 
 Un cambio está terminado cuando:
 
-- El pipeline local pasa: compilación de tipos, `theme-check`, Gherkin y pruebas unitarias, con el e2e solo en Chromium. CI ejecuta además BDD, la mutación y el e2e en Firefox y WebKit.
+- El pipeline local pasa: compilación de tipos, `theme-check`, Gherkin y pruebas unitarias, con el e2e solo en Chromium. CI ejecuta además BDD, la mutación y el e2e en WebKit.
 - El código nuevo o modificado alcanza **80 % de cobertura** y **60 % de mutación** (la mutación se mide en CI). La línea base actual (≈13 % y ≈17 %) se sube de forma gradual; el bloqueo por umbral se activa cuando la línea base lo permita.
 - Todo componente nuevo tiene: pruebas, todos sus estados (reposo, hover, presionado, foco, deshabilitado y carga cuando aplique), versión clara y oscura, modo cómodo y compacto, comportamiento móvil, movimiento reducido y textos traducibles.
 - Cumple WCAG 2.2 AA con auditoría automática y revisión manual antes de cada versión publicada.

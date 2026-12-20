@@ -26,7 +26,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-09 | cumple | «Dígito n de m» y el mensaje de error genérico salen del diccionario es y en | `packages/ui/tests/NebulaOtpInput.test.ts` (diccionario eco e inglés) |
 | CL-10 | cumple | Casillas con `.n-num` y `tabular-nums` centradas, medido | `packages/ui/e2e/NebulaOtpInput.density.spec.ts` |
 | CL-11 | no aplica | Sin estados de negocio | - |
-| CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaOtpInput.visual.spec.ts` con las 8 combinaciones (referencias locales de Chromium y Firefox) |
+| CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaOtpInput.visual.spec.ts` con las 8 combinaciones (referencias locales de Chromium) |
 | CL-13 | cumple | Sin desbordamiento a 360 px | `packages/ui/e2e/NebulaOtpInput.browsers.spec.ts` |
 | CL-14 | cumple | Vacío, hover, foco, parcial, completo, error y deshabilitado (no hay estado presionado en una casilla de texto) | `NebulaOtpInput.story.vue` y `NebulaOtpInput.visual.spec.ts` |
 | CL-15 | cumple | Umbrales 80 % y 60 % por archivo | Vitest v8: 100 % líneas y ramas; Stryker: 82.12 % |

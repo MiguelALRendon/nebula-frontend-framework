@@ -1,10 +1,13 @@
 ---
 status: accepted
 date: 2026-12-18
+amended-by: 0030 (Firefox)
 deciders: [responsable del proyecto]
 ---
 
 # 0022. `pdfjs-dist` para el visor de documentos
+
+> Enmendado por [ADR 0030](0030-retiro-de-firefox.md) en lo relativo a Firefox.
 
 ## Context and Problem Statement
 

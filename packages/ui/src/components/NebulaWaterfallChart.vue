@@ -88,7 +88,7 @@ const { onKey } = useActiveMark(roving)
   <div class="chart" role="group" :aria-label="ariaLabel" :aria-describedby="`${uid}-hint`">
     <span :id="`${uid}-hint`" class="sr-only">{{ i18n.t('nebula.chart.hint') }}</span>
     <p v-if="count === 0" class="chart-empty">{{ i18n.t('nebula.chart.empty') }}</p>
-    <div v-else class="chart-scroll" tabindex="-1">
+    <div v-else class="chart-scroll">
       <div :ref="(element) => (roving.root.value = element as HTMLElement | null)" class="chart-plot" :style="{ minWidth: `${width}px` }">
         <svg class="chart-svg" :viewBox="`0 0 ${width} ${CHART_HEIGHT}`">
           <ChartYAxis :ticks="axis.ticks" :y="axis.y" :format="format" :width="width" />

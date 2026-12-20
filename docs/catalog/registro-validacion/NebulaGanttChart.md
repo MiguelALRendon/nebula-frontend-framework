@@ -9,7 +9,7 @@
 
 Auditoria WCAG 2.2 AA: pendiente
 
-Limitaciones declaradas (ADR 0023): `frappe-gantt` 1.2.2 solo reconoce el ratón para arrastrar y redimensionar; en táctil y con teclado se usan las flechas, el panel de botones y el asa de dependencias (con `pointer`). Los asideros de redimensionado miden 3 px y tienen alternativa equivalente de al menos 24 px (WCAG 2.5.8). La biblioteca no tiene método de destrucción y deja una escucha `mouseup` en `document` por instancia (el componente crea una sola). El CSS del paquete no se importa: se escribió con tokens. Firefox y WebKit se verifican en CI.
+Limitaciones declaradas (ADR 0023): `frappe-gantt` 1.2.2 solo reconoce el ratón para arrastrar y redimensionar; en táctil y con teclado se usan las flechas, el panel de botones y el asa de dependencias (con `pointer`). Los asideros de redimensionado miden 3 px y tienen alternativa equivalente de al menos 24 px (WCAG 2.5.8). La biblioteca no tiene método de destrucción y deja una escucha `mouseup` en `document` por instancia (el componente crea una sola). El CSS del paquete no se importa: se escribió con tokens. WebKit se verifica en CI.
 
 ## Resultado por criterio
 

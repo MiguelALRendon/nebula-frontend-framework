@@ -26,7 +26,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-09 | cumple | Separador, sin opciones, placeholder, «Nivel n», «Volver» y nombre del diálogo salen del diccionario es y en | `packages/ui/tests/NebulaCascader.test.ts` (diccionario eco e inglés) |
 | CL-10 | no aplica | Sin cifras | - |
 | CL-11 | no aplica | Error y máximo son estados del control, no de negocio | - |
-| CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaCascader.visual.spec.ts` con las 8 combinaciones (referencias locales de Chromium y Firefox) |
+| CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaCascader.visual.spec.ts` con las 8 combinaciones (referencias locales de Chromium) |
 | CL-13 | cumple | Sin desbordamiento horizontal a 360 px; a 390 px el panel ocupa la ventana con un nivel a la vez | `packages/ui/e2e/NebulaCascader.browsers.spec.ts` |
 | CL-14 | cumple | Historias cerrado, hover, presionado, foco, con ruta, abierto en cada nivel, nodo deshabilitado, vacío, error y deshabilitado | `NebulaCascader.story.vue` y `packages/ui/e2e/NebulaCascader.visual.spec.ts` |
 | CL-15 | cumple | Umbrales 80 % y 60 % por archivo | Vitest v8: líneas 100 %, ramas 97.72 %; Stryker: 88.71 % |
