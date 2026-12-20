@@ -28,7 +28,7 @@ import {
   type QueryGroup,
   type TableColumn,
   type TableSort,
-} from '@nebulafrw/ui'
+} from '@miguelalrendon/ui'
 import { clients } from '@/data/mock'
 
 const allColumns: TableColumn[] = [

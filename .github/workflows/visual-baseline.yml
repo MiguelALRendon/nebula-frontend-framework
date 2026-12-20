@@ -37,11 +37,11 @@ jobs:
           fi
       - name: Visual
         if: steps.refs.outputs.exists == 'true'
-        run: npm run test:visual -w @nebulafrw/ui
+        run: npm run test:visual -w @miguelalrendon/ui
       - name: Accessibility
-        run: npm run test:a11y -w @nebulafrw/ui
+        run: npm run test:a11y -w @miguelalrendon/ui
       - name: Browsers matrix
-        run: npm run test:browsers -w @nebulafrw/ui
+        run: npm run test:browsers -w @miguelalrendon/ui
 
   update-baseline:
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
@@ -57,7 +57,7 @@ jobs:
         run: npx playwright install --with-deps chromium
         working-directory: packages/ui
       - name: Generate references
-        run: npm run test:visual -w @nebulafrw/ui -- --update-snapshots=all
+        run: npm run test:visual -w @miguelalrendon/ui -- --update-snapshots=all
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: visual-references

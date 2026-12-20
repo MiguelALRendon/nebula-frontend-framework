@@ -12,7 +12,7 @@ related: [ref-ui-services, concept-motion]
 # Cambiar tema, color principal, densidad y movimiento
 
 ```ts
-import { theme, toggleTheme } from '@nebulafrw/ui'
+import { theme, toggleTheme } from '@miguelalrendon/ui'
 
 toggleTheme()          // alterna claro / oscuro
 theme.hue = 214        // color principal (matiz 0–360); el secundario se deriva
@@ -26,7 +26,7 @@ theme.motion = 'reduce' // 'system' | 'full' | 'reduce'
 ## Densidad
 
 ```ts
-import { density } from '@nebulafrw/ui'
+import { density } from '@miguelalrendon/ui'
 
 density.mode = 'compact' // 'comfortable' | 'compact'
 ```

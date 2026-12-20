@@ -15,7 +15,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebulafrw/tokens` | `node scripts/check-vue-styles.mjs --base f1d33db` |
+| CL-01 | cumple | Solo variables de `@miguelalrendon/tokens` | `node scripts/check-vue-styles.mjs --base f1d33db` |
 | CL-02 | cumple | Espaciados desde `--sp-*` | `e2e/NebulaPopover.density.spec.ts` |
 | CL-03 | cumple | Cerrar de al menos 24x24 px | `e2e/NebulaPopover.density.spec.ts` |
 | CL-04 | cumple | Texto 4.5:1, iconos y foco 3:1 en claro y oscuro | `e2e/NebulaPopover.a11y.spec.ts` |
@@ -29,8 +29,8 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-12 | cumple | Claro y oscuro; la comparación de capturas corre en CI con referencias pendientes de generar | `e2e/NebulaPopover.visual.spec.ts` |
 | CL-13 | cumple | Cabe a 320 px sin desbordar | `e2e/NebulaPopover.browsers.spec.ts` |
 | CL-14 | cumple | Estados de interacción de `NebulaButton`; sin deshabilitado ni carga propios | `NebulaPopover.story.vue` |
-| CL-15 | no cumple | Cobertura sobre 80 %; la mutación se mide solo en CI | `npm run check:changed -w @nebulafrw/ui -- --base f1d33db` |
-| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebulafrw/ui -- NebulaPopover`: JS 22.6 kB, CSS 1.7 kB |
+| CL-15 | no cumple | Cobertura sobre 80 %; la mutación se mide solo en CI | `npm run check:changed -w @miguelalrendon/ui -- --base f1d33db` |
+| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @miguelalrendon/ui -- NebulaPopover`: JS 22.6 kB, CSS 1.7 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `NebulaPopover.story.vue` |
 | CL-18 | cumple | Solo props, eventos y slots; prefijo `Nebula` | `packages/ui/src/index.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

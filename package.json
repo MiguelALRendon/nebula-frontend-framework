@@ -7,10 +7,10 @@
     "apps/*"
   ],
   "scripts": {
-    "dev": "npm run dev -w @nebulafrw/demo",
-    "build:lib": "npm run build -w @nebulafrw/ui",
-    "build": "npm run build:lib && npm run build -w @nebulafrw/demo",
-    "typecheck": "npm run typecheck -w @nebulafrw/ui && npm run typecheck -w @nebulafrw/demo",
+    "dev": "npm run dev -w @miguelalrendon/demo",
+    "build:lib": "npm run build -w @miguelalrendon/ui",
+    "build": "npm run build:lib && npm run build -w @miguelalrendon/demo",
+    "typecheck": "npm run typecheck -w @miguelalrendon/ui && npm run typecheck -w @miguelalrendon/demo",
     "format": "prettier --write packages apps scripts tests",
     "mutation:changed": "node scripts/mutation-changed.mjs",
     "changeset": "changeset",

@@ -29,11 +29,11 @@ jobs:
       - name: Build
         run: npm run build:lib
       - name: Test
-        run: npm test -w @nebulafrw/ui
+        run: npm test -w @miguelalrendon/ui
       - name: BDD
         run: npx cucumber-js
       - name: Peso por punto de entrada
-        run: npm run perf -w @nebulafrw/ui
+        run: npm run perf -w @miguelalrendon/ui
 
   a11y:
     runs-on: ubuntu-latest
@@ -53,7 +53,7 @@ jobs:
         run: npx playwright install --with-deps chromium
         working-directory: packages/ui
       - name: Accesibilidad (fragmento ${{ matrix.shard }} de 6)
-        run: npm run test:a11y -w @nebulafrw/ui -- --shard=${{ matrix.shard }}/6 --pass-with-no-tests
+        run: npm run test:a11y -w @miguelalrendon/ui -- --shard=${{ matrix.shard }}/6 --pass-with-no-tests
 
   audit-signoff:
     runs-on: ubuntu-latest
@@ -103,7 +103,7 @@ jobs:
     environment: npm-publish
     permissions:
       contents: write
-      id-token: write
+      packages: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -111,9 +111,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.x'
-          registry-url: 'https://registry.npmjs.org'
-      - name: npm con publicacion de confianza
-        run: npm install -g npm@^11.5.1
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@miguelalrendon'
       - name: Install
         run: npm ci
       - name: Publicar
@@ -122,4 +121,4 @@ jobs:
           publish: npm run release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_CONFIG_PROVENANCE: 'true'
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

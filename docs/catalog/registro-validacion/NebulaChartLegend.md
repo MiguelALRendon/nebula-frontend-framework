@@ -15,7 +15,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebulafrw/tokens`; los colores de serie llegan por `style` desde la paleta o el consumidor | `node scripts/check-vue-styles.mjs --base HEAD` |
+| CL-01 | cumple | Solo variables de `@miguelalrendon/tokens`; los colores de serie llegan por `style` desde la paleta o el consumidor | `node scripts/check-vue-styles.mjs --base HEAD` |
 | CL-02 | cumple | Espaciados y altura mínima desde `--sp-*`, `--h-row` y `--tap`; los items se ajustan en varias filas | `packages/ui/e2e/NebulaChartLegend.browsers.spec.ts` |
 | CL-03 | cumple | Cada item de al menos 24×24 px CSS en cómodo y compacto | `packages/ui/e2e/NebulaChartLegend.density.spec.ts` |
 | CL-04 | cumple | Texto del item sobre la superficie, muestra de color 3:1 y icono de ojo atenuado con el color de texto secundario; axe en claro y oscuro | `packages/ui/e2e/NebulaChartLegend.a11y.spec.ts` |
@@ -29,8 +29,8 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaChartLegend.a11y.spec.ts`; la comparación visual corre en CI (referencias pendientes de generar) |
 | CL-13 | cumple | Sin desbordamiento a 320 px, con textos sin espacios | `packages/ui/e2e/NebulaChartLegend.browsers.spec.ts` |
 | CL-14 | cumple | Ninguna operación depende solo de hover: el teclado y la tabla ofrecen lo mismo | `packages/ui/e2e/NebulaChartLegend.a11y.spec.ts` |
-| CL-15 | no cumple | Cobertura al menos 88 % de ramas y 100 % de líneas; la mutación se mide solo en CI | `npm run check:changed -w @nebulafrw/ui -- --base d563326` |
-| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebulafrw/ui -- NebulaChartLegend`: JS 21.59 kB, CSS 0.55 kB |
+| CL-15 | no cumple | Cobertura al menos 88 % de ramas y 100 % de líneas; la mutación se mide solo en CI | `npm run check:changed -w @miguelalrendon/ui -- --base d563326` |
+| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @miguelalrendon/ui -- NebulaChartLegend`: JS 21.59 kB, CSS 0.55 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `packages/ui/e2e/NebulaChartLegend.visual.spec.ts` y `NebulaChartLegend.story.vue` |
 | CL-18 | cumple | Solo props, eventos y slots; prefijo `Nebula` | `packages/ui/src/index.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

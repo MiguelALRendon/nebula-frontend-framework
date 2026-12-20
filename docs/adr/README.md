@@ -30,9 +30,10 @@ Formato MADR. Los ADR `accepted` son inmutables: un cambio se registra con un AD
 | [0024](0024-tiptap-editor-de-texto-enriquecido.md) | Tiptap para el editor de texto enriquecido | accepted | — |
 | [0025](0025-vue-flow-editor-de-flujos.md) | Vue Flow para el editor de flujos | accepted | — |
 | [0026](0026-servicio-de-capas.md) | Servicio de capas para las superposiciones | accepted | — |
-| [0027](0027-scope-nebulafrw-en-npm.md) | Scope `@nebulafrw` para los paquetes publicados | accepted | — |
+| [0027](0027-scope-nebulafrw-en-npm.md) | Scope `@nebulafrw` para los paquetes publicados en npm | accepted (enmendado por 0031 en lo relativo al registro y al scope) | — |
 | [0028](0028-contraste-de-los-tratamientos-del-boton.md) | Tokens de contraste de los tratamientos del botón | accepted | aplicada |
 | [0029](0029-referencias-de-capturas-versionadas-y-comparacion-en-ci.md) | Referencias de capturas versionadas y comparación visual solo en CI | accepted | — |
 | [0030](0030-retiro-de-firefox.md) | Retiro del soporte oficial de Firefox | accepted | — |
+| [0031](0031-publicacion-en-github-packages.md) | Publicación en GitHub Packages con scope `@miguelalrendon` | accepted | — |
 
 Plantilla: [0000-template.md](0000-template.md).

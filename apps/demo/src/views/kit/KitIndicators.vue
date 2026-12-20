@@ -21,7 +21,7 @@ import {
   type ThreadComment,
   type TimelineItem,
   type UploadFile,
-} from '@nebulafrw/ui'
+} from '@miguelalrendon/ui'
 
 const board = ref<BoardWidget[]>([
   { id: 'ventas', title: 'Ventas', x: 0, y: 0, w: 4, h: 2 },

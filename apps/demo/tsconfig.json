@@ -14,18 +14,18 @@
     "types": ["vite/client", "node"],
     "paths": {
       "@/*": ["./src/*"],
-      "@nebulafrw/ui": ["../../packages/ui/src/index.ts"],
-      "@nebulafrw/ui/document-viewer": ["../../packages/ui/src/entries/document-viewer.ts"],
-      "@nebulafrw/ui/gantt-chart": ["../../packages/ui/src/entries/gantt-chart.ts"],
-      "@nebulafrw/ui/resource-scheduler": ["../../packages/ui/src/entries/resource-scheduler.ts"],
-      "@nebulafrw/ui/org-chart": ["../../packages/ui/src/entries/org-chart.ts"],
-      "@nebulafrw/ui/rich-text-editor": ["../../packages/ui/src/entries/rich-text-editor.ts"],
-      "@nebulafrw/ui/flow-editor": ["../../packages/ui/src/entries/flow-editor.ts"],
-      "@nebulafrw/ui/nebula-virtual-table": ["../../packages/ui/src/entries/nebula-virtual-table.ts"],
-      "@nebulafrw/ui/nebula-pivot-table": ["../../packages/ui/src/entries/nebula-pivot-table.ts"],
-      "@nebulafrw/ui/nebula-editable-line-grid": ["../../packages/ui/src/entries/nebula-editable-line-grid.ts"],
-      "@nebulafrw/ui/nebula-widget-board": ["../../packages/ui/src/entries/nebula-widget-board.ts"],
-      "@nebulafrw/ui/nebula-command-palette": ["../../packages/ui/src/entries/nebula-command-palette.ts"]
+      "@miguelalrendon/ui": ["../../packages/ui/src/index.ts"],
+      "@miguelalrendon/ui/document-viewer": ["../../packages/ui/src/entries/document-viewer.ts"],
+      "@miguelalrendon/ui/gantt-chart": ["../../packages/ui/src/entries/gantt-chart.ts"],
+      "@miguelalrendon/ui/resource-scheduler": ["../../packages/ui/src/entries/resource-scheduler.ts"],
+      "@miguelalrendon/ui/org-chart": ["../../packages/ui/src/entries/org-chart.ts"],
+      "@miguelalrendon/ui/rich-text-editor": ["../../packages/ui/src/entries/rich-text-editor.ts"],
+      "@miguelalrendon/ui/flow-editor": ["../../packages/ui/src/entries/flow-editor.ts"],
+      "@miguelalrendon/ui/nebula-virtual-table": ["../../packages/ui/src/entries/nebula-virtual-table.ts"],
+      "@miguelalrendon/ui/nebula-pivot-table": ["../../packages/ui/src/entries/nebula-pivot-table.ts"],
+      "@miguelalrendon/ui/nebula-editable-line-grid": ["../../packages/ui/src/entries/nebula-editable-line-grid.ts"],
+      "@miguelalrendon/ui/nebula-widget-board": ["../../packages/ui/src/entries/nebula-widget-board.ts"],
+      "@miguelalrendon/ui/nebula-command-palette": ["../../packages/ui/src/entries/nebula-command-palette.ts"]
     }
   },
   "include": ["src/**/*.ts", "src/**/*.vue", "vite.config.ts", "../../packages/ui/src/types/frappe-gantt.d.ts"]

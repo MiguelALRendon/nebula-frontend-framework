@@ -15,7 +15,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebulafrw/tokens` | `node scripts/check-vue-styles.mjs --base 81dbd3a` |
+| CL-01 | cumple | Solo variables de `@miguelalrendon/tokens` | `node scripts/check-vue-styles.mjs --base 81dbd3a` |
 | CL-02 | cumple | Alturas y espaciados por tokens; compacto mide menos que cómodo | `packages/ui/e2e/NebulaSidebar.density.spec.ts` |
 | CL-03 | cumple | Objetivos de al menos 24 px | `packages/ui/e2e/NebulaSidebar.density.spec.ts` |
 | CL-04 | cumple | Texto 4.5:1 y controles e iconos 3:1 en las 8 combinaciones | `packages/ui/e2e/NebulaSidebar.a11y.spec.ts` |
@@ -29,8 +29,8 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaSidebar.visual.spec.ts` (la comparación corre en CI; referencias pendientes de generar) y `packages/ui/e2e/NebulaSidebar.a11y.spec.ts` |
 | CL-13 | cumple | Sin desbordamiento a 360 px | `packages/ui/e2e/NebulaSidebar.browsers.spec.ts` |
 | CL-14 | cumple | Expandido, contraído, búsqueda, sin resultados, flotante, hover, foco y deshabilitado | `packages/ui/src/components/NebulaSidebar.story.vue` |
-| CL-15 | no cumple | Cobertura de 80 % cumplida en local; la mutación de 60 % se mide en CI y todavía no se ha ejecutado | `npm run check:changed -w @nebulafrw/ui -- --base 81dbd3a` |
-| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebulafrw/ui -- NebulaSidebar`: JS 24.41 kB, CSS 3.22 kB |
+| CL-15 | no cumple | Cobertura de 80 % cumplida en local; la mutación de 60 % se mide en CI y todavía no se ha ejecutado | `npm run check:changed -w @miguelalrendon/ui -- --base 81dbd3a` |
+| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @miguelalrendon/ui -- NebulaSidebar`: JS 24.41 kB, CSS 3.22 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `packages/ui/src/components/NebulaSidebar.story.vue` y `packages/ui/e2e/NebulaSidebar.visual.spec.ts` |
 | CL-18 | cumple | Solo props, eventos y slots; prefijo `Nebula` | `packages/ui/src/index.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

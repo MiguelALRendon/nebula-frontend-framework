@@ -51,7 +51,7 @@ export function renderBaseline(rows: BaselineRow[], date: string): string {
     '',
     '# Linea base de calidad de los componentes',
     '',
-    `Generada por \`npm run baseline -w @nebulafrw/ui\` el ${date}. Umbral exigido al cierre de la epica: ${COVERAGE_MIN} % de cobertura y ${MUTATION_MIN} % de mutacion (AC-056.3).`,
+    `Generada por \`npm run baseline -w @miguelalrendon/ui\` el ${date}. Umbral exigido al cierre de la epica: ${COVERAGE_MIN} % de cobertura y ${MUTATION_MIN} % de mutacion (AC-056.3).`,
     '',
     `| Componente | Archivo | ${COVERAGE_METRICS.join(' | ')} | Mutacion | Auditoria WCAG 2.2 AA |`,
     `|---|---|${COVERAGE_METRICS.map(() => '---').join('|')}|---|---|`,

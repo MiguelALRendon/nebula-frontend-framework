@@ -1,4 +1,4 @@
-# @nebulafrw/tokens
+# @miguelalrendon/tokens
 
 ## 0.1.1
 

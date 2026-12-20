@@ -48,7 +48,7 @@ Claro, para este caso el usuario final es el generador futuro de formularios y E
 
 ## Q-007 · objetivo negocio
 
-¿Qué problema concreto del generador de interfaces del ERP resuelven los 100 componentes? Confirme o corrija esta redacción: «que el generador pueda componer pantallas completas usando solo @nebulafrw/ui, sin construir piezas a mano». Indique también un ejemplo de pantalla que hoy no se puede componer y qué resultado de negocio espera.
+¿Qué problema concreto del generador de interfaces del ERP resuelven los 100 componentes? Confirme o corrija esta redacción: «que el generador pueda componer pantallas completas usando solo @miguelalrendon/ui, sin construir piezas a mano». Indique también un ejemplo de pantalla que hoy no se puede componer y qué resultado de negocio espera.
 
 *Por qué se pregunta:* Las fuentes dicen qué se construye, no qué dolor justifica ampliar la librería; es la base del problema y del objetivo.
 

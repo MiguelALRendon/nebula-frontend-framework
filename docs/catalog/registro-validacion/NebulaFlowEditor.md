@@ -17,7 +17,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebulafrw/tokens`; las reglas estructurales de Vue Flow se reescriben con tokens | `node scripts/check-vue-styles.mjs` |
+| CL-01 | cumple | Solo variables de `@miguelalrendon/tokens`; las reglas estructurales de Vue Flow se reescriben con tokens | `node scripts/check-vue-styles.mjs` |
 | CL-02 | cumple | Alto del lienzo por `--h-control` y botones por `--h-control-sm`; más bajos en compacto | `e2e/NebulaFlowEditor.density.spec.ts` |
 | CL-03 | cumple | Nodos, asas de conexión y botones miden al menos 24×24 px en cómodo y compacto | `e2e/NebulaFlowEditor.density.spec.ts` |
 | CL-04 | cumple | Texto del nodo 4.5:1, aristas, asas e iconos 3:1 y anillo de foco 3:1, en claro y oscuro | `e2e/NebulaFlowEditor.a11y.spec.ts` |
@@ -31,10 +31,10 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-12 | cumple | Claro y oscuro legibles | `e2e/NebulaFlowEditor.a11y.spec.ts`; comparación visual en CI (referencias pendientes) |
 | CL-13 | cumple | Sin desbordamiento a 320 px; el lienzo recorta y el panel parte textos | `e2e/NebulaFlowEditor.browsers.spec.ts` |
 | CL-14 | cumple | Vacío, cargando, error de carga, solo lectura, ids repetidos, aristas inválidas, etiquetas con marcado, coordenadas extremas y 200 nodos | `tests/NebulaFlowEditor.test.ts`, `tests/flowModel.test.ts` y `e2e/NebulaFlowEditor.browsers.spec.ts` |
-| CL-15 | no cumple | Cobertura 100 % líneas, 96.77 % ramas, 100 % funciones y 98.81 % sentencias (`flowModel.ts` 100 %); la mutación se mide solo en CI | `npm run check:changed -w @nebulafrw/ui -- --base 827b56a` |
-| CL-16 | cumple | Entrada estática: JS 30.98 kB y CSS 2.59 kB gzip; diferido 56.59 kB de JS y sin CSS | `npm run perf -w @nebulafrw/ui -- NebulaFlowEditor` |
+| CL-15 | no cumple | Cobertura 100 % líneas, 96.77 % ramas, 100 % funciones y 98.81 % sentencias (`flowModel.ts` 100 %); la mutación se mide solo en CI | `npm run check:changed -w @miguelalrendon/ui -- --base 827b56a` |
+| CL-16 | cumple | Entrada estática: JS 30.98 kB y CSS 2.59 kB gzip; diferido 56.59 kB de JS y sin CSS | `npm run perf -w @miguelalrendon/ui -- NebulaFlowEditor` |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `e2e/NebulaFlowEditor.visual.spec.ts` y `NebulaFlowEditor.story.vue` |
-| CL-18 | cumple | Solo props y eventos; prefijo `Nebula`; no muta `modelValue`; subruta `@nebulafrw/ui/flow-editor` | `src/entries/flow-editor.ts` y `tests/entries.test.ts` |
+| CL-18 | cumple | Solo props y eventos; prefijo `Nebula`; no muta `modelValue`; subruta `@miguelalrendon/ui/flow-editor` | `src/entries/flow-editor.ts` y `tests/entries.test.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |
 | CL-20 | no aplica | No es NebulaCounterBadge | - |
 | CL-21 | cumple | Radios por token; sin bordes estructurales | Revisión de estilos |

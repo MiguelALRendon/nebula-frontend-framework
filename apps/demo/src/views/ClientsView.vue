@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { NebulaCard, NebulaButton, NebulaBadge, NebulaDialog, NebulaIcon, NebulaField, notify, initials } from '@nebulafrw/ui'
+import { NebulaCard, NebulaButton, NebulaBadge, NebulaDialog, NebulaIcon, NebulaField, notify, initials } from '@miguelalrendon/ui'
 import { clients, projects, statusMeta, type Client } from '@/data/mock'
 import { openProject, newProject } from '@/stores/projectTabs'
 import { fmtCount, fmtMoney, t } from '@/utils/format'

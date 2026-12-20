@@ -31,7 +31,7 @@ import {
   type ResultVariant,
   type TourStep,
   type WindowSpec,
-} from '@nebulafrw/ui'
+} from '@miguelalrendon/ui'
 
 const alerts: { tone: NebulaTone; title: string; text: string }[] = [
   { tone: 'success', title: 'Pedido guardado', text: 'El folio 1042 quedó registrado.' },

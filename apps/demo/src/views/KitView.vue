@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { defineAsyncComponent, ref, type Component } from 'vue'
-import { NebulaLoader, NebulaTabs, type TabsItem } from '@nebulafrw/ui'
+import { NebulaLoader, NebulaTabs, type TabsItem } from '@miguelalrendon/ui'
 
 const lazy = (loader: () => Promise<{ default: Component }>) => defineAsyncComponent({ loader, loadingComponent: NebulaLoader })
 

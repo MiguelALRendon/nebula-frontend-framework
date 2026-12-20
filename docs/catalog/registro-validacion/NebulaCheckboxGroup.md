@@ -15,7 +15,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebulafrw/tokens` | `node scripts/check-vue-styles.mjs --base HEAD` y grep de C12 sin coincidencias |
+| CL-01 | cumple | Solo variables de `@miguelalrendon/tokens` | `node scripts/check-vue-styles.mjs --base HEAD` y grep de C12 sin coincidencias |
 | CL-02 | cumple | Alturas desde `--h-control` y `--sp-*` | `packages/ui/e2e/NebulaCheckboxGroup.density.spec.ts` mide ambos modos |
 | CL-03 | cumple | Objetivos de al menos 24x24 px (`--tap`) | `packages/ui/e2e/NebulaCheckboxGroup.density.spec.ts` |
 | CL-04 | cumple | Texto 4.5:1, iconos y foco 3:1 medidos; el límite del control y su indicador de estado usan el contorno `--ring-primary` (sombra inset de 1.5 px, `--link` en claro y `--primary-lo` en oscuro) medido contra la superficie exterior: `.cb` 4.25 claro / 7.36 oscuro. Antes, solo sombra: a lo sumo 1.58:1 en claro y 1.15:1 en oscuro | `packages/ui/e2e/NebulaCheckboxGroup.a11y.spec.ts` (`ringSuite`, `expectControlRings`, claro y oscuro) |
@@ -30,7 +30,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-13 | cumple | Sin desbordamiento horizontal | `packages/ui/e2e/NebulaCheckboxGroup.browsers.spec.ts` a 360 px |
 | CL-14 | cumple | Reposo, parcial, completo, opción deshabilitada y deshabilitado; hover y presionado son los de `NebulaCheckbox` | Historias y `packages/ui/e2e/NebulaCheckboxGroup.visual.spec.ts` |
 | CL-15 | cumple | Umbrales 80 % y 60 % por archivo | Vitest v8: líneas 100 %, ramas 100 %; Stryker: 100.00 % (y choice.ts 99.04 % en su utilidad compartida) |
-| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebulafrw/ui -- NebulaCheckboxGroup`: JS 13.36 kB, CSS 0.71 kB |
+| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @miguelalrendon/ui -- NebulaCheckboxGroup`: JS 13.36 kB, CSS 0.71 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `packages/ui/e2e/NebulaCheckboxGroup.visual.spec.ts` y `NebulaCheckboxGroup.story.vue` |
 | CL-18 | cumple | Solo props, slots y eventos; prefijo `Nebula` | `packages/ui/src/index.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

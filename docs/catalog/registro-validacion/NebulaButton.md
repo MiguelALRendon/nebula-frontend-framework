@@ -15,7 +15,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebulafrw/tokens`; el ancho del anillo de foco pasa a `--focus-w` | `node scripts/check-vue-styles.mjs --base HEAD` |
+| CL-01 | cumple | Solo variables de `@miguelalrendon/tokens`; el ancho del anillo de foco pasa a `--focus-w` | `node scripts/check-vue-styles.mjs --base HEAD` |
 | CL-02 | cumple | Altura desde `--h-control`, `--h-control-sm` y `--h-control-lg`; padding proporcional | `packages/ui/e2e/NebulaButton.density.spec.ts` (compacto menor que cómodo) |
 | CL-03 | cumple | Los 10 botones de cada estado miden al menos 24 px en ambos modos | `packages/ui/e2e/NebulaButton.density.spec.ts` y `packages/ui/e2e/NebulaButton.browsers.spec.ts` |
 | CL-04 | cumple | Texto 4.5:1 en los 6 estados y foco 3:1 medidos en Chromium. Contorno `--ring-primary` en bordered y filled principal: `.v-bordered:not(.danger)` 4.25 claro / 7.36 oscuro; `.v-bordered.danger` 3.61 claro / 5.54 oscuro; `.v-filled:not(.danger)` 4.25 claro / 7.36 oscuro. El filled de peligro se delimita por su relleno: 6.56 a 8.48:1 en claro y 7.46 a 12.56:1 en oscuro contra el fondo; en oscuro su degradado pasa a `--error-fg` → `--error-ic` y el texto mide 6.27:1 como mínimo en cargando compacto (antes 4.47). Bordered de peligro con `--ring-error` (fila `.v-bordered.danger`) | `packages/ui/e2e/NebulaButton.a11y.spec.ts` (axe, contraste y `ringSuite`) |
@@ -30,7 +30,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-13 | cumple | Sin desbordamiento a 360 px | `packages/ui/e2e/NebulaButton.browsers.spec.ts` (360 px) |
 | CL-14 | cumple | Reposo, hover, presionado, foco, deshabilitado y cargando; ninguna operación depende del hover | `NebulaButton.story.vue` y `packages/ui/e2e/NebulaButton.visual.spec.ts` |
 | CL-15 | cumple | Umbrales 80 % y 60 % | Vitest v8: 100 % de líneas, ramas, funciones y sentencias; Stryker: 100 % |
-| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebulafrw/ui -- NebulaButton`: JS 15.15 kB, CSS 1.41 kB |
+| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @miguelalrendon/ui -- NebulaButton`: JS 15.15 kB, CSS 1.41 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `NebulaButton.visual.spec.ts` y `NebulaButton.story.vue` |
 | CL-18 | cumple | Agnóstico del dominio (solo props y slot) y con el prefijo `Nebula` desde el renombrado de HITO-019, sin alias | `packages/ui/src/index.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

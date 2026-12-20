@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { currencyCode, fmtCompact, fmtCount, fmtPercent, fmtSignedPercent, fmtWhen, t } from '@/utils/format'
 import { computed, reactive } from 'vue'
-import { NebulaCard, NebulaButton, NebulaBadge, NebulaIcon, NebulaAreaChart, NebulaDonutChart, NebulaBarChart, notify, type IconName } from '@nebulafrw/ui'
+import { NebulaCard, NebulaButton, NebulaBadge, NebulaIcon, NebulaAreaChart, NebulaDonutChart, NebulaBarChart, notify, type IconName } from '@miguelalrendon/ui'
 import { monthlyRevenue, monthlyDelivery, clients, teams, projects, weeklyActivity } from '@/data/mock'
 
 const props = defineProps<{ mode?: string }>()

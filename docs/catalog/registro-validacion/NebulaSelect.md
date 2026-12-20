@@ -15,7 +15,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). Los criterios están en e
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebulafrw/tokens` | `node scripts/check-vue-styles.mjs --base ec66caa` |
+| CL-01 | cumple | Solo variables de `@miguelalrendon/tokens` | `node scripts/check-vue-styles.mjs --base ec66caa` |
 | CL-02 | cumple | el control sale de `--h-control` y cada opción de `--h-option` (40 px cómodo, 32 px compacto) | `packages/ui/tests/NebulaSelect.test.ts` y `packages/ui/e2e/NebulaSelect.a11y.spec.ts` |
 | CL-03 | cumple | opción de 32 px como mínimo en compacto; el anclaje y los cierres salen de `usePopoverLayer` | `packages/ui/tests/NebulaSelect.test.ts` y `packages/ui/e2e/NebulaSelect.a11y.spec.ts` |
 | CL-04 | cumple | Texto, contorno y anillo 3:1 en claro y oscuro | `packages/ui/e2e/NebulaSelect.a11y.spec.ts` |
@@ -29,8 +29,8 @@ Resultado: cumple, no cumple o no aplica (con motivo). Los criterios están en e
 | CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaSelect.visual.spec.ts` (la comparación corre en CI; referencias pendientes de generar) |
 | CL-13 | cumple | Cabe en 360 px sin desbordar y sin errores de consola | `packages/ui/e2e/NebulaExistentes.browsers.spec.ts` |
 | CL-14 | cumple | Cerrado, con valor, abierto, error, deshabilitado, hover, presionado y foco | `NebulaSelect.story.vue` |
-| CL-15 | no cumple | Cobertura de líneas 100 %, ramas 93.87 % y funciones 100 %; la mutación se mide solo en CI | `npm run check:changed -w @nebulafrw/ui -- --base ec66caa` |
-| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebulafrw/ui -- NebulaSelect`: JS 31.58 kB, CSS 1.59 kB |
+| CL-15 | no cumple | Cobertura de líneas 100 %, ramas 93.87 % y funciones 100 %; la mutación se mide solo en CI | `npm run check:changed -w @miguelalrendon/ui -- --base ec66caa` |
+| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @miguelalrendon/ui -- NebulaSelect`: JS 31.58 kB, CSS 1.59 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones: cerrado, con-valor, abierto, error, deshabilitado, hover, presionado, foco | `NebulaSelect.story.vue` y `packages/ui/e2e/NebulaSelect.visual.spec.ts` |
 | CL-18 | cumple | Solo props, eventos y slots; prefijo `Nebula` | `packages/ui/src/index.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

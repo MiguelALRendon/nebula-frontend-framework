@@ -15,7 +15,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). Los criterios están en e
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebulafrw/tokens` | `node scripts/check-vue-styles.mjs --base ec66caa` |
+| CL-01 | cumple | Solo variables de `@miguelalrendon/tokens` | `node scripts/check-vue-styles.mjs --base ec66caa` |
 | CL-02 | cumple | tamaño de `--spark-w` por `--spark-h` (88 por 32 px cómodo, 72 por 26 px compacto) | `packages/ui/tests/NebulaSparkline.test.ts` y `packages/ui/e2e/NebulaSparkline.a11y.spec.ts` |
 | CL-03 | no aplica | no es interactiva | `packages/ui/tests/NebulaSparkline.test.ts` y `packages/ui/e2e/NebulaSparkline.a11y.spec.ts` |
 | CL-04 | cumple | Trazo 3:1 e icono de tendencia 3:1 en claro y oscuro | `packages/ui/e2e/NebulaSparkline.a11y.spec.ts` |
@@ -29,8 +29,8 @@ Resultado: cumple, no cumple o no aplica (con motivo). Los criterios están en e
 | CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaSparkline.visual.spec.ts` (la comparación corre en CI; referencias pendientes de generar) |
 | CL-13 | cumple | Cabe en 360 px sin desbordar y sin errores de consola | `packages/ui/e2e/NebulaExistentes.browsers.spec.ts` |
 | CL-14 | no aplica | No es interactivo; las historias cubren base, sube, baja, constante y un punto | `NebulaSparkline.story.vue` |
-| CL-15 | no cumple | Cobertura de líneas 100 %, ramas 95.65 % y funciones 100 %; la mutación se mide solo en CI | `npm run check:changed -w @nebulafrw/ui -- --base ec66caa` |
-| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebulafrw/ui -- NebulaSparkline`: JS 27.32 kB, CSS 0.48 kB |
+| CL-15 | no cumple | Cobertura de líneas 100 %, ramas 95.65 % y funciones 100 %; la mutación se mide solo en CI | `npm run check:changed -w @miguelalrendon/ui -- --base ec66caa` |
+| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @miguelalrendon/ui -- NebulaSparkline`: JS 27.32 kB, CSS 0.48 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones: base, sube, baja, constante, un-punto | `NebulaSparkline.story.vue` y `packages/ui/e2e/NebulaSparkline.visual.spec.ts` |
 | CL-18 | cumple | Solo props, eventos y slots; prefijo `Nebula` | `packages/ui/src/index.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

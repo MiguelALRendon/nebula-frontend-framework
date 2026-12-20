@@ -18,7 +18,7 @@ Las plans ejecutables (`.feature` Gherkin) viven en `plans/`, no aqui.
 
 ## Guías para usar y ampliar la librería
 
-Dirigidas a cualquier aplicación que consuma `@nebulafrw/ui` y `@nebulafrw/tokens`:
+Dirigidas a cualquier aplicación que consuma `@miguelalrendon/ui` y `@miguelalrendon/tokens`:
 
 - [Primeros pasos con Nébula](human-explanations/primeros-pasos-con-nebula.md)
 - [Usar Nébula en una aplicación Vue](to-skills/use-nebula-in-an-app.md)

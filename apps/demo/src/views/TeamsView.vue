@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { fmtPercent } from '@/utils/format'
-import { NebulaCard, NebulaProgress, NebulaBadge, NebulaIcon, NebulaButton, openMenu, notify } from '@nebulafrw/ui'
+import { NebulaCard, NebulaProgress, NebulaBadge, NebulaIcon, NebulaButton, openMenu, notify } from '@miguelalrendon/ui'
 import UserAvatar from '@/components/UserAvatar.vue'
 import { teams, users, projects } from '@/data/mock'
 import { openView } from '@/stores/workspace'

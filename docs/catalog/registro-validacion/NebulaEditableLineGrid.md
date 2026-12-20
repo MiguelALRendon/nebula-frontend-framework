@@ -17,7 +17,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebulafrw/tokens` | `node scripts/check-vue-styles.mjs` |
+| CL-01 | cumple | Solo variables de `@miguelalrendon/tokens` | `node scripts/check-vue-styles.mjs` |
 | CL-02 | cumple | Alto de celda y de controles por `--h-row` y `--h-control*`; el compacto reduce el renglón | `e2e/NebulaEditableLineGrid.density.spec.ts` |
 | CL-03 | cumple | Celdas navegables y botones de quitar y agregar de al menos 24×24 px | `e2e/NebulaEditableLineGrid.density.spec.ts` |
 | CL-04 | cumple | Encabezado 4.5:1, icono de quitar 3:1 y anillo de foco de la celda 3:1 | `e2e/NebulaEditableLineGrid.a11y.spec.ts` |
@@ -31,8 +31,8 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-12 | cumple | Claro y oscuro legibles | `e2e/NebulaEditableLineGrid.a11y.spec.ts`; comparación visual en CI (referencias pendientes) |
 | CL-13 | cumple | Sin desbordamiento a 320 px | `e2e/NebulaEditableLineGrid.browsers.spec.ts` |
 | CL-14 | cumple | Vacío, obligatorio vacío, negativo, opción inexistente, NaN, Infinity, ids repetidos, marcado, quitar el único renglón y Escape | `tests/NebulaEditableLineGrid.test.ts` y `tests/lineGrid.test.ts` |
-| CL-15 | no cumple | Cobertura medida con `check:changed` (todos los archivos del componente sobre 80 %); la mutación se mide solo en CI | `npm run check:changed -w @nebulafrw/ui -- --base aa94c55` |
-| CL-16 | cumple | Entrada estática: JS 36.99 kB y CSS 3.19 kB gzip, sin fragmento diferido ni biblioteca de virtualización. | `npm run perf -w @nebulafrw/ui -- NebulaEditableLineGrid` |
+| CL-15 | no cumple | Cobertura medida con `check:changed` (todos los archivos del componente sobre 80 %); la mutación se mide solo en CI | `npm run check:changed -w @miguelalrendon/ui -- --base aa94c55` |
+| CL-16 | cumple | Entrada estática: JS 36.99 kB y CSS 3.19 kB gzip, sin fragmento diferido ni biblioteca de virtualización. | `npm run perf -w @miguelalrendon/ui -- NebulaEditableLineGrid` |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `e2e/NebulaEditableLineGrid.visual.spec.ts` y `NebulaEditableLineGrid.story.vue` |
 | CL-18 | cumple | Solo props y eventos; prefijo `Nebula`; no muta `modelValue` | `src/entries/nebula-editable-line-grid.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

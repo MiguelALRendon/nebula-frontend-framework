@@ -14,7 +14,7 @@ import {
   NebulaFormSection,
   NebulaFormField,
   notify,
-} from '@nebulafrw/ui'
+} from '@miguelalrendon/ui'
 import { projects, projectById, clients, users, statusMeta, PROJECT_NAME_MAX, type ProjectStatus, type Project } from '@/data/mock'
 import { openProject } from '@/stores/projectTabs'
 import { closeTab } from '@/stores/workspace'

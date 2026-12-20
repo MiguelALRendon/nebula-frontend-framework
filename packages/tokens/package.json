@@ -1,5 +1,5 @@
 {
-  "name": "@nebulafrw/tokens",
+  "name": "@miguelalrendon/tokens",
   "version": "0.1.1",
   "description": "Tokens CSS y estilos base del sistema de diseño Nébula (claro y oscuro).",
   "license": "MIT",
@@ -19,6 +19,7 @@
     "url": "https://github.com/MiguelALRendon/nebula-frontend-framework/issues"
   },
   "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
     "access": "public"
   },
   "type": "module",

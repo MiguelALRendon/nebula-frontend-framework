@@ -1,5 +1,5 @@
 import { reactive, computed } from 'vue'
-import { closeShellTab, openShellTab, type IconName } from '@nebulafrw/ui'
+import { closeShellTab, openShellTab, type IconName } from '@miguelalrendon/ui'
 
 export interface Tab {
   id: string

@@ -34,7 +34,7 @@ Con 3 000 tareas la biblioteca pintó en 0.79 s (37 714 nodos DOM). El envoltori
 
 ### Cómo se envuelve
 
-- Subruta propia `@nebulafrw/ui/gantt-chart`; la raíz exporta el componente, pero ningún archivo estático importa la biblioteca: solo `utils/lazy/gantt.ts` la referencia, con `import('frappe-gantt')`. La entrada la declara `packages/ui/lib-entries.ts` y `exports["./gantt-chart"]`; `vite.config.ts` deriva los externos de `dependencies`.
+- Subruta propia `@miguelalrendon/ui/gantt-chart`; la raíz exporta el componente, pero ningún archivo estático importa la biblioteca: solo `utils/lazy/gantt.ts` la referencia, con `import('frappe-gantt')`. La entrada la declara `packages/ui/lib-entries.ts` y `exports["./gantt-chart"]`; `vite.config.ts` deriva los externos de `dependencies`.
 - **No se importa el CSS del paquete.** No está en `exports` y trae colores en hexadecimal que `theme-check` prohíbe; el componente escribe sus propias reglas, solo con tokens, para las clases que pinta la biblioteca. Eso evita además medir un CSS diferido.
 - Se pasan copias (la biblioteca muta las tareas), con ids internos `t<índice>`; los nombres se escapan (los inserta con `innerHTML`); `popup`, el botón de hoy y el selector de vista se apagan; tras cada pintado se retiran los `<animate>` (SMIL ignora `prefers-reduced-motion`) y los elementos propios de la biblioteca (`.extras`).
 - La escala (día, semana, mes) se define con modos propios: el texto de cabecera sale de `formatDate` con la región y la semana comienza donde indica `firstDayOfWeek` (la semana avanza por columnas de un día; los modos nativos alinean por la tarea más temprana). Alturas, anchos y relleno salen de `--h-control`, `--h-control-sm`, `--tap` y `--sp-3`, y se releen al cambiar `data-density`.
@@ -62,7 +62,7 @@ La entrada estática cumple los límites de siempre (60 kB y 10 kB) y el fragmen
 
 - Positiva: dependencias y arrastre sin escribir un Gantt; quien no monta el componente no paga la biblioteca.
 - Negativa: hay que neutralizar partes de la biblioteca (SMIL, `innerHTML`, popup) y su CSS se sustituye por reglas propias.
-- Neutral: AC-061.4 se cumple literalmente (envuelve la biblioteca, la viste con tokens, la mantiene en `@nebulafrw/ui` y la carga de forma diferida).
+- Neutral: AC-061.4 se cumple literalmente (envuelve la biblioteca, la viste con tokens, la mantiene en `@miguelalrendon/ui` y la carga de forma diferida).
 
 ## More Information
 

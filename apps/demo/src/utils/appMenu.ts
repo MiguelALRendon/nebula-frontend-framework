@@ -1,4 +1,4 @@
-import { openMenu, type MenuItem, notify, theme, toggleTheme } from '@nebulafrw/ui'
+import { openMenu, type MenuItem, notify, theme, toggleTheme } from '@miguelalrendon/ui'
 import { me } from '@/data/mock'
 import { ui } from '@/stores/ui'
 import { newProject } from '@/stores/projectTabs'

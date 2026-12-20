@@ -48,7 +48,7 @@
     {
       "id": "unit",
       "order": 6,
-      "cmd": "npm test -w @nebulafrw/ui",
+      "cmd": "npm test -w @miguelalrendon/ui",
       "tier": "local",
       "blocking": "hard",
       "requiresTesting": true,
@@ -100,14 +100,14 @@
     {
       "id": "perf",
       "order": 10.5,
-      "cmd": "npm run perf -w @nebulafrw/ui",
+      "cmd": "npm run perf -w @miguelalrendon/ui",
       "tier": "local",
       "blocking": "hard"
     },
     {
       "id": "fps",
       "order": 10.6,
-      "cmd": "npm run test:fps -w @nebulafrw/ui -- --workers=1",
+      "cmd": "npm run test:fps -w @miguelalrendon/ui -- --workers=1",
       "tier": "ci",
       "blocking": "hard"
     },

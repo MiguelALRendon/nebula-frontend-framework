@@ -1,15 +1,24 @@
-# @nebulafrw/ui
+# @miguelalrendon/ui
 
 Componentes Vue 3 del sistema de diseño Nébula: neumorfismo en lo interactivo, vidrio en lo flotante y movimiento orgánico.
-Requiere `@nebulafrw/tokens` (estilos globales) y `vue` ≥ 3.5.
+Requiere `@miguelalrendon/tokens` (estilos globales) y `vue` ≥ 3.5.
 
 ## Instalación
 
-```bash
-npm install @nebulafrw/ui @nebulafrw/tokens vue
+Los paquetes se publican en GitHub Packages, no en npm público. Antes de instalar, configurar el registro del scope y un token de lectura en el `.npmrc` del proyecto (o del usuario):
+
+```ini
+@miguelalrendon:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_PACKAGES_TOKEN}
 ```
 
-Licencia MIT. Las piezas con bibliotecas pesadas se importan por subruta y se cargan de forma diferida: `@nebulafrw/ui/gantt-chart`, `/resource-scheduler`, `/org-chart`, `/rich-text-editor`, `/flow-editor`, `/document-viewer`, `/nebula-virtual-table`, `/nebula-pivot-table`, `/nebula-editable-line-grid`, `/nebula-widget-board` y `/nebula-command-palette`.
+`GITHUB_PACKAGES_TOKEN` es un token personal clásico con el permiso `read:packages` (GitHub, Settings, Developer settings, Personal access tokens, Tokens (classic), Generate new token). Se define como variable de entorno; no se escribe el valor en el repositorio. En CI de GitHub se puede usar `GITHUB_TOKEN` con `packages: read`.
+
+```bash
+npm install @miguelalrendon/ui @miguelalrendon/tokens vue
+```
+
+Licencia MIT. Las piezas con bibliotecas pesadas se importan por subruta y se cargan de forma diferida: `@miguelalrendon/ui/gantt-chart`, `/resource-scheduler`, `/org-chart`, `/rich-text-editor`, `/flow-editor`, `/document-viewer`, `/nebula-virtual-table`, `/nebula-pivot-table`, `/nebula-editable-line-grid`, `/nebula-widget-board` y `/nebula-command-palette`.
 
 Guías: [primeros pasos](https://github.com/MiguelALRendon/nebula-frontend-framework/blob/main/docs/human-explanations/primeros-pasos-con-nebula.md), [usar la librería en una aplicación](https://github.com/MiguelALRendon/nebula-frontend-framework/blob/main/docs/to-skills/use-nebula-in-an-app.md), [armar un componente](https://github.com/MiguelALRendon/nebula-frontend-framework/blob/main/docs/to-skills/armar-un-componente.md), [tema y movimiento](https://github.com/MiguelALRendon/nebula-frontend-framework/blob/main/docs/to-skills/customize-theme-and-motion.md) y [publicar con Changesets](https://github.com/MiguelALRendon/nebula-frontend-framework/blob/main/docs/to-skills/publicar-con-changesets.md).
 
@@ -18,9 +27,9 @@ Guías: [primeros pasos](https://github.com/MiguelALRendon/nebula-frontend-frame
 ```ts
 // main.ts
 import { createApp } from 'vue'
-import { NebulaUI } from '@nebulafrw/ui'
-import '@nebulafrw/tokens'          // tokens + estilos base
-import '@nebulafrw/ui/style.css'    // estilos de los componentes
+import { NebulaUI } from '@miguelalrendon/ui'
+import '@miguelalrendon/tokens'          // tokens + estilos base
+import '@miguelalrendon/ui/style.css'    // estilos de los componentes
 import App from './App.vue'
 
 createApp(App).use(NebulaUI, { theme: { storageKey: 'mi-app' } }).mount('#app')
@@ -67,7 +76,7 @@ Registro basado en Lucide (trazo 2.5). Se amplía con `registerIcons({ nombre: C
 
 ## Desarrollo
 ```bash
-npm run build -w @nebulafrw/ui   # dist/nebula-ui.js, dist/style.css, dist/**/*.d.ts
+npm run build -w @miguelalrendon/ui   # dist/nebula-ui.js, dist/style.css, dist/**/*.d.ts
 ```
 
 ## Documentación
@@ -76,7 +85,7 @@ Referencia completa de componentes, servicios y tokens en `docs/catalog/` (`ui-c
 
 ## Gráficas
 
-Las gráficas `Nebula*` son SVG propios, con color por serie y por punto (`color` o `pointColors`; sin color cicla variables de `@nebulafrw/tokens` y `seriesColor(índice)` da el mismo color a quien lo necesite), cifras tabulares y formato regional (`region`). Cada una lleva una tabla de datos oculta para lector de pantalla, una sola parada de tabulación con flechas, `Home` y `End`, y un `ariaLabel` obligatorio. Los colores que pasa la aplicación son su responsabilidad: deben tener 3:1 contra el fondo.
+Las gráficas `Nebula*` son SVG propios, con color por serie y por punto (`color` o `pointColors`; sin color cicla variables de `@miguelalrendon/tokens` y `seriesColor(índice)` da el mismo color a quien lo necesite), cifras tabulares y formato regional (`region`). Cada una lleva una tabla de datos oculta para lector de pantalla, una sola parada de tabulación con flechas, `Home` y `End`, y un `ariaLabel` obligatorio. Los colores que pasa la aplicación son su responsabilidad: deben tener 3:1 contra el fondo.
 
 | Componente | Props principales | Eventos |
 |---|---|---|
@@ -109,7 +118,7 @@ La leyenda se une a una gráfica de series con `hiddenIds`:
 ```vue
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { NebulaChartLegend, NebulaLineChart } from '@nebulafrw/ui'
+import { NebulaChartLegend, NebulaLineChart } from '@miguelalrendon/ui'
 
 const active = ref(['ventas', 'costos'])
 const hidden = computed(() => series.filter((item) => !active.value.includes(item.id)).map((item) => item.id))
@@ -146,16 +155,16 @@ Los umbrales del medidor y los rangos de la bala toman su tono, icono y texto de
 
 ```ts
 import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
-import { NebulaDocumentViewer, configurePdfViewer } from '@nebulafrw/ui/document-viewer'
+import { NebulaDocumentViewer, configurePdfViewer } from '@miguelalrendon/ui/document-viewer'
 
 configurePdfViewer({ workerSrc })
 ```
 
 ## Planeación
 
-`NebulaGanttChart` muestra tareas con dependencias en una escala de día, semana o mes (`frappe-gantt`, cargada de forma diferida; subruta `@nebulafrw/ui/gantt-chart`). Mover, redimensionar y crear o quitar dependencias se pide con eventos y el padre decide: el componente no modifica `tasks`.
+`NebulaGanttChart` muestra tareas con dependencias en una escala de día, semana o mes (`frappe-gantt`, cargada de forma diferida; subruta `@miguelalrendon/ui/gantt-chart`). Mover, redimensionar y crear o quitar dependencias se pide con eventos y el padre decide: el componente no modifica `tasks`.
 
-`NebulaResourceScheduler` (subruta `@nebulafrw/ui/resource-scheduler`) muestra una agenda de recursos por día o semana con ranuras de 30 minutos y `NebulaOrgChart` (`@nebulafrw/ui/org-chart`) un organigrama jerárquico con árbol accesible, foto opcional por el slot `node` y expandir y contraer; ambos son HTML y CSS con roles ARIA y no modifican sus datos.
+`NebulaResourceScheduler` (subruta `@miguelalrendon/ui/resource-scheduler`) muestra una agenda de recursos por día o semana con ranuras de 30 minutos y `NebulaOrgChart` (`@miguelalrendon/ui/org-chart`) un organigrama jerárquico con árbol accesible, foto opcional por el slot `node` y expandir y contraer; ambos son HTML y CSS con roles ARIA y no modifican sus datos.
 
 ```vue
 <NebulaResourceScheduler v-model:view="view" v-model:date="date" :resources="rooms" :events="bookings" @event-select="open" />
@@ -166,7 +175,7 @@ configurePdfViewer({ workerSrc })
 <NebulaGanttChart :tasks="tasks" v-model:view-mode="view" @task-change="move" @dependency-add="link" @dependency-remove="unlink" />
 ```
 
-`NebulaRichTextEditor` (subruta `@nebulafrw/ui/rich-text-editor`, Tiptap cargado de forma diferida) edita texto con negrita, cursiva, subrayado, encabezados 2 y 3, listas, enlace, deshacer y rehacer; su `v-model` es HTML saneado y los enlaces solo admiten `http`, `https` y `mailto`. `NebulaFlowEditor` (subruta `@nebulafrw/ui/flow-editor`, Vue Flow cargado de forma diferida) edita un flujo de nodos y conexiones con `v-model="{ nodes, edges }"`, zoom, ajustar vista, teclado y una alternativa sin arrastrar; rechaza aristas duplicadas, a sí mismo o a nodos inexistentes.
+`NebulaRichTextEditor` (subruta `@miguelalrendon/ui/rich-text-editor`, Tiptap cargado de forma diferida) edita texto con negrita, cursiva, subrayado, encabezados 2 y 3, listas, enlace, deshacer y rehacer; su `v-model` es HTML saneado y los enlaces solo admiten `http`, `https` y `mailto`. `NebulaFlowEditor` (subruta `@miguelalrendon/ui/flow-editor`, Vue Flow cargado de forma diferida) edita un flujo de nodos y conexiones con `v-model="{ nodes, edges }"`, zoom, ajustar vista, teclado y una alternativa sin arrastrar; rechaza aristas duplicadas, a sí mismo o a nodos inexistentes.
 
 ```vue
 <NebulaRichTextEditor v-model="note" label="Acta" />
@@ -175,7 +184,7 @@ configurePdfViewer({ workerSrc })
 
 ## Tablas de gran volumen
 
-`NebulaVirtualTable` muestra miles de filas con una ventana virtualizada (a lo sumo `height / alto de fila + 2 * overscan` filas en el DOM), `NebulaPivotTable` resume los datos por filas y columnas con suma, conteo, promedio, mínimo o máximo y totales, y `NebulaEditableLineGrid` captura renglones (por ejemplo, de una factura) con validación por celda, subtotal calculado y total. `NebulaEditableLineGrid` admite `maxRows` (500 por defecto) como tope defensivo y emite `error('too-many-rows')` al superarlo. Cada una tiene su subruta (`@nebulafrw/ui/nebula-virtual-table`, `@nebulafrw/ui/nebula-pivot-table` y `@nebulafrw/ui/nebula-editable-line-grid`) además de la raíz.
+`NebulaVirtualTable` muestra miles de filas con una ventana virtualizada (a lo sumo `height / alto de fila + 2 * overscan` filas en el DOM), `NebulaPivotTable` resume los datos por filas y columnas con suma, conteo, promedio, mínimo o máximo y totales, y `NebulaEditableLineGrid` captura renglones (por ejemplo, de una factura) con validación por celda, subtotal calculado y total. `NebulaEditableLineGrid` admite `maxRows` (500 por defecto) como tope defensivo y emite `error('too-many-rows')` al superarlo. Cada una tiene su subruta (`@miguelalrendon/ui/nebula-virtual-table`, `@miguelalrendon/ui/nebula-pivot-table` y `@miguelalrendon/ui/nebula-editable-line-grid`) además de la raíz.
 
 ```vue
 <NebulaVirtualTable :columns="columns" :rows="movements" row-key="id" aria-label="Movimientos" />
@@ -185,7 +194,7 @@ configurePdfViewer({ workerSrc })
 
 ## Tablero de widgets y paleta de comandos
 
-`NebulaWidgetBoard` es un panel de widgets en una rejilla de 12 columnas que solo se reorganiza en un modo de edición explícito (arrastre con ajuste a rejilla, teclado, botones de un solo puntero, guardar o cancelar). `NebulaCommandPalette` abre con `Ctrl+K` (o `Cmd+K`) y busca únicamente módulos y acciones, nunca registros. Cada una tiene su subruta (`@nebulafrw/ui/nebula-widget-board` y `@nebulafrw/ui/nebula-command-palette`) además de la raíz. `NebulaEditableLineGrid` expone además `v-model:valid` para saber si hay celdas inválidas.
+`NebulaWidgetBoard` es un panel de widgets en una rejilla de 12 columnas que solo se reorganiza en un modo de edición explícito (arrastre con ajuste a rejilla, teclado, botones de un solo puntero, guardar o cancelar). `NebulaCommandPalette` abre con `Ctrl+K` (o `Cmd+K`) y busca únicamente módulos y acciones, nunca registros. Cada una tiene su subruta (`@miguelalrendon/ui/nebula-widget-board` y `@miguelalrendon/ui/nebula-command-palette`) además de la raíz. `NebulaEditableLineGrid` expone además `v-model:valid` para saber si hay celdas inválidas.
 
 ```vue
 <NebulaWidgetBoard v-model="widgets" v-model:editing="editing" @commit="save"><template #widget-sales>...</template></NebulaWidgetBoard>

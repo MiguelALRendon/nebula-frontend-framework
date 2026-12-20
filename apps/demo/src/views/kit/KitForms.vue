@@ -15,7 +15,7 @@ import {
   type AutosaveStatus,
   type FormError,
   type FormSchema,
-} from '@nebulafrw/ui'
+} from '@miguelalrendon/ui'
 import { NOW, TODAY_ISO } from '@/data/clock'
 
 const schema: FormSchema = {

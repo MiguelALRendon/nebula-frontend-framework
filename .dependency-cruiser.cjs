@@ -4,7 +4,7 @@ module.exports = {
       name: 'library-not-to-apps',
       severity: 'error',
       from: { path: '^packages/(ui|tokens)/' },
-      to: { path: '(^apps/|^@nebulafrw/demo)' },
+      to: { path: '(^apps/|^@miguelalrendon/demo)' },
     },
     {
       name: 'library-not-to-tooling',

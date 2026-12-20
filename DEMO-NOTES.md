@@ -20,8 +20,8 @@ Atajos: `Ctrl K` abre la paleta de comandos, `T` cambia de tema, clic derecho en
 | Ruta | Contenido |
 |---|---|
 | `packages/tokens/css` | Fuente de verdad visual: `tokens.css`, `base.css`, `motion.css`, `layout.css`. |
-| `packages/ui/src` | Librería `@nebulafrw/ui`: `components/`, `charts/`, `stores/` (toasts, menu, theme), `utils/`, `icons/`. |
-| `apps/demo/src` | Demo Nébula: `App.vue` (compone la carcasa de `@nebulafrw/ui`), `views/`, `data/`, `stores/`, adaptadores `UserAvatar*`. |
+| `packages/ui/src` | Librería `@miguelalrendon/ui`: `components/`, `charts/`, `stores/` (toasts, menu, theme), `utils/`, `icons/`. |
+| `apps/demo/src` | Demo Nébula: `App.vue` (compone la carcasa de `@miguelalrendon/ui`), `views/`, `data/`, `stores/`, adaptadores `UserAvatar*`. |
 
 Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 
@@ -79,7 +79,7 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 
 ## Empaquetado como librería
 
-- `@nebulafrw/ui` se construye con Vite en modo librería (ESM, `vue` y `@lucide/vue` externos) y emite `dist/style.css` y tipos `.d.ts` con `vue-tsc`.
+- `@miguelalrendon/ui` se construye con Vite en modo librería (ESM, `vue` y `@lucide/vue` externos) y emite `dist/style.css` y tipos `.d.ts` con `vue-tsc`.
 - Se desacopló de la demo: `NAvatar`/`NAvatarStack`/`NObjectPicker` reciben `name` y `hue` (no ids de usuarios ficticios); el tema vive en `theme` (con `storageKey`); `NDatePicker` acepta `today`; los servicios flotantes se montan con `NebulaProvider`.
 - Validado: `vue-tsc` en ambos paquetes y la demo compila contra el paquete construido (`NEBULA_DIST=1`).
 - Carcasa, tabla, constructor de consultas y formularios de la demo usan los componentes de la librería; en la demo quedan los datos, el estado y la evaluación de filtros.
@@ -379,7 +379,7 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 ## Decisiones de HITO-016 (responsable, 2026-12-18)
 
 - Enmienda de la constitución aprobada expresamente: «Impresión y PDF» sale de «Fuera de alcance» y la vista de impresión y el visor de documentos PDF entran en el alcance de la v1 (US-047 y US-065), con nota fechada en `docs/constitution.md`.
-- [ADR 0022](docs/adr/0022-pdfjs-dist-visor-de-documentos.md) aprobado (`accepted`): `pdfjs-dist` con carga diferida, solo PDF en la v1, subruta `@nebulafrw/ui/document-viewer` y worker aportado por la aplicación con `configurePdfViewer`. La alternativa para lector de pantalla es el texto de la página en un contenedor solo para lectores; un PDF escaneado sin texto no tiene alternativa y se declara en la auditoría.
+- [ADR 0022](docs/adr/0022-pdfjs-dist-visor-de-documentos.md) aprobado (`accepted`): `pdfjs-dist` con carga diferida, solo PDF en la v1, subruta `@miguelalrendon/ui/document-viewer` y worker aportado por la aplicación con `configurePdfViewer`. La alternativa para lector de pantalla es el texto de la página en un contenedor solo para lectores; un PDF escaneado sin texto no tiene alternativa y se declara en la auditoría.
 - Presupuesto del visor: la entrada estática entra en 60 kB de JS y 10 kB de CSS; el chunk diferido de pdfjs y el worker se miden y se anotan sin límite. Si el build estándar de pdfjs no cumple los navegadores mínimos del ADR 0011, se usa el build `legacy` según la medición.
 - Impresión: se fuerza el tema claro mientras dura. Imprimir desde el menú del navegador, sin el botón o `print()` del componente, no aísla el contenido ni fuerza el tema claro.
 - Aprobada la API de los siete componentes (`NebulaDivider`, `NebulaStack`, `NebulaGrid`, `NebulaScrollArea`, `NebulaKbd`, `NebulaPrintView`, `NebulaDocumentViewer`) como en el plan.
@@ -406,10 +406,10 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 - Presupuesto: lo diferido de cada biblioteca se mide aparte (tope 100 kB de JS y 15 kB de CSS gzip, con motivo si se supera) y la entrada estática cumple 60 kB y 10 kB.
 - `NebulaGanttChart`, además de mostrar dependencias y mover o redimensionar barras (ratón y flechas de ±1 día), permite crear y borrar dependencias, con alternativa sin arrastrar y por teclado.
 - Datos del Gantt: `tasks[]` `{ id, name, start, end, progress?, dependencies? }` con fechas ISO `YYYY-MM-DD`.
-- Subrutas públicas por componente (`@nebulafrw/ui/gantt-chart`) además de la raíz, con el contrato de entradas de HITO-016 (`lib-entries.ts` y `src/entries`); la biblioteca no se importa de forma estática desde la raíz.
+- Subrutas públicas por componente (`@miguelalrendon/ui/gantt-chart`) además de la raíz, con el contrato de entradas de HITO-016 (`lib-entries.ts` y `src/entries`); la biblioteca no se importa de forma estática desde la raíz.
 - Capturas de referencia pendientes de CI.
 - Datos de la agenda: `resources[]` `{ id, name }` y `events[]` `{ id, resourceId, start, end, title }` con fecha-hora ISO; del organigrama: `nodes[]` `{ id, parentId, name, title?, hue? }`, con iniciales y fotos por el slot `node`.
-- Agenda de recursos: vista día y semana, ranuras de 30 minutos, de 08:00 a 18:00 por defecto, primer día de la semana según el formato regional y sin arrastrar ni redimensionar eventos; agenda y organigrama son HTML y CSS con roles ARIA (no SVG); subrutas `@nebulafrw/ui/resource-scheduler` y `@nebulafrw/ui/org-chart` además de la raíz.
+- Agenda de recursos: vista día y semana, ranuras de 30 minutos, de 08:00 a 18:00 por defecto, primer día de la semana según el formato regional y sin arrastrar ni redimensionar eventos; agenda y organigrama son HTML y CSS con roles ARIA (no SVG); subrutas `@miguelalrendon/ui/resource-scheduler` y `@miguelalrendon/ui/org-chart` además de la raíz.
 - Interpretación conservadora (agenda y organigrama): la fecha-hora de un evento es local, sin zona (`YYYY-MM-DDTHH:mm[:ss]`); `slotMinutes` debe dividir el rango de horas; los motivos de error añadidos a los del plan son `invalid-resource`, `invalid-date` y `too-many-items` (agenda) y `invalid-node`, `too-many-nodes` y `too-deep` (organigrama, 5 000 nodos y 50 niveles); en la semana, un evento corto ocupa al menos 24 px de ancho y su título se recorta con puntos suspensivos (el nombre completo va en el nombre accesible y en `title`); el nombre accesible de cada nodo del organigrama sale de su contenido (no de `aria-label`, por la regla `label-content-name-mismatch`) e incluye el botón de expandir.
 - Editor de texto (HITO-017): formatos negrita, cursiva, subrayado, encabezados 2 y 3, listas con viñetas y numeradas, enlace, deshacer y rehacer; `v-model` en HTML saneado, enlaces solo `http`, `https` y `mailto`; la lista blanca del saneamiento es propia (`utils/richTextHtml.ts`), porque `utils/markup` solo retira marcado de texto plano y no sirve para HTML con formato.
 - Editor de flujos (HITO-017): nodos genéricos de una etiqueta, conexión, zoom y ajustar vista, `v-model` de `{ nodes, edges }`, teclado para mover (flechas, 10 px; Mayús, 50), borrar (Supr) y conectar (`C`), y alternativa sin arrastrar con un panel; se rechazan aristas duplicadas, a sí mismo y a nodos inexistentes.
@@ -464,13 +464,18 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 
 ## Decisiones de HITO-020 (responsable, 2026-12-19)
 
-- Scope de npm: la organización creada es `nebulafrw`, así que los paquetes pasan a `@nebulafrw/tokens` y `@nebulafrw/ui` sin alias ([ADR 0027](docs/adr/0027-scope-nebulafrw-en-npm.md), que sustituye a 0003 solo en el nombre). Repositorio: `MiguelALRendon/nebula-frontend-framework` (público).
+- Scope de npm: la organización creada es `nebulafrw`, así que los paquetes pasan a `@miguelalrendon/tokens` y `@miguelalrendon/ui` sin alias ([ADR 0027](docs/adr/0027-scope-nebulafrw-en-npm.md), que sustituye a 0003 solo en el nombre). Repositorio: `MiguelALRendon/nebula-frontend-framework` (público).
 - La primera versión publicada es `0.1.1`: los 16 changesets de hitos anteriores pasaron de `minor` y `major` a `patch` (su texto se conserva en el changelog) y se añadió `.changeset/primera-publicacion.md` para ambos paquetes. Desde ahí, un cambio de nombres, props, eventos, slots, servicios, directivas o tokens es `major` y un ajuste solo de valores de tokens es `minor`; el peer de tokens (`>=0.1.0 <1.0.0`) evita que un `minor` de tokens vuelva mayor a la librería.
 - Autenticación: publicación de confianza OIDC con provenance y entorno `npm-publish` con revisores; la primera publicación es manual (`npm login` y 2FA) porque el publicador de confianza solo se configura en un paquete ya existente. Titular del `LICENSE`: «Nébula contributors» (ajustable por el responsable).
 - Hecho por el responsable en GitHub (2026-12-19): entorno `npm-publish` con el revisor `MiguelALRendon` y «Allow GitHub Actions to create and approve pull requests» activado; la organización npm `nebulafrw` existe.
 - Pendiente del responsable, con instrucciones exactas en `docs/to-skills/publicar-con-changesets.md`: primera publicación manual, publicador de confianza, protección de `main` tras el primer push (exige `RELEASE_PR_TOKEN`), referencias de capturas y firmas de accesibilidad.
 - La firma de la auditoría con lector de pantalla se comprueba en el job `audit-signoff` de `release.yml`, del que depende solo `publish` (corre antes de la aprobación del entorno y no bloquea la apertura del PR de versiones); faltan 141 firmas y es el comportamiento deseado (la constitución exige revisión manual antes de cada versión publicada). La primera publicación manual no pasa por esa compuerta (ADR 0027).
 - Las acciones externas de los tres workflows se fijan por SHA completo y los workflows declaran `permissions: contents: read` en la raíz.
+
+## Publicación en GitHub Packages (responsable, 2026-12-20)
+
+- Decisión del responsable: los paquetes se publican en GitHub Packages (`https://npm.pkg.github.com`) con scope `@miguelalrendon`, no en npm público con el scope anterior, porque la cuenta de npm quedó suspendida. Nada se había publicado, así que el renombrado es sin alias ([ADR 0031](docs/adr/0031-publicacion-en-github-packages.md)).
+- La primera publicación es el workflow manual `publish-manual.yml` (entorno `npm-publish`); `release.yml` publica el resto con `GITHUB_TOKEN`, sin provenance ni publicador de confianza. Las notas de HITO-020 sobre npm público, OIDC y la organización `nebulafrw` quedan sustituidas por esta.
 
 ## Retiro de Firefox (responsable, 2026-12-20)
 

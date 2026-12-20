@@ -18,7 +18,7 @@ if (components.length === 0) {
 
 const summaryPath = resolve(root, 'packages/ui/coverage/coverage-summary.json')
 rmSync(summaryPath, { force: true })
-const tests = spawnSync('npm', ['run', 'test:coverage', '-w', '@nebulafrw/ui'], { cwd: root, stdio: 'inherit' })
+const tests = spawnSync('npm', ['run', 'test:coverage', '-w', '@miguelalrendon/ui'], { cwd: root, stdio: 'inherit' })
 if (tests.status !== 0) {
   console.error('Las pruebas fallaron: no se escribe la linea base.')
   process.exit(1)

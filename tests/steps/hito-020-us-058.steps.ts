@@ -71,16 +71,36 @@ Then('el job {string} declara {string}', function (this: Contexto, name: string,
   assert.ok(job(this.workflow ?? '', name).includes(text))
 })
 
-Then('no referencia ningún secreto de npm', function (this: Contexto) {
-  assert.doesNotMatch(this.workflow ?? '', /NPM_TOKEN|NODE_AUTH_TOKEN/)
+Then('el job {string} no declara {string}', function (this: Contexto, name: string, text: string) {
+  assert.ok(!job(this.workflow ?? '', name).includes(text))
 })
 
-Then('cada paquete declara la licencia {string} y el acceso {string}', function (this: Contexto, license: string, access: string) {
-  for (const manifest of this.manifests ?? []) {
-    assert.equal(manifest.license, license)
-    assert.equal(manifest.publishConfig?.access, access)
+Then('no usa provenance', function (this: Contexto) {
+  assert.doesNotMatch(this.workflow ?? '', /--provenance|NPM_CONFIG_PROVENANCE/)
+})
+
+Then('se dispara solo con {string}', function (this: Contexto, trigger: string) {
+  assert.match(this.workflow ?? '', new RegExp(`^on: ${trigger}$`, 'm'))
+})
+
+Then('no referencia ningún secreto de npm', function (this: Contexto) {
+  const workflow = this.workflow ?? ''
+  assert.doesNotMatch(workflow, /NPM_TOKEN/)
+  for (const match of workflow.matchAll(/secrets\.(\w+)/g)) {
+    assert.ok(['GITHUB_TOKEN', 'RELEASE_PR_TOKEN'].includes(match[1]), match[1])
   }
 })
+
+Then(
+  'cada paquete declara la licencia {string} y el acceso {string} en el registro {string}',
+  function (this: Contexto, license: string, access: string, registry: string) {
+    for (const manifest of this.manifests ?? []) {
+      assert.equal(manifest.license, license)
+      assert.equal(manifest.publishConfig?.access, access)
+      assert.equal(manifest.publishConfig?.registry, registry)
+    }
+  },
+)
 
 Then('cada paquete lleva su LICENSE igual al de la raíz', function () {
   const rootLicense = read('LICENSE')

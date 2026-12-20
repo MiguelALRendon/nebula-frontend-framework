@@ -5,6 +5,8 @@ deciders: [Responsable del proyecto]
 supersedes: 0003 (solo el nombre del scope)
 ---
 
+> Enmendado por ADR 0031 en lo relativo al registro y al scope.
+
 # 0027. Scope `@nebulafrw` para los paquetes publicados en npm
 
 ## Context and Problem Statement

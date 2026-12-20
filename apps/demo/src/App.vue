@@ -18,7 +18,7 @@ import {
   type NavItem,
   type NebulaLocale,
   type ShellTab,
-} from '@nebulafrw/ui'
+} from '@miguelalrendon/ui'
 import DemoSearchResults from '@/components/DemoSearchResults.vue'
 import DemoTopbarActions from '@/components/DemoTopbarActions.vue'
 import UserAvatar from '@/components/UserAvatar.vue'

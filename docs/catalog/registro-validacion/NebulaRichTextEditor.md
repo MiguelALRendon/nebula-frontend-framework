@@ -17,7 +17,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebulafrw/tokens`; el contenido de ProseMirror se viste con reglas propias | `node scripts/check-vue-styles.mjs` |
+| CL-01 | cumple | Solo variables de `@miguelalrendon/tokens`; el contenido de ProseMirror se viste con reglas propias | `node scripts/check-vue-styles.mjs` |
 | CL-02 | cumple | Botones por `--h-control-sm` y alto mínimo del contenido por `--h-control`; más bajos en compacto | `e2e/NebulaRichTextEditor.density.spec.ts` |
 | CL-03 | cumple | Botones de la barra y de la fila de enlace miden al menos 24×24 px en cómodo y compacto | `e2e/NebulaRichTextEditor.density.spec.ts` |
 | CL-04 | cumple | Texto 4.5:1, iconos 3:1 y anillo de foco del contenido y de los botones 3:1, en claro y oscuro | `e2e/NebulaRichTextEditor.a11y.spec.ts` |
@@ -31,10 +31,10 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-12 | cumple | Claro y oscuro legibles, incluido el marcador | `e2e/NebulaRichTextEditor.a11y.spec.ts`; comparación visual en CI (referencias pendientes) |
 | CL-13 | cumple | Sin desbordamiento a 320 px; el contenido enorme se desplaza dentro del editor | `e2e/NebulaRichTextEditor.browsers.spec.ts` |
 | CL-14 | cumple | Vacío, cargando, error de carga, deshabilitado, enlace inválido, HTML hostil y contenido enorme | `tests/NebulaRichTextEditor.test.ts`, `tests/richTextHtml.test.ts` y `e2e/NebulaRichTextEditor.browsers.spec.ts` |
-| CL-15 | no cumple | Cobertura 100 % líneas, 93.82 % ramas, 100 % funciones y 97.16 % sentencias (`richTextHtml.ts` 100 % líneas); la mutación se mide solo en CI | `npm run check:changed -w @nebulafrw/ui -- --base 827b56a` |
-| CL-16 | cumple | Entrada estática: JS 31.6 kB y CSS 3.35 kB gzip; diferido 152.6 kB de JS (con motivo, ADR 0024) | `npm run perf -w @nebulafrw/ui -- NebulaRichTextEditor` |
+| CL-15 | no cumple | Cobertura 100 % líneas, 93.82 % ramas, 100 % funciones y 97.16 % sentencias (`richTextHtml.ts` 100 % líneas); la mutación se mide solo en CI | `npm run check:changed -w @miguelalrendon/ui -- --base 827b56a` |
+| CL-16 | cumple | Entrada estática: JS 31.6 kB y CSS 3.35 kB gzip; diferido 152.6 kB de JS (con motivo, ADR 0024) | `npm run perf -w @miguelalrendon/ui -- NebulaRichTextEditor` |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `e2e/NebulaRichTextEditor.visual.spec.ts` y `NebulaRichTextEditor.story.vue` |
-| CL-18 | cumple | Solo props y eventos; prefijo `Nebula`; subruta `@nebulafrw/ui/rich-text-editor` | `src/entries/rich-text-editor.ts` y `tests/entries.test.ts` |
+| CL-18 | cumple | Solo props y eventos; prefijo `Nebula`; subruta `@miguelalrendon/ui/rich-text-editor` | `src/entries/rich-text-editor.ts` y `tests/entries.test.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |
 | CL-20 | no aplica | No es NebulaCounterBadge | - |
 | CL-21 | cumple | Radios por token; sin bordes estructurales | Revisión de estilos |

@@ -1,6 +1,6 @@
 ---
 id: ref-design-tokens
-title: Tokens de @nebulafrw/tokens
+title: Tokens de @miguelalrendon/tokens
 type: reference
 status: current
 source: code
@@ -9,7 +9,7 @@ symbols: [--hue, --elev-1, --inset, --glass-bg, --r-card, --density, data-densit
 related: [concept-visual-language, concept-calibration, adr-0016, adr-0009]
 ---
 
-# Tokens de @nebulafrw/tokens
+# Tokens de @miguelalrendon/tokens
 
 Fuente: `packages/tokens/css/tokens.css`. Los **nombres** son API pública (ADR 0009); los valores pueden ajustarse. Tema claro por defecto y `[data-theme='dark']`.
 

@@ -13,8 +13,8 @@ related: [adr-0003, ref-quality-pipeline]
 
 1. `npm run build:lib` genera `packages/ui/dist`: `nebula-ui.js`, las subrutas (`<clave>.js`), los fragmentos compartidos en `chunks/`, `style.css` y las declaraciones `.d.ts` (`dist/entries/<clave>.d.ts`).
 2. `npm run typecheck` comprueba tipos en librería y demo.
-3. `NEBULA_DIST=1 npm run build -w @nebulafrw/demo` compila la demo **contra el paquete construido** en lugar del código fuente: si falla, el empaquetado está roto.
-4. `npm pack --dry-run -w @nebulafrw/ui` (y `-w @nebulafrw/tokens`) muestra el contenido del tarball sin publicar: debe incluir `LICENSE`, `README.md`, cada `dist/<clave>.js` de `exports`, `dist/chunks/*.js` y no incluir `src/`, pruebas ni `apps/`. `sideEffects` lista `./dist/chunks/*.js`.
+3. `NEBULA_DIST=1 npm run build -w @miguelalrendon/demo` compila la demo **contra el paquete construido** en lugar del código fuente: si falla, el empaquetado está roto.
+4. `npm pack --dry-run -w @miguelalrendon/ui` (y `-w @miguelalrendon/tokens`) muestra el contenido del tarball sin publicar: debe incluir `LICENSE`, `README.md`, cada `dist/<clave>.js` de `exports`, `dist/chunks/*.js` y no incluir `src/`, pruebas ni `apps/`. `sideEffects` lista `./dist/chunks/*.js`.
 
 El modo normal `npm run dev` consume la librería desde su código fuente para tener recarga inmediata.
 

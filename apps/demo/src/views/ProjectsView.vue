@@ -21,7 +21,7 @@ import {
   type TableSort,
   notify,
   vTooltip,
-} from '@nebulafrw/ui'
+} from '@miguelalrendon/ui'
 import UserAvatarStack from '@/components/UserAvatarStack.vue'
 import { projects, statusMeta, clientById, PROJECT_NAME_MAX, type Project, type ProjectStatus } from '@/data/mock'
 import { countConditions, emptyQuery, projectFields, queryTest } from '@/data/projectQuery'

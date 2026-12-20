@@ -17,7 +17,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebulafrw/tokens` | `node scripts/check-vue-styles.mjs --base 7a3477b` |
+| CL-01 | cumple | Solo variables de `@miguelalrendon/tokens` | `node scripts/check-vue-styles.mjs --base 7a3477b` |
 | CL-02 | cumple | Barra y botones desde `--h-control*` y `--sp-*` | `packages/ui/e2e/NebulaDocumentViewer.density.spec.ts` |
 | CL-03 | cumple | Los botones de página miden al menos 24×24 px en cómodo y compacto | `packages/ui/e2e/NebulaDocumentViewer.density.spec.ts` |
 | CL-04 | cumple | Texto 4.5:1 e iconos 3:1 en claro y oscuro | `packages/ui/e2e/NebulaDocumentViewer.a11y.spec.ts` |
@@ -31,8 +31,8 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaDocumentViewer.a11y.spec.ts`; la comparación visual corre en CI (referencias pendientes de generar) |
 | CL-13 | cumple | Sin desbordamiento a 320 px, con textos sin espacios | `packages/ui/e2e/NebulaDocumentViewer.a11y.spec.ts` (`narrowSuite` y `textOverflowSuite`) |
 | CL-14 | cumple | Reposo, foco, deshabilitado en los extremos, cargando y error | `packages/ui/tests/NebulaDocumentViewer.test.ts` |
-| CL-15 | no cumple | Cobertura 100 % en líneas, 87.91 % en ramas, 100 % en funciones y 96.02 % en sentencias; la mutación se mide solo en CI | `npm run check:changed -w @nebulafrw/ui -- --base 7a3477b` |
-| CL-16 | cumple | La entrada estática cumple 60 kB y 10 kB: JS 25.54 kB y CSS 1.92 kB gzip; el fragmento diferido de `pdfjs-dist` (147.42 kB gzip) y el worker (378.11 kB gzip) se miden sin límite (ADR 0022) | `npm run perf -w @nebulafrw/ui -- NebulaDocumentViewer` |
+| CL-15 | no cumple | Cobertura 100 % en líneas, 87.91 % en ramas, 100 % en funciones y 96.02 % en sentencias; la mutación se mide solo en CI | `npm run check:changed -w @miguelalrendon/ui -- --base 7a3477b` |
+| CL-16 | cumple | La entrada estática cumple 60 kB y 10 kB: JS 25.54 kB y CSS 1.92 kB gzip; el fragmento diferido de `pdfjs-dist` (147.42 kB gzip) y el worker (378.11 kB gzip) se miden sin límite (ADR 0022) | `npm run perf -w @miguelalrendon/ui -- NebulaDocumentViewer` |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `packages/ui/e2e/NebulaDocumentViewer.visual.spec.ts` y `NebulaDocumentViewer.story.vue` |
 | CL-18 | cumple | Solo props, eventos, slots y servicio; prefijo `Nebula` | `packages/ui/src/entries/document-viewer.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

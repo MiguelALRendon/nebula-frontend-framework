@@ -33,13 +33,13 @@ jobs:
         run: npx cucumber-js
       - name: Test
         if: github.event_name != 'pull_request'
-        run: npm test -w @nebulafrw/ui
+        run: npm test -w @miguelalrendon/ui
       - name: Estilos en .vue
         if: github.event_name == 'pull_request'
         run: node scripts/check-vue-styles.mjs --base origin/main
       - name: Umbral sobre codigo cambiado (incluye las pruebas)
         if: github.event_name == 'pull_request'
-        run: npm run check:changed -w @nebulafrw/ui -- --base origin/main --mutation
+        run: npm run check:changed -w @miguelalrendon/ui -- --base origin/main --mutation
 
   performance:
     runs-on: ubuntu-latest
@@ -51,12 +51,12 @@ jobs:
       - name: Install
         run: npm ci
       - name: Peso por punto de entrada
-        run: npm run perf -w @nebulafrw/ui
+        run: npm run perf -w @miguelalrendon/ui
       - name: Browsers
         run: npx playwright install --with-deps chromium
         working-directory: packages/ui
       - name: Fluidez (un solo worker)
-        run: npm run test:fps -w @nebulafrw/ui -- --workers=1
+        run: npm run test:fps -w @miguelalrendon/ui -- --workers=1
 
   interaction:
     runs-on: ubuntu-latest
@@ -71,7 +71,7 @@ jobs:
         run: npx playwright install --with-deps chromium
         working-directory: packages/ui
       - name: Interaccion (Tab, capas, arrastre, autoajuste y densidad)
-        run: npm run test:interaction -w @nebulafrw/ui
+        run: npm run test:interaction -w @miguelalrendon/ui
 
   cross-browser:
     runs-on: ubuntu-latest
@@ -109,7 +109,7 @@ jobs:
         run: npx playwright install --with-deps chromium webkit
         working-directory: packages/ui
       - name: E2E de la demo en WebKit
-        run: npm run test:e2e -w @nebulafrw/demo -- --project=webkit
+        run: npm run test:e2e -w @miguelalrendon/demo -- --project=webkit
 
   mutation:
     runs-on: ubuntu-latest

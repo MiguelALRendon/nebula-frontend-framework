@@ -15,7 +15,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebulafrw/tokens` | `node scripts/check-vue-styles.mjs --base e5cda99` |
+| CL-01 | cumple | Solo variables de `@miguelalrendon/tokens` | `node scripts/check-vue-styles.mjs --base e5cda99` |
 | CL-02 | cumple | Espaciados desde `--sp-*` y botón de cierre desde `--h-control-sm` | `packages/ui/e2e/NebulaDialog.density.spec.ts` |
 | CL-03 | cumple | Botones de la ventana de al menos 24x24 px | `packages/ui/e2e/NebulaDialog.density.spec.ts` |
 | CL-04 | cumple | Título y texto 4.5:1, icono 3:1 y anillo de foco medidos | `packages/ui/e2e/NebulaDialog.a11y.spec.ts` |
@@ -29,8 +29,8 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaDialog.visual.spec.ts` con las 8 combinaciones (la comparación corre en CI; referencias pendientes de generar) |
 | CL-13 | cumple | Sin desbordamiento a 360 px | `packages/ui/e2e/NebulaDialog.browsers.spec.ts` |
 | CL-14 | cumple | Cerrado, abierto y con pie; no se arrastra ni se redimensiona | `NebulaDialog.story.vue` y `NebulaDialog.browsers.spec.ts` |
-| CL-15 | cumple | Umbrales 80 % y 60 % por archivo | `npm run check:changed -w @nebulafrw/ui -- --base e5cda99` |
-| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebulafrw/ui -- NebulaDialog`: JS 17.3 kB, CSS 1.83 kB |
+| CL-15 | cumple | Umbrales 80 % y 60 % por archivo | `npm run check:changed -w @miguelalrendon/ui -- --base e5cda99` |
+| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @miguelalrendon/ui -- NebulaDialog`: JS 17.3 kB, CSS 1.83 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `NebulaDialog.visual.spec.ts` y `NebulaDialog.story.vue` |
 | CL-18 | cumple | Solo props, eventos y slots; prefijo `Nebula` | `packages/ui/src/index.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

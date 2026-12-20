@@ -15,7 +15,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). Los criterios están en e
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebulafrw/tokens` | `node scripts/check-vue-styles.mjs --base ec66caa` |
+| CL-01 | cumple | Solo variables de `@miguelalrendon/tokens` | `node scripts/check-vue-styles.mjs --base ec66caa` |
 | CL-02 | cumple | alturas de `--h-badge` y `--h-badge-sm`, relleno de `--sp-*` | `packages/ui/tests/NebulaBadge.test.ts` y `packages/ui/e2e/NebulaBadge.a11y.spec.ts` |
 | CL-03 | no aplica | es un indicador no interactivo | `packages/ui/tests/NebulaBadge.test.ts` y `packages/ui/e2e/NebulaBadge.a11y.spec.ts` |
 | CL-04 | cumple | Texto 4.5:1 en los cuatro tonos y en ambos temas | `packages/ui/e2e/NebulaBadge.a11y.spec.ts` (contraste del texto) |
@@ -29,8 +29,8 @@ Resultado: cumple, no cumple o no aplica (con motivo). Los criterios están en e
 | CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaBadge.visual.spec.ts` (la comparación corre en CI; referencias pendientes de generar) |
 | CL-13 | cumple | Cabe en 360 px sin desbordar y sin errores de consola | `packages/ui/e2e/NebulaExistentes.browsers.spec.ts` |
 | CL-14 | no aplica | No es interactivo; las historias cubren tonos, estados, pequeño y número | `NebulaBadge.story.vue` |
-| CL-15 | no cumple | Cobertura de líneas 100 %, ramas 100 % y funciones 100 %; la mutación se mide solo en CI | `npm run check:changed -w @nebulafrw/ui -- --base ec66caa` |
-| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebulafrw/ui -- NebulaBadge`: JS 27.56 kB, CSS 0.45 kB |
+| CL-15 | no cumple | Cobertura de líneas 100 %, ramas 100 % y funciones 100 %; la mutación se mide solo en CI | `npm run check:changed -w @miguelalrendon/ui -- --base ec66caa` |
+| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @miguelalrendon/ui -- NebulaBadge`: JS 27.56 kB, CSS 0.45 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones: tonos, estados, pequeno, numero | `NebulaBadge.story.vue` y `packages/ui/e2e/NebulaBadge.visual.spec.ts` |
 | CL-18 | cumple | Solo props, eventos y slots; prefijo `Nebula` | `packages/ui/src/index.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

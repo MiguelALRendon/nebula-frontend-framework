@@ -4,16 +4,18 @@
 
 ## Propósito
 
-Nébula es un **sistema de diseño** para interfaces SaaS empresariales, publicado como librería Vue 3 en npm. Define y entrega el lenguaje visual (neumorfismo, vidrio, geometría orgánica, movimiento SVG), los tokens y los componentes —desde primitivos hasta patrones de alto nivel (tabla, formulario, árbol, carcasa de aplicación)— controlados únicamente por props, slots y servicios.
+Nébula es un **sistema de diseño** para interfaces SaaS empresariales, publicado como librería Vue 3 en GitHub Packages. Define y entrega el lenguaje visual (neumorfismo, vidrio, geometría orgánica, movimiento SVG), los tokens y los componentes —desde primitivos hasta patrones de alto nivel (tabla, formulario, árbol, carcasa de aplicación)— controlados únicamente por props, slots y servicios.
 
 Este repositorio **no** contiene el framework generador de interfaces por metadatos (estilo XAF). Ese framework vive en otro repositorio y es el **único consumidor directo** de esta librería: genera pantallas a partir de configuración y las compone con los componentes de Nébula. `apps/demo` es una aplicación ficticia que valida el sistema en un caso realista; no es un producto.
 
-Paquetes publicados en npm público bajo licencia **MIT**:
+Paquetes publicados en GitHub Packages bajo licencia **MIT**:
 
-- `@nebulafrw/tokens`: tokens CSS y estilos base (claro y oscuro).
-- `@nebulafrw/ui`: componentes, gráficas, servicios y directivas.
+- `@miguelalrendon/tokens`: tokens CSS y estilos base (claro y oscuro).
+- `@miguelalrendon/ui`: componentes, gráficas, servicios y directivas.
 
-El scope es `@nebulafrw` (organización de npm `nebulafrw`; ADR 0027). *Acciones pendientes del responsable:* hacer la primera publicación manual con `npm login` y 2FA y, después, configurar el publicador de confianza (OIDC) de cada paquete; los pasos exactos están en `docs/to-skills/publicar-con-changesets.md`.
+El scope es `@miguelalrendon` (el dueño del repositorio en GitHub; ADR 0031). *Acciones pendientes del responsable:* ejecutar el workflow `publish-manual` para la primera publicación y aprobar el entorno `npm-publish`; los pasos exactos están en `docs/to-skills/publicar-con-changesets.md`.
+
+> Enmienda del 2026-12-20, aprobada expresamente por el responsable: la publicación pasa de npm público (scope `@nebulafrw`, ADR 0027) a GitHub Packages (scope `@miguelalrendon`) por la suspensión de la cuenta de npm; ver ADR 0031.
 
 ## Core Tenets
 
@@ -49,16 +51,16 @@ Estas decisiones se formalizaron en ADR y ya están enmendadas en `DESIGN.md` (2
 - Los textos internos de la librería salen de un diccionario **inyectable**; español por defecto, con inglés incluido. El framework generador aporta los textos de su dominio.
 
 **Dependencias**
-- Se permiten bibliotecas externas cuando aportan valor real (editor enriquecido, Gantt, editor de flujos), siempre envueltas y vestidas con los tokens para no importar una identidad visual ajena. Todo vive dentro de `@nebulafrw/ui` y las piezas pesadas se cargan de forma diferida. Esta política exige que el presupuesto de rendimiento se mida por punto de entrada (ver más abajo).
+- Se permiten bibliotecas externas cuando aportan valor real (editor enriquecido, Gantt, editor de flujos), siempre envueltas y vestidas con los tokens para no importar una identidad visual ajena. Todo vive dentro de `@miguelalrendon/ui` y las piezas pesadas se cargan de forma diferida. Esta política exige que el presupuesto de rendimiento se mida por punto de entrada (ver más abajo).
 
 **API pública y versionado**
 - Son API pública sujeta a versionado semántico: props, eventos y slots de componentes; servicios (`notify`, `openMenu`, `theme`…); directivas; y los **nombres** de los tokens CSS. Cambiarlos es un cambio mayor (*major*). Los **valores** de los tokens (colores, sombras) pueden ajustarse en un cambio menor (*minor*).
 
 **Licencia y distribución**
-- MIT. Publicación abierta en npm. Sin secretos ni credenciales en el repositorio.
+- MIT. Publicación en GitHub Packages (registro `https://npm.pkg.github.com`, repositorio público). Sin secretos ni credenciales en el repositorio.
 
 **Proceso de entrega**
-- Commits convencionales y **Changesets**: cada cambio declara su impacto y el changelog se genera automáticamente. La rama `main` está protegida; todo entra por pull request con el pipeline en verde. La publicación en npm ocurre desde CI tras aprobación.
+- Commits convencionales y **Changesets**: cada cambio declara su impacto y el changelog se genera automáticamente. La rama `main` está protegida; todo entra por pull request con el pipeline en verde. La publicación en GitHub Packages ocurre desde CI tras aprobación.
 
 ## Definición de calidad
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { NOW, TODAY_ISO } from '@/data/clock'
 import { computed, ref } from 'vue'
-import { NebulaCard, NebulaButton, NebulaBadge, formatDate, useRegion } from '@nebulafrw/ui'
+import { NebulaCard, NebulaButton, NebulaBadge, formatDate, useRegion } from '@miguelalrendon/ui'
 import UserAvatar from '@/components/UserAvatar.vue'
 import { tasks, projects, taskStatusMeta } from '@/data/mock'
 import { openProject, newProject } from '@/stores/projectTabs'

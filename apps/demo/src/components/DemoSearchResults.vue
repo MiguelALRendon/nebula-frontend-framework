@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { NebulaIcon, NebulaBadge } from '@nebulafrw/ui'
+import { NebulaIcon, NebulaBadge } from '@miguelalrendon/ui'
 import { searchTopbar } from '@/data/topbarSearch'
 import { statusMeta } from '@/data/mock'
 import { openProject } from '@/stores/projectTabs'

@@ -15,7 +15,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). Los criterios están en e
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebulafrw/tokens` | `node scripts/check-vue-styles.mjs --base ec66caa` |
+| CL-01 | cumple | Solo variables de `@miguelalrendon/tokens` | `node scripts/check-vue-styles.mjs --base ec66caa` |
 | CL-02 | cumple | alto mínimo de `--h-control` y relleno de `--sp-*` | `packages/ui/tests/NebulaFloatingBar.test.ts` y `packages/ui/e2e/NebulaFloatingBar.a11y.spec.ts` |
 | CL-03 | cumple | el contenido aporta sus propios botones de `--h-control-sm` | `packages/ui/tests/NebulaFloatingBar.test.ts` y `packages/ui/e2e/NebulaFloatingBar.a11y.spec.ts` |
 | CL-04 | cumple | Texto y botones 4.5:1 y 3:1 sobre el vidrio en claro y oscuro; axe sobre la barra teletransportada | `packages/ui/e2e/NebulaFloatingBar.a11y.spec.ts` (`teleportedAxeSuite`) |
@@ -29,8 +29,8 @@ Resultado: cumple, no cumple o no aplica (con motivo). Los criterios están en e
 | CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaFloatingBar.visual.spec.ts` (la comparación corre en CI; referencias pendientes de generar) |
 | CL-13 | cumple | Cabe en 360 px sin desbordar y sin errores de consola | `packages/ui/e2e/NebulaExistentes.browsers.spec.ts` |
 | CL-14 | no aplica | Es un contenedor; los estados de sus botones son los de `NebulaButton`. Las historias cubren visible y varios botones | `NebulaFloatingBar.story.vue` |
-| CL-15 | no cumple | Cobertura de líneas 100 %, ramas 100 % y funciones 100 %; la mutación se mide solo en CI | `npm run check:changed -w @nebulafrw/ui -- --base ec66caa` |
-| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebulafrw/ui -- NebulaFloatingBar`: JS 14.76 kB, CSS 0.39 kB |
+| CL-15 | no cumple | Cobertura de líneas 100 %, ramas 100 % y funciones 100 %; la mutación se mide solo en CI | `npm run check:changed -w @miguelalrendon/ui -- --base ec66caa` |
+| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @miguelalrendon/ui -- NebulaFloatingBar`: JS 14.76 kB, CSS 0.39 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones: visible, varios-botones | `NebulaFloatingBar.story.vue` y `packages/ui/e2e/NebulaFloatingBar.visual.spec.ts` |
 | CL-18 | cumple | Solo props, eventos y slots; prefijo `Nebula` | `packages/ui/src/index.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

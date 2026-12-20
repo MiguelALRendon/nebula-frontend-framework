@@ -17,7 +17,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebulafrw/tokens` | `node scripts/check-vue-styles.mjs` |
+| CL-01 | cumple | Solo variables de `@miguelalrendon/tokens` | `node scripts/check-vue-styles.mjs` |
 | CL-02 | cumple | Hereda la densidad de `NebulaTable` (`--h-row`) | `e2e/NebulaPivotTable.density.spec.ts` |
 | CL-03 | no aplica | No tiene controles propios; no ordena, expande ni selecciona | - |
 | CL-04 | cumple | Cabeceras, celdas y totales 4.5:1 en claro y oscuro | `e2e/NebulaPivotTable.a11y.spec.ts` |
@@ -31,8 +31,8 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-12 | cumple | Claro y oscuro legibles | `e2e/NebulaPivotTable.a11y.spec.ts`; comparación visual en CI (referencias pendientes) |
 | CL-13 | cumple | Sin desbordamiento a 320 px | `e2e/NebulaPivotTable.browsers.spec.ts` |
 | CL-14 | cumple | Sin datos, NaN, Infinity, texto, nulos, claves sintéticas y más de 200 columnas (`too-many-columns`) | `tests/NebulaPivotTable.test.ts` y `tests/pivot.test.ts` |
-| CL-15 | no cumple | Cobertura medida con `check:changed` (todos los archivos del componente sobre 80 %); la mutación se mide solo en CI | `npm run check:changed -w @nebulafrw/ui -- --base aa94c55` |
-| CL-16 | cumple | Entrada estática: JS 35.49 kB y CSS 3.49 kB gzip, sin fragmento diferido ni biblioteca de virtualización. | `npm run perf -w @nebulafrw/ui -- NebulaPivotTable` |
+| CL-15 | no cumple | Cobertura medida con `check:changed` (todos los archivos del componente sobre 80 %); la mutación se mide solo en CI | `npm run check:changed -w @miguelalrendon/ui -- --base aa94c55` |
+| CL-16 | cumple | Entrada estática: JS 35.49 kB y CSS 3.49 kB gzip, sin fragmento diferido ni biblioteca de virtualización. | `npm run perf -w @miguelalrendon/ui -- NebulaPivotTable` |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `e2e/NebulaPivotTable.visual.spec.ts` y `NebulaPivotTable.story.vue` |
 | CL-18 | cumple | Solo props y eventos; prefijo `Nebula`; compone `NebulaTable` por su API pública | `src/entries/nebula-pivot-table.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

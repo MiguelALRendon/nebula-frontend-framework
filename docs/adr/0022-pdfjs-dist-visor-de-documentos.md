@@ -26,7 +26,7 @@ Elegida: **`pdfjs-dist` 6.5.438, exacta y en `dependencies`**, con estas reglas:
 
 - Licencia Apache-2.0, compatible con la licencia MIT del paquete. `engines`: Node `>=22.13.0 || >=24`; el repositorio usa Node 22.
 - Solo PDF en la v1.
-- Subruta propia `@nebulafrw/ui/document-viewer` (`NebulaDocumentViewer` y `configurePdfViewer`); la raíz del paquete no los exporta y no arrastra `pdfjs-dist`. La entrada la declara `packages/ui/lib-entries.ts` y `exports["./document-viewer"]`, y `vite.config.ts` deriva los externos de `dependencies` y `peerDependencies`.
+- Subruta propia `@miguelalrendon/ui/document-viewer` (`NebulaDocumentViewer` y `configurePdfViewer`); la raíz del paquete no los exporta y no arrastra `pdfjs-dist`. La entrada la declara `packages/ui/lib-entries.ts` y `exports["./document-viewer"]`, y `vite.config.ts` deriva los externos de `dependencies` y `peerDependencies`.
 - La biblioteca se carga con `import('pdfjs-dist')` al montar el visor. El worker lo aporta la aplicación con `configurePdfViewer({ workerSrc })` (en Vite, `import url from 'pdfjs-dist/build/pdf.worker.min.mjs?url'`): el modo biblioteca de Vite incrusta en base64 los recursos importados con `?url`, así que la librería no empaqueta el worker. `configurePdfViewer({ load })` sustituye la biblioteca en pruebas.
 - Alternativa para lector de pantalla: el texto de la página actual (`getTextContent()`) en un contenedor solo para lectores, junto al lienzo. **Un PDF escaneado, sin capa de texto, no tiene alternativa**: el visor lo declara con «Esta página no tiene texto disponible» y la limitación consta en la auditoría de accesibilidad.
 - Un PDF corrupto, sin páginas o protegido con contraseña cae en el aviso de error sin romper; el tamaño del lienzo se acota a 16 777 216 píxeles conservando la proporción y la escala a 0,25 a 4.
@@ -55,7 +55,7 @@ El build estándar usa `Map.prototype.getOrInsertComputed` sin polyfill; el `leg
 
 ### Consequences
 
-- Positiva: quien no importa `@nebulafrw/ui/document-viewer` no paga nada de `pdfjs-dist`; el visor cumple teclado, anuncio de página y alternativa textual.
+- Positiva: quien no importa `@miguelalrendon/ui/document-viewer` no paga nada de `pdfjs-dist`; el visor cumple teclado, anuncio de página y alternativa textual.
 - Negativa: la aplicación debe aportar el worker; el fragmento diferido y el worker superan los 100 kB.
 - Neutral: el mecanismo de entradas múltiples (TD-25) queda genérico para los hitos siguientes.
 

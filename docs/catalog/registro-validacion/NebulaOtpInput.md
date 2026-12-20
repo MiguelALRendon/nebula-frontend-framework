@@ -15,7 +15,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebulafrw/tokens` | `node scripts/check-vue-styles.mjs --base HEAD` |
+| CL-01 | cumple | Solo variables de `@miguelalrendon/tokens` | `node scripts/check-vue-styles.mjs --base HEAD` |
 | CL-02 | cumple | Alturas desde `--h-control`, `--h-control-sm`, `--h-row` y `--sp-*` | `packages/ui/e2e/NebulaOtpInput.density.spec.ts` mide ambos modos |
 | CL-03 | cumple | Cada casilla mide al menos 24x24 px | `packages/ui/e2e/NebulaOtpInput.density.spec.ts` |
 | CL-04 | cumple | Texto 4.5:1, iconos y foco 3:1 medidos; las casillas en error usan `--ring-error`; contorno contra la superficie exterior: `.otp-box` 3.61 claro / 5.54 oscuro | `packages/ui/e2e/NebulaOtpInput.a11y.spec.ts` (axe, contraste y `ringSuite`) |
@@ -30,7 +30,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-13 | cumple | Sin desbordamiento a 360 px | `packages/ui/e2e/NebulaOtpInput.browsers.spec.ts` |
 | CL-14 | cumple | Vacío, hover, foco, parcial, completo, error y deshabilitado (no hay estado presionado en una casilla de texto) | `NebulaOtpInput.story.vue` y `NebulaOtpInput.visual.spec.ts` |
 | CL-15 | cumple | Umbrales 80 % y 60 % por archivo | Vitest v8: 100 % líneas y ramas; Stryker: 82.12 % |
-| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebulafrw/ui -- NebulaOtpInput`: JS 15.7 kB, CSS 0.95 kB |
+| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @miguelalrendon/ui -- NebulaOtpInput`: JS 15.7 kB, CSS 0.95 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `NebulaOtpInput.visual.spec.ts` y `NebulaOtpInput.story.vue` |
 | CL-18 | cumple | Solo props y eventos; prefijo `Nebula` | `packages/ui/src/index.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

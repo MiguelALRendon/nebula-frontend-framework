@@ -1,4 +1,4 @@
-import type { CascaderNode, ComboboxOption, MultiSelectOption, TreeNode } from '@nebulafrw/ui'
+import type { CascaderNode, ComboboxOption, MultiSelectOption, TreeNode } from '@miguelalrendon/ui'
 import { clients, users } from './mock'
 
 export const clientOptions: ComboboxOption[] = clients.map((client) => ({ value: client.id, label: client.name, hint: client.city }))

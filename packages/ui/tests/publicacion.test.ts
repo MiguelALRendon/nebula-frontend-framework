@@ -5,8 +5,8 @@ import { describe, expect, it } from 'vitest'
 const root = join(__dirname, '..', '..', '..')
 const read = (path: string): string => readFileSync(join(root, path), 'utf8')
 const packages = [
-  { dir: 'packages/tokens', name: '@nebulafrw/tokens' },
-  { dir: 'packages/ui', name: '@nebulafrw/ui' },
+  { dir: 'packages/tokens', name: '@miguelalrendon/tokens' },
+  { dir: 'packages/ui', name: '@miguelalrendon/ui' },
 ]
 const manifest = (dir: string): Record<string, any> => JSON.parse(read(`${dir}/package.json`))
 
@@ -20,7 +20,7 @@ describe.each(packages)('metadatos de publicación de $name', ({ dir, name }) =>
 
   it('declara licencia MIT y acceso público', () => {
     expect(pkg.license).toBe('MIT')
-    expect(pkg.publishConfig).toEqual({ access: 'public' })
+    expect(pkg.publishConfig).toEqual({ registry: 'https://npm.pkg.github.com', access: 'public' })
   })
 
   it('apunta al repositorio y a su carpeta', () => {
@@ -55,12 +55,12 @@ describe('contenido y dependencias', () => {
   })
 
   it('el peer de tokens admite versiones menores de 0.x', () => {
-    expect(manifest('packages/ui').peerDependencies['@nebulafrw/tokens']).toBe('>=0.1.0 <1.0.0')
+    expect(manifest('packages/ui').peerDependencies['@miguelalrendon/tokens']).toBe('>=0.1.0 <1.0.0')
   })
 
   it('la demo no se publica y Changesets la ignora', () => {
     expect(manifest('apps/demo').private).toBe(true)
-    expect(JSON.parse(read('.changeset/config.json')).ignore).toContain('@nebulafrw/demo')
+    expect(JSON.parse(read('.changeset/config.json')).ignore).toContain('@miguelalrendon/demo')
   })
 
   it('Changesets publica con acceso público desde main', () => {
@@ -90,5 +90,27 @@ describe('contenido y dependencias', () => {
     expect(block('version')).not.toContain('audit-signoff')
     expect(block('verify')).not.toContain('Firma de la auditoria')
     expect(block('audit-signoff')).toContain("compgen -G 'docs/catalog/registro-validacion/[!_]*.md'")
+  })
+
+  it('release.yml publica en GitHub Packages sin provenance ni id-token', () => {
+    const workflow = read('.github/workflows/release.yml')
+    const start = workflow.indexOf('\n  publish:')
+    const publish = workflow.slice(start)
+    expect(publish).toContain('packages: write')
+    expect(publish).toContain("registry-url: 'https://npm.pkg.github.com'")
+    expect(publish).toContain("scope: '@miguelalrendon'")
+    expect(publish).toContain('NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}')
+    expect(workflow).not.toMatch(/id-token|PROVENANCE|--provenance/)
+  })
+
+  it('publish-manual.yml es manual, aprobado por entorno e idempotente', () => {
+    const workflow = read('.github/workflows/publish-manual.yml')
+    expect(workflow).toMatch(/^on: workflow_dispatch$/m)
+    expect(workflow).toContain('environment: npm-publish')
+    expect(workflow).toContain('packages: write')
+    expect(workflow).toContain("registry-url: 'https://npm.pkg.github.com'")
+    expect(workflow).toContain('npm view "$name@$version"')
+    expect(workflow).not.toMatch(/id-token|PROVENANCE|--provenance|NPM_TOKEN/)
+    expect(workflow.indexOf('packages/tokens')).toBeLessThan(workflow.indexOf('packages/ui'))
   })
 })

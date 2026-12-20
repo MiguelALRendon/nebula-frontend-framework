@@ -1,5 +1,5 @@
 {
-  "name": "@nebulafrw/demo",
+  "name": "@miguelalrendon/demo",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -11,8 +11,8 @@
     "test:e2e": "playwright test --project=chromium"
   },
   "dependencies": {
-    "@nebulafrw/tokens": "*",
-    "@nebulafrw/ui": "*",
+    "@miguelalrendon/tokens": "*",
+    "@miguelalrendon/ui": "*",
     "pdfjs-dist": "6.5.438",
     "vue": "^3.5.45"
   },

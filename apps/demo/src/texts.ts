@@ -1,4 +1,4 @@
-import { extendDictionary } from '@nebulafrw/ui'
+import { extendDictionary } from '@miguelalrendon/ui'
 
 const es = {
   'demo.home.morning': 'Buenos días',

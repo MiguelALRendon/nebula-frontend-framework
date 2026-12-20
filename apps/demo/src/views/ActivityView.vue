@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { TODAY_ISO } from '@/data/clock'
 import { computed, ref } from 'vue'
-import { NebulaCard, NebulaBadge, NebulaButton, NebulaChip, NebulaField, NebulaIcon, notify, type NebulaTone } from '@nebulafrw/ui'
+import { NebulaCard, NebulaBadge, NebulaButton, NebulaChip, NebulaField, NebulaIcon, notify, type NebulaTone } from '@miguelalrendon/ui'
 import UserAvatar from '@/components/UserAvatar.vue'
 import { activity, activityMeta, projects, userById, users, type ActivityItem } from '@/data/mock'
 import { dayLabel, fmtCount, relative, t } from '@/utils/format'

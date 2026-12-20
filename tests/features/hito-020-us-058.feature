@@ -15,8 +15,8 @@ Característica: Empaquetado y publicación de los paquetes
   @borde @cubre:AC-058.4
   Escenario: El scope publicado está definido por un ADR aceptado
     Dado los metadatos de los paquetes publicables
-    Entonces ambos nombres empiezan por "@nebulafrw/"
-    Y el ADR "0027-scope-nebulafrw-en-npm.md" está aceptado
+    Entonces ambos nombres empiezan por "@miguelalrendon/"
+    Y el ADR "0031-publicacion-en-github-packages.md" está aceptado
 
   @borde @cubre:AC-058.2
   Escenario: Un pull request sin changeset es rechazado por el chequeo
@@ -25,14 +25,30 @@ Característica: Empaquetado y publicación de los paquetes
     Y ejecuta "commitlint" en pull request
 
   @borde @cubre:AC-058.1
-  Escenario: La publicación exige aprobación y no guarda token
+  Escenario: La publicación exige aprobación y publica en GitHub Packages sin secretos propios
     Dado el workflow "release.yml"
     Entonces el job "publish" usa el entorno "npm-publish"
-    Y el job "publish" declara "id-token: write"
+    Y el job "publish" declara "packages: write"
+    Y el job "publish" declara "registry-url: 'https://npm.pkg.github.com'"
+    Y el job "publish" declara "scope: '@miguelalrendon'"
+    Y el job "publish" no declara "id-token"
+    Y no usa provenance
+    Y no referencia ningún secreto de npm
+
+  @borde @cubre:AC-058.1
+  Escenario: La primera publicación manual exige aprobación y es idempotente
+    Dado el workflow "publish-manual.yml"
+    Entonces se dispara solo con "workflow_dispatch"
+    Y el job "publish" usa el entorno "npm-publish"
+    Y el job "publish" declara "packages: write"
+    Y el job "publish" declara "registry-url: 'https://npm.pkg.github.com'"
+    Y el job "publish" declara "npm view"
+    Y el job "publish" no declara "id-token"
+    Y no usa provenance
     Y no referencia ningún secreto de npm
 
   @cubre:AC-058.1
   Escenario: Ambos paquetes declaran licencia MIT y acceso público
     Dado los metadatos de los paquetes publicables
-    Entonces cada paquete declara la licencia "MIT" y el acceso "public"
+    Entonces cada paquete declara la licencia "MIT" y el acceso "public" en el registro "https://npm.pkg.github.com"
     Y cada paquete lleva su LICENSE igual al de la raíz

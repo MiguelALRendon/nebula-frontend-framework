@@ -2,8 +2,8 @@
 import { ref } from 'vue'
 import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 import sample from '@/assets/muestra.pdf?url'
-import { NebulaCard, NebulaDivider, NebulaGrid, NebulaKbd, NebulaPrintView, NebulaScrollArea, NebulaStack } from '@nebulafrw/ui'
-import { NebulaDocumentViewer, configurePdfViewer } from '@nebulafrw/ui/document-viewer'
+import { NebulaCard, NebulaDivider, NebulaGrid, NebulaKbd, NebulaPrintView, NebulaScrollArea, NebulaStack } from '@miguelalrendon/ui'
+import { NebulaDocumentViewer, configurePdfViewer } from '@miguelalrendon/ui/document-viewer'
 
 configurePdfViewer({ workerSrc })
 

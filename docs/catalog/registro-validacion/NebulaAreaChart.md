@@ -15,7 +15,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). Los criterios están en e
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebulafrw/tokens` | `node scripts/check-vue-styles.mjs --base ec66caa` |
+| CL-01 | cumple | Solo variables de `@miguelalrendon/tokens` | `node scripts/check-vue-styles.mjs --base ec66caa` |
 | CL-02 | cumple | el alto por defecto sale de `--chart-area-h` (220 px cómodo, 170 px compacto); `height` propio manda | `packages/ui/tests/NebulaAreaChart.test.ts` y `packages/ui/e2e/NebulaAreaChart.a11y.spec.ts` |
 | CL-03 | no aplica | gráfica sin controles | `packages/ui/tests/NebulaAreaChart.test.ts` y `packages/ui/e2e/NebulaAreaChart.a11y.spec.ts` |
 | CL-04 | cumple | Líneas, rótulos y leyenda 3:1 y 4.5:1 en claro y oscuro | `packages/ui/e2e/NebulaAreaChart.a11y.spec.ts` |
@@ -29,8 +29,8 @@ Resultado: cumple, no cumple o no aplica (con motivo). Los criterios están en e
 | CL-12 | cumple | Claro y oscuro legibles | `packages/ui/e2e/NebulaAreaChart.visual.spec.ts` (la comparación corre en CI; referencias pendientes de generar) |
 | CL-13 | cumple | Cabe en 360 px sin desbordar y sin errores de consola | `packages/ui/e2e/NebulaExistentes.browsers.spec.ts` |
 | CL-14 | no aplica | Gráfica de lectura; las historias cubren base, dos series, vacía, un punto y con huecos | `NebulaAreaChart.story.vue` |
-| CL-15 | no cumple | Cobertura de líneas 100 %, ramas 93.18 % y funciones 100 %; la mutación se mide solo en CI | `npm run check:changed -w @nebulafrw/ui -- --base ec66caa` |
-| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @nebulafrw/ui -- NebulaAreaChart`: JS 17.45 kB, CSS 0.6 kB |
+| CL-15 | no cumple | Cobertura de líneas 100 %, ramas 93.18 % y funciones 100 %; la mutación se mide solo en CI | `npm run check:changed -w @miguelalrendon/ui -- --base ec66caa` |
+| CL-16 | cumple | Dentro de 60 kB JS y 10 kB CSS | `npm run perf -w @miguelalrendon/ui -- NebulaAreaChart`: JS 17.45 kB, CSS 0.6 kB |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones: base, dos-series, vacia, un-punto, con-huecos | `NebulaAreaChart.story.vue` y `packages/ui/e2e/NebulaAreaChart.visual.spec.ts` |
 | CL-18 | cumple | Solo props, eventos y slots; prefijo `Nebula` | `packages/ui/src/index.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

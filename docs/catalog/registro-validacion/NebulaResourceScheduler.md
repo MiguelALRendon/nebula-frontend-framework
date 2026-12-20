@@ -17,7 +17,7 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 
 | Criterio | Resultado | Motivo | Evidencia |
 |---|---|---|---|
-| CL-01 | cumple | Solo variables de `@nebulafrw/tokens` | `node scripts/check-vue-styles.mjs` |
+| CL-01 | cumple | Solo variables de `@miguelalrendon/tokens` | `node scripts/check-vue-styles.mjs` |
 | CL-02 | cumple | Alto de fila, carril y columnas salen de `--h-control`, `--h-control-sm` y `--h-row` y cambian con `data-density` | `e2e/NebulaResourceScheduler.density.spec.ts` |
 | CL-03 | cumple | Eventos (mínimo 24 px de ancho), botones de periodo y de vista miden al menos 24×24 px en cómodo y compacto | `e2e/NebulaResourceScheduler.density.spec.ts` |
 | CL-04 | cumple | Texto de cabeceras, periodo y evento 4.5:1; contorno del evento y anillo de foco 3:1, en claro y oscuro | `e2e/NebulaResourceScheduler.a11y.spec.ts` |
@@ -31,8 +31,8 @@ Resultado: cumple, no cumple o no aplica (con motivo). La evidencia es un comand
 | CL-12 | cumple | Claro y oscuro legibles | `e2e/NebulaResourceScheduler.a11y.spec.ts`; comparación visual en CI (referencias pendientes) |
 | CL-13 | cumple | Sin desbordamiento a 320 px: la rejilla desplaza dentro de su caja | `e2e/NebulaResourceScheduler.browsers.spec.ts` |
 | CL-14 | cumple | Vacío, datos hostiles, traslapes, fuera de horario, varios días, foco | `tests/NebulaResourceScheduler.test.ts` |
-| CL-15 | no cumple | Cobertura 100 % líneas, 94.73 % ramas, 100 % funciones y 99.09 % sentencias (`schedulerModel.ts` 100 %); la mutación se mide solo en CI | `npm run check:changed -w @nebulafrw/ui -- --base 827b56a` |
-| CL-16 | cumple | Entrada estática: JS 28.71 kB y CSS 2.18 kB gzip, sin fragmento diferido | `npm run perf -w @nebulafrw/ui -- NebulaResourceScheduler` |
+| CL-15 | no cumple | Cobertura 100 % líneas, 94.73 % ramas, 100 % funciones y 99.09 % sentencias (`schedulerModel.ts` 100 %); la mutación se mide solo en CI | `npm run check:changed -w @miguelalrendon/ui -- --base 827b56a` |
+| CL-16 | cumple | Entrada estática: JS 28.71 kB y CSS 2.18 kB gzip, sin fragmento diferido | `npm run perf -w @miguelalrendon/ui -- NebulaResourceScheduler` |
 | CL-17 | cumple | Historia con la matriz de 8 combinaciones | `e2e/NebulaResourceScheduler.visual.spec.ts` y `NebulaResourceScheduler.story.vue` |
 | CL-18 | cumple | Solo props y eventos; prefijo `Nebula`; no muta `resources` ni `events` | `src/entries/resource-scheduler.ts` |
 | CL-19 | no aplica | No es NebulaPagination | - |

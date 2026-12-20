@@ -37,7 +37,7 @@ try {
 
 const summaryPath = resolve(root, 'packages/ui/coverage/coverage-summary.json')
 rmSync(summaryPath, { force: true })
-const tests = spawnSync('npm', ['run', 'test:coverage', '-w', '@nebulafrw/ui'], { cwd: root, stdio: 'inherit' })
+const tests = spawnSync('npm', ['run', 'test:coverage', '-w', '@miguelalrendon/ui'], { cwd: root, stdio: 'inherit' })
 if (tests.status !== 0) fail(['Las pruebas fallaron.'])
 
 if (files.length === 0) {
