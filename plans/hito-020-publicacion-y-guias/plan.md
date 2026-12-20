@@ -1,6 +1,8 @@
 # Plan — HITO-020 Publicación y guías
 
-> **HITO INCOMPLETO: falta el QA final (ultimo increment).** Excluido por decision del responsable (2026-12-05). SOLID, smoker y verificador ejecutados. Mutacion, Firefox, WebKit y capturas quedan en CI; lector de pantalla, pendiente de revision humana.
+> **HITO INCOMPLETO: falta el QA final (ultimo increment).** Excluido por decision del responsable (2026-12-05). SOLID, smoker y verificador ejecutados. Mutacion, WebKit y capturas quedan en CI; lector de pantalla, pendiente de revision humana.
+
+> Publicado el 2026-12-20: `@miguelalrendon/tokens@0.1.1` y `@miguelalrendon/ui@0.1.1` en GitHub Packages, con el workflow `publish-manual` (ADR 0031, que sustituye a ADR 0027 en registro y scope; Firefox retirado por ADR 0030).
 
 > Nota (2026-12-12, ADR 0029): la comparación visual corre solo en CI. En local `test:visual` no compara ni escribe referencias; donde este plan pida capturas locales o una segunda corrida en verde, basta que los specs `@visual` pasen.
 
