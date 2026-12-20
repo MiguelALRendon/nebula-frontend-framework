@@ -50,6 +50,7 @@ test(`@flow ${ID} retroceder con Shift+Tab no deja la fila enfocada bajo la cabe
   await root.locator('tbody tr').last().focus()
   for (let step = 0; step < 39; step++) {
     await page.keyboard.press('Shift+Tab')
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
     const top = await page.evaluate(() => document.activeElement!.getBoundingClientRect().top)
     const bottom = await header.evaluate((element) => element.querySelector('th')!.getBoundingClientRect().bottom)
     expect(Math.round(top)).toBeGreaterThanOrEqual(Math.round(bottom) - 1)

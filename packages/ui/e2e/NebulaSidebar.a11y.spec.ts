@@ -52,6 +52,7 @@ test(`@a11y ${ID} el menu de la rama contraida no tiene violaciones`, async ({ p
   await page.keyboard.press('Enter')
   const menu = page.getByRole('menu', { name: 'Informes' })
   await expect(menu).toBeVisible()
+  await expect(menu).not.toHaveClass(/pop-enter/)
   await menu.evaluate((element) => Promise.allSettled(element.getAnimations({ subtree: true }).map((animation) => animation.finished)))
   await menu.evaluate((element) => element.setAttribute('id', 'menu-rama'))
   await expectDialogClean(page, menu)
