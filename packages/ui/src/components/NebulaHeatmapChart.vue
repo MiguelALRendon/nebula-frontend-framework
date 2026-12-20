@@ -106,7 +106,7 @@ const table = computed(() => ({
   <div class="chart" role="group" :aria-label="ariaLabel" :aria-describedby="`${uid}-hint`">
     <span :id="`${uid}-hint`" class="sr-only">{{ i18n.t('nebula.chart.hint') }}</span>
     <p v-if="empty" class="chart-empty">{{ i18n.t('nebula.chart.empty') }}</p>
-    <div v-else class="chart-scroll">
+    <div v-else class="chart-scroll" tabindex="-1">
       <div :ref="(element) => (roving.root.value = element as HTMLElement | null)" class="chart-plot" :style="{ minWidth: `${width}px` }">
         <svg class="chart-svg" :viewBox="`0 0 ${width} ${height}`">
           <template v-for="(label, col) in cols" :key="`h${col}`">

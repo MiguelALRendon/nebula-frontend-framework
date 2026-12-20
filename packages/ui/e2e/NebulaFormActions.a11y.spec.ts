@@ -40,8 +40,15 @@ for (const width of [800, MOBILE_WIDTH]) {
     for (let index = 0; index < total; index += 1) {
       await page.keyboard.press('Tab')
       await expect(inputs.nth(index)).toBeFocused()
-      const field = (await inputs.nth(index).boundingBox())!
-      expect(field.y + field.height, `campo ${index}`).toBeLessThanOrEqual((await bar.boundingBox())!.y)
+      await expect
+        .poll(
+          async () => {
+            const field = (await inputs.nth(index).boundingBox())!
+            return (await bar.boundingBox())!.y - (field.y + field.height)
+          },
+          { message: `campo ${index}` },
+        )
+        .toBeGreaterThanOrEqual(0)
     }
   })
 }

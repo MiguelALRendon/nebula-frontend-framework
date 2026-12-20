@@ -173,10 +173,16 @@ watch(
 )
 
 let observer: ResizeObserver | undefined
+let frame = 0
 
 function measure(): void {
-  const element = scroller.value!
-  overflows.value = element.scrollHeight > element.clientHeight
+  const element = scroller.value
+  if (element) overflows.value = element.scrollHeight > element.clientHeight
+}
+
+function scheduleMeasure(): void {
+  cancelAnimationFrame(frame)
+  frame = requestAnimationFrame(measure)
 }
 
 watch(
@@ -185,7 +191,7 @@ watch(
     observer?.disconnect()
     overflows.value = false
     if (!element || !maxHeight) return
-    observer = new ResizeObserver(measure)
+    observer = new ResizeObserver(scheduleMeasure)
     observer.observe(element)
     observer.observe(list.value!)
   },
@@ -198,7 +204,10 @@ async function close(): Promise<void> {
   root.value?.querySelector<HTMLElement>('.expand')?.focus()
 }
 
-onBeforeUnmount(() => observer?.disconnect())
+onBeforeUnmount(() => {
+  cancelAnimationFrame(frame)
+  observer?.disconnect()
+})
 </script>
 
 <template>

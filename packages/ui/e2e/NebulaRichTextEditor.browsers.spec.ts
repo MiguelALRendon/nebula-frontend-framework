@@ -91,7 +91,9 @@ test(`@browsers ${RICH} pegar HTML hostil no ejecuta nada ni deja manejadores`, 
       'text/html',
       '<p onclick="window.__pwn=1">a</p><img src=x onerror="window.__pwn=1"><script>window.__pwn=1</script><a href="javascript:window.__pwn=1">z</a>',
     )
-    document.querySelector('.ProseMirror')!.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }))
+    const event = new ClipboardEvent('paste', { bubbles: true, cancelable: true })
+    Object.defineProperty(event, 'clipboardData', { value: data })
+    document.querySelector('.ProseMirror')!.dispatchEvent(event)
   })
   await expect(root.locator('.ProseMirror')).toContainText('a')
   expect(await page.evaluate(() => (window as unknown as { __pwn: number }).__pwn)).toBe(0)

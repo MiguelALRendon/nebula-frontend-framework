@@ -30,6 +30,7 @@ function mobile(matches: boolean) {
 }
 async function resize(width: number) {
   observers.forEach((callback) => callback([{ contentRect: { width } }]))
+  await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
   await nextTick()
 }
 

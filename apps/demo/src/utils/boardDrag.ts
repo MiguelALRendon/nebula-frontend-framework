@@ -2,7 +2,8 @@ import { onBeforeUnmount, ref } from 'vue'
 
 const START_DISTANCE_PX = 6
 const EDGE_PX = 48
-const SCROLL_STEP_PX = 12
+const SCROLL_PX_PER_MS = 0.72
+const MAX_FRAME_MS = 250
 
 function sidewaysScroller(element: HTMLElement | null): HTMLElement | null {
   while (element && !(element.scrollWidth > element.clientWidth && /auto|scroll/.test(getComputedStyle(element).overflowX))) element = element.parentElement
@@ -25,14 +26,18 @@ export function useBoardDrag(drop: (item: string, column: string) => void) {
     const pointer = { ...origin }
     const board = sidewaysScroller(target)
     let frame = 0
+    let last = performance.now()
 
     const autoscroll = (): void => {
       frame = requestAnimationFrame(autoscroll)
+      const now = performance.now()
+      const elapsed = Math.min(now - last, MAX_FRAME_MS)
+      last = now
       if (!board) return
       const box = board.getBoundingClientRect()
       const direction = pointer.x > box.right - EDGE_PX ? 1 : pointer.x < box.left + EDGE_PX ? -1 : 0
       if (direction === 0) return
-      board.scrollLeft += direction * SCROLL_STEP_PX
+      board.scrollLeft += direction * SCROLL_PX_PER_MS * elapsed
       over.value = columnAt(pointer.x, pointer.y)
     }
     const move = (next: PointerEvent): void => {

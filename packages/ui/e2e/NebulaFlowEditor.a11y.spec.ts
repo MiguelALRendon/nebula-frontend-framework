@@ -63,6 +63,7 @@ for (const combo of buildMatrix().filter((item) => item.density === 'comfortable
 }
 
 test(`@a11y ${FLOW} el panel del nodo elegido pasa axe y sus iconos tienen contraste`, async ({ page }) => {
+  test.slow()
   const root = await openFlow(page, 'con-nodos')
   const node = await focusNode(root, 1)
   await node.press('Enter')

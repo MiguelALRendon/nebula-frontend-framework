@@ -408,9 +408,8 @@ th {
   font-weight: var(--fw-strong);
   white-space: nowrap;
 }
-.fixed tbody tr,
-.fixed tbody :deep(*) {
-  scroll-margin-top: var(--n-head-h);
+.fixed {
+  scroll-padding-top: var(--n-head-h);
 }
 .fixed thead th {
   position: sticky;

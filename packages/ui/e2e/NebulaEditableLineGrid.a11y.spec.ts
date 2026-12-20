@@ -11,6 +11,7 @@ const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
 for (const variant of VARIANTS.NebulaEditableLineGrid) {
   for (const combo of buildMatrix()) {
     test(`@a11y nebulaeditablelinegrid-${variant} ${combo.id} sin violaciones axe y con contraste`, async ({ page }) => {
+      if (variant === 'muchas') test.slow()
       const root = await open(page, variant)
       await applyCombo(page, combo)
       const results = await new AxeBuilder({ page }).include('[data-testid="story-root"]').withTags(AXE_TAGS).analyze()

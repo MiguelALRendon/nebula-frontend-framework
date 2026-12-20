@@ -176,6 +176,7 @@ function finishDrag(): void {
     paint(() => engine?.refresh(toEngineTasks(items.value)))
     return
   }
+  if (flushed.length === 0) return
   for (const [key, dates] of flushed) {
     const item = byKey.value.get(key)
     if (item && (item.start !== dates.start || item.end !== dates.end)) {
@@ -505,12 +506,14 @@ onBeforeUnmount(() => {
 }
 .board :deep(.current-highlight) {
   position: absolute;
+  pointer-events: none;
   z-index: var(--z-sticky);
   width: 1px;
   background: var(--link);
 }
 .board :deep(.current-ball-highlight) {
   position: absolute;
+  pointer-events: none;
   z-index: calc(var(--z-sticky) + 3);
   border-radius: 50%;
   background: var(--link);

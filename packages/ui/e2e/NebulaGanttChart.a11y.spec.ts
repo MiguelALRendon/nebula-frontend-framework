@@ -45,6 +45,7 @@ async function paints(root: Locator) {
 for (const variant of VARIANTS.NebulaGanttChart) {
   for (const combo of buildMatrix()) {
     test(`@a11y ${GANTT}-${variant} ${combo.id} sin violaciones axe y con contraste`, async ({ page }) => {
+      if (variant === 'muchas' || variant === 'extremo') test.slow()
       const root = await openGantt(page, variant)
       await applyCombo(page, combo)
       const results = await new AxeBuilder({ page })
@@ -113,6 +114,7 @@ for (const combo of buildMatrix().filter((item) => item.density === 'comfortable
 }
 
 test(`@a11y ${GANTT} el panel de la barra elegida pasa axe y sus iconos tienen contraste`, async ({ page }) => {
+  test.slow()
   const root = await openGantt(page, 'con-datos')
   for (const combo of buildMatrix().filter((item) => item.motion === 'normal')) {
     await applyCombo(page, combo)

@@ -31,7 +31,8 @@ test(`@flow ${ID} arrastrar por el asa reordena`, async ({ page }) => {
 test.describe('tactil', () => {
   test.use({ hasTouch: true })
 
-  test(`@flow ${ID} arrastrar con el dedo por el asa reordena`, async ({ page }) => {
+  test(`@flow ${ID} arrastrar con el dedo por el asa reordena`, async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'el toque sintético usa el protocolo CDP, exclusivo de Chromium')
     const root = await openVariant(page, ID, `${ID}-cuatro`)
     const grip = (await root.locator('.grip').first().boundingBox())!
     const target = (await root.locator('li').nth(1).boundingBox())!

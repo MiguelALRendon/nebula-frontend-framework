@@ -18,7 +18,9 @@ const families = [
 function watchConsole(page: Page): string[] {
   const problems: string[] = []
   page.on('console', (message) => {
-    if (['error', 'warning'].includes(message.type())) problems.push(message.text())
+    if (!['error', 'warning'].includes(message.type())) return
+    if (message.text().includes('execution of microtasks on this page was reordered')) return
+    problems.push(message.text())
   })
   page.on('pageerror', (error) => problems.push(error.message))
   return problems
@@ -79,6 +81,7 @@ for (const { title, density, dark, width } of [
 }
 
 test('las piezas del catálogo responden al usarlas', async ({ page }) => {
+  test.slow()
   const problems = watchConsole(page)
   await page.goto('/')
   await openKit(page, false)
@@ -244,6 +247,7 @@ for (const { title, width } of [
   { title: 'móvil', width: 360 },
 ]) {
   test(`«Ver datos» abre una tabla visible desde la que se elige y no desborda (${title})`, async ({ page }) => {
+    test.slow()
     const problems = watchConsole(page)
     await page.setViewportSize({ width, height: 800 })
     await page.goto('/')

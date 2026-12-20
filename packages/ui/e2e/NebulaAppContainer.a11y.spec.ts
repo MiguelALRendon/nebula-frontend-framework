@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { expectContrast, expectDialogClean, expectFocusRing, expectNoTransitions } from './a11y-checks'
-import { applyCombo, buildMatrix, openVariant } from './helpers'
+import { applyCombo, buildMatrix, openVariant, settled } from './helpers'
 import { axeSuite } from './suites'
 
 const ID = 'nebulaappcontainer'
@@ -17,6 +17,7 @@ async function openPanel(page: Page) {
     element.id = 'panel-navegacion'
     return Promise.allSettled(element.getAnimations({ subtree: true }).map((animation) => animation.finished))
   })
+  await settled(panel)
   return { root, panel }
 }
 

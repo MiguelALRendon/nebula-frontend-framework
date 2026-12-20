@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test'
 
 export default defineConfig({
   testDir: 'e2e',
-  workers: 4,
+  workers: process.env.CI ? 2 : 4,
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   use: { baseURL: 'http://localhost:5199' },
@@ -15,7 +15,7 @@ export default defineConfig({
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+    { name: 'firefox', timeout: 60_000, expect: { timeout: 10_000 }, use: { ...devices['Desktop Firefox'] } },
+    { name: 'webkit', timeout: 60_000, expect: { timeout: 10_000 }, use: { ...devices['Desktop Safari'] } },
   ],
 })

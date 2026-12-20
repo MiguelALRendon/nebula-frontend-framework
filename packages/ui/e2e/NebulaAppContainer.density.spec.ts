@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { applyCombo, densityCombos, MIN_TOUCH_PX, openVariant, sizesOf } from './helpers'
+import { applyCombo, densityCombos, MIN_TOUCH_PX, openVariant, settled, sizesOf } from './helpers'
 import { densityShrinksSuite, densitySuite } from './suites'
 
 const ID = 'nebulaappcontainer'
@@ -16,7 +16,7 @@ for (const combo of densityCombos()) {
     const root = await openVariant(page, ID, `${ID}-panel`)
     await applyCombo(page, combo)
     await root.getByRole('button', { name: 'Abrir navegación' }).click()
-    await page.locator('.drawer-panel').evaluate((element) => Promise.allSettled(element.getAnimations().map((animation) => animation.finished)))
+    await settled(page.locator('.drawer-panel'))
     const sizes = await sizesOf(page.locator('.drawer-panel button'))
     expect(sizes.length).toBeGreaterThanOrEqual(4)
     for (const size of sizes) {

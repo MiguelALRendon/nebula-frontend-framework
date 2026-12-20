@@ -39,6 +39,25 @@ describe('NebulaContextMenu', () => {
     expect([menu.x, menu.y]).toEqual([box.left + 24, box.bottom])
   })
 
+  it.each([
+    { key: 'ContextMenu', shiftKey: false },
+    { key: 'F10', shiftKey: true },
+  ])('abre con la tecla $key junto al área y evita el menú nativo', ({ key, shiftKey }) => {
+    const view = area()
+    const event = new KeyboardEvent('keydown', { key, shiftKey, bubbles: true, cancelable: true })
+    view.element.dispatchEvent(event)
+    const box = view.element.getBoundingClientRect()
+    expect(event.defaultPrevented).toBe(true)
+    expect(menu.open).toBe(true)
+    expect([menu.x, menu.y]).toEqual([box.left + 24, box.bottom])
+  })
+
+  it('ignora F10 sin Mayús', () => {
+    const view = area()
+    view.element.dispatchEvent(new KeyboardEvent('keydown', { key: 'F10', bubbles: true, cancelable: true }))
+    expect(menu.open).toBe(false)
+  })
+
   it.each(['<input />', '<textarea></textarea>', '<div contenteditable="true">x</div>'])('respeta el menú nativo sobre %s', (slot) => {
     const view = area({}, slot)
     const event = rightClick(view.element.firstElementChild!)

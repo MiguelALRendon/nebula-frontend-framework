@@ -29,7 +29,7 @@ test('hito016-us065 (c) un PDF corrupto muestra el aviso de error', async ({ pag
   await expect(root.locator('.toolbar')).toHaveCount(0)
 })
 
-test('hito016-us065 (d) la vista de impresión aísla el contenido sin recortarlo y se restaura', async ({ page }) => {
+test('hito016-us065 (d) la vista de impresión aísla el contenido sin recortarlo y se restaura', async ({ page, browserName }) => {
   await page.addInitScript(() => {
     const counter = { calls: 0 }
     Object.assign(window, { __printCalls: counter })
@@ -63,9 +63,11 @@ test('hito016-us065 (d) la vista de impresión aísla el contenido sin recortarl
   expect(clipped.overflow).toBe('visible')
   expect(clipped.height).toBeGreaterThan(14 * 16)
 
-  const pdf = await page.pdf({ format: 'A4' })
-  const pages = pdf.toString('latin1').match(/\/Type\s*\/Page(?![s\w])/g) ?? []
-  expect(pages.length).toBeGreaterThan(1)
+  if (browserName === 'chromium') {
+    const pdf = await page.pdf({ format: 'A4' })
+    const pages = pdf.toString('latin1').match(/\/Type\s*\/Page(?![s\w])/g) ?? []
+    expect(pages.length).toBeGreaterThan(1)
+  }
 
   await page.evaluate(() => window.dispatchEvent(new Event('afterprint')))
   await expect(page.locator('html')).not.toHaveAttribute('data-nebula-printing', '')

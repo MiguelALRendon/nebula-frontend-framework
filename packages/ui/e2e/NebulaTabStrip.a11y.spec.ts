@@ -29,6 +29,7 @@ for (const combo of buildMatrix()) {
       element.id = 'menu-pestana'
       return Promise.allSettled(element.getAnimations({ subtree: true }).map((animation) => animation.finished))
     })
+    await settled(menu)
     await expectDialogClean(page, menu)
   })
 }

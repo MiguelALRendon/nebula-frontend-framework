@@ -26,6 +26,8 @@ test('@a11y nebulawindowmanager mover, redimensionar y cerrar con teclado, con f
   const grip = front.getByRole('button', { name: 'Redimensionar Cliente ficticio' })
   await front.getByRole('button', { name: 'Cerrar Cliente ficticio' }).focus()
   await page.keyboard.press('Shift+Tab')
+  await expect(front.getByRole('button', { name: 'Mover y cambiar tamaño de Cliente ficticio' })).toBeFocused()
+  await page.keyboard.press('Shift+Tab')
   await expectFocusRing(page, move)
   const before = (await front.boundingBox())!
   await page.keyboard.press('ArrowRight')

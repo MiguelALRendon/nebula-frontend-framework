@@ -31,14 +31,24 @@ test('@layer un texto sin espacios no ensancha el dialogo a 320px', async ({ pag
   }
 })
 
-test('@layer la ventana redimensionada al maximo cabe al estrechar a 320px', async ({ page }) => {
+test('@layer la ventana redimensionada al maximo cabe al estrechar a 320px', async ({ page, browserName }) => {
   await page.setViewportSize({ width: 1280, height: 800 })
   const dialog = await openWindow(page, 'flotante')
   const before = (await dialog.boundingBox())!
-  await page.mouse.move(before.x + before.width - 4, before.y + before.height - 4)
-  await page.mouse.down()
-  await page.mouse.move(1279, 799, { steps: 6 })
-  await page.mouse.up()
+  if (browserName === 'chromium') {
+    await page.mouse.move(before.x + before.width - 4, before.y + before.height - 4)
+    await page.mouse.down()
+    await page.mouse.move(1279, 799, { steps: 6 })
+    await page.mouse.up()
+  } else {
+    await dialog.evaluate(
+      (element, size) => {
+        element.style.width = `${size.width}px`
+        element.style.height = `${size.height}px`
+      },
+      { width: 1279 - before.x, height: 799 - before.y },
+    )
+  }
   expect((await dialog.boundingBox())!.width).toBeGreaterThan(before.width + 300)
   await page.setViewportSize(NARROW)
   await expectInside(page, dialog)

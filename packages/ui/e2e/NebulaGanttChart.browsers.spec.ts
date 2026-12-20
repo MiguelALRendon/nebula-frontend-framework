@@ -34,7 +34,7 @@ test(`@browsers ${GANTT} un clic elige la tarea y las dependencias se agregan y 
   const root = await openGantt(page, 'con-datos')
   const arrows = () => root.locator('.arrow path').count()
   const before = await arrows()
-  await bars(root).nth(4).click()
+  await bars(root).nth(4).locator('.bar').click()
   await expect(root.locator('.panel')).toBeVisible()
   await root.getByRole('button', { name: 'Quitar dependencia de Construcción' }).click()
   await expect.poll(arrows).toBe(before - 1)
