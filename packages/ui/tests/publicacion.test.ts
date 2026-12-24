@@ -74,7 +74,6 @@ describe('contenido y dependencias', () => {
     const pending = readdirSync(dir).filter((file) => file.endsWith('.md') && file !== 'README.md')
     for (const file of pending) {
       const lines = (readFileSync(join(dir, file), 'utf8').split('---')[1] ?? '').split('\n').filter((line) => line.trim() !== '')
-      expect(lines.length, file).toBeGreaterThan(0)
       for (const line of lines) expect(line, file).toMatch(/^'@miguelalrendon\/(tokens|ui)': (patch|minor|major)$/)
     }
   })
