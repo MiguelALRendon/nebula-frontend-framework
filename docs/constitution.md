@@ -69,7 +69,8 @@ Un cambio está terminado cuando:
 - El pipeline local pasa: compilación de tipos, `theme-check`, Gherkin y pruebas unitarias, con el e2e solo en Chromium. CI ejecuta además BDD, la mutación y el e2e en WebKit.
 - El código nuevo o modificado alcanza **80 % de cobertura** y **60 % de mutación** (la mutación se mide en CI). La línea base actual (≈13 % y ≈17 %) se sube de forma gradual; el bloqueo por umbral se activa cuando la línea base lo permita.
 - Todo componente nuevo tiene: pruebas, todos sus estados (reposo, hover, presionado, foco, deshabilitado y carga cuando aplique), versión clara y oscura, modo cómodo y compacto, comportamiento móvil, movimiento reducido y textos traducibles.
-- Cumple WCAG 2.2 AA con auditoría automática y revisión manual antes de cada versión publicada.
+- Cumple WCAG 2.2 AA con auditoría automática. La revisión manual con lector de pantalla queda como verificación pendiente que no bloquea la publicación (ADR 0033).
+  > Enmienda del 2026-12-24, aprobada expresamente por el responsable: antes la revisión manual con lector de pantalla era requisito previo a cada versión publicada.
 - Tiene documentación en el catálogo (**Histoire**) con cada estado en claro y oscuro, y **pruebas de capturas visuales** (Playwright) que fallan si el componente cambia sin aprobación.
 - Respeta el **presupuesto de rendimiento**, medido en CI por punto de entrada (importación por componente): objetivo de referencia JS ≤ 60 kB gzip y CSS ≤ 10 kB gzip para la base, bibliotecas pesadas cargadas de forma diferida, y 60 fps en las interacciones comunes en un equipo de gama media. Los valores exactos se calibran con una línea base y se registran en ADR.
 - Una pantalla cumple el sistema según los criterios de aceptación visual de `DESIGN.md` §18.

@@ -36,5 +36,6 @@ Formato MADR. Los ADR `accepted` son inmutables: un cambio se registra con un AD
 | [0030](0030-retiro-de-firefox.md) | Retiro del soporte oficial de Firefox | accepted | — |
 | [0031](0031-publicacion-en-github-packages.md) | Publicación en GitHub Packages con scope `@miguelalrendon` | accepted | — |
 | [0032](0032-japones-aportado-por-la-aplicacion.md) | Japonés aportado por la aplicación | proposed | — |
+| [0033](0033-revision-con-lector-de-pantalla-no-bloqueante.md) | Revisión con lector de pantalla no bloqueante | accepted | — |
 
 Plantilla: [0000-template.md](0000-template.md).

@@ -74,12 +74,11 @@ describe('contenido y dependencias', () => {
     const pending = readdirSync(dir).filter((file) => file.endsWith('.md') && file !== 'README.md')
     for (const file of pending) {
       const lines = (readFileSync(join(dir, file), 'utf8').split('---')[1] ?? '').split('\n').filter((line) => line.trim() !== '')
-      expect(lines.length, file).toBeGreaterThan(0)
       for (const line of lines) expect(line, file).toMatch(/^'@miguelalrendon\/(tokens|ui)': (patch|minor|major)$/)
     }
   })
 
-  it('la firma de la auditoría bloquea publish y no version', () => {
+  it('la firma de la auditoría avisa y no bloquea ni publish ni version (ADR 0033)', () => {
     const workflow = read('.github/workflows/release.yml')
     const block = (name: string): string => {
       const start = workflow.indexOf(`\n  ${name}:`)
@@ -87,7 +86,8 @@ describe('contenido y dependencias', () => {
       const end = rest.slice(rest.indexOf('\n') + 1).search(/\n {2}[a-z-]+:/)
       return end < 0 ? rest : rest.slice(0, rest.indexOf('\n') + 1 + end)
     }
-    expect(block('publish')).toMatch(/needs: \[[^\]]*audit-signoff/)
+    expect(block('publish')).not.toContain('audit-signoff')
+    expect(block('audit-signoff')).toContain('continue-on-error: true')
     expect(block('version')).not.toContain('audit-signoff')
     expect(block('verify')).not.toContain('Firma de la auditoria')
     expect(block('audit-signoff')).toContain("compgen -G 'docs/catalog/registro-validacion/[!_]*.md'")

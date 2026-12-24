@@ -38,7 +38,7 @@ Ejemplo: renombrar `--elev-1` a `--elevation-1` es `major`; oscurecer el valor d
 ## Qué hace la integración continua
 
 - `quality-gate.yml` en cada pull request: tipos, build de la librería, commits convencionales (`commitlint.config.mjs`), changeset presente (`changeset status`, omitido en la rama `changeset-release/main`), BDD, umbrales sobre lo cambiado, rendimiento, interacción, navegadores y mutación.
-- `release.yml` en cada push a `main`: `verify` (tipos, build, pruebas, BDD y peso), `a11y` (accesibilidad automatizada en 6 fragmentos de Playwright), `audit-signoff` (firma de la auditoría con lector de pantalla: falla si falta una firma o no hay registros; solo `publish` depende de él), `version` (necesita `verify` y `a11y`; abre o actualiza el pull request `chore: version packages`; no depende de la firma) y `publish` (necesita `verify`, `a11y` y `audit-signoff`, solo sin changesets pendientes, en el entorno `npm-publish`, que espera a un revisor; publica en `https://npm.pkg.github.com` con `GITHUB_TOKEN` y `packages: write`, sin provenance ni token guardado).
+- `release.yml` en cada push a `main`: `verify` (tipos, build, pruebas, BDD y peso), `a11y` (accesibilidad automatizada en 6 fragmentos de Playwright), `audit-signoff` (aviso, no bloquea: avisa si falta una firma de la revisión con lector de pantalla o no hay registros; nada depende de él, ADR 0033), `version` (necesita `verify` y `a11y`; abre o actualiza el pull request `chore: version packages`; no depende de la firma) y `publish` (necesita `verify`, `a11y` y `version`, solo sin changesets pendientes, en el entorno `npm-publish`, que espera a un revisor; publica en `https://npm.pkg.github.com` con `GITHUB_TOKEN` y `packages: write`, sin provenance ni token guardado).
 - `publish-manual.yml`, solo con `workflow_dispatch`: la primera publicación. Entorno `npm-publish` (revisor), `npm ci`, `npm run build:lib` y `npm publish` de tokens y luego de ui; antes de cada uno consulta `npm view <nombre>@<versión>` y lo omite si ya existe, así que repetirlo es seguro.
 
 El primer lanzamiento sale como `0.1.1`: los changesets de los hitos anteriores se convirtieron en `patch` y se reúnen en un solo registro del changelog porque nada se había publicado.
@@ -65,9 +65,9 @@ Repositorio público `MiguelALRendon/nebula-frontend-framework`, remoto `origin`
 3. Aprobar el entorno `npm-publish` cuando el run lo pida.
 4. Verificar en la pestaña Packages del repositorio (o de la cuenta) que `@miguelalrendon/tokens` y `@miguelalrendon/ui` muestran `0.1.1`. Por línea de comandos, con el `.npmrc` de consumo descrito abajo: `npm view @miguelalrendon/ui version` y `npm view @miguelalrendon/tokens license` (`0.1.1` y `MIT`).
 
-Si falla a medias, volver a ejecutarlo: omite lo ya publicado. La primera publicación no pasa por la compuerta `audit-signoff`; esa excepción queda declarada aquí y en el ADR 0031, y la revisión humana sigue siendo requisito de toda publicación por `release.yml` (la constitución exige revisión manual antes de cada versión publicada).
+Si falla a medias, volver a ejecutarlo: omite lo ya publicado. La primera publicación no pasa por la compuerta `audit-signoff`; esa excepción queda declarada aquí y en el ADR 0031, y la revisión con lector de pantalla es una verificación pendiente que no bloquea ninguna publicación (ADR 0033).
 
-El run de `release.yml` que dispara la fusión del pull request de versiones se detiene en `audit-signoff` mientras falten las firmas de accesibilidad (por diseño) y no hace falta cancelarlo. Si ya estuvieran todas las firmas, `publish` pediría aprobación y fallaría o volvería a publicar la misma versión; rechazarlo en el entorno `npm-publish` si la primera publicación manual aún no se hizo.
+El run de `release.yml` que dispara la fusión del pull request de versiones muestra el aviso de `audit-signoff` mientras falten las firmas de accesibilidad (no bloquea). Con el pull request de versiones ya fusionado, `publish` pide aprobación en el entorno `npm-publish`; rechazarlo si la primera publicación manual aún no se hizo.
 
 Los paquetes quedan vinculados al repositorio por su `repository` en `package.json`; para que `GITHUB_TOKEN` pueda publicar versiones siguientes, en Package settings, Manage Actions access, el repositorio debe figurar con rol Write (GitHub lo asigna al publicar desde el workflow del repositorio).
 
@@ -84,7 +84,7 @@ Quien instale necesita, en su `.npmrc`:
 
 ### 5. Referencias de capturas y firma de accesibilidad
 
-Con el remoto creado: lanzar `visual-baseline.yml` desde GitHub Actions, descargar el artefacto `visual-references` y commitear `packages/ui/e2e/__screenshots__/`. Completar la revisión con lector de pantalla (`docs/catalog/auditoria-lector-pantalla.md`) y firmar `Auditoria WCAG 2.2 AA: pasada (fecha)` en cada registro de `docs/catalog/registro-validacion/`; el job `audit-signoff` de `release.yml` falla, antes de la aprobación del entorno, mientras falte alguna firma; no bloquea la apertura del pull request de versiones. Esa revisión humana es requisito de la publicación por `release.yml` y se repite antes de cada versión.
+Con el remoto creado: lanzar `visual-baseline.yml` desde GitHub Actions, descargar el artefacto `visual-references` y commitear `packages/ui/e2e/__screenshots__/`. Completar la revisión con lector de pantalla (`docs/catalog/auditoria-lector-pantalla.md`) y firmar `Auditoria WCAG 2.2 AA: pasada (fecha)` en cada registro de `docs/catalog/registro-validacion/`; el job `audit-signoff` de `release.yml` avisa mientras falte alguna firma y no bloquea la publicación (ADR 0033). La revisión queda como verificación pendiente para cerrarla con el responsable.
 
 ## Publicar una versión siguiente
 
