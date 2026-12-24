@@ -27,6 +27,7 @@ const props = withDefaults(
     id?: string
     describedBy?: string
     invalid?: boolean
+    autocomplete?: string
   }>(),
   { type: 'text', rows: 4 },
 )
@@ -82,6 +83,7 @@ const onBlur = () => {
         :placeholder="placeholder"
         :disabled="disabled"
         :required="required"
+        :autocomplete="autocomplete"
         :aria-invalid="!!error || invalid || undefined"
         :aria-describedby="describedBy ?? `${controlId}-m`"
         @input="onInput"
@@ -96,6 +98,7 @@ const onBlur = () => {
         :placeholder="placeholder"
         :disabled="disabled"
         :required="required"
+        :autocomplete="autocomplete"
         :min="min"
         :max="max"
         :class="{ mono, 'n-num': type === 'number' }"

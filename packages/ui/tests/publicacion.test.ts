@@ -69,12 +69,13 @@ describe('contenido y dependencias', () => {
     expect(config.baseBranch).toBe('main')
   })
 
-  it('ningún changeset pendiente declara cambio mayor o menor', () => {
+  it('todo changeset pendiente declara solo paquetes publicables con un nivel válido', () => {
     const dir = join(root, '.changeset')
     const pending = readdirSync(dir).filter((file) => file.endsWith('.md') && file !== 'README.md')
     for (const file of pending) {
-      const header = readFileSync(join(dir, file), 'utf8').split('---')[1] ?? ''
-      expect(header, file).not.toMatch(/:\s*(major|minor)\s*$/m)
+      const lines = (readFileSync(join(dir, file), 'utf8').split('---')[1] ?? '').split('\n').filter((line) => line.trim() !== '')
+      expect(lines.length, file).toBeGreaterThan(0)
+      for (const line of lines) expect(line, file).toMatch(/^'@miguelalrendon\/(tokens|ui)': (patch|minor|major)$/)
     }
   })
 

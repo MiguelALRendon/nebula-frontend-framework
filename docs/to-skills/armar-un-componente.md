@@ -19,7 +19,7 @@ Sirve para dos casos: componer un componente propio en tu aplicación con los to
 2. Crea un SFC con `<script setup lang="ts">` y compón los componentes de la librería (`NebulaCard`, `NebulaButton`, `NebulaField`…) por props y slots.
 3. Estiliza solo con variables CSS de `@miguelalrendon/tokens` (colores, radios, sombras, espaciado `--sp-*`, movimiento). Los tokens disponibles están en [tokens de diseño](../catalog/design-tokens.md); no escribas colores, radios ni sombras literales.
 4. Declara el componente sin conocer tu modelo de negocio: datos por props, acciones por eventos, contenido variable por slots.
-5. Textos internos por el diccionario inyectable y no fijos en el código (español por defecto, inglés incluido).
+5. Textos internos por el diccionario inyectable y no fijos en el código (español por defecto, inglés incluido; el japonés lo aporta la aplicación con `extendDictionary('ja', …)`).
 
 ## Contribuir un componente a la librería
 

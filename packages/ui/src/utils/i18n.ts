@@ -2,7 +2,7 @@ import { hasInjectionContext, inject, reactive, type InjectionKey } from 'vue'
 import { en } from './i18n/en'
 import { es } from './i18n/es'
 
-export type NebulaLocale = 'es' | 'en'
+export type NebulaLocale = 'es' | 'en' | 'ja'
 export type Dictionary = Record<string, string>
 export type TranslateParams = Record<string, string | number>
 export interface NebulaI18n {
@@ -14,9 +14,10 @@ type Dictionaries = Record<NebulaLocale, Dictionary>
 
 export const NEBULA_I18N: InjectionKey<NebulaI18n> = Symbol('nebula-i18n')
 
-const toLocale = (value: unknown): NebulaLocale => (value === 'en' ? 'en' : 'es')
+const toLocale = (value: unknown): NebulaLocale => (value === 'en' || value === 'ja' ? value : 'es')
 const toDictionary = (entries?: Dictionary): Dictionary => Object.assign(Object.create(null) as Dictionary, entries)
-const toDictionaries = (source: Partial<Dictionaries> = {}) => reactive<Dictionaries>({ es: toDictionary(source.es), en: toDictionary(source.en) })
+const toDictionaries = (source: Partial<Dictionaries> = {}) =>
+  reactive<Dictionaries>({ es: toDictionary(source.es), en: toDictionary(source.en), ja: toDictionary(source.ja) })
 const interpolate = (text: string, params: TranslateParams) =>
   text.replace(/\{(\w+)\}/g, (placeholder, name: string) => (Object.hasOwn(params, name) ? String(params[name] ?? placeholder) : placeholder))
 
@@ -29,7 +30,8 @@ function buildI18n(state: { locale: NebulaLocale }, own: Dictionaries): NebulaI1
       return state.locale
     },
     t(key, params = {}) {
-      const source = [own[state.locale], shared[state.locale], own.es, shared.es].find((entries) => key in entries)
+      const english = state.locale === 'ja' ? [own.en, shared.en] : []
+      const source = [own[state.locale], shared[state.locale], ...english, own.es, shared.es].find((entries) => key in entries)
       return source ? interpolate(source[key], params) : key
     },
   }

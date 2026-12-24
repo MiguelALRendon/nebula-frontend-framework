@@ -142,6 +142,12 @@ describe('NebulaProvider e idioma', () => {
     expect([locale(), wrapper.find('.val').text()]).toEqual(['en', 'Pick a date'])
   })
 
+  it('la prop locale acepta ja y el selector cae al inglés mientras la aplicación no aporte textos', async () => {
+    const wrapper = withPicker({ locale: 'ja' })
+    await nextTick()
+    expect([locale(), wrapper.find('.val').text()]).toEqual(['ja', 'Pick a date'])
+  })
+
   it.each(['fr', '', 'EN', null])('una prop inválida %j cae a español', (value) => {
     setLocale('en')
     const wrapper = withPicker({ locale: value as never })

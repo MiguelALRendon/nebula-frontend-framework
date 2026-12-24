@@ -24,7 +24,7 @@ Fuente: `packages/ui/src/index.ts` y cada `.vue`. Todos los textos internos estÃ
 
 | Componente | Props | Eventos |
 |---|---|---|
-| `NebulaField` | `modelValue`, `label`, `type` (`text`\|`number`\|`email`\|`textarea`\|`search`), `placeholder`, `icon`, `required`, `disabled`, `error`, `success`, `hint`, `suffix`, `rows`, `min`, `max`, `mono`, `id`, `describedBy`, `invalid` | `update:modelValue`, `focus`, `blur` |
+| `NebulaField` | `modelValue`, `label`, `type` (`text`\|`number`\|`email`\|`textarea`\|`search`), `placeholder`, `icon`, `required`, `disabled`, `error`, `success`, `hint`, `suffix`, `rows`, `min`, `max`, `mono`, `id`, `describedBy`, `invalid`, `autocomplete` | `update:modelValue`, `focus`, `blur` |
 | `NebulaSelect` | `modelValue`, `options` (`{ value, label, icon?, hint? }`), `label`, `placeholder`, `required`, `error`, `disabled`, `icon`, `hint`, `id`, `describedBy`, `invalid` | `update:modelValue` |
 | `NebulaDatePicker` | `modelValue` (ISO `YYYY-MM-DD`), `label`, `required`, `error`, `success`, `hint`, `disabled`, `placeholder`, `min`, `today`, `region`, `id`, `describedBy`, `invalid` | `update:modelValue`, `blur` |
 | `NebulaObjectPicker` | `modelValue` (ids), `items` (`{ id, title, sub?, avatar?, meta? }`), `title`, `label`, `icon`, `placeholder`, `multiple`, `required`, `disabled`, `error`, `filter` (`(item, query) => boolean`) | `update:modelValue`. Slots `item` (`item`, `selected`) y `chip` (`item`) |

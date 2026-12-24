@@ -204,6 +204,6 @@ configurePdfViewer({ workerSrc })
 Al añadir una entrada a la librería se declara en `packages/ui/lib-entries.ts`, se crea `src/entries/<clave>.ts` y se añade `exports["./<clave>"]` al `package.json`; `tests/entries.test.ts` valida las tres cosas.
 
 ## Limitaciones conocidas
-- Los textos internos usan el diccionario inyectable (español por defecto, inglés incluido), salvo textos fijos en español en `NebulaToastHost`, `NebulaFloatingBar`, `NebulaGlassMenu`, `NebulaLoader`, `NebulaAreaChart`, `NebulaBarChart` y `NebulaDonutChart`.
+- Los textos internos usan el diccionario inyectable (español por defecto, inglés incluido; el japonés lo aporta la aplicación con `extendDictionary('ja', …)`, y lo que falte cae a inglés y luego a español), salvo textos fijos en español en `NebulaToastHost`, `NebulaFloatingBar`, `NebulaGlassMenu`, `NebulaLoader`, `NebulaAreaChart`, `NebulaBarChart` y `NebulaDonutChart`.
 - Falta la auditoría formal de accesibilidad. La automática con axe (`e2e/*.a11y.spec.ts`) cubre los componentes `Nebula*`, no el resto.
 - La cobertura y la mutación por componente están en `docs/catalog/baseline-calidad.md`.

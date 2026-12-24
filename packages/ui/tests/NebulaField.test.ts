@@ -135,3 +135,46 @@ describe('NebulaField densidad, cifras y estados', () => {
     expect(w.find('input').attributes()).toMatchObject({ id: 'mi-campo', 'aria-describedby': 'otro', 'aria-invalid': 'true' })
   })
 })
+
+describe('NebulaField autocomplete', () => {
+  const control = (props: Record<string, unknown>) => mount(NebulaField, { props: { modelValue: '', ...props } }).find('input, textarea')
+
+  it('sin la prop no pinta el atributo', () => {
+    expect(control({}).attributes('autocomplete')).toBeUndefined()
+  })
+
+  it('una cadena vacía no se convierte en un valor inventado', () => {
+    expect(control({ autocomplete: '' }).attributes('autocomplete')).toBe('')
+  })
+
+  it.each(['username', 'off', 'section-a billing username'])('pinta %j tal cual en el input', (value) => {
+    expect(control({ autocomplete: value }).attributes('autocomplete')).toBe(value)
+  })
+
+  it.each(['email', 'number', 'search'])('con type %s el input recibe el atributo', (type) => {
+    const input = control({ type, autocomplete: 'username' })
+    expect(input.element.tagName).toBe('INPUT')
+    expect(input.attributes('autocomplete')).toBe('username')
+  })
+
+  it('con type textarea llega al textarea', () => {
+    const area = control({ type: 'textarea', autocomplete: 'street-address' })
+    expect(area.element.tagName).toBe('TEXTAREA')
+    expect(area.attributes('autocomplete')).toBe('street-address')
+  })
+
+  it('cambiar la prop actualiza el atributo y quitarla lo retira', async () => {
+    const w = mount(NebulaField, { props: { modelValue: '', autocomplete: 'username' } })
+    await w.setProps({ autocomplete: 'email' })
+    expect(w.find('input').attributes('autocomplete')).toBe('email')
+    await w.setProps({ autocomplete: undefined })
+    expect(w.find('input').attributes('autocomplete')).toBeUndefined()
+  })
+
+  it('no altera el nombre accesible ni aria-describedby', () => {
+    const w = mount(NebulaField, { props: { modelValue: '', label: 'Usuario', autocomplete: 'username' } })
+    const input = w.find('input')
+    expect(w.find('label').attributes('for')).toBe(input.attributes('id'))
+    expect(input.attributes('aria-describedby')).toBe(w.find('.n-field-note').attributes('id'))
+  })
+})

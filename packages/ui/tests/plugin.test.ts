@@ -110,6 +110,11 @@ describe('NebulaUI.install', () => {
     expect([m.i18n.useI18n().locale, m.i18n.useI18n().t('nebula.datepicker.today')]).toEqual(['en', 'Today'])
   })
 
+  it('la opción locale acepta ja y sin diccionario aportado cae al inglés', () => {
+    install({ locale: 'ja' })
+    expect([m.i18n.useI18n().locale, m.i18n.useI18n().t('nebula.datepicker.today')]).toEqual(['ja', 'Today'])
+  })
+
   it('la opción theme llega al tema', () => {
     install({ theme: { mode: 'dark', hue: 200 } })
     expect([m.theme.mode, m.theme.hue, document.documentElement.dataset.theme]).toEqual(['dark', 200, 'dark'])
