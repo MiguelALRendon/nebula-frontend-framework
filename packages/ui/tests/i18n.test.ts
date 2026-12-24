@@ -1,4 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { readdirSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { computed, createApp, defineComponent, h } from 'vue'
 import { mount } from '@vue/test-utils'
 
@@ -125,6 +127,78 @@ describe('idioma activo', () => {
     const own = i18n.createI18n({ locale: 'es' })
     i18n.setLocale('en')
     expect([own.locale, own.t('nebula.datepicker.today')]).toEqual(['es', 'Hoy'])
+  })
+})
+
+describe('idioma ja aportado por la aplicación', () => {
+  it('un idioma desconocido sigue cayendo a es y ja se acepta', () => {
+    expect([i18n.createI18n({ locale: 'JA' as never }).locale, i18n.createI18n({ locale: 'ja' }).locale]).toEqual(['es', 'ja'])
+  })
+
+  it('sin textos japoneses una clave cae al inglés', () => {
+    expect(i18n.createI18n({ locale: 'ja' }).t('nebula.datepicker.today')).toBe('Today')
+  })
+
+  it('una clave solo en español cae a español cuando falta en inglés', () => {
+    expect(i18n.createI18n({ locale: 'ja', dictionaries: { es: { 'erp.solo': 'Solo español' } } }).t('erp.solo')).toBe('Solo español')
+  })
+
+  it('el inglés propio gana al español propio en ja, pero nunca interviene en es', () => {
+    const dictionaries = { es: { 'erp.k': 'es' }, en: { 'erp.k': 'en' } }
+    expect([i18n.createI18n({ locale: 'ja', dictionaries }).t('erp.k'), i18n.createI18n({ locale: 'es', dictionaries }).t('erp.k')]).toEqual(['en', 'es'])
+  })
+
+  it('el diccionario japonés de la instancia gana a todos y interpola parámetros', () => {
+    const instance = i18n.createI18n({ locale: 'ja', dictionaries: { ja: { 'erp.n': '{n}件' }, en: { 'erp.n': '{n} items' } } })
+    expect(instance.t('erp.n', { n: 3 })).toBe('3件')
+  })
+
+  it('extendDictionary en ja es global y no toca es ni en', () => {
+    i18n.extendDictionary('ja', { 'nebula.datepicker.today': '今日' })
+    i18n.setLocale('ja')
+    expect(i18n.useI18n().t('nebula.datepicker.today')).toBe('今日')
+    i18n.setLocale('en')
+    expect(i18n.useI18n().t('nebula.datepicker.today')).toBe('Today')
+    i18n.setLocale('es')
+    expect(i18n.useI18n().t('nebula.datepicker.today')).toBe('Hoy')
+  })
+
+  it('una clave __proto__ japonesa no altera prototipos', () => {
+    i18n.extendDictionary('ja', JSON.parse('{"__proto__": "texto"}'))
+    i18n.setLocale('ja')
+    expect(i18n.useI18n().t('__proto__')).toBe('texto')
+    expect(Object.getPrototypeOf({})).toBe(Object.prototype)
+  })
+
+  it('cambiar de ja a en es reactivo', () => {
+    i18n.extendDictionary('ja', { 'erp.k': 'ja' })
+    i18n.extendDictionary('en', { 'erp.k': 'en' })
+    const text = computed(() => i18n.useI18n().t('erp.k'))
+    i18n.setLocale('ja')
+    expect(text.value).toBe('ja')
+    i18n.setLocale('en')
+    expect(text.value).toBe('en')
+  })
+
+  describe.each([
+    ['es', 'en', 'Hoy', 'Today'],
+    ['en', 'es', 'Today', 'Hoy'],
+    ['es', 'ja', 'Hoy', '今日'],
+    ['ja', 'en', '今日', 'Today'],
+    ['ja', 'es', '今日', 'Hoy'],
+  ] as const)('transición %s->%s', (from, to, before, after) => {
+    it(`${from}->${to} cambia el texto del selector de fecha en vivo`, () => {
+      i18n.extendDictionary('ja', { 'nebula.datepicker.today': '今日' })
+      const text = computed(() => i18n.useI18n().t('nebula.datepicker.today'))
+      i18n.setLocale(from)
+      expect(text.value).toBe(before)
+      i18n.setLocale(to)
+      expect(text.value).toBe(after)
+    })
+  })
+
+  it('la librería no incluye diccionario japonés propio', () => {
+    expect(readdirSync(resolve(process.cwd(), 'src/utils/i18n')).sort()).toEqual(['en.ts', 'es.ts'])
   })
 })
 

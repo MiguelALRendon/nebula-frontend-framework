@@ -481,3 +481,8 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 
 - Decisión del responsable: Firefox deja de ser un navegador soportado; quedan Chrome, Edge y Safari (últimas 2 versiones). Constitución enmendada y [ADR 0030](docs/adr/0030-retiro-de-firefox.md); se retiran los proyectos de Firefox de Playwright y de CI.
 - Se conservan los ajustes visuales de tokens (anillos de `NebulaRadio` y `NebulaSlider`, degradado del peligro en oscuro) porque forman parte del sistema en todos los navegadores.
+
+## Soporte pedido por Winter (2026-12-24)
+
+- NEB-REQ-02: `NebulaField` acepta `autocomplete` (cadena libre), en el `<input>` y en el `<textarea>`.
+- NEB-REQ-01: `NebulaLocale` suma `ja`. Nebula no incluye diccionario japonés; la aplicación lo aporta con `extendDictionary('ja', …)` o `createI18n`. Cadena de respaldo `ja → en → es` (decisión del responsable); la de `es` y `en` no cambia. Tipografía: el japonés usa la fuente del sistema, sin tocar `DESIGN.md`. [ADR 0032](docs/adr/0032-japones-aportado-por-la-aplicacion.md), pendiente de aprobación.

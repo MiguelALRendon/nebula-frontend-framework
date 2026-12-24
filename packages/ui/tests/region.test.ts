@@ -213,6 +213,13 @@ describe('loadRegions', () => {
   })
 })
 
+describe('formatDate en japonés', () => {
+  it('con palabras usa el mes en japonés y sin ellas conserva el orden de la región', () => {
+    expect(region.formatDate('2026-11-20', { month: 'long' }, { region: 'mx', lang: 'ja' })).toBe('11月')
+    expect(region.formatDate('2026-11-20', {}, { region: 'mx', lang: 'ja' })).toBe('20/11/2026')
+  })
+})
+
 describe('formatDate', () => {
   it.each<[string, Date | string | number]>([
     ['cadena vacía', ''],

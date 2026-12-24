@@ -20,13 +20,13 @@ Característica: Administrador de ventanas flotantes
     Cuando se cierra la ventana "Dos"
     Entonces el foco queda en la ventana "Uno"
 
-  @happy @cubre:AC-037.1
+  @borde @cubre:AC-037.1
   Escenario: Mover una ventana sin arrastrar desde el menú de la cabecera
     Dado un administrador de 900 por 600 con las ventanas "Uno"
     Cuando se elige "Mover a la derecha" en el menú de la ventana "Uno"
     Entonces la ventana "Uno" queda en 540 y 0
 
-  @happy @cubre:AC-037.1
+  @borde @cubre:AC-037.1
   Escenario: Cambiar el tamaño de una ventana sin arrastrar desde el menú de la cabecera
     Dado un administrador de 900 por 600 con las ventanas "Uno"
     Cuando se elige "Tamaño grande" en el menú de la ventana "Uno"

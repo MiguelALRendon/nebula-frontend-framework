@@ -62,9 +62,9 @@ Todos se exportan desde `packages/ui/src/index.ts`.
 Servicio de textos de la librería (`packages/ui/src/utils/i18n.ts`), según [ADR 0008](../adr/0008-internacionalizacion-inyectable.md). Comportamiento: [`hito-002-us-052.feature`](../../tests/features/hito-002-us-052.feature).
 
 - `useI18n()`: devuelve la instancia que la aplicación proporcione con `NEBULA_I18N`; si no hay ninguna, o se llama fuera de `setup`, devuelve la global. Un componente la obtiene en el nivel superior de `setup`.
-- `t(clave, parámetros?)`: busca en el idioma activo y después en `es`; una clave desconocida devuelve la propia clave. `{param}` se reemplaza por su valor y un parámetro ausente deja el marcador. No hay motor de plurales: se usan claves separadas (`...One`, `...Many`).
+- `t(clave, parámetros?)`: busca en el idioma activo y después en `es` (en `ja`, primero en `en`: cadena `ja → en → es`); una clave desconocida devuelve la propia clave. `{param}` se reemplaza por su valor y un parámetro ausente deja el marcador. No hay motor de plurales: se usan claves separadas (`...One`, `...Many`).
 - `createI18n({ locale?, dictionaries? })`: crea una instancia de idioma fijo cuyos textos propios prevalecen, dentro de cada idioma, sobre los globales. Se entrega con `app.provide(NEBULA_I18N, instancia)`.
-- `setLocale(locale)`: cambia el idioma de la instancia global (`es` por defecto, `en` incluido). Un idioma desconocido cae a `es`.
+- `setLocale(locale)`: cambia el idioma de la instancia global (`es` por defecto, `en` incluido y `ja` reconocido sin textos propios: los aporta la aplicación con `extendDictionary('ja', …)` o `createI18n`, [ADR 0032](../adr/0032-japones-aportado-por-la-aplicacion.md)). Un idioma desconocido cae a `es`.
 - `extendDictionary(locale, entradas)`: añade o sustituye textos para todas las instancias; es reactivo. Ahí aporta el generador los textos de su dominio.
 - `NebulaProvider` acepta la prop `locale`; al estar presente fija el idioma global y sigue sus cambios. No sustituye una instancia proporcionada con `NEBULA_I18N`.
 - Tipos: `NebulaLocale`, `Dictionary`, `TranslateParams`, `NebulaI18n`.

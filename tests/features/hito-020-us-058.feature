@@ -47,7 +47,7 @@ Característica: Empaquetado y publicación de los paquetes
     Y no usa provenance
     Y no referencia ningún secreto de npm
 
-  @cubre:AC-058.1
+  @happy @cubre:AC-058.1
   Escenario: Ambos paquetes declaran licencia MIT y acceso público
     Dado los metadatos de los paquetes publicables
     Entonces cada paquete declara la licencia "MIT" y el acceso "public" en el registro "https://npm.pkg.github.com"
