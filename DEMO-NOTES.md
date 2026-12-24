@@ -486,3 +486,7 @@ Ver `README.md` (raíz) y `packages/ui/README.md` para el uso de la librería.
 
 - NEB-REQ-02: `NebulaField` acepta `autocomplete` (cadena libre), en el `<input>` y en el `<textarea>`.
 - NEB-REQ-01: `NebulaLocale` suma `ja`. Nebula no incluye diccionario japonés; la aplicación lo aporta con `extendDictionary('ja', …)` o `createI18n`. Cadena de respaldo `ja → en → es` (decisión del responsable); la de `es` y `en` no cambia. Tipografía: el japonés usa la fuente del sistema, sin tocar `DESIGN.md`. [ADR 0032](docs/adr/0032-japones-aportado-por-la-aplicacion.md), pendiente de aprobación.
+
+## Revisión con lector de pantalla no bloqueante (responsable, 2026-12-24)
+
+- Decisión del responsable: la revisión manual con lector de pantalla deja de ser un requisito previo a cada publicación y pasa a ser una verificación pendiente. El job `audit-signoff` de `release.yml` avisa y no bloquea; `publish` ya no depende de él. Constitución enmendada y [ADR 0033](docs/adr/0033-revision-con-lector-de-pantalla-no-bloqueante.md). La auditoría automática (axe, contraste, teclado y movimiento reducido) sigue obligatoria. Las 141 fichas siguen con la revisión pendiente, para cerrarla más adelante con el responsable.
