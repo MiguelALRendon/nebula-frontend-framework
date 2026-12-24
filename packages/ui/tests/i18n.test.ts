@@ -1,6 +1,4 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { readdirSync } from 'node:fs'
-import { resolve } from 'node:path'
 import { computed, createApp, defineComponent, h } from 'vue'
 import { mount } from '@vue/test-utils'
 
@@ -198,7 +196,7 @@ describe('idioma ja aportado por la aplicación', () => {
   })
 
   it('la librería no incluye diccionario japonés propio', () => {
-    expect(readdirSync(resolve(process.cwd(), 'src/utils/i18n')).sort()).toEqual(['en.ts', 'es.ts'])
+    expect(Object.keys(import.meta.glob('../src/utils/i18n/*.ts')).sort()).toEqual(['../src/utils/i18n/en.ts', '../src/utils/i18n/es.ts'])
   })
 })
 
